@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="purchase_order_form_inherit_portal_multi_image" model="ir.ui.view">
+        <field name="name">purchase.order.form.inherit.portal.multi.image</field>
+        <field name="model">purchase.order</field>
+        <field name="inherit_id" ref="purchase.purchase_order_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button name="action_view_portal_images" type="object" class="oe_stat_button" icon="fa-picture-o" invisible="portal_image_count == 0">
+                    <field name="portal_image_count" widget="statinfo" string="Portal Images"/>
+                </button>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="purchase_order_form_inherit_portal_multi_image_line" model="ir.ui.view">
+        <field name="name">purchase.order.form.inherit.portal.multi.image.line</field>
+        <field name="model">purchase.order</field>
+        <field name="inherit_id" ref="purchase.purchase_order_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='order_line']/list/field[@name='name']" position="after">
+                <field name="portal_image_count" column_invisible="True"/>
+                <button name="action_view_portal_images" type="object" icon="fa-picture-o" title="View Portal Images" invisible="portal_image_count == 0"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

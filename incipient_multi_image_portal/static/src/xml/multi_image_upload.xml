@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="incipient_multi_image_portal.MultiImageUploadModal" owl="1">
+        <div class="modal" tabindex="-1" role="dialog" t-ref="modal">
+            <div class="modal-dialog modal-lg" role="document">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title">Images</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close" t-on-click="close"></button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="row mb-3">
+                            <div class="col-12">
+                                <t t-if="state.errorMessage">
+                                    <div class="alert alert-danger" role="alert">
+                                        <t t-esc="state.errorMessage"/>
+                                    </div>
+                                </t>
+                                <form t-att-action="'/my/upload_images/upload'" method="POST" enctype="multipart/form-data" t-ref="form">
+                                    <input type="hidden" name="csrf_token" t-att-value="state.csrf_token"/>
+                                    <input type="hidden" name="res_model" t-att-value="props.resModel"/>
+                                    <input type="hidden" name="res_id" t-att-value="props.resId"/>
+                                    <div class="mb-3">
+                                        <label for="formFileMultiple" class="form-label">Upload new images</label>
+                                        <input class="form-control" type="file" name="files" id="formFileMultiple" multiple="multiple" accept="image/*"/>
+                                    </div>
+                                    <button type="button" class="btn btn-primary" t-on-click="uploadImages">Upload</button>
+                                </form>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <t t-foreach="state.images" t-as="img" t-key="img.id">
+                                <div class="col-md-4 mb-3">
+                                    <div class="card">
+                                        <img t-att-src="img.image_url" class="card-img-top" t-att-alt="img.name"/>
+                                        <div class="card-body">
+                                            <p class="card-text"><t t-esc="img.name"/></p>
+                                            <button type="button" class="btn btn-danger btn-sm w-100 mt-2" t-on-click="() => this.deleteImage(img.id)">Delete</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </t>
+                            <t t-if="state.images.length === 0">
+                                <div class="col-12 text-center text-muted">
+                                    <p>No images found.</p>
+                                </div>
+                            </t>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </t>
+</templates>

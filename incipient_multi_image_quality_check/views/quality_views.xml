@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="quality_point_view_form_inherit_multi_image" model="ir.ui.view">
+        <field name="name">quality.point.view.form.inherit.multi.image</field>
+        <field name="model">quality.point</field>
+        <field name="inherit_id" ref="quality.quality_point_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='test_type_id']" position="after">
+                <field name="minimum_pictures" invisible="test_type != 'multiple_image'"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="quality_check_view_form_inherit_multi_image" model="ir.ui.view">
+        <field name="name">quality.check.view.form.inherit.multi.image</field>
+        <field name="model">quality.check</field>
+        <field name="inherit_id" ref="quality_control.quality_check_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//notebook" position="inside">
+                <page string="Pictures" invisible="test_type != 'multiple_image'">
+                    <field name="picture_ids" mode="kanban">
+                        <kanban>
+                            <field name="id"/>
+                            <field name="name"/>
+                            <field name="image"/>
+                            <templates>
+                                <t t-name="card">
+                                    <div class="oe_kanban_global_click">
+                                        <div class="o_kanban_image">
+                                            <field name="image" widget="image" options="{'img_class': 'o_image_64_contain mw-100'}" alt="Image"/>
+                                        </div>
+                                        <div class="oe_kanban_details">
+                                            <field name="name"/>
+                                        </div>
+                                    </div>
+                                </t>
+                            </templates>
+                        </kanban>
+                        <form>
+                            <sheet>
+                                <group>
+                                    <field name="name"/>
+                                    <field name="image" widget="image"/>
+                                </group>
+                            </sheet>
+                        </form>
+                    </field>
+                </page>
+            </xpath>
+        </field>
+    </record>
+</odoo>

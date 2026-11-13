@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="portal_my_timesheet_multi_image" inherit_id="hr_timesheet.portal_timesheet_table">
+        <xpath expr="//thead/tr/th[last()]" position="after">
+            <th class="text-end">Images</th>
+        </xpath>
+        <xpath expr="//tr[@t-foreach='timesheets']/td[last()]" position="after">
+            <td class="text-end">
+                <button type="button" class="btn btn-sm btn-secondary js_multi_image_upload_btn"
+                        t-att-data-res-model="timesheet._name"
+                        t-att-data-res-id="timesheet.id">
+                    <i class="fa fa-camera"/> Images
+                </button>
+            </td>
+        </xpath>
+    </template>
+    
+    <template id="portal_my_timesheets_multi_image" inherit_id="hr_timesheet.portal_my_timesheets">
+        <xpath expr="//thead/tr/th[last()]" position="after">
+            <th class="text-end">Images</th>
+        </xpath>
+        <xpath expr="//tbody/t[@t-foreach='timesheets']/tr/td[last()]" position="after">
+            <td class="text-end">
+                <button type="button" class="btn btn-sm btn-secondary js_multi_image_upload_btn"
+                        t-att-data-res-model="timesheet._name"
+                        t-att-data-res-id="timesheet.id">
+                    <i class="fa fa-camera"/> Images
+                </button>
+            </td>
+        </xpath>
+        <xpath expr="//t[@t-foreach='grouped_timesheets']/tbody/tr[hasclass('table-light')]/th[last()]" position="after">
+            <th class="text-end"></th>
+        </xpath>
+    </template>
+</odoo>

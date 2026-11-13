@@ -1,0 +1,3 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_portal_multi_image_user,portal.multi.image.user,model_portal_multi_image,base.group_user,1,1,1,1
+access_portal_multi_image_portal,portal.multi.image.portal,model_portal_multi_image,base.group_portal,1,1,1,1

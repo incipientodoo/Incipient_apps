@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_portal_multi_image_list" model="ir.ui.view">
+        <field name="name">portal.multi.image.list</field>
+        <field name="model">portal.multi.image</field>
+        <field name="arch" type="xml">
+            <list string="Portal Images">
+                <field name="name"/>
+                <field name="res_model"/>
+                <field name="res_id"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_portal_multi_image_form" model="ir.ui.view">
+        <field name="name">portal.multi.image.form</field>
+        <field name="model">portal.multi.image</field>
+        <field name="arch" type="xml">
+            <form string="Portal Image">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="res_model"/>
+                            <field name="res_id"/>
+                        </group>
+                        <group>
+                            <field name="image_1920" widget="image"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_portal_multi_image_kanban" model="ir.ui.view">
+        <field name="name">portal.multi.image.kanban</field>
+        <field name="model">portal.multi.image</field>
+        <field name="arch" type="xml">
+            <kanban>
+                <field name="id"/>
+                <field name="name"/>
+                <field name="image_1920"/>
+                <field name="res_model"/>
+                <field name="res_id"/>
+                <templates>
+                    <t t-name="card">
+                        <div class="oe_kanban_global_click">
+                            <div class="o_kanban_image">
+                                <field name="image_1920" widget="image"/>
+                            </div>
+                            <div class="oe_kanban_details">
+                                <strong><field name="name"/></strong>
+
+                            </div>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+</odoo>

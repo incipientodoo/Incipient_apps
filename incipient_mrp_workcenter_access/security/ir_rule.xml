@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+
+    <!-- Workcenter restriction for MRP User -->
+    <record id="mrp_workorder_workcenter_user_rule" model="ir.rule">
+        <field name="name">Work Order: User Work Center Restriction</field>
+        <field name="model_id" ref="mrp.model_mrp_workorder"/>
+        <field name="domain_force">[('workcenter_id', 'in', user.workcenter_ids.ids)]</field>
+        <field name="groups" eval="[(4, ref('base.group_user'))]"/>
+    </record>
+
+    <!-- Full access for MRP Manager (Bypass) -->
+    <record id="mrp_workorder_workcenter_manager_rule" model="ir.rule">
+        <field name="name">Work Order: Manager Full Access</field>
+        <field name="model_id" ref="mrp.model_mrp_workorder"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+        <field name="groups" eval="[(4, ref('mrp.group_mrp_manager'))]"/>
+    </record>
+
+    <!-- Workcenter visibility restriction for MRP User -->
+    <record id="mrp_workcenter_visibility_user_rule" model="ir.rule">
+        <field name="name">Work Center: User Visibility Restriction</field>
+        <field name="model_id" ref="mrp.model_mrp_workcenter"/>
+        <field name="domain_force">[('id', 'in', user.workcenter_ids.ids)]</field>
+        <field name="groups" eval="[(4, ref('base.group_user'))]"/>
+    </record>
+
+    <!-- Workcenter visibility for MRP Manager -->
+    <record id="mrp_workcenter_visibility_manager_rule" model="ir.rule">
+        <field name="name">Work Center: Manager Full Access</field>
+        <field name="model_id" ref="mrp.model_mrp_workcenter"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+        <field name="groups" eval="[(4, ref('mrp.group_mrp_manager'))]"/>
+    </record>
+
+</odoo>

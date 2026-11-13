@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="portal_my_sale_order_multi_image" inherit_id="sale.sale_order_portal_content">
+        <xpath expr="//td[@name='td_product_name']" position="inside">
+            <div class="mt-2 w-100" t-if="line">
+                <button type="button" class="btn btn-sm btn-secondary js_multi_image_upload_btn"
+                        t-att-data-res-model="line._name"
+                        t-att-data-res-id="line.id">
+                    <i class="fa fa-camera"/> Upload / View Images
+                </button>
+            </div>
+        </xpath>
+    </template>
+</odoo>

@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="quality_check_wizard_form_inherit_multi_image" model="ir.ui.view">
+        <field name="name">quality.check.wizard.form.inherit.multi.image</field>
+        <field name="model">quality.check.wizard</field>
+        <field name="inherit_id" ref="quality_control.view_quality_check_wizard"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='additional_note']" position="before">
+                <field name="picture_ids" invisible="test_type != 'multiple_image'" widget="many2many_kanban">
+                    <kanban>
+                        <field name="id"/>
+                        <field name="name"/>
+                        <field name="image"/>
+                        <templates>
+                            <t t-name="card">
+                                <div class="oe_kanban_global_click">
+                                    <div class="o_kanban_image">
+                                        <field name="image" widget="image" options="{'img_class': 'o_image_64_contain mw-100'}" alt="Image"/>
+                                    </div>
+                                    <div class="oe_kanban_details">
+                                        <field name="name"/>
+                                    </div>
+                                </div>
+                            </t>
+                        </templates>
+                    </kanban>
+                    <form>
+                        <sheet>
+                            <group>
+                                <field name="name"/>
+                                <field name="image" widget="image"/>
+                            </group>
+                        </sheet>
+                    </form>
+                </field>
+            </xpath>
+            <xpath expr="//button[@name='do_pass'][1]" position="after">
+                <button name="do_pass" type="object" class="btn-primary" string="Validate"
+                    invisible="quality_state != 'none' or test_type != 'multiple_image'" data-hotkey="w"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

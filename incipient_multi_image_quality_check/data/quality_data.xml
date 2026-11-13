@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="test_type_multiple_image" model="quality.point.test_type">
+            <field name="name">Take Multiple Pictures</field>
+            <field name="technical_name">multiple_image</field>
+        </record>
+    </data>
+</odoo>
