@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="purchase_ppv_approval_wizard_view_form" model="ir.ui.view">
+        <field name="name">purchase.ppv.approval.wizard.form</field>
+        <field name="model">purchase.ppv.approval.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Approve Price Variance">
+                <group>
+                    <field name="order_id"/>
+                    <field name="company_currency_id" invisible="1"/>
+                    <field name="ppv_variance_total"/>
+                </group>
+                <field name="line_ids" readonly="1">
+                    <list>
+                        <field name="product_id"/>
+                        <field name="ppv_qty" string="Quantity"/>
+                        <field name="ppv_uom_id" string="Unit" groups="uom.group_uom"/>
+                        <field name="ppv_actual_price" string="Actual Price"/>
+                        <field name="ppv_target_price"/>
+                        <field name="ppv_variance_unit" string="Var. / Unit"/>
+                        <field name="company_currency_id" column_invisible="True"/>
+                        <field name="ppv_variance_total"/>
+                        <field name="ppv_variance_percent" decoration-danger="1" decoration-bf="1"/>
+                    </list>
+                </field>
+                <group>
+                    <field name="reason" placeholder="e.g. Spot purchase to avoid a line stop; contract price unavailable this month."/>
+                </group>
+                <footer>
+                    <button name="action_approve" type="object" string="Approve &amp; Confirm Order" class="btn-primary"
+                            data-hotkey="q"/>
+                    <button string="Discard" special="cancel" data-hotkey="x"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>

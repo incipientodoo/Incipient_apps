@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <record id="mail_activity_type_account_health" model="mail.activity.type">
+            <field name="name">Account Health Review</field>
+            <field name="summary">Review declining account</field>
+            <field name="icon">fa-heartbeat</field>
+            <field name="res_model">res.partner</field>
+            <field name="delay_count">3</field>
+            <field name="delay_unit">days</field>
+            <field name="delay_from">current_date</field>
+            <field name="sequence">40</field>
+        </record>
+    </data>
+</odoo>

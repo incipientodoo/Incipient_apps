@@ -1,0 +1,908 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1" name="viewport"/>
+    <title>Sales Margin Floor Approval | Incipient Corp</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com" rel="preconnect"/>
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+    <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap"
+          rel="stylesheet"/>
+    <!-- Bootstrap 5 CSS -->
+    <link href="index_file.css" rel="stylesheet"/>
+</head>
+
+<body style="font-family: 'Geist', system-ui, sans-serif; background-color: #F5F1E9; color: #0E0E0E;"
+      class="py-4 py-md-5">
+<div class="container p-0 overflow-hidden shadow-lg"
+     style="border-radius: 24px; border: 1px solid #E6E0D4; font-family: 'Geist', system-ui, sans-serif; scroll-behavior: smooth; background-color: #ffffff;">
+
+    <!-- BRAND HEADER -->
+    <header id="top"
+            class="d-flex flex-column flex-md-row align-items-center justify-content-between p-4 px-md-5 border-bottom gap-3"
+            style="background-color: #ffffff; border-bottom: 1px solid #E6E0D4;">
+        <div class="d-flex align-items-center gap-3">
+            <img src="incipient-corp.png" alt="Incipient Corp" style="height: 50px; object-fit: contain;">
+            <div class="border-start ps-3">
+                <h1 class="h5 mb-1"
+                    style="font-family: 'Geist', system-ui, sans-serif; letter-spacing: -0.3px; color: #0E0E0E; font-size: 18px; font-weight: 600;">
+                    Sales Margin Floor Approval</h1>
+                <span class="badge px-3 py-1 rounded-pill small"
+                      style="font-size: 11px; background-color: #0E0E0E; color: #ffffff; display: inline-block; padding: 5px 14px; font-weight: 600; line-height: 1.4; letter-spacing: 0.3px; border-radius: 50px;">Incipient Enterprise Suite</span>
+            </div>
+        </div>
+        <div class="d-flex align-items-center gap-2">
+            <span style="background-color: #E64A19; color: #0E0E0E; padding: 6px 18px; border-radius: 100px; font-family: 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: 0.08em; font-weight: 500; font-size: 12px; display: inline-block;">Odoo 19.0 Ready</span>
+            <span style="background-color: transparent; color: #0E0E0E; border: 1px solid #0E0E0E; padding: 6px 18px; border-radius: 100px; font-family: 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: 0.08em; font-weight: 500; font-size: 12px; display: inline-block;">Enterprise Certified</span>
+        </div>
+    </header>
+
+    <!-- QUICK-NAV BAR -->
+    <nav class="d-flex align-items-center justify-content-center gap-2 py-2 px-3 border-bottom flex-wrap"
+         style="background-color: #F5F1E9; border-bottom: 1px solid #E6E0D4;">
+        <a href="#overview" class="px-3 py-1.5 rounded-pill text-decoration-none small border shadow-sm" style="border-radius: 50px; color: #0E0E0E; font-weight: 600; font-size: 14px; background-color: #ffffff; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">Overview</a>
+        <a href="#impact" class="px-3 py-1.5 rounded-pill text-decoration-none small border shadow-sm" style="border-radius: 50px; color: #0E0E0E; font-weight: 600; font-size: 14px; background-color: #ffffff; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">Business Impact</a>
+        <a href="#features" class="px-3 py-1.5 rounded-pill text-decoration-none small border shadow-sm" style="border-radius: 50px; color: #0E0E0E; font-weight: 600; font-size: 14px; background-color: #ffffff; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">Feature Suite</a>
+        <a href="#setup" class="px-3 py-1.5 rounded-pill text-decoration-none small border shadow-sm" style="border-radius: 50px; color: #0E0E0E; font-weight: 600; font-size: 14px; background-color: #ffffff; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">Setup</a>
+        <a href="#walkthrough" class="px-3 py-1.5 rounded-pill text-decoration-none small border shadow-sm" style="border-radius: 50px; color: #0E0E0E; font-weight: 600; font-size: 14px; background-color: #ffffff; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">Walkthrough</a>
+        <a href="#recordings" class="px-3 py-1.5 rounded-pill text-decoration-none small border shadow-sm" style="border-radius: 50px; color: #0E0E0E; font-weight: 600; font-size: 14px; background-color: #ffffff; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">Recordings</a>
+        <a href="#faq" class="px-3 py-1.5 rounded-pill text-decoration-none small border shadow-sm" style="border-radius: 50px; color: #0E0E0E; font-weight: 600; font-size: 14px; background-color: #ffffff; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">FAQ</a>
+        <a href="#support" class="px-3 py-1.5 rounded-pill text-decoration-none small border shadow-sm" style="border-radius: 50px; color: #0E0E0E; font-weight: 600; font-size: 14px; background-color: #ffffff; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">Support</a>
+    </nav>
+
+    <!-- EXECUTIVE HERO BANNER SECTION -->
+    <section id="overview"
+             style="background-color: #0E0E0E; color: #ffffff; padding: 40px 30px; border-radius: 0 0 20px 20px; margin: 0 0 30px 0; box-shadow: 0 10px 30px rgba(0,0,0,0.15);">
+        <div class="row align-items-center g-4">
+            <div class="col-lg-8">
+                <h1 style="color: #ffffff; font-family: 'Geist', system-ui, sans-serif; font-size: 34px; font-weight: 600; letter-spacing: -0.5px; margin-bottom: 16px; line-height: 1.2;">
+                    No Quotation Below the Margin Floor,<br><span
+                        style="font-family: 'Instrument Serif', serif; font-style: italic; font-weight: 400; color: #E64A19; font-size: 42px;">without an Approval.</span>
+                </h1>
+                <p style="color: #c9c2b5; font-size: 16px; line-height: 1.6; max-width: 680px; margin-bottom: 24px;">
+                    Set minimum margins by product category, with overrides per customer or pricelist. Quotation lines
+                    below their floor are flagged and the quotation cannot be confirmed until a sales manager approves
+                    the exception with a reason. If the margin falls after approval, approval is required again, and
+                    every exception is reported by salesperson, customer, category and reason.
+                </p>
+                <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+                    <span style="background-color: #1c1c1c; color: #ffffff; border: 1px solid #333333; padding: 8px 16px; border-radius: 8px; font-size: 13px; font-weight: 600; display: inline-block;">✓ Community Edition</span>
+                    <span style="background-color: #1c1c1c; color: #ffffff; border: 1px solid #333333; padding: 8px 16px; border-radius: 8px; font-size: 13px; font-weight: 600; display: inline-block;">✓ Enterprise Edition</span>
+                    <span style="background-color: #1c1c1c; color: #ffffff; border: 1px solid #333333; padding: 8px 16px; border-radius: 8px; font-size: 13px; font-weight: 600; display: inline-block;">✓ Odoo.sh Cloud</span>
+                </div>
+            </div>
+            <div class="col-lg-4">
+                <div style="background-color: #161616; border: 1px solid #2a2a2a; padding: 24px; border-radius: 16px; text-align: center; box-shadow: 0 10px 25px rgba(0,0,0,0.5);">
+                    <h4 style="color: #ffffff; font-family: 'Geist', system-ui, sans-serif; font-size: 18px; font-weight: 600; margin-bottom: 8px;">
+                        Need Setup Assistance?</h4>
+                    <p style="color: #c9c2b5; font-size: 13px; margin-bottom: 16px; line-height: 1.5;">Free pre-sales
+                        consultation and lifetime support for every installation.</p>
+                    <a href="mailto:support@incipientcorp.com"
+                       style="background-color: #E64A19; color: #0E0E0E; font-family: 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: 0.08em; font-weight: 500; padding: 12px 20px; border-radius: 8px; display: block; text-decoration: none; box-shadow: 0 4px 6px rgba(0,0,0,0.1);">Contact
+                        Technical Support</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- EXECUTIVE HIGHLIGHTS & KEY CAPABILITIES CARDS -->
+    <section class="p-4 p-md-5 border-bottom" style="background-color: #F5F1E9; border-bottom: 1px solid #E6E0D4;">
+        <div class="text-center mb-5">
+            <span class="badge px-3 py-1.5 rounded-pill mb-2" style="display: inline-block; padding: 5px 14px; font-size: 12px; font-weight: 600; line-height: 1.4; letter-spacing: 0.3px; background-color: #E64A19; color: #0E0E0E; border-radius: 100px; font-family: 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: 0.08em; font-weight: 500;">KEY ADVANTAGES</span>
+            <h3 class="h2" style="font-family: 'Geist', system-ui, sans-serif; font-size: 30px; font-weight: 600; color: #0E0E0E;">
+                Built for Sales Managers and <span style="font-family: 'Instrument Serif', serif; font-style: italic; font-weight: 400; color: #E64A19;">Salespeople</span>
+            </h3>
+            <p style="color: #7a766e;">A margin policy that is enforced at the moment of quoting</p>
+        </div>
+
+        <div class="row g-4 justify-content-center">
+            <div class="col-lg-4 col-md-6">
+                <div class="p-4 rounded-4 border shadow-sm h-100 position-relative overflow-hidden" style="background-color: #ffffff; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                    <div class="d-flex align-items-center gap-3 mb-3">
+                        <div class="d-flex align-items-center justify-content-center rounded-3 shadow-sm"
+                             style="width: 48px; height: 48px; background: #E64A19; font-size: 20px; border-radius: 12px; color: #ffffff; font-weight: 600; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                            %
+                        </div>
+                        <div>
+                            <h4 class="h5 mb-0" style="font-family: 'Geist', system-ui, sans-serif; font-size: 18px; font-weight: 600; color: #0E0E0E;">
+                                Policy in the System</h4>
+                            <span class="badge border rounded-pill" style="display: inline-block; padding: 5px 14px; font-size: 12px; font-weight: 600; line-height: 1.4; letter-spacing: 0.3px; background-color: #E64A19; color: #0E0E0E; border-radius: 100px; font-family: 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: 0.08em; font-weight: 500; border: 1px solid #0E0E0E;">Floors + Overrides</span>
+                        </div>
+                    </div>
+                    <p class="small mb-0" style="line-height: 1.6; color: #55524c; font-size: 14px;">Minimum margin per product category, inherited by sub-categories, with overrides per customer or pricelist that take precedence, optionally limited to a category.</p>
+                </div>
+            </div>
+            <div class="col-lg-4 col-md-6">
+                <div class="p-4 rounded-4 border shadow-sm h-100 position-relative overflow-hidden" style="background-color: #ffffff; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                    <div class="d-flex align-items-center gap-3 mb-3">
+                        <div class="d-flex align-items-center justify-content-center rounded-3 shadow-sm"
+                             style="width: 48px; height: 48px; background: #E64A19; font-size: 20px; border-radius: 12px; color: #ffffff; font-weight: 600; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                            ⛔
+                        </div>
+                        <div>
+                            <h4 class="h5 mb-0" style="font-family: 'Geist', system-ui, sans-serif; font-size: 18px; font-weight: 600; color: #0E0E0E;">
+                                Stop Loss-Making Deals</h4>
+                            <span class="badge border rounded-pill" style="display: inline-block; padding: 5px 14px; font-size: 12px; font-weight: 600; line-height: 1.4; letter-spacing: 0.3px; background-color: #E64A19; color: #0E0E0E; border-radius: 100px; font-family: 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: 0.08em; font-weight: 500; border: 1px solid #0E0E0E;">Flag + Block</span>
+                        </div>
+                    </div>
+                    <p class="small mb-0" style="line-height: 1.6; color: #55524c; font-size: 14px;">Every quotation line shows its margin and floor. Lines below the floor or without a cost are highlighted and the quotation cannot be confirmed until a sales manager approves it.</p>
+                </div>
+            </div>
+            <div class="col-lg-4 col-md-6">
+                <div class="p-4 rounded-4 border shadow-sm h-100 position-relative overflow-hidden" style="background-color: #ffffff; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                    <div class="d-flex align-items-center gap-3 mb-3">
+                        <div class="d-flex align-items-center justify-content-center rounded-3 shadow-sm"
+                             style="width: 48px; height: 48px; background: #E64A19; font-size: 20px; border-radius: 12px; color: #ffffff; font-weight: 600; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                            📋
+                        </div>
+                        <div>
+                            <h4 class="h5 mb-0" style="font-family: 'Geist', system-ui, sans-serif; font-size: 18px; font-weight: 600; color: #0E0E0E;">
+                                Justified Exceptions</h4>
+                            <span class="badge border rounded-pill" style="display: inline-block; padding: 5px 14px; font-size: 12px; font-weight: 600; line-height: 1.4; letter-spacing: 0.3px; background-color: #E64A19; color: #0E0E0E; border-radius: 100px; font-family: 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: 0.08em; font-weight: 500; border: 1px solid #0E0E0E;">Approval + Report</span>
+                        </div>
+                    </div>
+                    <p class="small mb-0" style="line-height: 1.6; color: #55524c; font-size: 14px;">Salespeople request approval with a reason; sales managers approve or reject with a comment. If the margin falls after approval, the approval is cleared. Every exception is reported.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PROBLEM VS SOLUTION COMPARISON -->
+    <section id="impact" class="p-4 p-md-5">
+        <div class="text-center mb-5">
+            <span class="badge px-3 py-1.5 rounded-pill mb-2" style="display: inline-block; padding: 5px 14px; font-size: 12px; font-weight: 600; line-height: 1.4; letter-spacing: 0.3px; background-color: #E64A19; color: #0E0E0E; border-radius: 100px; font-family: 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: 0.08em; font-weight: 500;">OPERATIONAL IMPACT</span>
+            <h3 class="h2" style="font-family: 'Geist', system-ui, sans-serif; font-size: 30px; font-weight: 600; color: #0E0E0E;">
+                The Business <span style="font-family: 'Instrument Serif', serif; font-style: italic; font-weight: 400; color: #E64A19;">Transformation</span>
+            </h3>
+            <p style="color: #7a766e;">From month-end surprises to margin discipline on every quotation</p>
+        </div>
+
+        <div class="row g-4">
+            <div class="col-md-6">
+                <div class="p-4 p-md-5 rounded-4 border h-100 shadow-sm"
+                     style="border-radius: 16px; border: 1px solid #7a766e; background-color: #F5F1E9; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                    <div class="d-flex align-items-center gap-2 mb-3">
+                        <span class="badge rounded-pill px-3 py-1" style="display: inline-block; padding: 5px 14px; font-size: 12px; font-weight: 600; line-height: 1.4; letter-spacing: 0.3px; background-color: #E64A19; color: #0E0E0E; border-radius: 100px; font-family: 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: 0.08em; font-weight: 500; background-color: #E6E0D4;">WITHOUT APP</span>
+                        <h4 class="h5 mb-0" style="font-family: 'Geist', system-ui, sans-serif; font-size: 18px; font-weight: 600; color: #0E0E0E;">
+                            Default Odoo Limitation</h4>
+                    </div>
+                    <ul class="list-unstyled small mb-0 d-flex flex-column gap-2" style="line-height: 1.6; color: #55524c; font-size: 14px;">
+                        <li class="d-flex align-items-start gap-2">
+                            <span style="color: #0E0E0E; font-weight: 600;">✕</span>
+                            <span>Odoo shows the margin on sales orders, but anyone with sales rights can confirm an order at any margin.</span>
+                        </li>
+                        <li class="d-flex align-items-start gap-2">
+                            <span style="color: #0E0E0E; font-weight: 600;">✕</span>
+                            <span>Heavy discounts, outdated prices and cost increases go unnoticed until the goods have shipped.</span>
+                        </li>
+                        <li class="d-flex align-items-start gap-2">
+                            <span style="color: #0E0E0E; font-weight: 600;">✕</span>
+                            <span>Low-margin deals are found in month-end reports, with no record of who allowed them or why.</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="p-4 p-md-5 rounded-4 border h-100 shadow-sm"
+                     style="border-radius: 16px; border: 1px solid #0E0E0E; background-color: #0E0E0E; color: #ffffff; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                    <div class="d-flex align-items-center gap-2 mb-3">
+                        <span class="badge rounded-pill px-3 py-1" style="display: inline-block; padding: 5px 14px; font-size: 12px; font-weight: 600; line-height: 1.4; letter-spacing: 0.3px; background-color: #E64A19; color: #0E0E0E; border-radius: 100px; font-family: 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: 0.08em; font-weight: 500;">WITH INCIPIENT APP</span>
+                        <h4 class="h5 mb-0" style="font-family: 'Geist', system-ui, sans-serif; font-size: 18px; font-weight: 600; color: #ffffff;">
+                            Margin Floor Approval</h4>
+                    </div>
+                    <ul class="list-unstyled small mb-0 d-flex flex-column gap-2" style="line-height: 1.6; color: #d6d0c4; font-size: 14px;">
+                        <li class="d-flex align-items-start gap-2">
+                            <span style="color: #E64A19; font-weight: 600;">✓</span>
+                            <span>Minimum margins per product category, customer and pricelist, enforced at the moment of quoting.</span>
+                        </li>
+                        <li class="d-flex align-items-start gap-2">
+                            <span style="color: #E64A19; font-weight: 600;">✓</span>
+                            <span>Quotations below the floor are blocked until a sales manager approves the exception with a comment.</span>
+                        </li>
+                        <li class="d-flex align-items-start gap-2">
+                            <span style="color: #E64A19; font-weight: 600;">✓</span>
+                            <span>A clear record of every approved and rejected exception by salesperson, customer, category and reason.</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ENHANCED FEATURE SUITE -->
+    <section id="features" class="p-4 p-md-5 border-top border-bottom"
+             style="background-color: #F5F1E9; border-top: 1px solid #E6E0D4; border-bottom: 1px solid #E6E0D4;">
+        <div class="text-center mb-5">
+            <span class="badge px-3 py-1.5 rounded-pill mb-2" style="display: inline-block; padding: 5px 14px; font-size: 12px; font-weight: 600; line-height: 1.4; letter-spacing: 0.3px; background-color: #E64A19; color: #0E0E0E; border-radius: 100px; font-family: 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: 0.08em; font-weight: 500;">EXTENSIVE CAPABILITIES</span>
+            <h3 class="h2" style="font-family: 'Geist', system-ui, sans-serif; font-size: 30px; font-weight: 600; color: #0E0E0E;">
+                Comprehensive Feature <span style="font-family: 'Instrument Serif', serif; font-style: italic; font-weight: 400; color: #E64A19;">Suite</span>
+            </h3>
+            <p style="color: #7a766e;">9 core capabilities for margin control on quotations</p>
+        </div>
+
+        <div class="row g-4">
+            <div class="col-lg-4 col-md-6">
+                <div class="p-4 rounded-4 border shadow-sm h-100" style="background-color: #ffffff; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                    <div class="d-flex align-items-center gap-2.5 mb-3">
+                        <span class="rounded-circle" style="display: inline-block; width: 12px; height: 12px; min-width: 12px; padding: 0; margin-right: 10px; border-radius: 50%; background-color: #E64A19;"></span>
+                        <h5 class="mb-0" style="font-family: 'Geist', system-ui, sans-serif; font-weight: 600; color: #0E0E0E;">
+                            Category Floors</h5>
+                    </div>
+                    <p class="small mb-0" style="line-height: 1.6; color: #55524c; font-size: 14px;">A minimum margin per product category. Sub-categories without their own floor inherit the floor of their closest parent; an editable list shows the floor applied to every category.</p>
+                </div>
+            </div>
+            <div class="col-lg-4 col-md-6">
+                <div class="p-4 rounded-4 border shadow-sm h-100" style="background-color: #ffffff; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                    <div class="d-flex align-items-center gap-2.5 mb-3">
+                        <span class="rounded-circle" style="display: inline-block; width: 12px; height: 12px; min-width: 12px; padding: 0; margin-right: 10px; border-radius: 50%; background-color: #E64A19;"></span>
+                        <h5 class="mb-0" style="font-family: 'Geist', system-ui, sans-serif; font-weight: 600; color: #0E0E0E;">
+                            Customer &amp; Pricelist Overrides</h5>
+                    </div>
+                    <p class="small mb-0" style="line-height: 1.6; color: #55524c; font-size: 14px;">Override the floor for a customer (and its contacts) or a pricelist, for all products or one category. Customer beats pricelist, pricelist beats category; the most specific category wins.</p>
+                </div>
+            </div>
+            <div class="col-lg-4 col-md-6">
+                <div class="p-4 rounded-4 border shadow-sm h-100" style="background-color: #ffffff; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                    <div class="d-flex align-items-center gap-2.5 mb-3">
+                        <span class="rounded-circle" style="display: inline-block; width: 12px; height: 12px; min-width: 12px; padding: 0; margin-right: 10px; border-radius: 50%; background-color: #E64A19;"></span>
+                        <h5 class="mb-0" style="font-family: 'Geist', system-ui, sans-serif; font-weight: 600; color: #0E0E0E;">
+                            Margin on Every Line</h5>
+                    </div>
+                    <p class="small mb-0" style="line-height: 1.6; color: #55524c; font-size: 14px;">Uses Odoo's own Margin (%) of each line: (net unit price - cost) / net unit price, after discount and without taxes. Shown next to the floor with an Above Floor / Below Floor / Cost Missing check.</p>
+                </div>
+            </div>
+            <div class="col-lg-4 col-md-6">
+                <div class="p-4 rounded-4 border shadow-sm h-100" style="background-color: #ffffff; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                    <div class="d-flex align-items-center gap-2.5 mb-3">
+                        <span class="rounded-circle" style="display: inline-block; width: 12px; height: 12px; min-width: 12px; padding: 0; margin-right: 10px; border-radius: 50%; background-color: #E64A19;"></span>
+                        <h5 class="mb-0" style="font-family: 'Geist', system-ui, sans-serif; font-weight: 600; color: #0E0E0E;">
+                            Margin Approval Required</h5>
+                    </div>
+                    <p class="small mb-0" style="line-height: 1.6; color: #55524c; font-size: 14px;">Lines below their floor are highlighted in red and the quotation shows &quot;Margin approval required&quot;. Confirmation, online signature and online payment are blocked until approved.</p>
+                </div>
+            </div>
+            <div class="col-lg-4 col-md-6">
+                <div class="p-4 rounded-4 border shadow-sm h-100" style="background-color: #ffffff; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                    <div class="d-flex align-items-center gap-2.5 mb-3">
+                        <span class="rounded-circle" style="display: inline-block; width: 12px; height: 12px; min-width: 12px; padding: 0; margin-right: 10px; border-radius: 50%; background-color: #E64A19;"></span>
+                        <h5 class="mb-0" style="font-family: 'Geist', system-ui, sans-serif; font-weight: 600; color: #0E0E0E;">
+                            Approval Request</h5>
+                    </div>
+                    <p class="small mb-0" style="line-height: 1.6; color: #55524c; font-size: 14px;">The salesperson requests approval with a reason from a configurable list and a justification. Every sales manager gets a &quot;Margin Approval&quot; activity on the quotation.</p>
+                </div>
+            </div>
+            <div class="col-lg-4 col-md-6">
+                <div class="p-4 rounded-4 border shadow-sm h-100" style="background-color: #ffffff; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                    <div class="d-flex align-items-center gap-2.5 mb-3">
+                        <span class="rounded-circle" style="display: inline-block; width: 12px; height: 12px; min-width: 12px; padding: 0; margin-right: 10px; border-radius: 50%; background-color: #E64A19;"></span>
+                        <h5 class="mb-0" style="font-family: 'Geist', system-ui, sans-serif; font-weight: 600; color: #0E0E0E;">
+                            Approve or Reject</h5>
+                    </div>
+                    <p class="small mb-0" style="line-height: 1.6; color: #55524c; font-size: 14px;">Only sales managers can decide, always with a comment; who and when is recorded. Managers can also approve directly from the quotation or the Margin Approvals list.</p>
+                </div>
+            </div>
+            <div class="col-lg-4 col-md-6">
+                <div class="p-4 rounded-4 border shadow-sm h-100" style="background-color: #ffffff; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                    <div class="d-flex align-items-center gap-2.5 mb-3">
+                        <span class="rounded-circle" style="display: inline-block; width: 12px; height: 12px; min-width: 12px; padding: 0; margin-right: 10px; border-radius: 50%; background-color: #E64A19;"></span>
+                        <h5 class="mb-0" style="font-family: 'Geist', system-ui, sans-serif; font-weight: 600; color: #0E0E0E;">
+                            Re-approval on Change</h5>
+                    </div>
+                    <p class="small mb-0" style="line-height: 1.6; color: #55524c; font-size: 14px;">The approved margin of each line is kept. If a price, quantity, discount or product cost change makes a margin fall further, or a new line is added below its floor, the approval is cleared and logged.</p>
+                </div>
+            </div>
+            <div class="col-lg-4 col-md-6">
+                <div class="p-4 rounded-4 border shadow-sm h-100" style="background-color: #ffffff; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                    <div class="d-flex align-items-center gap-2.5 mb-3">
+                        <span class="rounded-circle" style="display: inline-block; width: 12px; height: 12px; min-width: 12px; padding: 0; margin-right: 10px; border-radius: 50%; background-color: #E64A19;"></span>
+                        <h5 class="mb-0" style="font-family: 'Geist', system-ui, sans-serif; font-weight: 600; color: #0E0E0E;">
+                            Policy Changes Apply Live</h5>
+                    </div>
+                    <p class="small mb-0" style="line-height: 1.6; color: #55524c; font-size: 14px;">Changing a category floor, an override or a product cost re-checks all open quotations at once. Confirmed orders keep the values they were confirmed with.</p>
+                </div>
+            </div>
+            <div class="col-lg-4 col-md-6">
+                <div class="p-4 rounded-4 border shadow-sm h-100" style="background-color: #ffffff; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                    <div class="d-flex align-items-center gap-2.5 mb-3">
+                        <span class="rounded-circle" style="display: inline-block; width: 12px; height: 12px; min-width: 12px; padding: 0; margin-right: 10px; border-radius: 50%; background-color: #E64A19;"></span>
+                        <h5 class="mb-0" style="font-family: 'Geist', system-ui, sans-serif; font-weight: 600; color: #0E0E0E;">
+                            Exception Report</h5>
+                    </div>
+                    <p class="small mb-0" style="line-height: 1.6; color: #55524c; font-size: 14px;">Pivot, graph and list of approved and rejected exceptions by salesperson, customer, product category, reason and month, with revenue, margin and margin shortfall against the floor.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SETUP STEPS -->
+    <section id="setup" class="p-4 p-md-5 border-bottom"
+             style="background-color: #ffffff; border-bottom: 1px solid #E6E0D4;">
+        <div class="text-center mb-5">
+            <span class="badge px-3 py-1.5 rounded-pill mb-2" style="display: inline-block; padding: 5px 14px; font-size: 12px; font-weight: 600; line-height: 1.4; letter-spacing: 0.3px; background-color: #E64A19; color: #0E0E0E; border-radius: 100px; font-family: 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: 0.08em; font-weight: 500;">GET STARTED</span>
+            <h3 class="h2" style="font-family: 'Geist', system-ui, sans-serif; font-size: 30px; font-weight: 600; color: #0E0E0E;">
+                Setup in Six <span style="font-family: 'Instrument Serif', serif; font-style: italic; font-weight: 400; color: #E64A19;">Steps</span>
+            </h3>
+            <p style="color: #7a766e;">From installation to the first margin approval</p>
+        </div>
+
+        <div class="row justify-content-center">
+            <div class="col-lg-10">
+                <ol class="d-flex flex-column gap-3 mb-0" style="line-height: 1.6; color: #55524c; padding-left: 22px;">
+                    <li><strong style="color: #0E0E0E;">Install:</strong> Install <strong>Sales Margin Floor Approval</strong> from <strong>Apps</strong>. Sales and Sales Margins are installed as dependencies. The app adds no sample data.</li>
+                    <li><strong style="color: #0E0E0E;">Check product costs:</strong> The margin is Odoo's line <strong>Margin (%)</strong>, based on the line <strong>Cost</strong>, which Odoo takes from the product cost. With Inventory, costs follow your costing method; otherwise set them on the product form. Products without a cost are flagged "Cost Missing".</li>
+                    <li><strong style="color: #0E0E0E;">Set category floors:</strong> Go to <strong>Sales &gt; Configuration &gt; Minimum Margins &gt; Category Floors</strong> and tick <strong>Own Floor</strong> with a minimum margin on the categories you want to protect. Sub-categories inherit it.</li>
+                    <li><strong style="color: #0E0E0E;">Add overrides:</strong> In <strong>Customer &amp; Pricelist Overrides</strong>, add lower or higher floors for key accounts or pricelists, optionally limited to a category.</li>
+                    <li><strong style="color: #0E0E0E;">Review the reasons:</strong> Five exception reasons are provided under <strong>Exception Reasons</strong> (Strategic customer, Competitor price match, Volume deal, Stock clearance, New customer introduction); edit or add your own.</li>
+                    <li><strong style="color: #0E0E0E;">Grant access:</strong> Salespeople (<strong>Sales: User</strong>) see margins and request approvals. Only <strong>Sales: Administrator</strong> users approve, reject, maintain floors and see the report. The check can be switched off per company in <strong>Sales &gt; Settings &gt; Margin Floor</strong>.</li>
+                </ol>
+            </div>
+        </div>
+    </section>
+
+    <!-- VISUAL WALKTHROUGH -->
+    <section id="walkthrough" class="p-4 p-md-5">
+        <div class="text-center mb-5">
+            <span class="badge px-3 py-1.5 rounded-pill mb-2" style="display: inline-block; padding: 5px 14px; font-size: 12px; font-weight: 600; line-height: 1.4; letter-spacing: 0.3px; background-color: #E64A19; color: #0E0E0E; border-radius: 100px; font-family: 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: 0.08em; font-weight: 500;">INTERFACE SHOWCASE</span>
+            <h3 class="h2" style="font-family: 'Geist', system-ui, sans-serif; font-size: 30px; font-weight: 600; color: #0E0E0E;">
+                Step-by-Step Visual <span style="font-family: 'Instrument Serif', serif; font-style: italic; font-weight: 400; color: #E64A19;">Walkthrough</span>
+            </h3>
+            <p style="color: #7a766e;">From the first floor to the monthly exception review</p>
+        </div>
+
+        <!-- Step 1 -->
+        <div class="row align-items-center g-4 mb-5 pb-5 border-bottom" style="border-bottom: 1px solid #E6E0D4;">
+            <div class="col-lg-5">
+                <span class="px-3 py-1 rounded-pill small mb-2 d-inline-block"
+                      style="border-radius: 50px; background-color: #E64A19; color: #0E0E0E; font-size: 13px; font-family: 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: 0.08em; font-weight: 500;">Step 01</span>
+                <h4 class="h3 mb-3" style="font-family: 'Geist', system-ui, sans-serif; font-size: 24px; font-weight: 600; color: #0E0E0E;">
+                    Switch It On per Company</h4>
+                <p class="mb-3" style="line-height: 1.6; color: #55524c;">In <strong>Sales &gt; Settings</strong>, the <strong>Margin Floor</strong> block enables the approval per company and links to the floors, overrides and reasons.</p>
+                <p class="small mb-0" style="line-height: 1.6; color: #55524c; font-size: 14px;">Turning it off or on re-checks open quotations immediately.</p>
+            </div>
+            <div class="col-lg-7">
+                <div class="p-2 rounded-4 border shadow-sm" style="background-color: #ffffff; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                    <img src="./assets/screenshots/step_1.png" alt="Margin Floor settings" class="img-fluid rounded-3 w-100"
+                         style="border-radius: 12px;">
+                </div>
+                <p class="small text-center mt-2 mb-0" style="color: #7a766e; font-size: 13px;">Margin Floor settings</p>
+            </div>
+        </div>
+        <!-- Step 2 -->
+        <div class="row align-items-center g-4 mb-5 pb-5 border-bottom flex-lg-row-reverse" style="border-bottom: 1px solid #E6E0D4;">
+            <div class="col-lg-5">
+                <span class="px-3 py-1 rounded-pill small mb-2 d-inline-block"
+                      style="border-radius: 50px; background-color: #E64A19; color: #0E0E0E; font-size: 13px; font-family: 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: 0.08em; font-weight: 500;">Step 02</span>
+                <h4 class="h3 mb-3" style="font-family: 'Geist', system-ui, sans-serif; font-size: 24px; font-weight: 600; color: #0E0E0E;">
+                    Set Floors by Category</h4>
+                <p class="mb-3" style="line-height: 1.6; color: #55524c;">Tick <strong>Own Floor</strong> and enter the minimum margin directly in the list. <strong>Applied Margin</strong> and <strong>Applied From</strong> show what each category really uses.</p>
+                <p class="small mb-0" style="line-height: 1.6; color: #55524c; font-size: 14px;">Valves and Spare Parts have no floor of their own and inherit 20% from Industrial Supplies.</p>
+            </div>
+            <div class="col-lg-7">
+                <div class="p-2 rounded-4 border shadow-sm" style="background-color: #ffffff; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                    <img src="./assets/screenshots/step_2.png" alt="Category Minimum Margins" class="img-fluid rounded-3 w-100"
+                         style="border-radius: 12px;">
+                </div>
+                <p class="small text-center mt-2 mb-0" style="color: #7a766e; font-size: 13px;">Category Minimum Margins</p>
+            </div>
+        </div>
+        <!-- Step 3 -->
+        <div class="row align-items-center g-4 mb-5 pb-5 border-bottom" style="border-bottom: 1px solid #E6E0D4;">
+            <div class="col-lg-5">
+                <span class="px-3 py-1 rounded-pill small mb-2 d-inline-block"
+                      style="border-radius: 50px; background-color: #E64A19; color: #0E0E0E; font-size: 13px; font-family: 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: 0.08em; font-weight: 500;">Step 03</span>
+                <h4 class="h3 mb-3" style="font-family: 'Geist', system-ui, sans-serif; font-size: 24px; font-weight: 600; color: #0E0E0E;">
+                    Inherited Floors on the Category</h4>
+                <p class="mb-3" style="line-height: 1.6; color: #55524c;">The product category form shows its own floor or the floor it inherits, and from which parent category.</p>
+                <p class="small mb-0" style="line-height: 1.6; color: #55524c; font-size: 14px;">Sales managers can edit floors without product administrator rights.</p>
+            </div>
+            <div class="col-lg-7">
+                <div class="p-2 rounded-4 border shadow-sm" style="background-color: #ffffff; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                    <img src="./assets/screenshots/step_3.png" alt="Category form" class="img-fluid rounded-3 w-100"
+                         style="border-radius: 12px;">
+                </div>
+                <p class="small text-center mt-2 mb-0" style="color: #7a766e; font-size: 13px;">Category form</p>
+            </div>
+        </div>
+        <!-- Step 4 -->
+        <div class="row align-items-center g-4 mb-5 pb-5 border-bottom flex-lg-row-reverse" style="border-bottom: 1px solid #E6E0D4;">
+            <div class="col-lg-5">
+                <span class="px-3 py-1 rounded-pill small mb-2 d-inline-block"
+                      style="border-radius: 50px; background-color: #E64A19; color: #0E0E0E; font-size: 13px; font-family: 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: 0.08em; font-weight: 500;">Step 04</span>
+                <h4 class="h3 mb-3" style="font-family: 'Geist', system-ui, sans-serif; font-size: 24px; font-weight: 600; color: #0E0E0E;">
+                    Override per Customer or Pricelist</h4>
+                <p class="mb-3" style="line-height: 1.6; color: #55524c;">A 12% framework agreement for Acme Builders, a 15% floor on pumps for Harbor Utilities and two Wholesale pricelist floors.</p>
+                <p class="small mb-0" style="line-height: 1.6; color: #55524c; font-size: 14px;">Customer overrides beat pricelist overrides, which beat the category floor.</p>
+            </div>
+            <div class="col-lg-7">
+                <div class="p-2 rounded-4 border shadow-sm" style="background-color: #ffffff; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                    <img src="./assets/screenshots/step_4.png" alt="Minimum Margin Overrides" class="img-fluid rounded-3 w-100"
+                         style="border-radius: 12px;">
+                </div>
+                <p class="small text-center mt-2 mb-0" style="color: #7a766e; font-size: 13px;">Minimum Margin Overrides</p>
+            </div>
+        </div>
+        <!-- Step 5 -->
+        <div class="row align-items-center g-4 mb-5 pb-5 border-bottom" style="border-bottom: 1px solid #E6E0D4;">
+            <div class="col-lg-5">
+                <span class="px-3 py-1 rounded-pill small mb-2 d-inline-block"
+                      style="border-radius: 50px; background-color: #E64A19; color: #0E0E0E; font-size: 13px; font-family: 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: 0.08em; font-weight: 500;">Step 05</span>
+                <h4 class="h3 mb-3" style="font-family: 'Geist', system-ui, sans-serif; font-size: 24px; font-weight: 600; color: #0E0E0E;">
+                    Customer Override Applied</h4>
+                <p class="mb-3" style="line-height: 1.6; color: #55524c;">Acme Builders has a 12% override, so the ball valve at $95 (cost $80, margin 15.8%) passes: no approval needed.</p>
+                <p class="small mb-0" style="line-height: 1.6; color: #55524c; font-size: 14px;">The override applies to quotations of the customer and its contacts.</p>
+            </div>
+            <div class="col-lg-7">
+                <div class="p-2 rounded-4 border shadow-sm" style="background-color: #ffffff; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                    <img src="./assets/screenshots/step_5.png" alt="Customer override (AC-06)" class="img-fluid rounded-3 w-100"
+                         style="border-radius: 12px;">
+                </div>
+                <p class="small text-center mt-2 mb-0" style="color: #7a766e; font-size: 13px;">Customer override (AC-06)</p>
+            </div>
+        </div>
+        <!-- Step 6 -->
+        <div class="row align-items-center g-4 mb-5 pb-5 border-bottom flex-lg-row-reverse" style="border-bottom: 1px solid #E6E0D4;">
+            <div class="col-lg-5">
+                <span class="px-3 py-1 rounded-pill small mb-2 d-inline-block"
+                      style="border-radius: 50px; background-color: #E64A19; color: #0E0E0E; font-size: 13px; font-family: 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: 0.08em; font-weight: 500;">Step 06</span>
+                <h4 class="h3 mb-3" style="font-family: 'Geist', system-ui, sans-serif; font-size: 24px; font-weight: 600; color: #0E0E0E;">
+                    Below the Floor: Flagged</h4>
+                <p class="mb-3" style="line-height: 1.6; color: #55524c;">For another customer the same $95 line is 15.8% against the 20% category floor. The line is highlighted and the quotation shows <strong>Margin approval required</strong>.</p>
+                <p class="small mb-0" style="line-height: 1.6; color: #55524c; font-size: 14px;">At $100 the margin is exactly 20% and the line is not flagged.</p>
+            </div>
+            <div class="col-lg-7">
+                <div class="p-2 rounded-4 border shadow-sm" style="background-color: #ffffff; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                    <img src="./assets/screenshots/step_6.png" alt="Line below floor (AC-01)" class="img-fluid rounded-3 w-100"
+                         style="border-radius: 12px;">
+                </div>
+                <p class="small text-center mt-2 mb-0" style="color: #7a766e; font-size: 13px;">Line below floor (AC-01)</p>
+            </div>
+        </div>
+        <!-- Step 7 -->
+        <div class="row align-items-center g-4 mb-5 pb-5 border-bottom" style="border-bottom: 1px solid #E6E0D4;">
+            <div class="col-lg-5">
+                <span class="px-3 py-1 rounded-pill small mb-2 d-inline-block"
+                      style="border-radius: 50px; background-color: #E64A19; color: #0E0E0E; font-size: 13px; font-family: 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: 0.08em; font-weight: 500;">Step 07</span>
+                <h4 class="h3 mb-3" style="font-family: 'Geist', system-ui, sans-serif; font-size: 24px; font-weight: 600; color: #0E0E0E;">
+                    Confirmation Blocked</h4>
+                <p class="mb-3" style="line-height: 1.6; color: #55524c;">Clicking <strong>Confirm</strong> is refused until a sales manager approves the margin exception, for salespeople and managers alike.</p>
+                <p class="small mb-0" style="line-height: 1.6; color: #55524c; font-size: 14px;">Customers cannot accept or pay it online either.</p>
+            </div>
+            <div class="col-lg-7">
+                <div class="p-2 rounded-4 border shadow-sm" style="background-color: #ffffff; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                    <img src="./assets/screenshots/step_7.png" alt="Confirmation blocked (AC-02)" class="img-fluid rounded-3 w-100"
+                         style="border-radius: 12px;">
+                </div>
+                <p class="small text-center mt-2 mb-0" style="color: #7a766e; font-size: 13px;">Confirmation blocked (AC-02)</p>
+            </div>
+        </div>
+        <!-- Step 8 -->
+        <div class="row align-items-center g-4 mb-5 pb-5 border-bottom flex-lg-row-reverse" style="border-bottom: 1px solid #E6E0D4;">
+            <div class="col-lg-5">
+                <span class="px-3 py-1 rounded-pill small mb-2 d-inline-block"
+                      style="border-radius: 50px; background-color: #E64A19; color: #0E0E0E; font-size: 13px; font-family: 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: 0.08em; font-weight: 500;">Step 08</span>
+                <h4 class="h3 mb-3" style="font-family: 'Geist', system-ui, sans-serif; font-size: 24px; font-weight: 600; color: #0E0E0E;">
+                    Request Approval</h4>
+                <p class="mb-3" style="line-height: 1.6; color: #55524c;">The salesperson picks a reason and explains why. The wizard lists the lines below their floor with price, cost, margin and floor.</p>
+                <p class="small mb-0" style="line-height: 1.6; color: #55524c; font-size: 14px;">Reasons are configurable; the report groups by them.</p>
+            </div>
+            <div class="col-lg-7">
+                <div class="p-2 rounded-4 border shadow-sm" style="background-color: #ffffff; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                    <img src="./assets/screenshots/step_8.png" alt="Request Margin Approval" class="img-fluid rounded-3 w-100"
+                         style="border-radius: 12px;">
+                </div>
+                <p class="small text-center mt-2 mb-0" style="color: #7a766e; font-size: 13px;">Request Margin Approval</p>
+            </div>
+        </div>
+        <!-- Step 9 -->
+        <div class="row align-items-center g-4 mb-5 pb-5 border-bottom" style="border-bottom: 1px solid #E6E0D4;">
+            <div class="col-lg-5">
+                <span class="px-3 py-1 rounded-pill small mb-2 d-inline-block"
+                      style="border-radius: 50px; background-color: #E64A19; color: #0E0E0E; font-size: 13px; font-family: 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: 0.08em; font-weight: 500;">Step 09</span>
+                <h4 class="h3 mb-3" style="font-family: 'Geist', system-ui, sans-serif; font-size: 24px; font-weight: 600; color: #0E0E0E;">
+                    Managers Are Notified</h4>
+                <p class="mb-3" style="line-height: 1.6; color: #55524c;">Every sales manager gets a <strong>Margin Approval</strong> activity and the request is logged in the chatter. The quotation waits for approval.</p>
+                <p class="small mb-0" style="line-height: 1.6; color: #55524c; font-size: 14px;">When one manager decides, the other managers&#x27; activities are withdrawn.</p>
+            </div>
+            <div class="col-lg-7">
+                <div class="p-2 rounded-4 border shadow-sm" style="background-color: #ffffff; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                    <img src="./assets/screenshots/step_9.png" alt="Waiting for approval" class="img-fluid rounded-3 w-100"
+                         style="border-radius: 12px;">
+                </div>
+                <p class="small text-center mt-2 mb-0" style="color: #7a766e; font-size: 13px;">Waiting for approval</p>
+            </div>
+        </div>
+        <!-- Step 10 -->
+        <div class="row align-items-center g-4 mb-5 pb-5 border-bottom flex-lg-row-reverse" style="border-bottom: 1px solid #E6E0D4;">
+            <div class="col-lg-5">
+                <span class="px-3 py-1 rounded-pill small mb-2 d-inline-block"
+                      style="border-radius: 50px; background-color: #E64A19; color: #0E0E0E; font-size: 13px; font-family: 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: 0.08em; font-weight: 500;">Step 10</span>
+                <h4 class="h3 mb-3" style="font-family: 'Geist', system-ui, sans-serif; font-size: 24px; font-weight: 600; color: #0E0E0E;">
+                    Approve or Reject with a Comment</h4>
+                <p class="mb-3" style="line-height: 1.6; color: #55524c;">The manager sees the requester, the justification and the flagged lines, and approves or rejects with a mandatory comment.</p>
+                <p class="small mb-0" style="line-height: 1.6; color: #55524c; font-size: 14px;">Only users in the sales manager group can decide.</p>
+            </div>
+            <div class="col-lg-7">
+                <div class="p-2 rounded-4 border shadow-sm" style="background-color: #ffffff; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                    <img src="./assets/screenshots/step_10.png" alt="Review Margin Exception" class="img-fluid rounded-3 w-100"
+                         style="border-radius: 12px;">
+                </div>
+                <p class="small text-center mt-2 mb-0" style="color: #7a766e; font-size: 13px;">Review Margin Exception</p>
+            </div>
+        </div>
+        <!-- Step 11 -->
+        <div class="row align-items-center g-4 mb-5 pb-5 border-bottom" style="border-bottom: 1px solid #E6E0D4;">
+            <div class="col-lg-5">
+                <span class="px-3 py-1 rounded-pill small mb-2 d-inline-block"
+                      style="border-radius: 50px; background-color: #E64A19; color: #0E0E0E; font-size: 13px; font-family: 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: 0.08em; font-weight: 500;">Step 11</span>
+                <h4 class="h3 mb-3" style="font-family: 'Geist', system-ui, sans-serif; font-size: 24px; font-weight: 600; color: #0E0E0E;">
+                    Approved: Ready to Confirm</h4>
+                <p class="mb-3" style="line-height: 1.6; color: #55524c;">The approval shows who approved, when and why. Covered lines turn amber and the quotation can be confirmed.</p>
+                <p class="small mb-0" style="line-height: 1.6; color: #55524c; font-size: 14px;">The approved margin of every line is recorded.</p>
+            </div>
+            <div class="col-lg-7">
+                <div class="p-2 rounded-4 border shadow-sm" style="background-color: #ffffff; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                    <img src="./assets/screenshots/step_11.png" alt="Approved quotation (AC-04)" class="img-fluid rounded-3 w-100"
+                         style="border-radius: 12px;">
+                </div>
+                <p class="small text-center mt-2 mb-0" style="color: #7a766e; font-size: 13px;">Approved quotation (AC-04)</p>
+            </div>
+        </div>
+        <!-- Step 12 -->
+        <div class="row align-items-center g-4 mb-5 pb-5 border-bottom flex-lg-row-reverse" style="border-bottom: 1px solid #E6E0D4;">
+            <div class="col-lg-5">
+                <span class="px-3 py-1 rounded-pill small mb-2 d-inline-block"
+                      style="border-radius: 50px; background-color: #E64A19; color: #0E0E0E; font-size: 13px; font-family: 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: 0.08em; font-weight: 500;">Step 12</span>
+                <h4 class="h3 mb-3" style="font-family: 'Geist', system-ui, sans-serif; font-size: 24px; font-weight: 600; color: #0E0E0E;">
+                    Price Lowered: Approval Cleared</h4>
+                <p class="mb-3" style="line-height: 1.6; color: #55524c;">The ball valve was approved at $95 and lowered to $90 (11.1%). The approval is cleared, logged with the old and new margin, and confirmation is blocked again.</p>
+                <p class="small mb-0" style="line-height: 1.6; color: #55524c; font-size: 14px;">Quantity changes or cost decreases that do not lower the margin keep the approval.</p>
+            </div>
+            <div class="col-lg-7">
+                <div class="p-2 rounded-4 border shadow-sm" style="background-color: #ffffff; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                    <img src="./assets/screenshots/step_12.png" alt="Approval cleared (AC-05)" class="img-fluid rounded-3 w-100"
+                         style="border-radius: 12px;">
+                </div>
+                <p class="small text-center mt-2 mb-0" style="color: #7a766e; font-size: 13px;">Approval cleared (AC-05)</p>
+            </div>
+        </div>
+        <!-- Step 13 -->
+        <div class="row align-items-center g-4 mb-5 pb-5 border-bottom" style="border-bottom: 1px solid #E6E0D4;">
+            <div class="col-lg-5">
+                <span class="px-3 py-1 rounded-pill small mb-2 d-inline-block"
+                      style="border-radius: 50px; background-color: #E64A19; color: #0E0E0E; font-size: 13px; font-family: 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: 0.08em; font-weight: 500;">Step 13</span>
+                <h4 class="h3 mb-3" style="font-family: 'Geist', system-ui, sans-serif; font-size: 24px; font-weight: 600; color: #0E0E0E;">
+                    Cost Missing</h4>
+                <p class="mb-3" style="line-height: 1.6; color: #55524c;">A product without a cost cannot be checked, so the line is flagged <strong>Cost Missing</strong> and needs approval.</p>
+                <p class="small mb-0" style="line-height: 1.6; color: #55524c; font-size: 14px;">Services without a cost and lines without a floor are not checked.</p>
+            </div>
+            <div class="col-lg-7">
+                <div class="p-2 rounded-4 border shadow-sm" style="background-color: #ffffff; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                    <img src="./assets/screenshots/step_13.png" alt="Cost missing" class="img-fluid rounded-3 w-100"
+                         style="border-radius: 12px;">
+                </div>
+                <p class="small text-center mt-2 mb-0" style="color: #7a766e; font-size: 13px;">Cost missing</p>
+            </div>
+        </div>
+        <!-- Step 14 -->
+        <div class="row align-items-center g-4 mb-5 pb-5 border-bottom flex-lg-row-reverse" style="border-bottom: 1px solid #E6E0D4;">
+            <div class="col-lg-5">
+                <span class="px-3 py-1 rounded-pill small mb-2 d-inline-block"
+                      style="border-radius: 50px; background-color: #E64A19; color: #0E0E0E; font-size: 13px; font-family: 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: 0.08em; font-weight: 500;">Step 14</span>
+                <h4 class="h3 mb-3" style="font-family: 'Geist', system-ui, sans-serif; font-size: 24px; font-weight: 600; color: #0E0E0E;">
+                    Rejected</h4>
+                <p class="mb-3" style="line-height: 1.6; color: #55524c;">A rejected exception shows the manager's comment. The salesperson improves the price or requests approval again.</p>
+                <p class="small mb-0" style="line-height: 1.6; color: #55524c; font-size: 14px;">Raising the price above the floor removes the need for approval.</p>
+            </div>
+            <div class="col-lg-7">
+                <div class="p-2 rounded-4 border shadow-sm" style="background-color: #ffffff; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                    <img src="./assets/screenshots/step_14.png" alt="Rejected exception" class="img-fluid rounded-3 w-100"
+                         style="border-radius: 12px;">
+                </div>
+                <p class="small text-center mt-2 mb-0" style="color: #7a766e; font-size: 13px;">Rejected exception</p>
+            </div>
+        </div>
+        <!-- Step 15 -->
+        <div class="row align-items-center g-4 mb-5 pb-5 border-bottom" style="border-bottom: 1px solid #E6E0D4;">
+            <div class="col-lg-5">
+                <span class="px-3 py-1 rounded-pill small mb-2 d-inline-block"
+                      style="border-radius: 50px; background-color: #E64A19; color: #0E0E0E; font-size: 13px; font-family: 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: 0.08em; font-weight: 500;">Step 15</span>
+                <h4 class="h3 mb-3" style="font-family: 'Geist', system-ui, sans-serif; font-size: 24px; font-weight: 600; color: #0E0E0E;">
+                    Status on the Quotation List</h4>
+                <p class="mb-3" style="line-height: 1.6; color: #55524c;">The <strong>Margin Approval</strong> column and filters show which quotations need approval, are waiting, approved or rejected.</p>
+                <p class="small mb-0" style="line-height: 1.6; color: #55524c; font-size: 14px;">Filters: Margin Approval Required, Waiting Margin Approval, Margin Exception Approved.</p>
+            </div>
+            <div class="col-lg-7">
+                <div class="p-2 rounded-4 border shadow-sm" style="background-color: #ffffff; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                    <img src="./assets/screenshots/step_15.png" alt="Quotations list" class="img-fluid rounded-3 w-100"
+                         style="border-radius: 12px;">
+                </div>
+                <p class="small text-center mt-2 mb-0" style="color: #7a766e; font-size: 13px;">Quotations list</p>
+            </div>
+        </div>
+        <!-- Step 16 -->
+        <div class="row align-items-center g-4 mb-5 pb-5 border-bottom flex-lg-row-reverse" style="border-bottom: 1px solid #E6E0D4;">
+            <div class="col-lg-5">
+                <span class="px-3 py-1 rounded-pill small mb-2 d-inline-block"
+                      style="border-radius: 50px; background-color: #E64A19; color: #0E0E0E; font-size: 13px; font-family: 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: 0.08em; font-weight: 500;">Step 16</span>
+                <h4 class="h3 mb-3" style="font-family: 'Geist', system-ui, sans-serif; font-size: 24px; font-weight: 600; color: #0E0E0E;">
+                    Margin Approvals to Decide</h4>
+                <p class="mb-3" style="line-height: 1.6; color: #55524c;"><strong>Sales &gt; Orders &gt; Margin Approvals</strong> lists the requests with the lowest margin and the margin shortfall against the floor.</p>
+                <p class="small mb-0" style="line-height: 1.6; color: #55524c; font-size: 14px;">Salespeople see their own requests; managers see all.</p>
+            </div>
+            <div class="col-lg-7">
+                <div class="p-2 rounded-4 border shadow-sm" style="background-color: #ffffff; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                    <img src="./assets/screenshots/step_16.png" alt="Margin Approvals" class="img-fluid rounded-3 w-100"
+                         style="border-radius: 12px;">
+                </div>
+                <p class="small text-center mt-2 mb-0" style="color: #7a766e; font-size: 13px;">Margin Approvals</p>
+            </div>
+        </div>
+        <!-- Step 17 -->
+        <div class="row align-items-center g-4 mb-5 pb-5 border-bottom" style="border-bottom: 1px solid #E6E0D4;">
+            <div class="col-lg-5">
+                <span class="px-3 py-1 rounded-pill small mb-2 d-inline-block"
+                      style="border-radius: 50px; background-color: #E64A19; color: #0E0E0E; font-size: 13px; font-family: 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: 0.08em; font-weight: 500;">Step 17</span>
+                <h4 class="h3 mb-3" style="font-family: 'Geist', system-ui, sans-serif; font-size: 24px; font-weight: 600; color: #0E0E0E;">
+                    Approval Record</h4>
+                <p class="mb-3" style="line-height: 1.6; color: #55524c;">Each approval keeps the request, the decision and a snapshot of the lines below the floor: price, cost, margin, floor, where the floor came from and the shortfall.</p>
+                <p class="small mb-0" style="line-height: 1.6; color: #55524c; font-size: 14px;">Records cannot be deleted.</p>
+            </div>
+            <div class="col-lg-7">
+                <div class="p-2 rounded-4 border shadow-sm" style="background-color: #ffffff; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                    <img src="./assets/screenshots/step_17.png" alt="Approval record" class="img-fluid rounded-3 w-100"
+                         style="border-radius: 12px;">
+                </div>
+                <p class="small text-center mt-2 mb-0" style="color: #7a766e; font-size: 13px;">Approval record</p>
+            </div>
+        </div>
+        <!-- Step 18 -->
+        <div class="row align-items-center g-4 mb-5 pb-5 border-bottom flex-lg-row-reverse" style="border-bottom: 1px solid #E6E0D4;">
+            <div class="col-lg-5">
+                <span class="px-3 py-1 rounded-pill small mb-2 d-inline-block"
+                      style="border-radius: 50px; background-color: #E64A19; color: #0E0E0E; font-size: 13px; font-family: 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: 0.08em; font-weight: 500;">Step 18</span>
+                <h4 class="h3 mb-3" style="font-family: 'Geist', system-ui, sans-serif; font-size: 24px; font-weight: 600; color: #0E0E0E;">
+                    Exception Report</h4>
+                <p class="mb-3" style="line-height: 1.6; color: #55524c;"><strong>Sales &gt; Reporting &gt; Margin Exceptions</strong>: approved and rejected exceptions by salesperson and status, with the margin shortfall.</p>
+                <p class="small mb-0" style="line-height: 1.6; color: #55524c; font-size: 14px;">Ready for the monthly management review.</p>
+            </div>
+            <div class="col-lg-7">
+                <div class="p-2 rounded-4 border shadow-sm" style="background-color: #ffffff; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                    <img src="./assets/screenshots/step_18.png" alt="Exceptions by salesperson" class="img-fluid rounded-3 w-100"
+                         style="border-radius: 12px;">
+                </div>
+                <p class="small text-center mt-2 mb-0" style="color: #7a766e; font-size: 13px;">Exceptions by salesperson</p>
+            </div>
+        </div>
+        <!-- Step 19 -->
+        <div class="row align-items-center g-4 mb-5 pb-5 border-bottom" style="border-bottom: 1px solid #E6E0D4;">
+            <div class="col-lg-5">
+                <span class="px-3 py-1 rounded-pill small mb-2 d-inline-block"
+                      style="border-radius: 50px; background-color: #E64A19; color: #0E0E0E; font-size: 13px; font-family: 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: 0.08em; font-weight: 500;">Step 19</span>
+                <h4 class="h3 mb-3" style="font-family: 'Geist', system-ui, sans-serif; font-size: 24px; font-weight: 600; color: #0E0E0E;">
+                    By Salesperson and Reason</h4>
+                <p class="mb-3" style="line-height: 1.6; color: #55524c;">The graph shows the margin given away per salesperson and reason.</p>
+                <p class="small mb-0" style="line-height: 1.6; color: #55524c; font-size: 14px;">Switch the measure to revenue, margin or number of lines.</p>
+            </div>
+            <div class="col-lg-7">
+                <div class="p-2 rounded-4 border shadow-sm" style="background-color: #ffffff; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                    <img src="./assets/screenshots/step_19.png" alt="Shortfall by salesperson and reason" class="img-fluid rounded-3 w-100"
+                         style="border-radius: 12px;">
+                </div>
+                <p class="small text-center mt-2 mb-0" style="color: #7a766e; font-size: 13px;">Shortfall by salesperson and reason</p>
+            </div>
+        </div>
+        <!-- Step 20 -->
+        <div class="row align-items-center g-4 mb-5 flex-lg-row-reverse" style="border-bottom: 1px solid #E6E0D4;">
+            <div class="col-lg-5">
+                <span class="px-3 py-1 rounded-pill small mb-2 d-inline-block"
+                      style="border-radius: 50px; background-color: #E64A19; color: #0E0E0E; font-size: 13px; font-family: 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: 0.08em; font-weight: 500;">Step 20</span>
+                <h4 class="h3 mb-3" style="font-family: 'Geist', system-ui, sans-serif; font-size: 24px; font-weight: 600; color: #0E0E0E;">
+                    By Category and Reason</h4>
+                <p class="mb-3" style="line-height: 1.6; color: #55524c;">Group the list by product category and reason to see where the policy is under pressure, with average margin and floor per group.</p>
+                <p class="small mb-0" style="line-height: 1.6; color: #55524c; font-size: 14px;">Also group by customer, month or approver.</p>
+            </div>
+            <div class="col-lg-7">
+                <div class="p-2 rounded-4 border shadow-sm" style="background-color: #ffffff; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                    <img src="./assets/screenshots/step_20.png" alt="Exceptions by category and reason" class="img-fluid rounded-3 w-100"
+                         style="border-radius: 12px;">
+                </div>
+                <p class="small text-center mt-2 mb-0" style="color: #7a766e; font-size: 13px;">Exceptions by category and reason</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- WORKFLOW RECORDINGS -->
+    <section id="recordings" class="p-4 p-md-5 border-top"
+             style="background-color: #F5F1E9; border-top: 1px solid #E6E0D4;">
+        <div class="text-center mb-5">
+            <span class="badge px-3 py-1.5 rounded-pill mb-2" style="display: inline-block; padding: 5px 14px; font-size: 12px; font-weight: 600; line-height: 1.4; letter-spacing: 0.3px; background-color: #E64A19; color: #0E0E0E; border-radius: 100px; font-family: 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: 0.08em; font-weight: 500;">SEE IT IN ACTION</span>
+            <h3 class="h2" style="font-family: 'Geist', system-ui, sans-serif; font-size: 30px; font-weight: 600; color: #0E0E0E;">
+                Workflow <span style="font-family: 'Instrument Serif', serif; font-style: italic; font-weight: 400; color: #E64A19;">Recordings</span>
+            </h3>
+            <p style="color: #7a766e;">The main workflows, recorded in Odoo 19</p>
+        </div>
+
+        <div class="row g-4">
+            <div class="col-lg-6">
+                <div class="p-3 rounded-4 border shadow-sm h-100" style="background-color: #ffffff; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                    <h4 class="h5 mb-2" style="font-family: 'Geist', system-ui, sans-serif; font-size: 18px; font-weight: 600; color: #0E0E0E;">
+                        Request a Margin Approval</h4>
+                    <p class="small mb-3" style="line-height: 1.6; color: #55524c; font-size: 14px;">A line below the floor is flagged, confirmation is refused, and the salesperson requests approval with a reason.</p>
+                    <img src="./assets/gifs/request_approval.gif" alt="Request a Margin Approval" class="img-fluid rounded-3 w-100"
+                         style="border-radius: 12px; border: 1px solid #E6E0D4;">
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <div class="p-3 rounded-4 border shadow-sm h-100" style="background-color: #ffffff; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                    <h4 class="h5 mb-2" style="font-family: 'Geist', system-ui, sans-serif; font-size: 18px; font-weight: 600; color: #0E0E0E;">
+                        Approve and Confirm</h4>
+                    <p class="small mb-3" style="line-height: 1.6; color: #55524c; font-size: 14px;">The sales manager reviews the flagged lines, approves with a comment, and the quotation is confirmed.</p>
+                    <img src="./assets/gifs/approve_and_confirm.gif" alt="Approve and Confirm" class="img-fluid rounded-3 w-100"
+                         style="border-radius: 12px; border: 1px solid #E6E0D4;">
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <div class="p-3 rounded-4 border shadow-sm h-100" style="background-color: #ffffff; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                    <h4 class="h5 mb-2" style="font-family: 'Geist', system-ui, sans-serif; font-size: 18px; font-weight: 600; color: #0E0E0E;">
+                        Price Lowered after Approval</h4>
+                    <p class="small mb-3" style="line-height: 1.6; color: #55524c; font-size: 14px;">The price of an approved line is lowered; on save the approval is cleared and confirmation is blocked again.</p>
+                    <img src="./assets/gifs/change_clears_approval.gif" alt="Price Lowered after Approval" class="img-fluid rounded-3 w-100"
+                         style="border-radius: 12px; border: 1px solid #E6E0D4;">
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <div class="p-3 rounded-4 border shadow-sm h-100" style="background-color: #ffffff; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                    <h4 class="h5 mb-2" style="font-family: 'Geist', system-ui, sans-serif; font-size: 18px; font-weight: 600; color: #0E0E0E;">
+                        Floors and Exception Report</h4>
+                    <p class="small mb-3" style="line-height: 1.6; color: #55524c; font-size: 14px;">Category floors, customer and pricelist overrides, then the exception report as pivot, graph and grouped list.</p>
+                    <img src="./assets/gifs/reports.gif" alt="Floors and Exception Report" class="img-fluid rounded-3 w-100"
+                         style="border-radius: 12px; border: 1px solid #E6E0D4;">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ SECTION -->
+    <section id="faq" class="p-4 p-md-5 border-top" style="background-color: #F5F1E9; border-top: 1px solid #E6E0D4;">
+        <div class="text-center mb-5">
+                        <h3 class="h2" style="font-family: 'Geist', system-ui, sans-serif; font-size: 30px; font-weight: 600; color: #0E0E0E;">
+                Frequently Asked <span style="font-family: 'Instrument Serif', serif; font-style: italic; font-weight: 400; color: #E64A19;">Questions</span>
+            </h3>
+            <p style="color: #7a766e;">Click any question below to expand or collapse details</p>
+        </div>
+
+        <div class="row justify-content-center">
+            <div class="col-lg-10">
+                <details open style="margin-bottom: 16px; border: 1px solid #E6E0D4; border-radius: 12px; overflow: hidden; box-shadow: 0 2px 4px rgba(0,0,0,0.02); background-color: #ffffff;">
+                    <summary style="background-color: #0E0E0E; color: #F5F1E9; border-left: 4px solid #E64A19; font-family: 'Geist', system-ui, sans-serif; font-weight: 600; padding: 14px 20px; font-size: 15px; cursor: pointer; list-style-position: inside;">
+                        1. Is the app compatible with Odoo Community and Enterprise?
+                    </summary>
+                    <div style="color: #3b3934; font-size: 14px; line-height: 1.6; padding: 16px 20px; border-top: 1px solid #E6E0D4; background-color: #ffffff;">
+                        Yes. It needs Sales and Sales Margins (both part of Community) and works on Odoo 19 Community and Enterprise. Inventory is optional: with it, product costs follow your costing method.
+                    </div>
+                </details>
+                <details style="margin-bottom: 16px; border: 1px solid #E6E0D4; border-radius: 12px; overflow: hidden; box-shadow: 0 2px 4px rgba(0,0,0,0.02); background-color: #ffffff;">
+                    <summary style="background-color: #0E0E0E; color: #F5F1E9; border-left: 4px solid #E64A19; font-family: 'Geist', system-ui, sans-serif; font-weight: 600; padding: 14px 20px; font-size: 15px; cursor: pointer; list-style-position: inside;">
+                        2. How is the margin calculated?
+                    </summary>
+                    <div style="color: #3b3934; font-size: 14px; line-height: 1.6; padding: 16px 20px; border-top: 1px solid #E6E0D4; background-color: #ffffff;">
+                        The app uses Odoo's standard Margin (%) of the quotation line (Sales Margins): (net unit price - cost) / net unit price, after discount and without taxes. The cost is the line Cost, which Odoo fills from the product cost and which can be edited on the line as in standard Odoo.
+                    </div>
+                </details>
+                <details style="margin-bottom: 16px; border: 1px solid #E6E0D4; border-radius: 12px; overflow: hidden; box-shadow: 0 2px 4px rgba(0,0,0,0.02); background-color: #ffffff;">
+                    <summary style="background-color: #0E0E0E; color: #F5F1E9; border-left: 4px solid #E64A19; font-family: 'Geist', system-ui, sans-serif; font-weight: 600; padding: 14px 20px; font-size: 15px; cursor: pointer; list-style-position: inside;">
+                        3. Which floor applies to a line?
+                    </summary>
+                    <div style="color: #3b3934; font-size: 14px; line-height: 1.6; padding: 16px 20px; border-top: 1px solid #E6E0D4; background-color: #ffffff;">
+                        A customer override first, then a pricelist override, then the floor of the product category (or of its closest parent with a floor). An override limited to a category beats a general one for that category.
+                    </div>
+                </details>
+                <details style="margin-bottom: 16px; border: 1px solid #E6E0D4; border-radius: 12px; overflow: hidden; box-shadow: 0 2px 4px rgba(0,0,0,0.02); background-color: #ffffff;">
+                    <summary style="background-color: #0E0E0E; color: #F5F1E9; border-left: 4px solid #E64A19; font-family: 'Geist', system-ui, sans-serif; font-weight: 600; padding: 14px 20px; font-size: 15px; cursor: pointer; list-style-position: inside;">
+                        4. What happens when the quotation changes after approval?
+                    </summary>
+                    <div style="color: #3b3934; font-size: 14px; line-height: 1.6; padding: 16px 20px; border-top: 1px solid #E6E0D4; background-color: #ffffff;">
+                        The approved margin of each line is kept. If a margin falls below it, or a new line below its floor is added, the approval is cleared and logged. Changes that keep or improve the margin keep the approval.
+                    </div>
+                </details>
+                <details style="margin-bottom: 16px; border: 1px solid #E6E0D4; border-radius: 12px; overflow: hidden; box-shadow: 0 2px 4px rgba(0,0,0,0.02); background-color: #ffffff;">
+                    <summary style="background-color: #0E0E0E; color: #F5F1E9; border-left: 4px solid #E64A19; font-family: 'Geist', system-ui, sans-serif; font-weight: 600; padding: 14px 20px; font-size: 15px; cursor: pointer; list-style-position: inside;">
+                        5. Are product cost changes taken into account?
+                    </summary>
+                    <div style="color: #3b3934; font-size: 14px; line-height: 1.6; padding: 16px 20px; border-top: 1px solid #E6E0D4; background-color: #ffffff;">
+                        Yes. When a product cost changes, the line Cost of open quotations with that product is updated (unless it was edited on the line) and the margin is re-checked; an approval is cleared only if the margin falls. Confirmed orders are not changed.
+                    </div>
+                </details>
+                <details style="margin-bottom: 16px; border: 1px solid #E6E0D4; border-radius: 12px; overflow: hidden; box-shadow: 0 2px 4px rgba(0,0,0,0.02); background-color: #ffffff;">
+                    <summary style="background-color: #0E0E0E; color: #F5F1E9; border-left: 4px solid #E64A19; font-family: 'Geist', system-ui, sans-serif; font-weight: 600; padding: 14px 20px; font-size: 15px; cursor: pointer; list-style-position: inside;">
+                        6. Can the customer still receive the quotation before approval?
+                    </summary>
+                    <div style="color: #3b3934; font-size: 14px; line-height: 1.6; padding: 16px 20px; border-top: 1px solid #E6E0D4; background-color: #ffffff;">
+                        Yes, sending is allowed. Only confirmation is blocked, including online signature and payment by the customer.
+                    </div>
+                </details>
+                <details style="margin-bottom: 16px; border: 1px solid #E6E0D4; border-radius: 12px; overflow: hidden; box-shadow: 0 2px 4px rgba(0,0,0,0.02); background-color: #ffffff;">
+                    <summary style="background-color: #0E0E0E; color: #F5F1E9; border-left: 4px solid #E64A19; font-family: 'Geist', system-ui, sans-serif; font-weight: 600; padding: 14px 20px; font-size: 15px; cursor: pointer; list-style-position: inside;">
+                        7. What about products without a cost?
+                    </summary>
+                    <div style="color: #3b3934; font-size: 14px; line-height: 1.6; padding: 16px 20px; border-top: 1px solid #E6E0D4; background-color: #ffffff;">
+                        They are flagged "Cost Missing" and need approval, unless they are services or have no floor.
+                    </div>
+                </details>
+                <details style="margin-bottom: 16px; border: 1px solid #E6E0D4; border-radius: 12px; overflow: hidden; box-shadow: 0 2px 4px rgba(0,0,0,0.02); background-color: #ffffff;">
+                    <summary style="background-color: #0E0E0E; color: #F5F1E9; border-left: 4px solid #E64A19; font-family: 'Geist', system-ui, sans-serif; font-weight: 600; padding: 14px 20px; font-size: 15px; cursor: pointer; list-style-position: inside;">
+                        8. How do I get technical support?
+                    </summary>
+                    <div style="color: #3b3934; font-size: 14px; line-height: 1.6; padding: 16px 20px; border-top: 1px solid #E6E0D4; background-color: #ffffff;">
+                        Email our engineering team at <a href="mailto:support@incipientcorp.com" style="color: #E64A19; font-weight: 600;">support@incipientcorp.com</a>. We respond within 24 hours.
+                    </div>
+                </details>
+            </div>
+        </div>
+    </section>
+
+    <!-- SERVICE TRUST & CONTACT CARDS -->
+    <section id="support" class="p-4 p-md-5 border-top"
+             style="background-color: #ffffff; border-top: 1px solid #E6E0D4;">
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="p-4 rounded-4 border text-center h-100 shadow-sm"
+                     style="background-color: #F5F1E9; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                    <div class="h3 mb-2" style="font-size: 24px;">🌐</div>
+                    <h5 class="mb-1" style="font-family: 'Geist', system-ui, sans-serif; font-weight: 600; color: #0E0E0E;">Pre-Sales Enquiry</h5>
+                    <p class="small mb-2" style="color: #55524c; font-size: 14px;">Schedule a live walkthrough with our technical team.</p>
+                    <a href="mailto:support@incipientcorp.com" class="text-decoration-underline small"
+                       style="font-weight: 600; color: #E64A19; font-size: 14px;">support@incipientcorp.com</a>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="p-4 rounded-4 border text-center h-100 shadow-sm"
+                     style="background-color: #F5F1E9; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                    <div class="h3 mb-2" style="font-size: 24px;">🛠️</div>
+                    <h5 class="mb-1" style="font-family: 'Geist', system-ui, sans-serif; font-weight: 600; color: #0E0E0E;">Custom Development</h5>
+                    <p class="small mb-2" style="color: #55524c; font-size: 14px;">Request custom Odoo features or workflow tweaks.</p>
+                    <a href="mailto:support@incipientcorp.com" class="text-decoration-underline small"
+                       style="font-weight: 600; color: #E64A19; font-size: 14px;">support@incipientcorp.com</a>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="p-4 rounded-4 border text-center h-100 shadow-sm"
+                     style="background-color: #F5F1E9; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                    <div class="h3 mb-2" style="font-size: 24px;">🎧</div>
+                    <h5 class="mb-1" style="font-family: 'Geist', system-ui, sans-serif; font-weight: 600; color: #0E0E0E;">Lifetime Support</h5>
+                    <p class="small mb-2" style="color: #55524c; font-size: 14px;">Direct assistance for configuration &amp; upgrades.</p>
+                    <a href="mailto:support@incipientcorp.com" class="text-decoration-underline small"
+                       style="font-weight: 600; color: #E64A19; font-size: 14px;">support@incipientcorp.com</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER BANNER -->
+    <footer style="background-color: #0E0E0E; color: #ffffff; text-align: center; padding: 40px 20px; border-radius: 0 0 24px 24px; border-top: 1px solid #1c1c1c;">
+        <div style="text-align: center;">
+            <img src="incipient-corp.png" alt="Incipient Corp"
+                 style="height: 48px; filter: brightness(0) invert(1); margin-bottom: 16px; display: inline-block;">
+        </div>
+        <h3 style="color: #ffffff; font-family: 'Geist', system-ui, sans-serif; font-size: 22px; font-weight: 600; margin-bottom: 8px; text-align: center;">
+            Incipient Corp — Enterprise Odoo Solutions</h3>
+        <p style="color: #c9c2b5; font-size: 14px; max-width: 600px; margin: 0 auto 24px auto; line-height: 1.6; text-align: center;">
+            High-performance, business-tested Odoo apps designed for accounting, sales, and supply chain excellence.</p>
+        <div style="text-align: center; width: 100%; margin-top: 20px;">
+            <a href="mailto:support@incipientcorp.com"
+               style="background-color: #E64A19; color: #0E0E0E; font-family: 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: 0.08em; font-weight: 500; padding: 12px 28px; border-radius: 50px; text-decoration: none; display: inline-block; margin: 6px; box-shadow: 0 4px 10px rgba(0,0,0,0.3);">Pre-Sales
+                Enquiries</a>
+            <a href="mailto:support@incipientcorp.com"
+               style="background-color: #E64A19; color: #0E0E0E; font-family: 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: 0.08em; font-weight: 500; padding: 12px 28px; border-radius: 50px; text-decoration: none; display: inline-block; margin: 6px; box-shadow: 0 4px 10px rgba(0,0,0,0.3);">Technical
+                Support</a>
+        </div>
+    </footer>
+
+</div>
+<!-- Bootstrap 5 JavaScript Bundle -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1" name="viewport" />
+    <title>Purchase Target Price &amp; Price Variance (PPV) | Incipient Corp</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com" rel="preconnect" />
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+    <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;family=Instrument+Serif:ital@0;1&amp;display=swap" rel="stylesheet" />
+    <!-- Bootstrap 5 CSS -->
+    <link href="index_file.css" rel="stylesheet"/>
+</head>
+
+<body style="font-family: 'Geist', system-ui, sans-serif; background-color: #F5F1E9; color: #0E0E0E;" class="py-4 py-md-5">
+    <div class="container p-0 overflow-hidden shadow-lg" style="border-radius: 24px; border: 1px solid #E6E0D4; font-family: 'Geist', system-ui, sans-serif; scroll-behavior: smooth; background-color: #ffffff;">
+
+        <!-- BRAND HEADER -->
+        <header id="top" class="d-flex flex-column flex-md-row align-items-center justify-content-between p-4 px-md-5 border-bottom gap-3" style="background-color: #ffffff; border-bottom: 1px solid #E6E0D4; border-color: #E6E0D4;">
+            <div class="d-flex align-items-center gap-3">
+                <img src="incipient-corp.png" alt="Incipient Corp" style="height: 50px; object-fit: contain;">
+                <div class="border-start ps-3" style="border-color: #E6E0D4;">
+                    <h1 class="h5 mb-1" style="font-family: 'Geist', system-ui, sans-serif; letter-spacing: -0.3px; color: #0E0E0E; font-size: 18px; font-weight: 600;">Purchase Target Price &amp; Price Variance (PPV)</h1>
+                    <span class="badge px-3 py-1 rounded-pill small" style="font-size: 11px; background-color: #0E0E0E; color: #ffffff; display: inline-block; padding: 5px 14px; font-weight: 600; line-height: 1.4; letter-spacing: 0.3px; border-radius: 50px;">Incipient Enterprise Suite</span>
+                </div>
+            </div>
+            <div class="d-flex align-items-center gap-2">
+                <span style="background-color: #E64A19; color: #0E0E0E; padding: 6px 18px; border-radius: 100px; font-weight: 500; font-size: 12px; display: inline-block; font-family: 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: 0.08em;">Odoo 19.0 Ready</span>
+                <span style="background-color: transparent; color: #0E0E0E; border: 1px solid #0E0E0E; padding: 6px 18px; border-radius: 100px; font-weight: 500; font-size: 12px; display: inline-block; font-family: 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: 0.08em;">Enterprise Certified</span>
+            </div>
+        </header>
+
+        <!-- QUICK-NAV BAR -->
+        <nav class="d-flex align-items-center justify-content-center gap-2 py-2 px-3 border-bottom flex-wrap" style="background-color: #F5F1E9; border-bottom: 1px solid #E6E0D4; border-color: #E6E0D4;">
+            <a href="#overview" class="px-3 py-1.5 rounded-pill text-decoration-none small border shadow-sm" style="border-radius: 50px; color: #0E0E0E; font-weight: 600; font-size: 14px; background-color: #ffffff; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">Overview</a>
+            <a href="#impact" class="px-3 py-1.5 rounded-pill text-decoration-none small border shadow-sm" style="border-radius: 50px; color: #0E0E0E; font-weight: 600; font-size: 14px; background-color: #ffffff; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">Business Impact</a>
+            <a href="#features" class="px-3 py-1.5 rounded-pill text-decoration-none small border shadow-sm" style="border-radius: 50px; color: #0E0E0E; font-weight: 600; font-size: 14px; background-color: #ffffff; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">Feature Suite</a>
+            <a href="#setup" class="px-3 py-1.5 rounded-pill text-decoration-none small border shadow-sm" style="border-radius: 50px; color: #0E0E0E; font-weight: 600; font-size: 14px; background-color: #ffffff; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">Setup</a>
+            <a href="#walkthrough" class="px-3 py-1.5 rounded-pill text-decoration-none small border shadow-sm" style="border-radius: 50px; color: #0E0E0E; font-weight: 600; font-size: 14px; background-color: #ffffff; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">Walkthrough</a>
+            <a href="#faq" class="px-3 py-1.5 rounded-pill text-decoration-none small border shadow-sm" style="border-radius: 50px; color: #0E0E0E; font-weight: 600; font-size: 14px; background-color: #ffffff; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">FAQ</a>
+            <a href="#support" class="px-3 py-1.5 rounded-pill text-decoration-none small border shadow-sm" style="border-radius: 50px; color: #0E0E0E; font-weight: 600; font-size: 14px; background-color: #ffffff; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">Support</a>
+        </nav>
+
+                <!-- EXECUTIVE HERO BANNER SECTION -->
+        <section id="overview" style="background-color: #0E0E0E; color: #ffffff; padding: 40px 30px; border-radius: 0 0 20px 20px; margin: 0 0 30px 0; box-shadow: 0 10px 30px rgba(0,0,0,0.15);">
+            <div class="row align-items-center g-4">
+                <div class="col-lg-8">
+                    <h1 style="color: #ffffff; font-family: 'Geist', system-ui, sans-serif; font-size: 34px; font-weight: 600; letter-spacing: -0.5px; margin-bottom: 16px; line-height: 1.2;">
+                        Control Material Cost<br><span style="font-family: 'Instrument Serif', serif; font-style: italic; font-weight: 400; color: #E64A19; font-size: 42px;">Before You Commit to It</span>
+                    </h1>
+                    <p style="color: #c9c2b5; font-size: 16px; line-height: 1.6; max-width: 680px; margin-bottom: 24px;">
+                        Set one target price per material and period, see the purchase price variance on every purchase order line and vendor bill as it happens, stop large overspends with a manager approval and explain margin movements with a PPV report instead of month-end spreadsheets.
+                    </p>
+                    <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+                        <span style="background-color: #1c1c1c; color: #ffffff; border: 1px solid #333333; padding: 8px 16px; border-radius: 8px; font-size: 13px; font-weight: 600; display: inline-block;">✓ Community Edition</span>
+                        <span style="background-color: #1c1c1c; color: #ffffff; border: 1px solid #333333; padding: 8px 16px; border-radius: 8px; font-size: 13px; font-weight: 600; display: inline-block;">✓ Enterprise Edition</span>
+                        <span style="background-color: #1c1c1c; color: #ffffff; border: 1px solid #333333; padding: 8px 16px; border-radius: 8px; font-size: 13px; font-weight: 600; display: inline-block;">✓ Odoo.sh Cloud</span>
+                    </div>
+                </div>
+                <div class="col-lg-4">
+                    <div style="background-color: #161616; border: 1px solid #333333; padding: 24px; border-radius: 16px; text-align: center; box-shadow: 0 10px 25px rgba(0,0,0,0.5);">
+                        <h4 style="color: #ffffff; font-family: 'Geist', system-ui, sans-serif; font-size: 18px; font-weight: 600; margin-bottom: 8px;">Need Setup Assistance?</h4>
+                        <p style="color: #c9c2b5; font-size: 13px; margin-bottom: 16px; line-height: 1.5;">Free pre-sales consultation and lifetime support for every installation.</p>
+                        <a href="mailto:support@incipientcorp.com" style="background-color: #E64A19; color: #0E0E0E; font-family: 'JetBrains Mono', monospace; font-weight: 500; padding: 12px 20px; border-radius: 8px; display: block; text-decoration: none; box-shadow: 0 4px 6px rgba(0,0,0,0.1); text-transform: uppercase; letter-spacing: 0.08em;">Contact Technical Support</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- EXECUTIVE HIGHLIGHTS & KEY CAPABILITIES CARDS -->
+        <section class="p-4 p-md-5 border-bottom" style="background-color: #F5F1E9; border-bottom: 1px solid #E6E0D4; border-color: #E6E0D4;">
+            <div class="text-center mb-5">
+                <span class="badge px-3 py-1.5 rounded-pill mb-2" style="display: inline-block; padding: 5px 14px; font-size: 12px; font-weight: 500; line-height: 1.4; letter-spacing: 0.08em; background-color: #E64A19; color: #0E0E0E; border-radius: 100px; font-family: 'JetBrains Mono', monospace; text-transform: uppercase;">KEY ADVANTAGES</span>
+                <h3 class="h2" style="font-family: 'Geist', system-ui, sans-serif; font-size: 30px; font-weight: 600; color: #0E0E0E;">Built for Manufacturers &amp; <span style="font-family: 'Instrument Serif', serif; font-style: italic; font-weight: 400; color: #E64A19;">Distributors</span></h3>
+                <p class="" style="color: #7a766e;">One shared target price for finance and purchasing, checked on every purchase</p>
+            </div>
+
+            <div class="row g-4 justify-content-center">
+                <div class="col-lg-4 col-md-6">
+                    <div class="p-4 rounded-4 border shadow-sm h-100 position-relative overflow-hidden" style="background-color: #ffffff; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                        <div class="d-flex align-items-center gap-3 mb-3">
+                            <div class="d-flex align-items-center justify-content-center rounded-3 shadow-sm" style="width: 48px; height: 48px; background: #E64A19; font-size: 20px; border-radius: 12px; color: #ffffff; font-weight: 600; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                                🎯
+                            </div>
+                            <div>
+                                <h4 class="h5 mb-0" style="font-family: 'Geist', system-ui, sans-serif; font-size: 18px; font-weight: 600; color: #0E0E0E;">Target Prices</h4>
+                                <span class="badge border rounded-pill" style="display: inline-block; padding: 5px 14px; font-size: 12px; font-weight: 500; line-height: 1.4; letter-spacing: 0.08em; background-color: #E64A19; color: #0E0E0E; border-radius: 100px; font-family: 'JetBrains Mono', monospace; text-transform: uppercase;">Per Period &amp; Vendor</span>
+                            </div>
+                        </div>
+                        <p class="small mb-0" style="line-height: 1.6; color: #55524c; font-size: 14px;">Target price per product with currency, unit, validity dates and an optional vendor. A vendor contract price wins over the general target. Import the whole list from a spreadsheet.</p>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 col-md-6">
+                    <div class="p-4 rounded-4 border shadow-sm h-100 position-relative overflow-hidden" style="background-color: #ffffff; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                        <div class="d-flex align-items-center gap-3 mb-3">
+                            <div class="d-flex align-items-center justify-content-center rounded-3 shadow-sm" style="width: 48px; height: 48px; background: #E64A19; font-size: 20px; border-radius: 12px; color: #ffffff; font-weight: 600; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                                🛑
+                            </div>
+                            <div>
+                                <h4 class="h5 mb-0" style="font-family: 'Geist', system-ui, sans-serif; font-size: 18px; font-weight: 600; color: #0E0E0E;">Approval Before Commitment</h4>
+                                <span class="badge border rounded-pill" style="display: inline-block; padding: 5px 14px; font-size: 12px; font-weight: 500; line-height: 1.4; letter-spacing: 0.08em; background-color: #E64A19; color: #0E0E0E; border-radius: 100px; font-family: 'JetBrains Mono', monospace; text-transform: uppercase;">Manager + Reason</span>
+                            </div>
+                        </div>
+                        <p class="small mb-0" style="line-height: 1.6; color: #55524c; font-size: 14px;">Orders with a line above the threshold (5% by default, per company and per product category) wait for a purchasing manager, who must give a reason.</p>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 col-md-6">
+                    <div class="p-4 rounded-4 border shadow-sm h-100 position-relative overflow-hidden" style="background-color: #ffffff; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                        <div class="d-flex align-items-center gap-3 mb-3">
+                            <div class="d-flex align-items-center justify-content-center rounded-3 shadow-sm" style="width: 48px; height: 48px; background: #E64A19; font-size: 20px; border-radius: 12px; color: #ffffff; font-weight: 600; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                                📊
+                            </div>
+                            <div>
+                                <h4 class="h5 mb-0" style="font-family: 'Geist', system-ui, sans-serif; font-size: 18px; font-weight: 600; color: #0E0E0E;">PPV Report</h4>
+                                <span class="badge border rounded-pill" style="display: inline-block; padding: 5px 14px; font-size: 12px; font-weight: 500; line-height: 1.4; letter-spacing: 0.08em; background-color: #E64A19; color: #0E0E0E; border-radius: 100px; font-family: 'JetBrains Mono', monospace; text-transform: uppercase;">No Spreadsheets</span>
+                            </div>
+                        </div>
+                        <p class="small mb-0" style="line-height: 1.6; color: #55524c; font-size: 14px;">Favourable and unfavourable variance by product, category, vendor, buyer and period, straight from posted vendor bills.</p>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- PROBLEM VS SOLUTION COMPARISON -->
+        <section id="impact" class="p-4 p-md-5">
+            <div class="text-center mb-5">
+                <span class="badge px-3 py-1.5 rounded-pill mb-2" style="display: inline-block; padding: 5px 14px; font-size: 12px; font-weight: 500; line-height: 1.4; letter-spacing: 0.08em; background-color: #E64A19; color: #0E0E0E; border-radius: 100px; font-family: 'JetBrains Mono', monospace; text-transform: uppercase;">OPERATIONAL IMPACT</span>
+                <h3 class="h2" style="font-family: 'Geist', system-ui, sans-serif; font-size: 30px; font-weight: 600; color: #0E0E0E;">The Business <span style="font-family: 'Instrument Serif', serif; font-style: italic; font-weight: 400; color: #E64A19;">Transformation</span></h3>
+                <p class="" style="color: #7a766e;">From month-end surprises to cost control at the moment of buying</p>
+            </div>
+
+            <div class="row g-4">
+                <div class="col-md-6">
+                    <div class="p-4 p-md-5 rounded-4 border h-100 shadow-sm" style="border-radius: 16px; border: 1px solid #7a766e; background-color: #F5F1E9; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                        <div class="d-flex align-items-center gap-2 mb-3">
+                            <span class="badge rounded-pill px-3 py-1" style="display: inline-block; padding: 5px 14px; font-size: 12px; font-weight: 500; line-height: 1.4; letter-spacing: 0.08em; background-color: #E64A19; color: #0E0E0E; border-radius: 100px; font-family: 'JetBrains Mono', monospace; text-transform: uppercase;">WITHOUT APP</span>
+                            <h4 class="h5 mb-0" style="font-family: 'Geist', system-ui, sans-serif; font-size: 18px; font-weight: 600; color: #0E0E0E;">Default Odoo Limitation</h4>
+                        </div>
+                        <ul class="list-unstyled small mb-0 d-flex flex-column gap-2" style="line-height: 1.6; color: #55524c; font-size: 14px;">
+                            <li class="d-flex align-items-start gap-2">
+                                <span style="color: #0E0E0E; font-weight: 600;">✕</span>
+                                <span>There is no target or standard purchase price per material and period.</span>
+                            </li>
+                            <li class="d-flex align-items-start gap-2">
+                                <span style="color: #0E0E0E; font-weight: 600;">✕</span>
+                                <span>Buyers confirm orders well above target and nobody notices until month-end.</span>
+                            </li>
+                            <li class="d-flex align-items-start gap-2">
+                                <span style="color: #0E0E0E; font-weight: 600;">✕</span>
+                                <span>Finance rebuilds the price variance in spreadsheets from PO and bill exports.</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="p-4 p-md-5 rounded-4 border h-100 shadow-sm" style="border-radius: 16px; border: 1px solid #0E0E0E; background-color: #0E0E0E; color: #ffffff; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                        <div class="d-flex align-items-center gap-2 mb-3">
+                            <span class="badge rounded-pill px-3 py-1" style="display: inline-block; padding: 5px 14px; font-size: 12px; font-weight: 500; line-height: 1.4; letter-spacing: 0.08em; background-color: #E64A19; color: #0E0E0E; border-radius: 100px; font-family: 'JetBrains Mono', monospace; text-transform: uppercase;">WITH INCIPIENT APP</span>
+                            <h4 class="h5 mb-0" style="font-family: 'Geist', system-ui, sans-serif; font-size: 18px; font-weight: 600; color: #ffffff;">Purchase Price Variance Control</h4>
+                        </div>
+                        <ul class="list-unstyled small mb-0 d-flex flex-column gap-2" style="line-height: 1.6; color: #d6d0c4; font-size: 14px;">
+                            <li class="d-flex align-items-start gap-2">
+                                <span style="color: #E64A19; font-weight: 600;">✓</span>
+                                <span>Every order line shows its target, variance per unit, total variance and variance %.</span>
+                            </li>
+                            <li class="d-flex align-items-start gap-2">
+                                <span style="color: #E64A19; font-weight: 600;">✓</span>
+                                <span>Large overspends are approved by a purchasing manager, with a reason, before confirmation.</span>
+                            </li>
+                            <li class="d-flex align-items-start gap-2">
+                                <span style="color: #E64A19; font-weight: 600;">✓</span>
+                                <span>Month-end PPV analysis takes minutes, and the price history helps set the next targets.</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ENHANCED FEATURE SUITE -->
+        <section id="features" class="p-4 p-md-5 border-top border-bottom" style="background-color: #F5F1E9; border-top: 1px solid #E6E0D4; border-bottom: 1px solid #E6E0D4; border-color: #E6E0D4;">
+            <div class="text-center mb-5">
+                <span class="badge px-3 py-1.5 rounded-pill mb-2" style="display: inline-block; padding: 5px 14px; font-size: 12px; font-weight: 500; line-height: 1.4; letter-spacing: 0.08em; background-color: #E64A19; color: #0E0E0E; border-radius: 100px; font-family: 'JetBrains Mono', monospace; text-transform: uppercase;">EXTENSIVE CAPABILITIES</span>
+                <h3 class="h2" style="font-family: 'Geist', system-ui, sans-serif; font-size: 30px; font-weight: 600; color: #0E0E0E;">Comprehensive Feature <span style="font-family: 'Instrument Serif', serif; font-style: italic; font-weight: 400; color: #E64A19;">Suite</span></h3>
+                <p class="" style="color: #7a766e;">9 core capabilities for purchase price variance control</p>
+            </div>
+
+            <div class="row g-4">
+                <div class="col-lg-4 col-md-6">
+                    <div class="p-4 rounded-4 border shadow-sm h-100" style="background-color: #ffffff; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                        <div class="d-flex align-items-center gap-2.5 mb-3">
+                            <span class="rounded-circle" style="display: inline-block; width: 12px; height: 12px; min-width: 12px; padding: 0; margin-right: 10px; border-radius: 50%; background-color: #E64A19;"></span>
+                            <h5 class="mb-0" style="font-family: 'Geist', system-ui, sans-serif; font-weight: 600; color: #0E0E0E;">Target Price List</h5>
+                        </div>
+                        <p class="small mb-0" style="line-height: 1.6; color: #55524c; font-size: 14px;">Per product, currency, unit of measure and validity period, optionally per vendor. Overlapping periods are rejected.</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="p-4 rounded-4 border shadow-sm h-100" style="background-color: #ffffff; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                        <div class="d-flex align-items-center gap-2.5 mb-3">
+                            <span class="rounded-circle" style="display: inline-block; width: 12px; height: 12px; min-width: 12px; padding: 0; margin-right: 10px; border-radius: 50%; background-color: #E64A19;"></span>
+                            <h5 class="mb-0" style="font-family: 'Geist', system-ui, sans-serif; font-weight: 600; color: #0E0E0E;">Spreadsheet Import</h5>
+                        </div>
+                        <p class="small mb-0" style="line-height: 1.6; color: #55524c; font-size: 14px;">Load targets with the standard Odoo import; a ready-made template is offered on the import screen.</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="p-4 rounded-4 border shadow-sm h-100" style="background-color: #ffffff; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                        <div class="d-flex align-items-center gap-2.5 mb-3">
+                            <span class="rounded-circle" style="display: inline-block; width: 12px; height: 12px; min-width: 12px; padding: 0; margin-right: 10px; border-radius: 50%; background-color: #E64A19;"></span>
+                            <h5 class="mb-0" style="font-family: 'Geist', system-ui, sans-serif; font-weight: 600; color: #0E0E0E;">Live PO Line Variance</h5>
+                        </div>
+                        <p class="small mb-0" style="line-height: 1.6; color: #55524c; font-size: 14px;">Target, variance per unit, total variance, variance % and a price status on every purchase order line.</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="p-4 rounded-4 border shadow-sm h-100" style="background-color: #ffffff; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                        <div class="d-flex align-items-center gap-2.5 mb-3">
+                            <span class="rounded-circle" style="display: inline-block; width: 12px; height: 12px; min-width: 12px; padding: 0; margin-right: 10px; border-radius: 50%; background-color: #E64A19;"></span>
+                            <h5 class="mb-0" style="font-family: 'Geist', system-ui, sans-serif; font-weight: 600; color: #0E0E0E;">Units &amp; Currencies</h5>
+                        </div>
+                        <p class="small mb-0" style="line-height: 1.6; color: #55524c; font-size: 14px;">Prices are converted to the company currency and the target unit, e.g. a 50-lb bag against a per-lb target.</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="p-4 rounded-4 border shadow-sm h-100" style="background-color: #ffffff; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                        <div class="d-flex align-items-center gap-2.5 mb-3">
+                            <span class="rounded-circle" style="display: inline-block; width: 12px; height: 12px; min-width: 12px; padding: 0; margin-right: 10px; border-radius: 50%; background-color: #E64A19;"></span>
+                            <h5 class="mb-0" style="font-family: 'Geist', system-ui, sans-serif; font-weight: 600; color: #0E0E0E;">Threshold Approval</h5>
+                        </div>
+                        <p class="small mb-0" style="line-height: 1.6; color: #55524c; font-size: 14px;">Company threshold with per-category override; approval by purchasing managers only, with a mandatory reason.</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="p-4 rounded-4 border shadow-sm h-100" style="background-color: #ffffff; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                        <div class="d-flex align-items-center gap-2.5 mb-3">
+                            <span class="rounded-circle" style="display: inline-block; width: 12px; height: 12px; min-width: 12px; padding: 0; margin-right: 10px; border-radius: 50%; background-color: #E64A19;"></span>
+                            <h5 class="mb-0" style="font-family: 'Geist', system-ui, sans-serif; font-weight: 600; color: #0E0E0E;">Missing Target Flag</h5>
+                        </div>
+                        <p class="small mb-0" style="line-height: 1.6; color: #55524c; font-size: 14px;">Lines without a valid target are flagged "No Target Price" and no approval rule applies to them.</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="p-4 rounded-4 border shadow-sm h-100" style="background-color: #ffffff; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                        <div class="d-flex align-items-center gap-2.5 mb-3">
+                            <span class="rounded-circle" style="display: inline-block; width: 12px; height: 12px; min-width: 12px; padding: 0; margin-right: 10px; border-radius: 50%; background-color: #E64A19;"></span>
+                            <h5 class="mb-0" style="font-family: 'Geist', system-ui, sans-serif; font-weight: 600; color: #0E0E0E;">Bill Variance</h5>
+                        </div>
+                        <p class="small mb-0" style="line-height: 1.6; color: #55524c; font-size: 14px;">Each vendor bill line records variance against target and against the purchase order price when posted.</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="p-4 rounded-4 border shadow-sm h-100" style="background-color: #ffffff; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                        <div class="d-flex align-items-center gap-2.5 mb-3">
+                            <span class="rounded-circle" style="display: inline-block; width: 12px; height: 12px; min-width: 12px; padding: 0; margin-right: 10px; border-radius: 50%; background-color: #E64A19;"></span>
+                            <h5 class="mb-0" style="font-family: 'Geist', system-ui, sans-serif; font-weight: 600; color: #0E0E0E;">PPV Report</h5>
+                        </div>
+                        <p class="small mb-0" style="line-height: 1.6; color: #55524c; font-size: 14px;">Pivot, graph and list by product, category, vendor, buyer and period, separating favourable and unfavourable variance.</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="p-4 rounded-4 border shadow-sm h-100" style="background-color: #ffffff; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                        <div class="d-flex align-items-center gap-2.5 mb-3">
+                            <span class="rounded-circle" style="display: inline-block; width: 12px; height: 12px; min-width: 12px; padding: 0; margin-right: 10px; border-radius: 50%; background-color: #E64A19;"></span>
+                            <h5 class="mb-0" style="font-family: 'Geist', system-ui, sans-serif; font-weight: 600; color: #0E0E0E;">Price History</h5>
+                        </div>
+                        <p class="small mb-0" style="line-height: 1.6; color: #55524c; font-size: 14px;">Target, purchase order and billed prices per product in one view, to set the targets of the next period.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SETUP STEPS -->
+        <section id="setup" class="p-4 p-md-5 border-bottom" style="background-color: #ffffff; border-bottom: 1px solid #E6E0D4; border-color: #E6E0D4;">
+            <div class="text-center mb-5">
+                <span class="badge px-3 py-1.5 rounded-pill mb-2" style="display: inline-block; padding: 5px 14px; font-size: 12px; font-weight: 500; line-height: 1.4; letter-spacing: 0.08em; background-color: #E64A19; color: #0E0E0E; border-radius: 100px; font-family: 'JetBrains Mono', monospace; text-transform: uppercase;">GET STARTED</span>
+                <h3 class="h2" style="font-family: 'Geist', system-ui, sans-serif; font-size: 30px; font-weight: 600; color: #0E0E0E;">Setup in Six <span style="font-family: 'Instrument Serif', serif; font-style: italic; font-weight: 400; color: #E64A19;">Steps</span></h3>
+                <p class="" style="color: #7a766e;">From installation to the first controlled purchase order</p>
+            </div>
+
+            <div class="row justify-content-center">
+                <div class="col-lg-10">
+                    <ol class="d-flex flex-column gap-3 mb-0" style="line-height: 1.6; color: #55524c; padding-left: 22px;">
+                        <li><strong style="color: #0E0E0E;">Install:</strong> Install <strong>Purchase Target Price &amp; Price Variance (PPV)</strong> from <strong>Apps</strong>. Purchase, Inventory and Invoicing are installed automatically as dependencies.</li>
+                        <li><strong style="color: #0E0E0E;">Set the threshold:</strong> Go to <strong>Purchase &gt; Configuration &gt; Settings &gt; Target Price &amp; Price Variance</strong>, keep <strong>Price Variance Approval</strong> enabled and set the threshold (default 5%).</li>
+                        <li><strong style="color: #0E0E0E;">Optional category overrides:</strong> On <strong>Inventory &gt; Configuration &gt; Product Categories</strong>, tick <strong>Own Variance Threshold</strong> to use a different threshold for a category and its sub-categories.</li>
+                        <li><strong style="color: #0E0E0E;">Units of measure:</strong> To buy in packs (e.g. 50-lb bags) against a per-lb target, enable <strong>Inventory &gt; Configuration &gt; Settings &gt; Units of Measure &amp; Packagings</strong> and add the pack unit to the product.</li>
+                        <li><strong style="color: #0E0E0E;">Load target prices:</strong> Create them in <strong>Purchase &gt; Products &gt; Target Prices</strong> or use <strong>Import records</strong> with the provided template.</li>
+                        <li><strong style="color: #0E0E0E;">Grant access:</strong> Buyers need <strong>Purchase: User</strong>; approvers need <strong>Purchase: Administrator</strong>. Billing users can read the report under <strong>Invoicing &gt; Reporting &gt; Management</strong>.</li>
+                    </ol>
+                </div>
+            </div>
+        </section>
+
+        <!-- VISUAL WALKTHROUGH -->
+        <section id="walkthrough" class="p-4 p-md-5">
+            <div class="text-center mb-5">
+                <span class="badge px-3 py-1.5 rounded-pill mb-2" style="display: inline-block; padding: 5px 14px; font-size: 12px; font-weight: 500; line-height: 1.4; letter-spacing: 0.08em; background-color: #E64A19; color: #0E0E0E; border-radius: 100px; font-family: 'JetBrains Mono', monospace; text-transform: uppercase;">INTERFACE SHOWCASE</span>
+                <h3 class="h2" style="font-family: 'Geist', system-ui, sans-serif; font-size: 30px; font-weight: 600; color: #0E0E0E;">Step-by-Step Visual <span style="font-family: 'Instrument Serif', serif; font-style: italic; font-weight: 400; color: #E64A19;">Walkthrough</span></h3>
+                <p class="" style="color: #7a766e;">From target prices to the month-end PPV report</p>
+            </div>
+
+            <!-- Step 1 -->
+            <div class="row align-items-center g-4 mb-5 pb-5 border-bottom" style="border-bottom: 1px solid #E6E0D4; border-color: #E6E0D4;">
+                <div class="col-lg-5">
+                    <span class="px-3 py-1 rounded-pill small mb-2 d-inline-block" style="border-radius: 50px; background-color: #E64A19; color: #0E0E0E; font-weight: 500; font-size: 13px; font-family: 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: 0.08em;">Step 01</span>
+                    <h4 class="h3 mb-3" style="font-family: 'Geist', system-ui, sans-serif; font-size: 24px; font-weight: 600; color: #0E0E0E;">Install the App</h4>
+                    <p class="mb-3" style="line-height: 1.6; color: #55524c;">Open <strong>Apps</strong>, remove the <em>Apps</em> filter, search for <strong>Price Variance</strong> and click <strong>Activate</strong>.</p>
+                    <p class="small mb-0" style="line-height: 1.6; color: #55524c; font-size: 14px;">Purchase, Inventory and Invoicing are installed as dependencies. The app adds no sample data: your own products, vendors and orders are used as they are.</p>
+                </div>
+                <div class="col-lg-7">
+                    <div class="p-2 rounded-4 border shadow-sm" style="background-color: #ffffff; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                        <img src="./assets/screenshots/step_1.png" alt="Module installed in Apps" class="img-fluid rounded-3 w-100" style="border-radius: 12px;">
+                    </div>
+                    <p class="small text-center mt-2 mb-0" style="color: #7a766e; font-size: 13px;">Module installed in Apps</p>
+                </div>
+            </div>
+            <!-- Step 2 -->
+            <div class="row align-items-center g-4 mb-5 pb-5 border-bottom flex-lg-row-reverse" style="border-bottom: 1px solid #E6E0D4; border-color: #E6E0D4;">
+                <div class="col-lg-5">
+                    <span class="px-3 py-1 rounded-pill small mb-2 d-inline-block" style="border-radius: 50px; background-color: #E64A19; color: #0E0E0E; font-weight: 500; font-size: 13px; font-family: 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: 0.08em;">Step 02</span>
+                    <h4 class="h3 mb-3" style="font-family: 'Geist', system-ui, sans-serif; font-size: 24px; font-weight: 600; color: #0E0E0E;">Configure the Approval Threshold</h4>
+                    <p class="mb-3" style="line-height: 1.6; color: #55524c;">In <strong>Purchase &gt; Configuration &gt; Settings</strong>, the <strong>Target Price &amp; Price Variance</strong> block holds the approval switch and the company threshold.</p>
+                    <p class="small mb-0" style="line-height: 1.6; color: #55524c; font-size: 14px;">A line needs approval only when it is <em>more</em> than the threshold above target: a line exactly at 5% does not.</p>
+                </div>
+                <div class="col-lg-7">
+                    <div class="p-2 rounded-4 border shadow-sm" style="background-color: #ffffff; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                        <img src="./assets/screenshots/step_2.png" alt="Price variance settings" class="img-fluid rounded-3 w-100" style="border-radius: 12px;">
+                    </div>
+                    <p class="small text-center mt-2 mb-0" style="color: #7a766e; font-size: 13px;">Price variance settings</p>
+                </div>
+            </div>
+            <!-- Step 3 -->
+            <div class="row align-items-center g-4 mb-5 pb-5 border-bottom" style="border-bottom: 1px solid #E6E0D4; border-color: #E6E0D4;">
+                <div class="col-lg-5">
+                    <span class="px-3 py-1 rounded-pill small mb-2 d-inline-block" style="border-radius: 50px; background-color: #E64A19; color: #0E0E0E; font-weight: 500; font-size: 13px; font-family: 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: 0.08em;">Step 03</span>
+                    <h4 class="h3 mb-3" style="font-family: 'Geist', system-ui, sans-serif; font-size: 24px; font-weight: 600; color: #0E0E0E;">Override the Threshold per Category</h4>
+                    <p class="mb-3" style="line-height: 1.6; color: #55524c;">Open a product category and tick <strong>Own Variance Threshold</strong>. Here, packaging materials may be up to 10% above target.</p>
+                    <p class="small mb-0" style="line-height: 1.6; color: #55524c; font-size: 14px;">Sub-categories inherit the override of their parent.</p>
+                </div>
+                <div class="col-lg-7">
+                    <div class="p-2 rounded-4 border shadow-sm" style="background-color: #ffffff; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                        <img src="./assets/screenshots/step_3.png" alt="Category threshold override" class="img-fluid rounded-3 w-100" style="border-radius: 12px;">
+                    </div>
+                    <p class="small text-center mt-2 mb-0" style="color: #7a766e; font-size: 13px;">Category threshold override</p>
+                </div>
+            </div>
+            <!-- Step 4 -->
+            <div class="row align-items-center g-4 mb-5 pb-5 border-bottom flex-lg-row-reverse" style="border-bottom: 1px solid #E6E0D4; border-color: #E6E0D4;">
+                <div class="col-lg-5">
+                    <span class="px-3 py-1 rounded-pill small mb-2 d-inline-block" style="border-radius: 50px; background-color: #E64A19; color: #0E0E0E; font-weight: 500; font-size: 13px; font-family: 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: 0.08em;">Step 04</span>
+                    <h4 class="h3 mb-3" style="font-family: 'Geist', system-ui, sans-serif; font-size: 24px; font-weight: 600; color: #0E0E0E;">Find the Target Prices Menu</h4>
+                    <p class="mb-3" style="line-height: 1.6; color: #55524c;">Target prices live under <strong>Purchase &gt; Products &gt; Target Prices</strong>.</p>
+                    <p class="small mb-0" style="line-height: 1.6; color: #55524c; font-size: 14px;">The reports are under <strong>Purchase &gt; Reporting</strong>: Price Variance (PPV), Purchase Line Variance and Price History.</p>
+                </div>
+                <div class="col-lg-7">
+                    <div class="p-2 rounded-4 border shadow-sm" style="background-color: #ffffff; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                        <img src="./assets/screenshots/step_4.png" alt="Target Prices menu" class="img-fluid rounded-3 w-100" style="border-radius: 12px;">
+                    </div>
+                    <p class="small text-center mt-2 mb-0" style="color: #7a766e; font-size: 13px;">Target Prices menu</p>
+                </div>
+            </div>
+            <!-- Step 5 -->
+            <div class="row align-items-center g-4 mb-5 pb-5 border-bottom" style="border-bottom: 1px solid #E6E0D4; border-color: #E6E0D4;">
+                <div class="col-lg-5">
+                    <span class="px-3 py-1 rounded-pill small mb-2 d-inline-block" style="border-radius: 50px; background-color: #E64A19; color: #0E0E0E; font-weight: 500; font-size: 13px; font-family: 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: 0.08em;">Step 05</span>
+                    <h4 class="h3 mb-3" style="font-family: 'Geist', system-ui, sans-serif; font-size: 24px; font-weight: 600; color: #0E0E0E;">Maintain Target Prices</h4>
+                    <p class="mb-3" style="line-height: 1.6; color: #55524c;">The list shows each product with its target, unit, validity period and vendor (empty = all vendors). Previous and upcoming periods sit next to the current one.</p>
+                    <p class="small mb-0" style="line-height: 1.6; color: #55524c; font-size: 14px;">Use <strong>Import records</strong> to load a price list from Excel or CSV; a template is offered on the import screen.</p>
+                </div>
+                <div class="col-lg-7">
+                    <div class="p-2 rounded-4 border shadow-sm" style="background-color: #ffffff; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                        <img src="./assets/screenshots/step_5.png" alt="Target price list" class="img-fluid rounded-3 w-100" style="border-radius: 12px;">
+                    </div>
+                    <p class="small text-center mt-2 mb-0" style="color: #7a766e; font-size: 13px;">Target price list</p>
+                </div>
+            </div>
+            <!-- Step 6 -->
+            <div class="row align-items-center g-4 mb-5 pb-5 border-bottom flex-lg-row-reverse" style="border-bottom: 1px solid #E6E0D4; border-color: #E6E0D4;">
+                <div class="col-lg-5">
+                    <span class="px-3 py-1 rounded-pill small mb-2 d-inline-block" style="border-radius: 50px; background-color: #E64A19; color: #0E0E0E; font-weight: 500; font-size: 13px; font-family: 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: 0.08em;">Step 06</span>
+                    <h4 class="h3 mb-3" style="font-family: 'Geist', system-ui, sans-serif; font-size: 24px; font-weight: 600; color: #0E0E0E;">Vendor-Specific Targets</h4>
+                    <p class="mb-3" style="line-height: 1.6; color: #55524c;">Set a vendor to record a contract price. On orders from that vendor it takes precedence over the general target valid on the same date.</p>
+                    <p class="small mb-0" style="line-height: 1.6; color: #55524c; font-size: 14px;">Prices in another currency are shown converted to the company currency too.</p>
+                </div>
+                <div class="col-lg-7">
+                    <div class="p-2 rounded-4 border shadow-sm" style="background-color: #ffffff; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                        <img src="./assets/screenshots/step_6.png" alt="Vendor-specific target price" class="img-fluid rounded-3 w-100" style="border-radius: 12px;">
+                    </div>
+                    <p class="small text-center mt-2 mb-0" style="color: #7a766e; font-size: 13px;">Vendor-specific target price</p>
+                </div>
+            </div>
+            <!-- Step 7 -->
+            <div class="row align-items-center g-4 mb-5 pb-5 border-bottom" style="border-bottom: 1px solid #E6E0D4; border-color: #E6E0D4;">
+                <div class="col-lg-5">
+                    <span class="px-3 py-1 rounded-pill small mb-2 d-inline-block" style="border-radius: 50px; background-color: #E64A19; color: #0E0E0E; font-weight: 500; font-size: 13px; font-family: 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: 0.08em;">Step 07</span>
+                    <h4 class="h3 mb-3" style="font-family: 'Geist', system-ui, sans-serif; font-size: 24px; font-weight: 600; color: #0E0E0E;">See the Variance on Every PO Line</h4>
+                    <p class="mb-3" style="line-height: 1.6; color: #55524c;">Each line shows <strong>Target Price</strong>, <strong>Variance / Unit</strong>, <strong>Total Variance</strong>, <strong>Variance %</strong> and a <strong>Price Status</strong>.</p>
+                    <p class="small mb-0" style="line-height: 1.6; color: #55524c; font-size: 14px;">Here sugar is exactly 5% above target and cartons 8% above (category threshold 10%), so no approval is needed. The vanilla line has no valid target and is flagged <strong>No Target Price</strong>.</p>
+                </div>
+                <div class="col-lg-7">
+                    <div class="p-2 rounded-4 border shadow-sm" style="background-color: #ffffff; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                        <img src="./assets/screenshots/step_7.png" alt="Variance columns on a purchase order" class="img-fluid rounded-3 w-100" style="border-radius: 12px;">
+                    </div>
+                    <p class="small text-center mt-2 mb-0" style="color: #7a766e; font-size: 13px;">Variance columns on a purchase order</p>
+                </div>
+            </div>
+            <!-- Step 8 -->
+            <div class="row align-items-center g-4 mb-5 pb-5 border-bottom flex-lg-row-reverse" style="border-bottom: 1px solid #E6E0D4; border-color: #E6E0D4;">
+                <div class="col-lg-5">
+                    <span class="px-3 py-1 rounded-pill small mb-2 d-inline-block" style="border-radius: 50px; background-color: #E64A19; color: #0E0E0E; font-weight: 500; font-size: 13px; font-family: 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: 0.08em;">Step 08</span>
+                    <h4 class="h3 mb-3" style="font-family: 'Geist', system-ui, sans-serif; font-size: 24px; font-weight: 600; color: #0E0E0E;">Approval Required Above the Threshold</h4>
+                    <p class="mb-3" style="line-height: 1.6; color: #55524c;">When a buyer confirms an order with a line above the threshold, the order stops in <strong>To Approve</strong> and a banner explains why.</p>
+                    <p class="small mb-0" style="line-height: 1.6; color: #55524c; font-size: 14px;">This cocoa order is in EUR: the EUR price is converted to the company currency before it is compared with the USD target. Only purchasing managers see <strong>Approve Price Variance</strong>.</p>
+                </div>
+                <div class="col-lg-7">
+                    <div class="p-2 rounded-4 border shadow-sm" style="background-color: #ffffff; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                        <img src="./assets/screenshots/step_8.png" alt="Order waiting for approval" class="img-fluid rounded-3 w-100" style="border-radius: 12px;">
+                    </div>
+                    <p class="small text-center mt-2 mb-0" style="color: #7a766e; font-size: 13px;">Order waiting for approval</p>
+                </div>
+            </div>
+            <!-- Step 9 -->
+            <div class="row align-items-center g-4 mb-5 pb-5 border-bottom" style="border-bottom: 1px solid #E6E0D4; border-color: #E6E0D4;">
+                <div class="col-lg-5">
+                    <span class="px-3 py-1 rounded-pill small mb-2 d-inline-block" style="border-radius: 50px; background-color: #E64A19; color: #0E0E0E; font-weight: 500; font-size: 13px; font-family: 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: 0.08em;">Step 09</span>
+                    <h4 class="h3 mb-3" style="font-family: 'Geist', system-ui, sans-serif; font-size: 24px; font-weight: 600; color: #0E0E0E;">Approve with a Reason</h4>
+                    <p class="mb-3" style="line-height: 1.6; color: #55524c;">The manager reviews the lines above the threshold and must enter a reason before <strong>Approve &amp; Confirm Order</strong>.</p>
+                    <p class="small mb-0" style="line-height: 1.6; color: #55524c; font-size: 14px;">The standard Approve Order button cannot bypass this step. The reason is posted in the chatter.</p>
+                </div>
+                <div class="col-lg-7">
+                    <div class="p-2 rounded-4 border shadow-sm" style="background-color: #ffffff; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                        <img src="./assets/screenshots/step_9.png" alt="Price variance approval dialog" class="img-fluid rounded-3 w-100" style="border-radius: 12px;">
+                    </div>
+                    <p class="small text-center mt-2 mb-0" style="color: #7a766e; font-size: 13px;">Price variance approval dialog</p>
+                </div>
+            </div>
+            <!-- Step 10 -->
+            <div class="row align-items-center g-4 mb-5 pb-5 border-bottom flex-lg-row-reverse" style="border-bottom: 1px solid #E6E0D4; border-color: #E6E0D4;">
+                <div class="col-lg-5">
+                    <span class="px-3 py-1 rounded-pill small mb-2 d-inline-block" style="border-radius: 50px; background-color: #E64A19; color: #0E0E0E; font-weight: 500; font-size: 13px; font-family: 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: 0.08em;">Step 10</span>
+                    <h4 class="h3 mb-3" style="font-family: 'Geist', system-ui, sans-serif; font-size: 24px; font-weight: 600; color: #0E0E0E;">Approval Trail on the Order</h4>
+                    <p class="mb-3" style="line-height: 1.6; color: #55524c;">The <strong>Price Variance</strong> tab sums unfavourable and favourable variance and shows who approved, when and why.</p>
+                    <p class="small mb-0" style="line-height: 1.6; color: #55524c; font-size: 14px;">Here 800 bags of 50 lb at $23.00 = $0.46/lb against a $0.40/lb target: $0.06/lb, $2,400 in total, 15% unfavourable.</p>
+                </div>
+                <div class="col-lg-7">
+                    <div class="p-2 rounded-4 border shadow-sm" style="background-color: #ffffff; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                        <img src="./assets/screenshots/step_10.png" alt="Price Variance tab" class="img-fluid rounded-3 w-100" style="border-radius: 12px;">
+                    </div>
+                    <p class="small text-center mt-2 mb-0" style="color: #7a766e; font-size: 13px;">Price Variance tab</p>
+                </div>
+            </div>
+            <!-- Step 11 -->
+            <div class="row align-items-center g-4 mb-5 pb-5 border-bottom" style="border-bottom: 1px solid #E6E0D4; border-color: #E6E0D4;">
+                <div class="col-lg-5">
+                    <span class="px-3 py-1 rounded-pill small mb-2 d-inline-block" style="border-radius: 50px; background-color: #E64A19; color: #0E0E0E; font-weight: 500; font-size: 13px; font-family: 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: 0.08em;">Step 11</span>
+                    <h4 class="h3 mb-3" style="font-family: 'Geist', system-ui, sans-serif; font-size: 24px; font-weight: 600; color: #0E0E0E;">Variance on the Vendor Bill</h4>
+                    <p class="mb-3" style="line-height: 1.6; color: #55524c;">Bill lines show the billed price against target and against the purchase order price, both per target unit.</p>
+                    <p class="small mb-0" style="line-height: 1.6; color: #55524c; font-size: 14px;">Billed at $23.50 per bag = $0.47/lb: <strong>$0.07/lb vs target</strong> and <strong>$0.01/lb vs PO</strong>. The values are recorded when the bill is posted.</p>
+                </div>
+                <div class="col-lg-7">
+                    <div class="p-2 rounded-4 border shadow-sm" style="background-color: #ffffff; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                        <img src="./assets/screenshots/step_11.png" alt="Vendor bill variance columns" class="img-fluid rounded-3 w-100" style="border-radius: 12px;">
+                    </div>
+                    <p class="small text-center mt-2 mb-0" style="color: #7a766e; font-size: 13px;">Vendor bill variance columns</p>
+                </div>
+            </div>
+            <!-- Step 12 -->
+            <div class="row align-items-center g-4 mb-5 pb-5 border-bottom flex-lg-row-reverse" style="border-bottom: 1px solid #E6E0D4; border-color: #E6E0D4;">
+                <div class="col-lg-5">
+                    <span class="px-3 py-1 rounded-pill small mb-2 d-inline-block" style="border-radius: 50px; background-color: #E64A19; color: #0E0E0E; font-weight: 500; font-size: 13px; font-family: 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: 0.08em;">Step 12</span>
+                    <h4 class="h3 mb-3" style="font-family: 'Geist', system-ui, sans-serif; font-size: 24px; font-weight: 600; color: #0E0E0E;">Month-End PPV Report</h4>
+                    <p class="mb-3" style="line-height: 1.6; color: #55524c;"><strong>Purchase &gt; Reporting &gt; Price Variance (PPV)</strong> analyses posted bills by product and period with unfavourable, favourable and net variance.</p>
+                    <p class="small mb-0" style="line-height: 1.6; color: #55524c; font-size: 14px;">Group by category, vendor, buyer or period; switch to graph or list view; export to Excel.</p>
+                </div>
+                <div class="col-lg-7">
+                    <div class="p-2 rounded-4 border shadow-sm" style="background-color: #ffffff; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                        <img src="./assets/screenshots/step_12.png" alt="PPV pivot report" class="img-fluid rounded-3 w-100" style="border-radius: 12px;">
+                    </div>
+                    <p class="small text-center mt-2 mb-0" style="color: #7a766e; font-size: 13px;">PPV pivot report</p>
+                </div>
+            </div>
+            <!-- Step 13 -->
+            <div class="row align-items-center g-4 mb-5 pb-5 border-bottom" style="border-bottom: 1px solid #E6E0D4; border-color: #E6E0D4;">
+                <div class="col-lg-5">
+                    <span class="px-3 py-1 rounded-pill small mb-2 d-inline-block" style="border-radius: 50px; background-color: #E64A19; color: #0E0E0E; font-weight: 500; font-size: 13px; font-family: 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: 0.08em;">Step 13</span>
+                    <h4 class="h3 mb-3" style="font-family: 'Geist', system-ui, sans-serif; font-size: 24px; font-weight: 600; color: #0E0E0E;">Drill Down by Vendor</h4>
+                    <p class="mb-3" style="line-height: 1.6; color: #55524c;">The list view shows each bill line with billed and target amounts. Totals per product and vendor match the bill lines.</p>
+                    <p class="small mb-0" style="line-height: 1.6; color: #55524c; font-size: 14px;">Favourable variance is shown as a positive saving; net variance = unfavourable − favourable.</p>
+                </div>
+                <div class="col-lg-7">
+                    <div class="p-2 rounded-4 border shadow-sm" style="background-color: #ffffff; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                        <img src="./assets/screenshots/step_13.png" alt="PPV report by vendor" class="img-fluid rounded-3 w-100" style="border-radius: 12px;">
+                    </div>
+                    <p class="small text-center mt-2 mb-0" style="color: #7a766e; font-size: 13px;">PPV report by vendor</p>
+                </div>
+            </div>
+            <!-- Step 14 -->
+            <div class="row align-items-center g-4 mb-5 pb-5 border-bottom flex-lg-row-reverse" style="border-bottom: 1px solid #E6E0D4; border-color: #E6E0D4;">
+                <div class="col-lg-5">
+                    <span class="px-3 py-1 rounded-pill small mb-2 d-inline-block" style="border-radius: 50px; background-color: #E64A19; color: #0E0E0E; font-weight: 500; font-size: 13px; font-family: 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: 0.08em;">Step 14</span>
+                    <h4 class="h3 mb-3" style="font-family: 'Geist', system-ui, sans-serif; font-size: 24px; font-weight: 600; color: #0E0E0E;">Product Shortcuts</h4>
+                    <p class="mb-3" style="line-height: 1.6; color: #55524c;">The product form has <strong>Target Prices</strong> and <strong>Price History</strong> buttons.</p>
+                    <p class="small mb-0" style="line-height: 1.6; color: #55524c; font-size: 14px;">Buyers see the targets of a material without leaving the product.</p>
+                </div>
+                <div class="col-lg-7">
+                    <div class="p-2 rounded-4 border shadow-sm" style="background-color: #ffffff; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                        <img src="./assets/screenshots/step_14.png" alt="Product smart buttons" class="img-fluid rounded-3 w-100" style="border-radius: 12px;">
+                    </div>
+                    <p class="small text-center mt-2 mb-0" style="color: #7a766e; font-size: 13px;">Product smart buttons</p>
+                </div>
+            </div>
+            <!-- Step 15 -->
+            <div class="row align-items-center g-4 mb-5 pb-5 border-bottom" style="border-bottom: 1px solid #E6E0D4; border-color: #E6E0D4;">
+                <div class="col-lg-5">
+                    <span class="px-3 py-1 rounded-pill small mb-2 d-inline-block" style="border-radius: 50px; background-color: #E64A19; color: #0E0E0E; font-weight: 500; font-size: 13px; font-family: 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: 0.08em;">Step 15</span>
+                    <h4 class="h3 mb-3" style="font-family: 'Geist', system-ui, sans-serif; font-size: 24px; font-weight: 600; color: #0E0E0E;">Price History for the Next Targets</h4>
+                    <p class="mb-3" style="line-height: 1.6; color: #55524c;">Target, purchase order and billed prices of a product, by date and vendor, all in company currency and per target unit.</p>
+                    <p class="small mb-0" style="line-height: 1.6; color: #55524c; font-size: 14px;">Switch to the graph view to see the trend before setting the next period's target.</p>
+                </div>
+                <div class="col-lg-7">
+                    <div class="p-2 rounded-4 border shadow-sm" style="background-color: #ffffff; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                        <img src="./assets/screenshots/step_15.png" alt="Price history" class="img-fluid rounded-3 w-100" style="border-radius: 12px;">
+                    </div>
+                    <p class="small text-center mt-2 mb-0" style="color: #7a766e; font-size: 13px;">Price history</p>
+                </div>
+            </div>
+            <!-- Step 16 -->
+            <div class="row align-items-center g-4 mb-5 pb-5 border-bottom flex-lg-row-reverse" style="border-bottom: 1px solid #E6E0D4; border-color: #E6E0D4;">
+                <div class="col-lg-5">
+                    <span class="px-3 py-1 rounded-pill small mb-2 d-inline-block" style="border-radius: 50px; background-color: #E64A19; color: #0E0E0E; font-weight: 500; font-size: 13px; font-family: 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: 0.08em;">Step 16</span>
+                    <h4 class="h3 mb-3" style="font-family: 'Geist', system-ui, sans-serif; font-size: 24px; font-weight: 600; color: #0E0E0E;">Committed Spend Variance</h4>
+                    <p class="mb-3" style="line-height: 1.6; color: #55524c;"><strong>Purchase Line Variance</strong> lists the variance of confirmed order lines, before the bills arrive.</p>
+                    <p class="small mb-0" style="line-height: 1.6; color: #55524c; font-size: 14px;">Filter on unfavourable lines or lines without a target, and group by vendor or month.</p>
+                </div>
+                <div class="col-lg-7">
+                    <div class="p-2 rounded-4 border shadow-sm" style="background-color: #ffffff; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                        <img src="./assets/screenshots/step_16.png" alt="Purchase line variance analysis" class="img-fluid rounded-3 w-100" style="border-radius: 12px;">
+                    </div>
+                    <p class="small text-center mt-2 mb-0" style="color: #7a766e; font-size: 13px;">Purchase line variance analysis</p>
+                </div>
+            </div>
+            <!-- Step 17 -->
+            <div class="row align-items-center g-4">
+                <div class="col-lg-5">
+                    <span class="px-3 py-1 rounded-pill small mb-2 d-inline-block" style="border-radius: 50px; background-color: #E64A19; color: #0E0E0E; font-weight: 500; font-size: 13px; font-family: 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: 0.08em;">Step 17</span>
+                    <h4 class="h3 mb-3" style="font-family: 'Geist', system-ui, sans-serif; font-size: 24px; font-weight: 600; color: #0E0E0E;">Buyers Cannot Approve</h4>
+                    <p class="mb-3" style="line-height: 1.6; color: #55524c;">A buyer (Purchase: User) sees the order waiting for approval but has no approve button.</p>
+                    <p class="small mb-0" style="line-height: 1.6; color: #55524c; font-size: 14px;">Approval is restricted to the Purchase: Administrator group, on the server side too.</p>
+                </div>
+                <div class="col-lg-7">
+                    <div class="p-2 rounded-4 border shadow-sm" style="background-color: #ffffff; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                        <img src="./assets/screenshots/step_17.png" alt="Buyer view of an order waiting for approval" class="img-fluid rounded-3 w-100" style="border-radius: 12px;">
+                    </div>
+                    <p class="small text-center mt-2 mb-0" style="color: #7a766e; font-size: 13px;">Buyer view of an order waiting for approval</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- FAQ SECTION -->
+        <section id="faq" class="p-4 p-md-5 border-top" style="background-color: #F5F1E9; border-top: 1px solid #E6E0D4; border-color: #E6E0D4;">
+            <div class="text-center mb-5">
+                <h3 class="h2" style="font-family: 'Geist', system-ui, sans-serif; font-size: 30px; font-weight: 600; color: #0E0E0E;">Frequently Asked <span style="font-family: 'Instrument Serif', serif; font-style: italic; font-weight: 400; color: #E64A19;">Questions</span></h3>
+                <p style="color: #7a766e;">Click any question below to expand or collapse details</p>
+            </div>
+            <div class="row justify-content-center">
+                <div class="col-lg-10">
+            <details open style="margin-bottom: 16px; border: 1px solid #E6E0D4; border-radius: 12px; overflow: hidden; box-shadow: 0 2px 4px rgba(0,0,0,0.02); background-color: #ffffff;">
+                <summary style="background-color: #0E0E0E; color: #F5F1E9; font-family: 'Geist', system-ui, sans-serif; font-weight: 600; padding: 14px 20px; font-size: 15px; cursor: pointer; list-style-position: inside; border-left: 4px solid #E64A19;">
+                    1. Is the app compatible with Odoo Community and Enterprise?
+                </summary>
+                <div style="color: #3b3934; font-size: 14px; line-height: 1.6; padding: 16px 20px; border-top: 1px solid #E6E0D4; background-color: #ffffff;">
+                    Yes. It only needs the standard Purchase, Inventory and Invoicing apps and works on Odoo 19 Community and Enterprise.
+                </div>
+            </details>
+            <details style="margin-bottom: 16px; border: 1px solid #E6E0D4; border-radius: 12px; overflow: hidden; box-shadow: 0 2px 4px rgba(0,0,0,0.02); background-color: #ffffff;">
+                <summary style="background-color: #0E0E0E; color: #F5F1E9; font-family: 'Geist', system-ui, sans-serif; font-weight: 600; padding: 14px 20px; font-size: 15px; cursor: pointer; list-style-position: inside; border-left: 4px solid #E64A19;">
+                    2. Which target is used when several exist?
+                </summary>
+                <div style="color: #3b3934; font-size: 14px; line-height: 1.6; padding: 16px 20px; border-top: 1px solid #E6E0D4; background-color: #ffffff;">
+                    The target valid on the purchase order date. A target for the order's vendor wins over a general target. Only one target per product and vendor can be valid on a given date.
+                </div>
+            </details>
+            <details style="margin-bottom: 16px; border: 1px solid #E6E0D4; border-radius: 12px; overflow: hidden; box-shadow: 0 2px 4px rgba(0,0,0,0.02); background-color: #ffffff;">
+                <summary style="background-color: #0E0E0E; color: #F5F1E9; font-family: 'Geist', system-ui, sans-serif; font-weight: 600; padding: 14px 20px; font-size: 15px; cursor: pointer; list-style-position: inside; border-left: 4px solid #E64A19;">
+                    3. How are units and currencies handled?
+                </summary>
+                <div style="color: #3b3934; font-size: 14px; line-height: 1.6; padding: 16px 20px; border-top: 1px solid #E6E0D4; background-color: #ffffff;">
+                    Variance = actual unit price − target unit price, in company currency and in the target's unit of measure. Purchase prices are converted at the order date (bill date for bills); discounts are deducted.
+                </div>
+            </details>
+            <details style="margin-bottom: 16px; border: 1px solid #E6E0D4; border-radius: 12px; overflow: hidden; box-shadow: 0 2px 4px rgba(0,0,0,0.02); background-color: #ffffff;">
+                <summary style="background-color: #0E0E0E; color: #F5F1E9; font-family: 'Geist', system-ui, sans-serif; font-weight: 600; padding: 14px 20px; font-size: 15px; cursor: pointer; list-style-position: inside; border-left: 4px solid #E64A19;">
+                    4. Is a line exactly at the threshold blocked?
+                </summary>
+                <div style="color: #3b3934; font-size: 14px; line-height: 1.6; padding: 16px 20px; border-top: 1px solid #E6E0D4; background-color: #ffffff;">
+                    No. Approval is required only when the variance is strictly above the threshold. Lines without a valid target never require approval; they are flagged "No Target Price".
+                </div>
+            </details>
+            <details style="margin-bottom: 16px; border: 1px solid #E6E0D4; border-radius: 12px; overflow: hidden; box-shadow: 0 2px 4px rgba(0,0,0,0.02); background-color: #ffffff;">
+                <summary style="background-color: #0E0E0E; color: #F5F1E9; font-family: 'Geist', system-ui, sans-serif; font-weight: 600; padding: 14px 20px; font-size: 15px; cursor: pointer; list-style-position: inside; border-left: 4px solid #E64A19;">
+                    5. Are favourable variances reported?
+                </summary>
+                <div style="color: #3b3934; font-size: 14px; line-height: 1.6; padding: 16px 20px; border-top: 1px solid #E6E0D4; background-color: #ffffff;">
+                    Yes. The PPV report separates favourable (savings) and unfavourable variance, so both can be reviewed.
+                </div>
+            </details>
+            <details style="margin-bottom: 16px; border: 1px solid #E6E0D4; border-radius: 12px; overflow: hidden; box-shadow: 0 2px 4px rgba(0,0,0,0.02); background-color: #ffffff;">
+                <summary style="background-color: #0E0E0E; color: #F5F1E9; font-family: 'Geist', system-ui, sans-serif; font-weight: 600; padding: 14px 20px; font-size: 15px; cursor: pointer; list-style-position: inside; border-left: 4px solid #E64A19;">
+                    6. Does the app post accounting entries for PPV?
+                </summary>
+                <div style="color: #3b3934; font-size: 14px; line-height: 1.6; padding: 16px 20px; border-top: 1px solid #E6E0D4; background-color: #ffffff;">
+                    No. PPV is reporting only; journal entries, standard costs and landed costs are not changed.
+                </div>
+            </details>
+            <details style="margin-bottom: 16px; border: 1px solid #E6E0D4; border-radius: 12px; overflow: hidden; box-shadow: 0 2px 4px rgba(0,0,0,0.02); background-color: #ffffff;">
+                <summary style="background-color: #0E0E0E; color: #F5F1E9; font-family: 'Geist', system-ui, sans-serif; font-weight: 600; padding: 14px 20px; font-size: 15px; cursor: pointer; list-style-position: inside; border-left: 4px solid #E64A19;">
+                    7. What happens when a target changes after posting?
+                </summary>
+                <div style="color: #3b3934; font-size: 14px; line-height: 1.6; padding: 16px 20px; border-top: 1px solid #E6E0D4; background-color: #ffffff;">
+                    Open RFQs and draft bills are refreshed automatically. Confirmed orders and posted bills keep the variance recorded at confirmation or posting.
+                </div>
+            </details>
+            <details style="margin-bottom: 16px; border: 1px solid #E6E0D4; border-radius: 12px; overflow: hidden; box-shadow: 0 2px 4px rgba(0,0,0,0.02); background-color: #ffffff;">
+                <summary style="background-color: #0E0E0E; color: #F5F1E9; font-family: 'Geist', system-ui, sans-serif; font-weight: 600; padding: 14px 20px; font-size: 15px; cursor: pointer; list-style-position: inside; border-left: 4px solid #E64A19;">
+                    8. How do I get technical support?
+                </summary>
+                <div style="color: #3b3934; font-size: 14px; line-height: 1.6; padding: 16px 20px; border-top: 1px solid #E6E0D4; background-color: #ffffff;">
+                    Email our engineering team at <a href="mailto:support@incipientcorp.com" style="color: #E64A19; font-weight: 600;">support@incipientcorp.com</a>. We respond within 24 hours.
+                </div>
+            </details>
+                </div>
+            </div>
+        </section>
+
+        <!-- SERVICE TRUST & CONTACT CARDS -->
+        <section id="support" class="p-4 p-md-5 border-top" style="background-color: #ffffff; border-top: 1px solid #E6E0D4; border-color: #E6E0D4;">
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="p-4 rounded-4 border text-center h-100 shadow-sm" style="background-color: #F5F1E9; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                        <div class="h3 mb-2" style="font-size: 24px;">🌐</div>
+                        <h5 class="mb-1" style="font-family: 'Geist', system-ui, sans-serif; font-weight: 600; color: #0E0E0E;">Pre-Sales Enquiry</h5>
+                        <p class="small mb-2" style="color: #55524c; font-size: 14px;">Schedule a live walkthrough with our technical team.</p>
+                        <a href="mailto:support@incipientcorp.com" class="text-decoration-underline small" style="font-weight: 600; color: #E64A19; font-size: 14px;">support@incipientcorp.com</a>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="p-4 rounded-4 border text-center h-100 shadow-sm" style="background-color: #F5F1E9; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                        <div class="h3 mb-2" style="font-size: 24px;">🛠️</div>
+                        <h5 class="mb-1" style="font-family: 'Geist', system-ui, sans-serif; font-weight: 600; color: #0E0E0E;">Custom Development</h5>
+                        <p class="small mb-2" style="color: #55524c; font-size: 14px;">Request custom Odoo features or workflow tweaks.</p>
+                        <a href="mailto:support@incipientcorp.com" class="text-decoration-underline small" style="font-weight: 600; color: #E64A19; font-size: 14px;">support@incipientcorp.com</a>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="p-4 rounded-4 border text-center h-100 shadow-sm" style="background-color: #F5F1E9; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                        <div class="h3 mb-2" style="font-size: 24px;">🎧</div>
+                        <h5 class="mb-1" style="font-family: 'Geist', system-ui, sans-serif; font-weight: 600; color: #0E0E0E;">Lifetime Support</h5>
+                        <p class="small mb-2" style="color: #55524c; font-size: 14px;">Direct assistance for configuration & upgrades.</p>
+                        <a href="mailto:support@incipientcorp.com" class="text-decoration-underline small" style="font-weight: 600; color: #E64A19; font-size: 14px;">support@incipientcorp.com</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FOOTER BANNER -->
+        <footer style="background-color: #0E0E0E; color: #ffffff; text-align: center; padding: 40px 20px; border-radius: 0 0 24px 24px; border-top: 1px solid #1c1c1c;">
+            <div style="text-align: center;">
+                <img src="incipient-corp.png" alt="Incipient Corp" style="height: 48px; filter: brightness(0) invert(1); margin-bottom: 16px; display: inline-block;">
+            </div>
+            <h3 style="color: #ffffff; font-family: 'Geist', system-ui, sans-serif; font-size: 22px; font-weight: 600; margin-bottom: 8px; text-align: center;">Incipient Corp — Enterprise Odoo Solutions</h3>
+            <p style="color: #c9c2b5; font-size: 14px; max-width: 600px; margin: 0 auto 24px auto; line-height: 1.6; text-align: center;">High-performance, business-tested Odoo apps designed for accounting, sales, and supply chain excellence.</p>
+            <div style="text-align: center; width: 100%; margin-top: 20px;">
+                <a href="mailto:support@incipientcorp.com" style="background-color: #E64A19; color: #0E0E0E; font-family: 'JetBrains Mono', monospace; font-weight: 500; padding: 12px 28px; border-radius: 50px; text-decoration: none; display: inline-block; margin: 6px; box-shadow: 0 4px 10px rgba(0,0,0,0.3); text-transform: uppercase; letter-spacing: 0.08em;">Pre-Sales Enquiries</a>
+                <a href="mailto:support@incipientcorp.com" style="background-color: #E64A19; color: #0E0E0E; font-family: 'JetBrains Mono', monospace; font-weight: 500; padding: 12px 28px; border-radius: 50px; text-decoration: none; display: inline-block; margin: 6px; box-shadow: 0 4px 10px rgba(0,0,0,0.3); text-transform: uppercase; letter-spacing: 0.08em;">Technical Support</a>
+            </div>
+        </footer>
+
+    </div>
+    <!-- Bootstrap 5 JavaScript Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>

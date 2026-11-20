@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1" name="viewport" />
+    <title>Sales Promise Date Engine (Capable-to-Promise) | Incipient Corp</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com" rel="preconnect" />
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+    <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;family=Instrument+Serif:ital@0;1&amp;display=swap" rel="stylesheet" />
+    <!-- Bootstrap 5 CSS -->
+    <link href="index_file.css" rel="stylesheet"/>
+</head>
+
+<body style="font-family: 'Geist', system-ui, sans-serif; background-color: #F5F1E9; color: #0E0E0E;" class="py-4 py-md-5">
+    <div class="container p-0 overflow-hidden shadow-lg" style="border-radius: 24px; border: 1px solid #E6E0D4; font-family: 'Geist', system-ui, sans-serif; scroll-behavior: smooth; background-color: #ffffff;">
+
+        <!-- BRAND HEADER -->
+        <header id="top" class="d-flex flex-column flex-md-row align-items-center justify-content-between p-4 px-md-5 border-bottom gap-3" style="background-color: #ffffff; border-bottom: 1px solid #E6E0D4; border-color: #E6E0D4;">
+            <div class="d-flex align-items-center gap-3">
+                <img src="incipient-corp.png" alt="Incipient Corp" style="height: 50px; object-fit: contain;">
+                <div class="border-start ps-3" style="border-color: #E6E0D4;">
+                    <h1 class="h5 mb-1" style="font-family: 'Geist', system-ui, sans-serif; letter-spacing: -0.3px; color: #0E0E0E; font-size: 18px; font-weight: 600;">Sales Promise Date Engine (Capable-to-Promise)</h1>
+                    <span class="badge px-3 py-1 rounded-pill small" style="font-size: 11px; background-color: #0E0E0E; color: #ffffff; display: inline-block; padding: 5px 14px; font-weight: 600; line-height: 1.4; letter-spacing: 0.3px; border-radius: 50px;">Incipient Enterprise Suite</span>
+                </div>
+            </div>
+            <div class="d-flex align-items-center gap-2">
+                <span style="background-color: #E64A19; color: #0E0E0E; padding: 6px 18px; border-radius: 100px; font-weight: 500; font-size: 12px; display: inline-block; font-family: 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: 0.08em;">Odoo 19.0 Ready</span>
+                <span style="background-color: transparent; color: #0E0E0E; border: 1px solid #0E0E0E; padding: 6px 18px; border-radius: 100px; font-weight: 500; font-size: 12px; display: inline-block; font-family: 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: 0.08em;">Enterprise Certified</span>
+            </div>
+        </header>
+
+        <!-- QUICK-NAV BAR -->
+        <nav class="d-flex align-items-center justify-content-center gap-2 py-2 px-3 border-bottom flex-wrap" style="background-color: #F5F1E9; border-bottom: 1px solid #E6E0D4; border-color: #E6E0D4;">
+            <a href="#overview" class="px-3 py-1.5 rounded-pill text-decoration-none small border shadow-sm" style="border-radius: 50px; color: #0E0E0E; font-weight: 600; font-size: 14px; background-color: #ffffff; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">Overview</a>
+            <a href="#impact" class="px-3 py-1.5 rounded-pill text-decoration-none small border shadow-sm" style="border-radius: 50px; color: #0E0E0E; font-weight: 600; font-size: 14px; background-color: #ffffff; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">Business Impact</a>
+            <a href="#features" class="px-3 py-1.5 rounded-pill text-decoration-none small border shadow-sm" style="border-radius: 50px; color: #0E0E0E; font-weight: 600; font-size: 14px; background-color: #ffffff; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">Feature Suite</a>
+            <a href="#walkthrough" class="px-3 py-1.5 rounded-pill text-decoration-none small border shadow-sm" style="border-radius: 50px; color: #0E0E0E; font-weight: 600; font-size: 14px; background-color: #ffffff; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">Walkthrough</a>
+            <a href="#faq" class="px-3 py-1.5 rounded-pill text-decoration-none small border shadow-sm" style="border-radius: 50px; color: #0E0E0E; font-weight: 600; font-size: 14px; background-color: #ffffff; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">FAQ</a>
+            <a href="#support" class="px-3 py-1.5 rounded-pill text-decoration-none small border shadow-sm" style="border-radius: 50px; color: #0E0E0E; font-weight: 600; font-size: 14px; background-color: #ffffff; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">Support</a>
+        </nav>
+
+        <!-- EXECUTIVE HERO BANNER SECTION -->
+        <section id="overview" style="background-color: #0E0E0E; color: #ffffff; padding: 40px 30px; border-radius: 0 0 20px 20px; margin: 0 0 30px 0; box-shadow: 0 10px 30px rgba(0,0,0,0.15);">
+            <div class="row align-items-center g-4">
+                <div class="col-lg-8">
+                    <h1 style="color: #ffffff; font-family: 'Geist', system-ui, sans-serif; font-size: 34px; font-weight: 600; letter-spacing: -0.5px; margin-bottom: 16px; line-height: 1.2;">
+                        Promise Delivery Dates<br><span style="font-family: 'Instrument Serif', serif; font-style: italic; font-weight: 400; color: #E64A19; font-size: 42px;">Your Plant Can Actually Meet</span>
+                    </h1>
+                    <p style="color: #c9c2b5; font-size: 16px; line-height: 1.6; max-width: 680px; margin-bottom: 24px;">
+                        Give salespeople a realistic delivery date the moment they add a manufactured product to a quotation. The app simulates production after the work already booked on each work center, checks component supply by date and explains exactly what prevents an earlier date.
+                    </p>
+                    <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+                        <span style="background-color: #1c1c1c; color: #ffffff; border: 1px solid #333333; padding: 8px 16px; border-radius: 8px; font-size: 13px; font-weight: 600; display: inline-block;">✓ Community Edition</span>
+                        <span style="background-color: #1c1c1c; color: #ffffff; border: 1px solid #333333; padding: 8px 16px; border-radius: 8px; font-size: 13px; font-weight: 600; display: inline-block;">✓ Enterprise Edition</span>
+                        <span style="background-color: #1c1c1c; color: #ffffff; border: 1px solid #333333; padding: 8px 16px; border-radius: 8px; font-size: 13px; font-weight: 600; display: inline-block;">✓ Odoo.sh Cloud</span>
+                    </div>
+                </div>
+                <div class="col-lg-4">
+                    <div style="background-color: #161616; border: 1px solid #333333; padding: 24px; border-radius: 16px; text-align: center; box-shadow: 0 10px 25px rgba(0,0,0,0.5);">
+                        <h4 style="color: #ffffff; font-family: 'Geist', system-ui, sans-serif; font-size: 18px; font-weight: 600; margin-bottom: 8px;">Need Setup Assistance?</h4>
+                        <p style="color: #c9c2b5; font-size: 13px; margin-bottom: 16px; line-height: 1.5;">Free pre-sales consultation and lifetime support for every installation.</p>
+                        <a href="mailto:support@incipientcorp.com" style="background-color: #E64A19; color: #0E0E0E; font-family: 'JetBrains Mono', monospace; font-weight: 500; padding: 12px 20px; border-radius: 8px; display: block; text-decoration: none; box-shadow: 0 4px 6px rgba(0,0,0,0.1); text-transform: uppercase; letter-spacing: 0.08em;">Contact Technical Support</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- EXECUTIVE HIGHLIGHTS & KEY CAPABILITIES CARDS -->
+        <section class="p-4 p-md-5 border-bottom" style="background-color: #F5F1E9; border-bottom: 1px solid #E6E0D4; border-color: #E6E0D4;">
+            <div class="text-center mb-5">
+                <span class="badge px-3 py-1.5 rounded-pill mb-2" style="display: inline-block; padding: 5px 14px; font-size: 12px; font-weight: 500; line-height: 1.4; letter-spacing: 0.08em; background-color: #E64A19; color: #0E0E0E; border-radius: 100px; font-family: 'JetBrains Mono', monospace; text-transform: uppercase;">KEY ADVANTAGES</span>
+                <h3 class="h2" style="font-family: 'Geist', system-ui, sans-serif; font-size: 30px; font-weight: 600; color: #0E0E0E;">Built for Make-to-Order <span style="font-family: 'Instrument Serif', serif; font-style: italic; font-weight: 400; color: #E64A19;">Manufacturers</span></h3>
+                <p class="" style="color: #7a766e;">Answer "when can we ship?" at quotation time, without asking the planner</p>
+            </div>
+
+            <div class="row g-4 justify-content-center">
+                <!-- Card 1 -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="p-4 rounded-4 border shadow-sm h-100 position-relative overflow-hidden" style="background-color: #ffffff; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                        <div class="d-flex align-items-center gap-3 mb-3">
+                            <div class="d-flex align-items-center justify-content-center rounded-3 shadow-sm" style="width: 48px; height: 48px; background: #E64A19; font-size: 20px; border-radius: 12px; color: #ffffff; font-weight: 600; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                                🏭
+                            </div>
+                            <div>
+                                <h4 class="h5 mb-0" style="font-family: 'Geist', system-ui, sans-serif; font-size: 18px; font-weight: 600; color: #0E0E0E;">Capacity Aware</h4>
+                                <span class="badge border rounded-pill" style="display: inline-block; padding: 5px 14px; font-size: 12px; font-weight: 500; line-height: 1.4; letter-spacing: 0.08em; background-color: #E64A19; color: #0E0E0E; border-radius: 100px; font-family: 'JetBrains Mono', monospace; text-transform: uppercase;">Finite Scheduling</span>
+                            </div>
+                        </div>
+                        <p class="small mb-0" style="line-height: 1.6; color: #55524c; font-size: 14px;">
+                            Every routing operation is booked on its work center after the existing load, respecting working calendars, capacity, setup and cleanup times.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="p-4 rounded-4 border shadow-sm h-100 position-relative overflow-hidden" style="background-color: #ffffff; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                        <div class="d-flex align-items-center gap-3 mb-3">
+                            <div class="d-flex align-items-center justify-content-center rounded-3 shadow-sm" style="width: 48px; height: 48px; background: #E64A19; font-size: 20px; border-radius: 12px; color: #ffffff; font-weight: 600; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                                📦
+                            </div>
+                            <div>
+                                <h4 class="h5 mb-0" style="font-family: 'Geist', system-ui, sans-serif; font-size: 18px; font-weight: 600; color: #0E0E0E;">Material Aware</h4>
+                                <span class="badge border rounded-pill" style="display: inline-block; padding: 5px 14px; font-size: 12px; font-weight: 500; line-height: 1.4; letter-spacing: 0.08em; background-color: #E64A19; color: #0E0E0E; border-radius: 100px; font-family: 'JetBrains Mono', monospace; text-transform: uppercase;">Supply by Date</span>
+                            </div>
+                        </div>
+                        <p class="small mb-0" style="line-height: 1.6; color: #55524c; font-size: 14px;">
+                            Component availability is projected from on-hand stock, incoming purchase orders and open manufacturing orders. No operation starts before its components arrive.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="p-4 rounded-4 border shadow-sm h-100 position-relative overflow-hidden" style="background-color: #ffffff; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                        <div class="d-flex align-items-center gap-3 mb-3">
+                            <div class="d-flex align-items-center justify-content-center rounded-3 shadow-sm" style="width: 48px; height: 48px; background: #E64A19; font-size: 20px; border-radius: 12px; color: #ffffff; font-weight: 600; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                                🎯
+                            </div>
+                            <div>
+                                <h4 class="h5 mb-0" style="font-family: 'Geist', system-ui, sans-serif; font-size: 18px; font-weight: 600; color: #0E0E0E;">Explained Dates</h4>
+                                <span class="badge border rounded-pill" style="display: inline-block; padding: 5px 14px; font-size: 12px; font-weight: 500; line-height: 1.4; letter-spacing: 0.08em; background-color: #E64A19; color: #0E0E0E; border-radius: 100px; font-family: 'JetBrains Mono', monospace; text-transform: uppercase;">Binding Constraint</span>
+                            </div>
+                        </div>
+                        <p class="small mb-0" style="line-height: 1.6; color: #55524c; font-size: 14px;">
+                            Each quotation line shows the earliest feasible date and the work center or component that set it, so salespeople can explain the date to the customer.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PROBLEM VS SOLUTION COMPARISON -->
+        <section id="impact" class="p-4 p-md-5">
+            <div class="text-center mb-5">
+                <span class="badge px-3 py-1.5 rounded-pill mb-2" style="display: inline-block; padding: 5px 14px; font-size: 12px; font-weight: 500; line-height: 1.4; letter-spacing: 0.08em; background-color: #E64A19; color: #0E0E0E; border-radius: 100px; font-family: 'JetBrains Mono', monospace; text-transform: uppercase;">OPERATIONAL IMPACT</span>
+                <h3 class="h2" style="font-family: 'Geist', system-ui, sans-serif; font-size: 30px; font-weight: 600; color: #0E0E0E;">The Business <span style="font-family: 'Instrument Serif', serif; font-style: italic; font-weight: 400; color: #E64A19;">Transformation</span></h3>
+                <p class="" style="color: #7a766e;">How the Promise Date Engine closes the gap between Sales and the shop floor</p>
+            </div>
+
+            <div class="row g-4">
+                <div class="col-md-6">
+                    <div class="p-4 p-md-5 rounded-4 border h-100 shadow-sm" style="border-radius: 16px; border: 1px solid #E6E0D4; border-color: #7a766e; background-color: #F5F1E9; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                        <div class="d-flex align-items-center gap-2 mb-3">
+                            <span class="badge rounded-pill px-3 py-1" style="display: inline-block; padding: 5px 14px; font-size: 12px; font-weight: 500; line-height: 1.4; letter-spacing: 0.08em; background-color: #E64A19; color: #0E0E0E; border-radius: 100px; font-family: 'JetBrains Mono', monospace; text-transform: uppercase;">WITHOUT APP</span>
+                            <h4 class="h5 mb-0" style="font-family: 'Geist', system-ui, sans-serif; font-size: 18px; font-weight: 600; color: #0E0E0E;">Default Odoo Limitation</h4>
+                        </div>
+                        <ul class="list-unstyled small mb-0 d-flex flex-column gap-2" style="line-height: 1.6; color: #55524c; font-size: 14px;">
+                            <li class="d-flex align-items-start gap-2">
+                                <span class="" style="color: #0E0E0E; font-weight: 600;">✕</span>
+                                <span>Quoted dates come from fixed lead times that ignore current work-center load.</span>
+                            </li>
+                            <li class="d-flex align-items-start gap-2">
+                                <span class="" style="color: #0E0E0E; font-weight: 600;">✕</span>
+                                <span>Component shortages and late purchase orders are discovered after the order is confirmed.</span>
+                            </li>
+                            <li class="d-flex align-items-start gap-2">
+                                <span class="" style="color: #0E0E0E; font-weight: 600;">✕</span>
+                                <span>Planners spend hours answering "when can we ship?" requests by hand.</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="p-4 p-md-5 rounded-4 border h-100 shadow-sm" style="border-radius: 16px; border: 1px solid #E6E0D4; border-color: #0E0E0E; background-color: #0E0E0E; color: #ffffff; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                        <div class="d-flex align-items-center gap-2 mb-3">
+                            <span class="badge rounded-pill px-3 py-1" style="display: inline-block; padding: 5px 14px; font-size: 12px; font-weight: 500; line-height: 1.4; letter-spacing: 0.08em; background-color: #E64A19; color: #0E0E0E; border-radius: 100px; font-family: 'JetBrains Mono', monospace; text-transform: uppercase;">WITH INCIPIENT APP</span>
+                            <h4 class="h5 mb-0" style="font-family: 'Geist', system-ui, sans-serif; font-size: 18px; font-weight: 600; color: #ffffff;">Capable-to-Promise Quotations</h4>
+                        </div>
+                        <ul class="list-unstyled small mb-0 d-flex flex-column gap-2" style="line-height: 1.6; color: #d6d0c4; font-size: 14px;">
+                            <li class="d-flex align-items-start gap-2">
+                                <span class="" style="color: #E64A19; font-weight: 600;">✓</span>
+                                <span>A realistic promise date is calculated as soon as a manufactured product is added.</span>
+                            </li>
+                            <li class="d-flex align-items-start gap-2">
+                                <span class="" style="color: #E64A19; font-weight: 600;">✓</span>
+                                <span>The binding constraint tells the salesperson exactly why the date cannot be earlier.</span>
+                            </li>
+                            <li class="d-flex align-items-start gap-2">
+                                <span class="" style="color: #E64A19; font-weight: 600;">✓</span>
+                                <span>The delivery date is set automatically and flows into the delivery order on confirmation.</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ENHANCED FEATURE SUITE -->
+        <section id="features" class="p-4 p-md-5 border-top border-bottom" style="background-color: #F5F1E9; border-top: 1px solid #E6E0D4; border-bottom: 1px solid #E6E0D4; border-color: #E6E0D4;">
+            <div class="text-center mb-5">
+                <span class="badge px-3 py-1.5 rounded-pill mb-2" style="display: inline-block; padding: 5px 14px; font-size: 12px; font-weight: 500; line-height: 1.4; letter-spacing: 0.08em; background-color: #E64A19; color: #0E0E0E; border-radius: 100px; font-family: 'JetBrains Mono', monospace; text-transform: uppercase;">EXTENSIVE CAPABILITIES</span>
+                <h3 class="h2" style="font-family: 'Geist', system-ui, sans-serif; font-size: 30px; font-weight: 600; color: #0E0E0E;">Comprehensive Feature <span style="font-family: 'Instrument Serif', serif; font-style: italic; font-weight: 400; color: #E64A19;">Suite</span></h3>
+                <p class="" style="color: #7a766e;">6 Core capabilities engineered for reliable delivery promises</p>
+            </div>
+
+            <div class="row g-4">
+                <!-- 1 -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="p-4 rounded-4 border shadow-sm h-100" style="background-color: #ffffff; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                        <div class="d-flex align-items-center gap-2.5 mb-3">
+                            <span class="rounded-circle" style="display: inline-block; width: 12px; height: 12px; min-width: 12px; padding: 0; margin-right: 10px; border-radius: 50%; background-color: #E64A19;"></span>
+                            <h5 class="mb-0" style="font-family: 'Geist', system-ui, sans-serif; font-weight: 600; color: #0E0E0E;">Live Promise Date</h5>
+                        </div>
+                        <p class="small mb-0" style="line-height: 1.6; color: #55524c; font-size: 14px;">Calculated when a manufactured product is added to a quotation line or its quantity changes.</p>
+                    </div>
+                </div>
+                <!-- 2 -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="p-4 rounded-4 border shadow-sm h-100" style="background-color: #ffffff; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                        <div class="d-flex align-items-center gap-2.5 mb-3">
+                            <span class="rounded-circle" style="display: inline-block; width: 12px; height: 12px; min-width: 12px; padding: 0; margin-right: 10px; border-radius: 50%; background-color: #E64A19;"></span>
+                            <h5 class="mb-0" style="font-family: 'Geist', system-ui, sans-serif; font-weight: 600; color: #0E0E0E;">Multi-Level Sub-Assemblies</h5>
+                        </div>
+                        <p class="small mb-0" style="line-height: 1.6; color: #55524c; font-size: 14px;">Short sub-assemblies are simulated through their own routing, with a configurable depth and a lead-time fallback.</p>
+                    </div>
+                </div>
+                <!-- 3 -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="p-4 rounded-4 border shadow-sm h-100" style="background-color: #ffffff; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                        <div class="d-flex align-items-center gap-2.5 mb-3">
+                            <span class="rounded-circle" style="display: inline-block; width: 12px; height: 12px; min-width: 12px; padding: 0; margin-right: 10px; border-radius: 50%; background-color: #E64A19;"></span>
+                            <h5 class="mb-0" style="font-family: 'Geist', system-ui, sans-serif; font-weight: 600; color: #0E0E0E;">Unplanned Backlog Load</h5>
+                        </div>
+                        <p class="small mb-0" style="line-height: 1.6; color: #55524c; font-size: 14px;">Optionally count confirmed but unplanned manufacturing orders as work-center load, not just planned work orders.</p>
+                    </div>
+                </div>
+                <!-- 4 -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="p-4 rounded-4 border shadow-sm h-100" style="background-color: #ffffff; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                        <div class="d-flex align-items-center gap-2.5 mb-3">
+                            <span class="rounded-circle" style="display: inline-block; width: 12px; height: 12px; min-width: 12px; padding: 0; margin-right: 10px; border-radius: 50%; background-color: #E64A19;"></span>
+                            <h5 class="mb-0" style="font-family: 'Geist', system-ui, sans-serif; font-weight: 600; color: #0E0E0E;">Automatic Delivery Date</h5>
+                        </div>
+                        <p class="small mb-0" style="line-height: 1.6; color: #55524c; font-size: 14px;">The quotation delivery date follows the latest promise date and becomes the scheduled date of the delivery order.</p>
+                    </div>
+                </div>
+                <!-- 5 -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="p-4 rounded-4 border shadow-sm h-100" style="background-color: #ffffff; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                        <div class="d-flex align-items-center gap-2.5 mb-3">
+                            <span class="rounded-circle" style="display: inline-block; width: 12px; height: 12px; min-width: 12px; padding: 0; margin-right: 10px; border-radius: 50%; background-color: #E64A19;"></span>
+                            <h5 class="mb-0" style="font-family: 'Geist', system-ui, sans-serif; font-weight: 600; color: #0E0E0E;">Zero Side Effects</h5>
+                        </div>
+                        <p class="small mb-0" style="line-height: 1.6; color: #55524c; font-size: 14px;">A read-only simulation: no manufacturing order, work order, calendar booking or stock reservation is ever created.</p>
+                    </div>
+                </div>
+                <!-- 6 -->
+                <div class="col-lg-4 col-md-6">
+                    <div class="p-4 rounded-4 border shadow-sm h-100" style="background-color: #ffffff; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                        <div class="d-flex align-items-center gap-2.5 mb-3">
+                            <span class="rounded-circle" style="display: inline-block; width: 12px; height: 12px; min-width: 12px; padding: 0; margin-right: 10px; border-radius: 50%; background-color: #E64A19;"></span>
+                            <h5 class="mb-0" style="font-family: 'Geist', system-ui, sans-serif; font-weight: 600; color: #0E0E0E;">Clear Missing-Data Messages</h5>
+                        </div>
+                        <p class="small mb-0" style="line-height: 1.6; color: #55524c; font-size: 14px;">When no date can be calculated, the line states what is missing: a bill of materials, a routing or a work-center calendar.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- VISUAL WALKTHROUGH -->
+        <section id="walkthrough" class="p-4 p-md-5">
+            <div class="text-center mb-5">
+                <span class="badge px-3 py-1.5 rounded-pill mb-2" style="display: inline-block; padding: 5px 14px; font-size: 12px; font-weight: 500; line-height: 1.4; letter-spacing: 0.08em; background-color: #E64A19; color: #0E0E0E; border-radius: 100px; font-family: 'JetBrains Mono', monospace; text-transform: uppercase;">INTERFACE SHOWCASE</span>
+                <h3 class="h2" style="font-family: 'Geist', system-ui, sans-serif; font-size: 30px; font-weight: 600; color: #0E0E0E;">Step-by-Step Visual <span style="font-family: 'Instrument Serif', serif; font-style: italic; font-weight: 400; color: #E64A19;">Walkthrough</span></h3>
+                <p class="" style="color: #7a766e;">How the Promise Date Engine operates in Odoo</p>
+            </div>
+
+            <!-- Step 1 -->
+            <div class="row align-items-center g-4 mb-5 pb-5 border-bottom" style="border-bottom: 1px solid #E6E0D4; border-color: #E6E0D4;">
+                <div class="col-lg-5">
+                    <span class="px-3 py-1 rounded-pill small mb-2 d-inline-block" style="border-radius: 50px; background-color: #E64A19; color: #0E0E0E; font-weight: 500; font-size: 13px; font-family: 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: 0.08em;">Step 01</span>
+                    <h4 class="h3 mb-3" style="font-family: 'Geist', system-ui, sans-serif; font-size: 24px; font-weight: 600; color: #0E0E0E;">Configure the Promise Date Engine</h4>
+                    <p class="mb-3" style="line-height: 1.6; color: #55524c;">Navigate to <strong>Sales &gt; Configuration &gt; Settings</strong> and locate the <strong>Promise Date Engine (Capable-to-Promise)</strong> block.</p>
+                    <ul class="small mb-0 ps-3 d-flex flex-column gap-2" style="line-height: 1.6; color: #55524c; font-size: 14px;">
+                        <li><strong>Auto-set Delivery Date:</strong> keep the quotation delivery date aligned with the latest promise date.</li>
+                        <li><strong>Count Unplanned Manufacturing Orders:</strong> treat confirmed, not yet planned work orders as work-center load.</li>
+                        <li><strong>Sub-assembly Levels Simulated:</strong> how deep the bill of materials is simulated before falling back to lead time.</li>
+                    </ul>
+                </div>
+                <div class="col-lg-7">
+                    <div class="p-2 rounded-4 border shadow-sm" style="background-color: #ffffff; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                        <img src="./assets/screenshots/step_1.png" alt="Promise Date Engine Settings" class="img-fluid rounded-3 w-100" style="border-radius: 12px;" onerror="this.onerror=null; this.src='incipient-corp.png';">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Step 2 -->
+            <div class="row align-items-center g-4 mb-5 pb-5 border-bottom flex-lg-row-reverse" style="border-bottom: 1px solid #E6E0D4; border-color: #E6E0D4;">
+                <div class="col-lg-5">
+                    <span class="px-3 py-1 rounded-pill small mb-2 d-inline-block" style="border-radius: 50px; background-color: #E64A19; color: #0E0E0E; font-weight: 500; font-size: 13px; font-family: 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: 0.08em;">Step 02</span>
+                    <h4 class="h3 mb-3" style="font-family: 'Geist', system-ui, sans-serif; font-size: 24px; font-weight: 600; color: #0E0E0E;">Prepare Bills of Materials &amp; Routings</h4>
+                    <p class="mb-3" style="line-height: 1.6; color: #55524c;">Go to <strong>Manufacturing &gt; Products &gt; Bills of Materials</strong> and make sure each manufactured product has its components and operations with durations.</p>
+                    <p class="small mb-0" style="line-height: 1.6; color: #55524c; font-size: 14px;">Operations are visible once <strong>Manufacturing &gt; Configuration &gt; Settings &gt; Work Orders</strong> is enabled. Work centers use their working calendar, time efficiency, capacity and setup/cleanup times exactly as Odoo planning does.</p>
+                </div>
+                <div class="col-lg-7">
+                    <div class="p-2 rounded-4 border shadow-sm" style="background-color: #ffffff; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                        <img src="./assets/screenshots/step_2.png" alt="Bill of Materials and Routing" class="img-fluid rounded-3 w-100" style="border-radius: 12px;" onerror="this.onerror=null; this.src='incipient-corp.png';">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Step 3 -->
+            <div class="row align-items-center g-4 mb-5 pb-5 border-bottom" style="border-bottom: 1px solid #E6E0D4; border-color: #E6E0D4;">
+                <div class="col-lg-5">
+                    <span class="px-3 py-1 rounded-pill small mb-2 d-inline-block" style="border-radius: 50px; background-color: #E64A19; color: #0E0E0E; font-weight: 500; font-size: 13px; font-family: 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: 0.08em;">Step 03</span>
+                    <h4 class="h3 mb-3" style="font-family: 'Geist', system-ui, sans-serif; font-size: 24px; font-weight: 600; color: #0E0E0E;">Add a Manufactured Product to a Quotation</h4>
+                    <p class="mb-3" style="line-height: 1.6; color: #55524c;">Create a quotation from <strong>Sales &gt; Orders &gt; Quotations</strong> and add a manufactured product with its quantity.</p>
+                    <p class="small mb-0" style="line-height: 1.6; color: #55524c; font-size: 14px;">The <strong>Promise Date</strong> and <strong>Binding Constraint</strong> columns are filled instantly. Purchased products keep the standard lead-time behaviour.</p>
+                </div>
+                <div class="col-lg-7">
+                    <div class="p-2 rounded-4 border shadow-sm" style="background-color: #ffffff; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                        <img src="./assets/screenshots/step_3.png" alt="Promise Date on Quotation Line" class="img-fluid rounded-3 w-100" style="border-radius: 12px;" onerror="this.onerror=null; this.src='incipient-corp.png';">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Step 4 -->
+            <div class="row align-items-center g-4 mb-5 pb-5 border-bottom flex-lg-row-reverse" style="border-bottom: 1px solid #E6E0D4; border-color: #E6E0D4;">
+                <div class="col-lg-5">
+                    <span class="px-3 py-1 rounded-pill small mb-2 d-inline-block" style="border-radius: 50px; background-color: #E64A19; color: #0E0E0E; font-weight: 500; font-size: 13px; font-family: 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: 0.08em;">Step 04</span>
+                    <h4 class="h3 mb-3" style="font-family: 'Geist', system-ui, sans-serif; font-size: 24px; font-weight: 600; color: #0E0E0E;">Understand the Binding Constraint</h4>
+                    <p class="mb-3" style="line-height: 1.6; color: #55524c;">Each line tells the salesperson what sets the date:</p>
+                    <ul class="small mb-0 ps-3 d-flex flex-column gap-2" style="line-height: 1.6; color: #55524c; font-size: 14px;">
+                        <li><strong>Work Center:</strong> the work center is fully booked until the shown date.</li>
+                        <li><strong>Component:</strong> a component arrives from an incoming purchase order, a sub-assembly must be produced first, or a vendor lead time applies.</li>
+                        <li><strong>Routing Duration:</strong> capacity and components are available; the date equals the routing time.</li>
+                    </ul>
+                </div>
+                <div class="col-lg-7">
+                    <div class="p-2 rounded-4 border shadow-sm" style="background-color: #ffffff; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                        <img src="./assets/screenshots/step_4.png" alt="Binding Constraints" class="img-fluid rounded-3 w-100" style="border-radius: 12px;" onerror="this.onerror=null; this.src='incipient-corp.png';">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Step 5 -->
+            <div class="row align-items-center g-4 mb-5 pb-5 border-bottom" style="border-bottom: 1px solid #E6E0D4; border-color: #E6E0D4;">
+                <div class="col-lg-5">
+                    <span class="px-3 py-1 rounded-pill small mb-2 d-inline-block" style="border-radius: 50px; background-color: #E64A19; color: #0E0E0E; font-weight: 500; font-size: 13px; font-family: 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: 0.08em;">Step 05</span>
+                    <h4 class="h3 mb-3" style="font-family: 'Geist', system-ui, sans-serif; font-size: 24px; font-weight: 600; color: #0E0E0E;">Review the Simulation Details</h4>
+                    <p class="mb-3" style="line-height: 1.6; color: #55524c;">Click the <strong>calendar icon</strong> on a line to open the simulation: every component check and every operation booked, with its work center, start and end.</p>
+                    <p class="small mb-0" style="line-height: 1.6; color: #55524c; font-size: 14px;">The simulation is advisory and read-only. Nothing is reserved or planned until the order is confirmed.</p>
+                </div>
+                <div class="col-lg-7">
+                    <div class="p-2 rounded-4 border shadow-sm" style="background-color: #ffffff; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                        <img src="./assets/screenshots/step_5.png" alt="Simulation Details" class="img-fluid rounded-3 w-100" style="border-radius: 12px;" onerror="this.onerror=null; this.src='incipient-corp.png';">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Step 6 -->
+            <div class="row align-items-center g-4 mb-5 pb-5 border-bottom flex-lg-row-reverse" style="border-bottom: 1px solid #E6E0D4; border-color: #E6E0D4;">
+                <div class="col-lg-5">
+                    <span class="px-3 py-1 rounded-pill small mb-2 d-inline-block" style="border-radius: 50px; background-color: #E64A19; color: #0E0E0E; font-weight: 500; font-size: 13px; font-family: 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: 0.08em;">Step 06</span>
+                    <h4 class="h3 mb-3" style="font-family: 'Geist', system-ui, sans-serif; font-size: 24px; font-weight: 600; color: #0E0E0E;">Clear Messages for Missing Data</h4>
+                    <p class="mb-3" style="line-height: 1.6; color: #55524c;">When a product has no bill of materials, no routing or a work center without calendar, the line shows no date and states what is missing.</p>
+                    <p class="small mb-0" style="line-height: 1.6; color: #55524c; font-size: 14px;">Engineering can fix the master data and the salesperson simply clicks <strong>Recompute Promise Dates</strong>.</p>
+                </div>
+                <div class="col-lg-7">
+                    <div class="p-2 rounded-4 border shadow-sm" style="background-color: #ffffff; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                        <img src="./assets/screenshots/step_6.png" alt="Missing Data Message" class="img-fluid rounded-3 w-100" style="border-radius: 12px;" onerror="this.onerror=null; this.src='incipient-corp.png';">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Step 7 -->
+            <div class="row align-items-center g-4 mb-5 pb-5 border-bottom" style="border-bottom: 1px solid #E6E0D4; border-color: #E6E0D4;">
+                <div class="col-lg-5">
+                    <span class="px-3 py-1 rounded-pill small mb-2 d-inline-block" style="border-radius: 50px; background-color: #E64A19; color: #0E0E0E; font-weight: 500; font-size: 13px; font-family: 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: 0.08em;">Step 07</span>
+                    <h4 class="h3 mb-3" style="font-family: 'Geist', system-ui, sans-serif; font-size: 24px; font-weight: 600; color: #0E0E0E;">Automatic Delivery Date</h4>
+                    <p class="mb-3" style="line-height: 1.6; color: #55524c;">The <strong>Delivery Date</strong> of the quotation (Other Info tab) is set to the latest promise date of its lines, covering purchased lines with their standard lead time.</p>
+                    <p class="small mb-0" style="line-height: 1.6; color: #55524c; font-size: 14px;">Use <strong>Recompute Promise Dates</strong> at any time to refresh the dates with the latest load and supply.</p>
+                </div>
+                <div class="col-lg-7">
+                    <div class="p-2 rounded-4 border shadow-sm" style="background-color: #ffffff; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                        <img src="./assets/screenshots/step_7.png" alt="Automatic Delivery Date" class="img-fluid rounded-3 w-100" style="border-radius: 12px;" onerror="this.onerror=null; this.src='incipient-corp.png';">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Step 8 -->
+            <div class="row align-items-center g-4 flex-lg-row-reverse">
+                <div class="col-lg-5">
+                    <span class="px-3 py-1 rounded-pill small mb-2 d-inline-block" style="border-radius: 50px; background-color: #E64A19; color: #0E0E0E; font-weight: 500; font-size: 13px; font-family: 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: 0.08em;">Step 08</span>
+                    <h4 class="h3 mb-3" style="font-family: 'Geist', system-ui, sans-serif; font-size: 24px; font-weight: 600; color: #0E0E0E;">Confirm &amp; Deliver on Time</h4>
+                    <p class="mb-3" style="line-height: 1.6; color: #55524c;">On confirmation the promise dates are refreshed one last time and the delivery date becomes the <strong>Scheduled Date</strong> of the delivery order.</p>
+                    <p class="small mb-0" style="line-height: 1.6; color: #55524c; font-size: 14px;">Sales, planning and the warehouse now work from the same, realistic date.</p>
+                </div>
+                <div class="col-lg-7">
+                    <div class="p-2 rounded-4 border shadow-sm" style="background-color: #ffffff; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                        <img src="./assets/screenshots/step_8.png" alt="Delivery Scheduled Date" class="img-fluid rounded-3 w-100" style="border-radius: 12px;" onerror="this.onerror=null; this.src='incipient-corp.png';">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FAQ SECTION -->
+        <section id="faq" class="p-4 p-md-5 border-top" style="background-color: #F5F1E9; border-top: 1px solid #E6E0D4; border-color: #E6E0D4;">
+            <div class="text-center mb-5">
+                <h3 class="h2" style="font-family: 'Geist', system-ui, sans-serif; color: #0E0E0E; font-size: 30px; font-weight: 600;">Frequently Asked <span style="font-family: 'Instrument Serif', serif; font-style: italic; font-weight: 400; color: #E64A19;">Questions</span></h3>
+                <p style="color: #7a766e;">Click any question below to expand or collapse details</p>
+            </div>
+            <div class="row justify-content-center">
+                <div class="col-lg-10">
+
+            <details open style="margin-bottom: 16px; border: 1px solid #E6E0D4; border-radius: 12px; overflow: hidden; box-shadow: 0 2px 4px rgba(0,0,0,0.02); background-color: #ffffff;">
+                <summary style="background-color: #0E0E0E; color: #F5F1E9; font-family: 'Geist', system-ui, sans-serif; font-weight: 600; padding: 14px 20px; font-size: 15px; cursor: pointer; list-style-position: inside; border-left: 4px solid #E64A19;">
+                    1. Is the Promise Date Engine compatible with Odoo Community and Enterprise?
+                </summary>
+                <div style="color: #3b3934; font-size: 14px; line-height: 1.6; padding: 16px 20px; border-top: 1px solid #E6E0D4; background-color: #ffffff;">
+                    Yes. It only requires the standard Sales, Manufacturing, Inventory and Purchase apps and works on both Odoo Community and Enterprise.
+                </div>
+            </details>
+
+            <details  style="margin-bottom: 16px; border: 1px solid #E6E0D4; border-radius: 12px; overflow: hidden; box-shadow: 0 2px 4px rgba(0,0,0,0.02); background-color: #ffffff;">
+                <summary style="background-color: #0E0E0E; color: #F5F1E9; font-family: 'Geist', system-ui, sans-serif; font-weight: 600; padding: 14px 20px; font-size: 15px; cursor: pointer; list-style-position: inside; border-left: 4px solid #E64A19;">
+                    2. Does calculating a promise date create manufacturing orders or reserve stock?
+                </summary>
+                <div style="color: #3b3934; font-size: 14px; line-height: 1.6; padding: 16px 20px; border-top: 1px solid #E6E0D4; background-color: #ffffff;">
+                    No. The simulation is completely read-only. Manufacturing orders, work orders and reservations are only created by the standard Odoo flow once the order is confirmed.
+                </div>
+            </details>
+
+            <details  style="margin-bottom: 16px; border: 1px solid #E6E0D4; border-radius: 12px; overflow: hidden; box-shadow: 0 2px 4px rgba(0,0,0,0.02); background-color: #ffffff;">
+                <summary style="background-color: #0E0E0E; color: #F5F1E9; font-family: 'Geist', system-ui, sans-serif; font-weight: 600; padding: 14px 20px; font-size: 15px; cursor: pointer; list-style-position: inside; border-left: 4px solid #E64A19;">
+                    3. Which work-center load is taken into account?
+                </summary>
+                <div style="color: #3b3934; font-size: 14px; line-height: 1.6; padding: 16px 20px; border-top: 1px solid #E6E0D4; background-color: #ffffff;">
+                    Planned work orders always block their time slot. With the "Count Unplanned Manufacturing Orders" option, the remaining work of confirmed but unplanned manufacturing orders is queued on the work center as well. Lines of the same quotation are simulated one after the other.
+                </div>
+            </details>
+
+            <details  style="margin-bottom: 16px; border: 1px solid #E6E0D4; border-radius: 12px; overflow: hidden; box-shadow: 0 2px 4px rgba(0,0,0,0.02); background-color: #ffffff;">
+                <summary style="background-color: #0E0E0E; color: #F5F1E9; font-family: 'Geist', system-ui, sans-serif; font-weight: 600; padding: 14px 20px; font-size: 15px; cursor: pointer; list-style-position: inside; border-left: 4px solid #E64A19;">
+                    4. Can the salesperson change the delivery date manually?
+                </summary>
+                <div style="color: #3b3934; font-size: 14px; line-height: 1.6; padding: 16px 20px; border-top: 1px solid #E6E0D4; background-color: #ffffff;">
+                    Yes. The promise date is advisory. The delivery date can be edited, and the automatic update can be switched off in the settings.
+                </div>
+            </details>
+
+            <details  style="margin-bottom: 16px; border: 1px solid #E6E0D4; border-radius: 12px; overflow: hidden; box-shadow: 0 2px 4px rgba(0,0,0,0.02); background-color: #ffffff;">
+                <summary style="background-color: #0E0E0E; color: #F5F1E9; font-family: 'Geist', system-ui, sans-serif; font-weight: 600; padding: 14px 20px; font-size: 15px; cursor: pointer; list-style-position: inside; border-left: 4px solid #E64A19;">
+                    5. How do I get technical support or assistance if needed?
+                </summary>
+                <div style="color: #3b3934; font-size: 14px; line-height: 1.6; padding: 16px 20px; border-top: 1px solid #E6E0D4; background-color: #ffffff;">
+                    Simply email our dedicated engineering team at <a href="mailto:support@incipientcorp.com" style="color: #E64A19; font-weight: 600;">support@incipientcorp.com</a>. We respond within 24 hours.
+                </div>
+            </details>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- SERVICE TRUST & CONTACT CARDS -->
+        <section id="support" class="p-4 p-md-5 border-top" style="background-color: #ffffff; border-top: 1px solid #E6E0D4; border-color: #E6E0D4;">
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="p-4 rounded-4 border text-center h-100 shadow-sm" style="background-color: #F5F1E9; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                        <div class="h3 mb-2" style="font-size: 24px;">🌐</div>
+                        <h5 class="mb-1" style="font-family: 'Geist', system-ui, sans-serif; font-weight: 600; color: #0E0E0E;">Pre-Sales Enquiry</h5>
+                        <p class="small mb-2" style="color: #55524c; font-size: 14px;">Schedule a live walkthrough with our technical team.</p>
+                        <a href="mailto:support@incipientcorp.com" class="text-decoration-underline small" style="font-weight: 600; color: #E64A19; font-size: 14px;">support@incipientcorp.com</a>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="p-4 rounded-4 border text-center h-100 shadow-sm" style="background-color: #F5F1E9; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                        <div class="h3 mb-2" style="font-size: 24px;">🛠️</div>
+                        <h5 class="mb-1" style="font-family: 'Geist', system-ui, sans-serif; font-weight: 600; color: #0E0E0E;">Custom Development</h5>
+                        <p class="small mb-2" style="color: #55524c; font-size: 14px;">Request custom Odoo features or workflow tweaks.</p>
+                        <a href="mailto:support@incipientcorp.com" class="text-decoration-underline small" style="font-weight: 600; color: #E64A19; font-size: 14px;">support@incipientcorp.com</a>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="p-4 rounded-4 border text-center h-100 shadow-sm" style="background-color: #F5F1E9; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                        <div class="h3 mb-2" style="font-size: 24px;">🎧</div>
+                        <h5 class="mb-1" style="font-family: 'Geist', system-ui, sans-serif; font-weight: 600; color: #0E0E0E;">Lifetime Support</h5>
+                        <p class="small mb-2" style="color: #55524c; font-size: 14px;">Direct assistance for configuration & upgrades.</p>
+                        <a href="mailto:support@incipientcorp.com" class="text-decoration-underline small" style="font-weight: 600; color: #E64A19; font-size: 14px;">support@incipientcorp.com</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FOOTER BANNER -->
+        <footer style="background-color: #0E0E0E; color: #ffffff; text-align: center; padding: 40px 20px; border-radius: 0 0 24px 24px; border-top: 1px solid #1c1c1c;">
+            <div style="text-align: center;">
+                <img src="incipient-corp.png" alt="Incipient Corp" style="height: 48px; filter: brightness(0) invert(1); margin-bottom: 16px; display: inline-block;">
+            </div>
+            <h3 style="color: #ffffff; font-family: 'Geist', system-ui, sans-serif; font-size: 22px; font-weight: 600; margin-bottom: 8px; text-align: center;">Incipient Corp — Enterprise Odoo Solutions</h3>
+            <p style="color: #c9c2b5; font-size: 14px; max-width: 600px; margin: 0 auto 24px auto; line-height: 1.6; text-align: center;">High-performance, business-tested Odoo apps designed for accounting, sales, and supply chain excellence.</p>
+            <div style="text-align: center; width: 100%; margin-top: 20px;">
+                <a href="mailto:support@incipientcorp.com" style="background-color: #E64A19; color: #0E0E0E; font-family: 'JetBrains Mono', monospace; font-weight: 500; padding: 12px 28px; border-radius: 50px; text-decoration: none; display: inline-block; margin: 6px; box-shadow: 0 4px 10px rgba(0,0,0,0.3); text-transform: uppercase; letter-spacing: 0.08em;">Pre-Sales Enquiries</a>
+                <a href="mailto:support@incipientcorp.com" style="background-color: #E64A19; color: #0E0E0E; font-family: 'JetBrains Mono', monospace; font-weight: 500; padding: 12px 28px; border-radius: 50px; text-decoration: none; display: inline-block; margin: 6px; box-shadow: 0 4px 10px rgba(0,0,0,0.3); text-transform: uppercase; letter-spacing: 0.08em;">Technical Support</a>
+            </div>
+        </footer>
+
+    </div>
+    <!-- Bootstrap 5 JavaScript Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>

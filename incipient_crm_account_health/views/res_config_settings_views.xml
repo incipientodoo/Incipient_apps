@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="res_config_settings_view_form_account_health" model="ir.ui.view">
+        <field name="name">res.config.settings.form.account.health</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="crm.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//app[@name='crm']" position="inside">
+                <block title="Account Health" name="account_health_settings">
+                    <field name="health_helpdesk_installed" invisible="1"/>
+                    <setting id="account_health_factors" string="Health Factors"
+                             help="Which factors count and their weights. Weights are rebalanced over the factors that apply to each customer.">
+                        <div class="content-group mt-2">
+                            <div class="row">
+                                <field name="health_use_frequency" class="col-1"/>
+                                <label for="health_weight_frequency" string="Order rhythm" class="col-6 o_light_label"/>
+                                <field name="health_weight_frequency" class="col-3" readonly="not health_use_frequency"/>
+                            </div>
+                            <div class="row">
+                                <field name="health_use_spend" class="col-1"/>
+                                <label for="health_weight_spend" string="Spend trend" class="col-6 o_light_label"/>
+                                <field name="health_weight_spend" class="col-3" readonly="not health_use_spend"/>
+                            </div>
+                            <div class="row">
+                                <field name="health_use_overdue" class="col-1"/>
+                                <label for="health_weight_overdue" string="Overdue invoices" class="col-6 o_light_label"/>
+                                <field name="health_weight_overdue" class="col-3" readonly="not health_use_overdue"/>
+                            </div>
+                            <div class="row" invisible="not health_helpdesk_installed">
+                                <field name="health_use_tickets" class="col-1"/>
+                                <label for="health_weight_tickets" string="Support tickets" class="col-6 o_light_label"/>
+                                <field name="health_weight_tickets" class="col-3" readonly="not health_use_tickets"/>
+                            </div>
+                            <div class="text-muted small mt-1" invisible="health_helpdesk_installed">
+                                Install Helpdesk to include open tickets and complaints.
+                            </div>
+                        </div>
+                    </setting>
+                    <setting id="account_health_bands" string="Bands &amp; Alerts"
+                             help="Score limits of each band, and the drop that alerts the account manager.">
+                        <div class="content-group mt-2">
+                            <div class="row">
+                                <label for="health_band_healthy" string="Healthy from" class="col-6 o_light_label"/>
+                                <field name="health_band_healthy" class="col-3"/>
+                            </div>
+                            <div class="row">
+                                <label for="health_band_watch" string="Watch from" class="col-6 o_light_label"/>
+                                <field name="health_band_watch" class="col-3"/>
+                            </div>
+                            <div class="text-muted small">Below the Watch limit a customer is At risk.</div>
+                            <div class="row mt-2">
+                                <label for="health_alert_drop" string="Alert on a drop of (points)" class="col-6 o_light_label"/>
+                                <field name="health_alert_drop" class="col-3"/>
+                            </div>
+                            <div class="text-muted small">A band drop always alerts the account manager.</div>
+                        </div>
+                    </setting>
+                    <setting id="account_health_history" string="Customers Scored"
+                             help="Customers need this many confirmed orders in the look-back window to be scored.">
+                        <div class="content-group mt-2">
+                            <div class="row">
+                                <label for="health_lookback_months" string="Look-back (months)" class="col-6 o_light_label"/>
+                                <field name="health_lookback_months" class="col-3"/>
+                            </div>
+                            <div class="row">
+                                <label for="health_min_orders" string="Minimum orders" class="col-6 o_light_label"/>
+                                <field name="health_min_orders" class="col-3"/>
+                            </div>
+                            <div class="row">
+                                <label for="health_spend_period_days" string="Spend period (days)" class="col-6 o_light_label"/>
+                                <field name="health_spend_period_days" class="col-3"/>
+                            </div>
+                        </div>
+                    </setting>
+                    <setting id="account_health_limits" string="Scoring Limits" groups="base.group_no_one"
+                             help="The value at which each factor reaches a score of 0.">
+                        <div class="content-group mt-2">
+                            <div class="row">
+                                <label for="health_frequency_max_ratio" string="Order gap (x usual rhythm)" class="col-6 o_light_label"/>
+                                <field name="health_frequency_max_ratio" class="col-3"/>
+                            </div>
+                            <div class="row">
+                                <label for="health_overdue_share_limit" string="Overdue share of revenue (%)" class="col-6 o_light_label"/>
+                                <field name="health_overdue_share_limit" class="col-3"/>
+                            </div>
+                            <div class="row">
+                                <label for="health_overdue_days_limit" string="Days overdue" class="col-6 o_light_label"/>
+                                <field name="health_overdue_days_limit" class="col-3"/>
+                            </div>
+                            <div class="row" invisible="not health_helpdesk_installed">
+                                <label for="health_ticket_limit" string="Open tickets (complaints count twice)" class="col-6 o_light_label"/>
+                                <field name="health_ticket_limit" class="col-3"/>
+                            </div>
+                            <div class="row" invisible="not health_helpdesk_installed">
+                                <label for="health_complaint_tags" string="Complaint tags" class="col-6 o_light_label"/>
+                                <field name="health_complaint_tags" class="col-6" placeholder="Complaint, Quality issue"/>
+                            </div>
+                        </div>
+                    </setting>
+                </block>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>

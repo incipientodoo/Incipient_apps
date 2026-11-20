@@ -1,0 +1,6 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_sale_reorder_prediction_salesman,sale.reorder.prediction.salesman,model_sale_reorder_prediction,sales_team.group_sale_salesman,1,1,0,0
+access_sale_reorder_prediction_manager,sale.reorder.prediction.manager,model_sale_reorder_prediction,sales_team.group_sale_manager,1,1,0,1
+access_sale_reorder_dismiss_reason_salesman,sale.reorder.dismiss.reason.salesman,model_sale_reorder_dismiss_reason,sales_team.group_sale_salesman,1,0,0,0
+access_sale_reorder_dismiss_reason_manager,sale.reorder.dismiss.reason.manager,model_sale_reorder_dismiss_reason,sales_team.group_sale_manager,1,1,1,1
+access_sale_reorder_dismiss_salesman,sale.reorder.dismiss.salesman,model_sale_reorder_dismiss,sales_team.group_sale_salesman,1,1,1,0

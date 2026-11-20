@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="crm_win_loss_report_view_search" model="ir.ui.view">
+        <field name="name">crm.win.loss.report.view.search</field>
+        <field name="model">crm.win.loss.report</field>
+        <field name="arch" type="xml">
+            <search string="Win/Loss Analysis">
+                <field name="lead_id"/>
+                <field name="partner_id"/>
+                <field name="user_id"/>
+                <field name="team_id"/>
+                <field name="product_categ_id" operator="child_of"/>
+                <field name="lost_competitor_id"/>
+                <filter string="My Opportunities" name="my" domain="[('user_id', '=', uid)]"/>
+                <separator/>
+                <filter string="Won" name="won" domain="[('won_status', '=', 'won')]"/>
+                <filter string="Lost" name="lost" domain="[('won_status', '=', 'lost')]"/>
+                <separator/>
+                <filter string="Price Gap Known" name="price_gap_known" domain="[('has_price_gap', '=', True)]"/>
+                <separator/>
+                <filter string="Closed Date" name="date_closed" date="date_closed"/>
+                <group>
+                    <filter string="Status" name="group_by_won_status" context="{'group_by': 'won_status'}"/>
+                    <filter string="Product Category" name="group_by_product_categ" context="{'group_by': 'product_categ_id'}"/>
+                    <filter string="Salesperson" name="group_by_user" context="{'group_by': 'user_id'}"/>
+                    <filter string="Sales Team" name="group_by_team" context="{'group_by': 'team_id'}"/>
+                    <filter string="Win Reason" name="group_by_win_reason" context="{'group_by': 'win_reason_id'}"/>
+                    <filter string="Loss Reason" name="group_by_lost_reason" context="{'group_by': 'lost_reason_id'}"/>
+                    <filter string="Lost To" name="group_by_lost_competitor" context="{'group_by': 'lost_competitor_id'}"/>
+                    <filter string="Customer" name="group_by_partner" context="{'group_by': 'partner_id'}"/>
+                    <filter string="Company" name="group_by_company" context="{'group_by': 'company_id'}"
+                            groups="base.group_multi_company"/>
+                    <separator/>
+                    <filter string="Closed Date" name="group_by_date_closed" context="{'group_by': 'date_closed:month'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="crm_win_loss_report_view_pivot" model="ir.ui.view">
+        <field name="name">crm.win.loss.report.view.pivot</field>
+        <field name="model">crm.win.loss.report</field>
+        <field name="arch" type="xml">
+            <pivot string="Win/Loss Analysis" sample="1">
+                <field name="date_closed" interval="quarter" type="col"/>
+                <field name="nbr_closed" type="measure"/>
+                <field name="won_count" type="measure"/>
+                <field name="lost_count" type="measure"/>
+                <field name="win_rate" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+
+    <record id="crm_win_loss_report_view_graph" model="ir.ui.view">
+        <field name="name">crm.win.loss.report.view.graph</field>
+        <field name="model">crm.win.loss.report</field>
+        <field name="arch" type="xml">
+            <graph string="Win/Loss Analysis" type="bar" sample="1">
+                <field name="date_closed" interval="month"/>
+                <field name="win_rate" type="measure"/>
+            </graph>
+        </field>
+    </record>
+
+    <record id="crm_win_loss_report_view_list" model="ir.ui.view">
+        <field name="name">crm.win.loss.report.view.list</field>
+        <field name="model">crm.win.loss.report</field>
+        <field name="arch" type="xml">
+            <list string="Win/Loss Analysis" create="0" edit="0" delete="0" action="action_open_lead" type="object">
+                <field name="date_closed"/>
+                <field name="lead_id"/>
+                <field name="partner_id" optional="show"/>
+                <field name="user_id" widget="many2one_avatar_user" optional="show"/>
+                <field name="team_id" optional="hide"/>
+                <field name="product_categ_id" optional="show"/>
+                <field name="won_status" widget="badge" decoration-success="won_status == 'won'"
+                       decoration-danger="won_status == 'lost'"/>
+                <field name="win_reason_id" optional="show"/>
+                <field name="lost_reason_id" optional="show"/>
+                <field name="lost_competitor_id" optional="show"/>
+                <field name="competitor_count" optional="hide"/>
+                <field name="currency_id" column_invisible="True"/>
+                <field name="amount" sum="Total"/>
+                <field name="winning_price" optional="show"/>
+                <field name="price_gap" optional="show"/>
+                <field name="price_gap_percent" optional="show"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="action_crm_win_loss_report" model="ir.actions.act_window">
+        <field name="name">Win/Loss Analysis</field>
+        <field name="res_model">crm.win.loss.report</field>
+        <field name="view_mode">pivot,graph,list</field>
+        <field name="search_view_id" ref="crm_win_loss_report_view_search"/>
+        <field name="context">{'search_default_group_by_product_categ': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No closed opportunities yet</p>
+            <p>Win rate by product category, salesperson, sales team and period, with win and loss reasons.</p>
+        </field>
+    </record>
+
+    <record id="action_crm_price_gap_report" model="ir.actions.act_window">
+        <field name="name">Price Gap on Lost Deals</field>
+        <field name="res_model">crm.win.loss.report</field>
+        <field name="view_mode">pivot,list,graph</field>
+        <field name="search_view_id" ref="crm_win_loss_report_view_search"/>
+        <field name="domain">[('won_status', '=', 'lost')]</field>
+        <field name="context">{
+            'search_default_price_gap_known': 1,
+            'search_default_group_by_lost_competitor': 1,
+            'pivot_measures': ['nbr_closed', 'price_gap', 'price_gap_percent'],
+            'graph_measure': 'price_gap',
+        }</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No lost deals with a known winning price yet</p>
+            <p>Mark an opportunity lost with the winning competitor and their price to see the price gap.</p>
+        </field>
+    </record>
+</odoo>

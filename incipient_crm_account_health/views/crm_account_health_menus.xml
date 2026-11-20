@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_crm_account_health" name="Account Health" parent="crm.crm_menu_sales"
+              action="action_crm_account_health" sequence="6"/>
+
+    <menuitem id="menu_crm_account_health_report" name="Account Health" parent="crm.crm_menu_report" sequence="15"/>
+    <menuitem id="menu_crm_account_health_at_risk" name="At-Risk Accounts" parent="menu_crm_account_health_report"
+              action="action_crm_account_health_at_risk" sequence="1"/>
+    <menuitem id="menu_crm_account_health_analysis" name="Revenue at Risk" parent="menu_crm_account_health_report"
+              action="action_crm_account_health_analysis" sequence="2"/>
+    <menuitem id="menu_crm_account_health_history" name="Health History" parent="menu_crm_account_health_report"
+              action="action_crm_account_health_history" sequence="3"/>
+</odoo>

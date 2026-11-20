@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="sale_margin_review_wizard_view_form" model="ir.ui.view">
+        <field name="name">sale.margin.review.wizard.form</field>
+        <field name="model">sale.margin.review.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Review Margin Exception">
+                <field name="pending" invisible="1"/>
+                <group>
+                    <group>
+                        <field name="order_id"/>
+                        <field name="requested_by_id" invisible="not pending" widget="many2one_avatar_user"/>
+                        <field name="request_note" invisible="not request_note"/>
+                    </group>
+                    <group>
+                        <field name="reason_id" required="not pending" options="{'no_create': True}"/>
+                    </group>
+                </group>
+                <field name="line_ids" readonly="1">
+                    <list>
+                        <field name="product_id"/>
+                        <field name="product_uom_qty" string="Quantity"/>
+                        <field name="price_unit"/>
+                        <field name="discount" string="Disc. %" groups="sale.group_discount_per_so_line"/>
+                        <field name="purchase_price" string="Unit Cost"/>
+                        <field name="margin_percent" string="Margin %" widget="percentage" invisible="margin_floor_status == 'cost_missing'"/>
+                        <field name="margin_floor" string="Min. Margin %"/>
+                        <field name="margin_floor_source" string="Floor From"/>
+                        <field name="margin_floor_status" string="Issue" widget="badge" width="110px" decoration-danger="1"/>
+                    </list>
+                </field>
+                <group>
+                    <field name="comment" placeholder="Why do you approve or reject this exception?"/>
+                </group>
+                <footer>
+                    <button name="action_approve" type="object" string="Approve" class="btn-primary" data-hotkey="q"/>
+                    <button name="action_reject" type="object" string="Reject" class="btn-danger" data-hotkey="r"/>
+                    <button string="Cancel" class="btn-secondary" special="cancel" data-hotkey="x"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>

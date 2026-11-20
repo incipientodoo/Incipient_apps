@@ -1,0 +1,160 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="sale_margin_approval_view_list" model="ir.ui.view">
+        <field name="name">sale.margin.approval.list</field>
+        <field name="model">sale.margin.approval</field>
+        <field name="arch" type="xml">
+            <list string="Margin Approvals" create="0" delete="0" default_order="request_date desc"
+                  decoration-muted="state in ('cleared', 'cancelled')">
+                <field name="name"/>
+                <field name="order_id"/>
+                <field name="partner_id"/>
+                <field name="salesperson_id" widget="many2one_avatar_user"/>
+                <field name="request_date"/>
+                <field name="reason_id"/>
+                <field name="line_count" optional="hide"/>
+                <field name="lowest_margin" string="Lowest Margin %"/>
+                <field name="company_currency_id" column_invisible="True"/>
+                <field name="shortfall_amount" sum="Shortfall" optional="show"/>
+                <field name="amount_untaxed" sum="Untaxed" optional="hide"/>
+                <field name="approver_id" widget="many2one_avatar_user" optional="show"/>
+                <field name="decision_date" optional="show"/>
+                <field name="decision_comment" optional="hide"/>
+                <field name="company_id" groups="base.group_multi_company" optional="hide"/>
+                <field name="state" widget="badge"
+                       decoration-warning="state == 'pending'" decoration-success="state == 'approved'"
+                       decoration-danger="state == 'rejected'" decoration-muted="state in ('cleared', 'cancelled')"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="sale_margin_approval_view_form" model="ir.ui.view">
+        <field name="name">sale.margin.approval.form</field>
+        <field name="model">sale.margin.approval</field>
+        <field name="arch" type="xml">
+            <form string="Margin Approval" create="0" delete="0" edit="0">
+                <header>
+                    <button name="action_review" type="object" string="Approve / Reject" class="btn-primary"
+                            groups="sales_team.group_sale_manager" invisible="state != 'pending'"/>
+                    <field name="state" widget="statusbar" statusbar_visible="pending,approved"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_open_order" type="object" class="oe_stat_button" icon="fa-file-text-o"
+                                string="Quotation"/>
+                    </div>
+                    <div class="oe_title">
+                        <h1><field name="name"/></h1>
+                    </div>
+                    <group>
+                        <group string="Request">
+                            <field name="order_id"/>
+                            <field name="partner_id"/>
+                            <field name="salesperson_id" widget="many2one_avatar_user"/>
+                            <field name="team_id"/>
+                            <field name="requested_by_id" widget="many2one_avatar_user"/>
+                            <field name="request_date"/>
+                            <field name="reason_id"/>
+                            <field name="request_note" invisible="not request_note"/>
+                        </group>
+                        <group string="Decision">
+                            <field name="approver_id" widget="many2one_avatar_user" invisible="not approver_id"/>
+                            <field name="decision_date" invisible="not decision_date"/>
+                            <field name="decision_comment" invisible="not decision_comment"/>
+                            <field name="cleared_date" invisible="not cleared_date"/>
+                            <field name="cleared_note" invisible="not cleared_note"/>
+                            <field name="company_currency_id" invisible="1"/>
+                            <field name="amount_untaxed"/>
+                            <field name="lowest_margin" string="Lowest Margin %"/>
+                            <field name="shortfall_amount"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Lines Below Floor" name="lines">
+                            <field name="line_ids">
+                                <list>
+                                    <field name="product_id"/>
+                                    <field name="categ_id"/>
+                                    <field name="quantity"/>
+                                    <field name="uom_id" groups="uom.group_uom"/>
+                                    <field name="company_currency_id" column_invisible="True"/>
+                                    <field name="unit_price"/>
+                                    <field name="unit_cost"/>
+                                    <field name="margin_percent" string="Margin %"/>
+                                    <field name="floor_percent" string="Min. Margin %"/>
+                                    <field name="floor_source"/>
+                                    <field name="shortfall_amount" sum="Shortfall"/>
+                                    <field name="status" widget="badge" decoration-danger="status == 'below'"
+                                           decoration-warning="status == 'cost_missing'"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="sale_margin_approval_view_search" model="ir.ui.view">
+        <field name="name">sale.margin.approval.search</field>
+        <field name="model">sale.margin.approval</field>
+        <field name="arch" type="xml">
+            <search string="Margin Approvals">
+                <field name="name"/>
+                <field name="order_id"/>
+                <field name="partner_id"/>
+                <field name="salesperson_id"/>
+                <field name="reason_id"/>
+                <filter name="pending" string="Waiting Approval" domain="[('state', '=', 'pending')]"/>
+                <filter name="approved" string="Approved" domain="[('state', '=', 'approved')]"/>
+                <filter name="rejected" string="Rejected" domain="[('state', '=', 'rejected')]"/>
+                <filter name="cleared" string="Cleared / Cancelled" domain="[('state', 'in', ('cleared', 'cancelled'))]"/>
+                <separator/>
+                <filter name="my_requests" string="My Requests" domain="[('requested_by_id', '=', uid)]"/>
+                <filter name="request_date" string="Request Date" date="request_date"/>
+                <group>
+                    <filter name="group_state" string="Status" context="{'group_by': 'state'}"/>
+                    <filter name="group_salesperson" string="Salesperson" context="{'group_by': 'salesperson_id'}"/>
+                    <filter name="group_partner" string="Customer" context="{'group_by': 'partner_id'}"/>
+                    <filter name="group_reason" string="Reason" context="{'group_by': 'reason_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_sale_margin_approval" model="ir.actions.act_window">
+        <field name="name">Margin Approvals</field>
+        <field name="res_model">sale.margin.approval</field>
+        <field name="view_mode">list,form</field>
+        <field name="context">{'search_default_pending': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_empty_folder">No margin approval requests</p>
+            <p>Quotations with a line below its minimum margin are sent here for a sales manager's decision.</p>
+        </field>
+    </record>
+
+    <record id="sale_margin_approval_reason_view_list" model="ir.ui.view">
+        <field name="name">sale.margin.approval.reason.list</field>
+        <field name="model">sale.margin.approval.reason</field>
+        <field name="arch" type="xml">
+            <list string="Margin Exception Reasons" editable="bottom">
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="description"/>
+                <field name="active" column_invisible="True"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="action_sale_margin_approval_reason" model="ir.actions.act_window">
+        <field name="name">Margin Exception Reasons</field>
+        <field name="res_model">sale.margin.approval.reason</field>
+        <field name="view_mode">list</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Add a reason for selling below the minimum margin</p>
+            <p>Salespeople choose a reason when they request a margin approval; the exception report groups by it.</p>
+        </field>
+    </record>
+</odoo>

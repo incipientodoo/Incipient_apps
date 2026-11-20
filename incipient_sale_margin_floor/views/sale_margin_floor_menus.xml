@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_sale_margin_approval" name="Margin Approvals" parent="sale.sale_order_menu"
+              action="action_sale_margin_approval" sequence="25" groups="sales_team.group_sale_salesman"/>
+
+    <menuitem id="menu_sale_margin_exception_report" name="Margin Exceptions" parent="sale.menu_sale_report"
+              action="action_sale_margin_exception_report" sequence="50" groups="sales_team.group_sale_manager"/>
+
+    <menuitem id="menu_sale_margin_floor_config" name="Minimum Margins" parent="sale.menu_sale_config"
+              sequence="35" groups="sales_team.group_sale_manager">
+        <menuitem id="menu_product_category_margin_floor" name="Category Floors"
+                  action="action_product_category_margin_floor" sequence="10"/>
+        <menuitem id="menu_sale_margin_floor_rule" name="Customer &amp; Pricelist Overrides"
+                  action="action_sale_margin_floor_rule" sequence="20"/>
+        <menuitem id="menu_sale_margin_approval_reason" name="Exception Reasons"
+                  action="action_sale_margin_approval_reason" sequence="30"/>
+    </menuitem>
+</odoo>

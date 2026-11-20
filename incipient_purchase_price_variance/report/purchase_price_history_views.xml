@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="purchase_price_history_view_list" model="ir.ui.view">
+        <field name="name">purchase.price.history.list</field>
+        <field name="model">purchase.price.history</field>
+        <field name="arch" type="xml">
+            <list string="Price History">
+                <field name="date"/>
+                <field name="product_id"/>
+                <field name="source" widget="badge" decoration-info="source == 'target'"
+                       decoration-warning="source == 'po'" decoration-success="source == 'bill'"/>
+                <field name="reference"/>
+                <field name="partner_id" placeholder="All vendors"/>
+                <field name="quantity" invisible="source == 'target'"/>
+                <field name="uom_id" groups="uom.group_uom"/>
+                <field name="price_unit"/>
+                <field name="currency_id" optional="hide"/>
+                <field name="company_id" groups="base.group_multi_company" optional="hide"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="purchase_price_history_view_graph" model="ir.ui.view">
+        <field name="name">purchase.price.history.graph</field>
+        <field name="model">purchase.price.history</field>
+        <field name="arch" type="xml">
+            <graph string="Price History" type="line" sample="1">
+                <field name="date" interval="month"/>
+                <field name="source"/>
+                <field name="price_unit" type="measure"/>
+            </graph>
+        </field>
+    </record>
+
+    <record id="purchase_price_history_view_pivot" model="ir.ui.view">
+        <field name="name">purchase.price.history.pivot</field>
+        <field name="model">purchase.price.history</field>
+        <field name="arch" type="xml">
+            <pivot string="Price History" sample="1">
+                <field name="product_id" type="row"/>
+                <field name="source" type="col"/>
+                <field name="price_unit" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+
+    <record id="purchase_price_history_view_search" model="ir.ui.view">
+        <field name="name">purchase.price.history.search</field>
+        <field name="model">purchase.price.history</field>
+        <field name="arch" type="xml">
+            <search string="Price History">
+                <field name="product_id"/>
+                <field name="categ_id"/>
+                <field name="partner_id"/>
+                <field name="reference"/>
+                <filter name="target" string="Target Prices" domain="[('source', '=', 'target')]"/>
+                <filter name="po" string="Purchase Orders" domain="[('source', '=', 'po')]"/>
+                <filter name="bill" string="Vendor Bills" domain="[('source', '=', 'bill')]"/>
+                <separator/>
+                <filter name="date" string="Date" date="date"/>
+                <group>
+                    <filter name="group_product" string="Product" context="{'group_by': 'product_id'}"/>
+                    <filter name="group_source" string="Source" context="{'group_by': 'source'}"/>
+                    <filter name="group_vendor" string="Vendor" context="{'group_by': 'partner_id'}"/>
+                    <filter name="group_period" string="Period" context="{'group_by': 'date:month'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_purchase_price_history" model="ir.actions.act_window">
+        <field name="name">Price History</field>
+        <field name="res_model">purchase.price.history</field>
+        <field name="view_mode">list,graph,pivot</field>
+        <field name="search_view_id" ref="purchase_price_history_view_search"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_empty_folder">No price history yet</p>
+            <p>Target, purchase order and billed prices per product, to help set the targets of the next period.</p>
+        </field>
+    </record>
+</odoo>

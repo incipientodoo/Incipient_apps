@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="res_config_settings_view_form_inherit_ppv" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.inherit.ppv</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="purchase.res_config_settings_view_form_purchase"/>
+        <field name="arch" type="xml">
+            <block name="purchase_setting_container" position="after">
+                <block title="Target Price &amp; Price Variance" name="ppv_setting_container">
+                    <setting id="ppv_approval" company_dependent="1"
+                             help="Orders with a line priced above its target by more than the threshold need a purchasing manager approval with a reason">
+                        <field name="ppv_approval_enabled"/>
+                        <div class="content-group" invisible="not ppv_approval_enabled">
+                            <div class="row mt16">
+                                <label for="ppv_approval_threshold" class="col-lg-4 o_light_label"/>
+                                <div class="col-lg-8">
+                                    <field name="ppv_approval_threshold" class="oe_inline"/> %
+                                </div>
+                            </div>
+                            <div class="text-muted">The threshold can be overridden per product category.</div>
+                        </div>
+                    </setting>
+                    <setting id="ppv_target_prices" help="Target price per product and period, optionally per vendor">
+                        <div class="mt8">
+                            <button name="%(incipient_purchase_price_variance.action_purchase_target_price)d"
+                                    icon="oi-arrow-right" type="action" string="Target Prices" class="btn-link"/>
+                        </div>
+                    </setting>
+                </block>
+            </block>
+        </field>
+    </record>
+</odoo>

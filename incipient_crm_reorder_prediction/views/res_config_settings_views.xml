@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="res_config_settings_view_form" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.inherit.reorder.prediction</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="sale.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <block name="quotation_order_setting_container" position="after">
+                <block title="Reorder Prediction" name="reorder_prediction_setting_container">
+                    <setting id="reorder_prediction_history" company_dependent="1"
+                             string="Buying Rhythm"
+                             help="Customers and products are predicted from the confirmed sales of the history window">
+                        <div class="content-group">
+                            <div class="row mt16">
+                                <label for="reorder_history_months" class="col-lg-6 o_light_label"/>
+                                <field name="reorder_history_months" class="oe_inline"/>
+                            </div>
+                            <div class="row">
+                                <label for="reorder_min_orders" class="col-lg-6 o_light_label"/>
+                                <field name="reorder_min_orders" class="oe_inline"/>
+                            </div>
+                        </div>
+                    </setting>
+                    <setting id="reorder_prediction_followup" company_dependent="1"
+                             string="Follow-ups"
+                             help="Prompt the salesperson a few days before the expected reorder">
+                        <div class="content-group">
+                            <div class="row mt16">
+                                <label for="reorder_followup_type" class="col-lg-6 o_light_label"/>
+                                <field name="reorder_followup_type" class="oe_inline" widget="radio"/>
+                            </div>
+                            <div class="row">
+                                <label for="reorder_lead_days" class="col-lg-6 o_light_label"/>
+                                <field name="reorder_lead_days" class="oe_inline"/>
+                            </div>
+                            <div class="row">
+                                <label for="reorder_default_user_id" class="col-lg-6 o_light_label"/>
+                                <field name="reorder_default_user_id" class="oe_inline"
+                                       options="{'no_create': True}"/>
+                            </div>
+                        </div>
+                    </setting>
+                    <setting id="reorder_prediction_overdue" company_dependent="1"
+                             string="Overdue Reorders"
+                             help="Customers who have not ordered this many days after the expected date are listed as overdue">
+                        <div class="content-group">
+                            <div class="row mt16">
+                                <label for="reorder_tolerance_days" class="col-lg-6 o_light_label"/>
+                                <field name="reorder_tolerance_days" class="oe_inline"/>
+                            </div>
+                            <div class="mt8">
+                                <button name="%(action_sale_reorder_prediction_overdue)d" type="action"
+                                        icon="oi-arrow-right" string="Overdue Reorders" class="btn-link"/>
+                            </div>
+                        </div>
+                    </setting>
+                    <setting id="reorder_prediction_confidence" company_dependent="1"
+                             help="Irregular buyers (intervals varying by more than 50%) are flagged as low confidence. Skip their follow-ups and keep them on the prediction list only.">
+                        <field name="reorder_skip_low_confidence"/>
+                        <div class="mt8">
+                            <button name="%(action_sale_reorder_dismiss_reason)d" type="action"
+                                    icon="oi-arrow-right" string="Dismiss Reasons" class="btn-link"/>
+                        </div>
+                    </setting>
+                </block>
+            </block>
+        </field>
+    </record>
+</odoo>

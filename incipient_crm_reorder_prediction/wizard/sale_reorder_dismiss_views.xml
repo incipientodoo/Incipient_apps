@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="sale_reorder_dismiss_view_form" model="ir.ui.view">
+        <field name="name">sale.reorder.dismiss.form</field>
+        <field name="model">sale.reorder.dismiss</field>
+        <field name="arch" type="xml">
+            <form string="Dismiss Reorder">
+                <field name="prediction_ids" invisible="1"/>
+                <group>
+                    <field name="reason_id" options="{'no_create': True}"/>
+                    <field name="note" placeholder="What did the customer say?"/>
+                </group>
+                <footer>
+                    <button name="action_apply" type="object" string="Dismiss" class="btn-primary"/>
+                    <button string="Cancel" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>

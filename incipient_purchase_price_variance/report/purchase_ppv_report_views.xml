@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="purchase_ppv_report_view_pivot" model="ir.ui.view">
+        <field name="name">purchase.ppv.report.pivot</field>
+        <field name="model">purchase.ppv.report</field>
+        <field name="arch" type="xml">
+            <pivot string="Purchase Price Variance" sample="1">
+                <field name="product_id" type="row"/>
+                <field name="date" interval="month" type="col"/>
+                <field name="unfavourable_variance" type="measure"/>
+                <field name="favourable_variance" type="measure"/>
+                <field name="variance" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+
+    <record id="purchase_ppv_report_view_graph" model="ir.ui.view">
+        <field name="name">purchase.ppv.report.graph</field>
+        <field name="model">purchase.ppv.report</field>
+        <field name="arch" type="xml">
+            <graph string="Purchase Price Variance" type="bar" sample="1">
+                <field name="product_id"/>
+                <field name="variance" type="measure"/>
+            </graph>
+        </field>
+    </record>
+
+    <record id="purchase_ppv_report_view_list" model="ir.ui.view">
+        <field name="name">purchase.ppv.report.list</field>
+        <field name="model">purchase.ppv.report</field>
+        <field name="arch" type="xml">
+            <list string="Purchase Price Variance">
+                <field name="date"/>
+                <field name="move_id"/>
+                <field name="purchase_order_id" optional="show"/>
+                <field name="partner_id"/>
+                <field name="product_id"/>
+                <field name="categ_id" optional="hide"/>
+                <field name="buyer_id" optional="show" widget="many2one_avatar_user"/>
+                <field name="quantity" sum="Quantity"/>
+                <field name="uom_id" groups="uom.group_uom"/>
+                <field name="currency_id" column_invisible="True"/>
+                <field name="billed_amount" sum="Billed"/>
+                <field name="target_amount" sum="Target"/>
+                <field name="variance_percent" optional="show"/>
+                <field name="unfavourable_variance" sum="Unfavourable" optional="show"/>
+                <field name="favourable_variance" sum="Favourable" optional="show"/>
+                <field name="variance" sum="Net Variance"
+                       decoration-danger="variance &gt; 0" decoration-success="variance &lt; 0"/>
+                <field name="po_variance" sum="Variance vs PO" optional="show"/>
+                <field name="status" widget="badge" width="130px"
+                       decoration-danger="status == 'unfavourable'" decoration-success="status == 'favourable'"
+                       decoration-info="status == 'on_target'" decoration-warning="status in ('no_target', 'uom_mismatch')"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="purchase_ppv_report_view_search" model="ir.ui.view">
+        <field name="name">purchase.ppv.report.search</field>
+        <field name="model">purchase.ppv.report</field>
+        <field name="arch" type="xml">
+            <search string="Purchase Price Variance">
+                <field name="product_id"/>
+                <field name="categ_id"/>
+                <field name="partner_id"/>
+                <field name="buyer_id"/>
+                <field name="purchase_order_id"/>
+                <field name="move_id"/>
+                <filter name="unfavourable" string="Unfavourable" domain="[('status', '=', 'unfavourable')]"/>
+                <filter name="favourable" string="Favourable" domain="[('status', '=', 'favourable')]"/>
+                <filter name="on_target" string="On Target" domain="[('status', '=', 'on_target')]"/>
+                <filter name="no_target" string="No Target Price" domain="[('status', 'in', ('no_target', 'uom_mismatch'))]"/>
+                <separator/>
+                <filter name="date" string="Bill Date" date="date"/>
+                <group>
+                    <filter name="group_product" string="Product" context="{'group_by': 'product_id'}"/>
+                    <filter name="group_categ" string="Product Category" context="{'group_by': 'categ_id'}"/>
+                    <filter name="group_vendor" string="Vendor" context="{'group_by': 'partner_id'}"/>
+                    <filter name="group_buyer" string="Buyer" context="{'group_by': 'buyer_id'}"/>
+                    <filter name="group_status" string="Price Status" context="{'group_by': 'status'}"/>
+                    <filter name="group_period" string="Period" context="{'group_by': 'date:month'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_purchase_ppv_report" model="ir.actions.act_window">
+        <field name="name">Purchase Price Variance</field>
+        <field name="res_model">purchase.ppv.report</field>
+        <field name="view_mode">pivot,graph,list</field>
+        <field name="search_view_id" ref="purchase_ppv_report_view_search"/>
+        <field name="context">{'search_default_date': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_empty_folder">No posted vendor bills for this period</p>
+            <p>Billed purchase price variance against target, by product, category, vendor, buyer and period.</p>
+        </field>
+    </record>
+</odoo>

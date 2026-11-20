@@ -1,0 +1,158 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_order_form_inherit_margin_floor" model="ir.ui.view">
+        <field name="name">sale.order.form.inherit.margin.floor</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//header/button[@name='action_confirm'][1]" position="before">
+                <button name="action_margin_open_request" type="object" string="Request Margin Approval"
+                        class="btn-primary" data-hotkey="m"
+                        invisible="state not in ('draft', 'sent') or margin_approval_state not in ('required', 'rejected')"/>
+                <button name="action_margin_open_review" type="object" string="Review Margin"
+                        class="btn-primary" groups="sales_team.group_sale_manager"
+                        invisible="state not in ('draft', 'sent') or margin_approval_state != 'pending'"/>
+                <button name="action_margin_open_review" type="object" string="Approve Margin"
+                        groups="sales_team.group_sale_manager"
+                        invisible="state not in ('draft', 'sent') or margin_approval_state not in ('required', 'rejected')"/>
+            </xpath>
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button name="action_view_margin_approvals" type="object" class="oe_stat_button" icon="fa-percent"
+                        invisible="not margin_approval_count">
+                    <field name="margin_approval_count" widget="statinfo" string="Margin Approvals"/>
+                </button>
+            </xpath>
+            <xpath expr="//sheet" position="before">
+                <field name="margin_approval_state" invisible="1"/>
+                <field name="margin_floor_flagged_count" invisible="1"/>
+                <field name="margin_floor_cost_missing_count" invisible="1"/>
+                <div class="alert alert-danger mb-0 o_margin_floor_alert" role="alert"
+                     invisible="state not in ('draft', 'sent') or margin_approval_state != 'required'">
+                    <strong>Margin approval required:</strong>
+                    <field name="margin_floor_flagged_count" class="oe_inline mx-1"/> line(s) are below their
+                    minimum margin<span invisible="not margin_floor_cost_missing_count"> or have no product cost</span>.
+                    Request approval from a sales manager before confirming this quotation.
+                </div>
+                <div class="alert alert-warning mb-0" role="alert"
+                     invisible="state not in ('draft', 'sent') or margin_approval_state != 'pending'">
+                    <strong>Margin approval requested:</strong> waiting for a sales manager to approve the margin
+                    exception. The quotation cannot be confirmed until then.
+                </div>
+                <div class="alert alert-danger mb-0" role="alert"
+                     invisible="state not in ('draft', 'sent') or margin_approval_state != 'rejected'">
+                    <strong>Margin exception rejected</strong> by <field name="margin_approval_decided_by_id" class="oe_inline" readonly="1"/>:
+                    <field name="margin_approval_comment" class="oe_inline" readonly="1"/>
+                    <div>Improve the margin of the flagged lines or request approval again.</div>
+                </div>
+                <div class="alert alert-success mb-0" role="alert"
+                     invisible="state not in ('draft', 'sent') or margin_approval_state != 'approved'">
+                    <strong>Margin exception approved</strong> by <field name="margin_approval_decided_by_id" class="oe_inline" readonly="1"/>
+                    on <field name="margin_approval_decision_date" class="oe_inline" readonly="1"/>:
+                    <field name="margin_approval_comment" class="oe_inline" readonly="1"/>
+                </div>
+            </xpath>
+            <xpath expr="//field[@name='order_line']/list" position="attributes">
+                <attribute name="decoration-danger">margin_floor_status in ('below', 'cost_missing') and not margin_floor_covered</attribute>
+            </xpath>
+            <xpath expr="//field[@name='order_line']/list/field[@name='price_unit']" position="after">
+                <field name="margin_floor_approved" column_invisible="True"/>
+                <field name="margin_floor_approved_percent" column_invisible="True"/>
+                <field name="margin_floor_covered" column_invisible="True"/>
+            </xpath>
+            <xpath expr="//notebook" position="inside">
+                <page string="Margin Approval" name="margin_approval" invisible="margin_approval_state == 'not_required' and not margin_approval_count">
+                    <group>
+                        <group string="Status">
+                            <field name="margin_approval_state" widget="badge"
+                                   decoration-danger="margin_approval_state in ('required', 'rejected')"
+                                   decoration-warning="margin_approval_state == 'pending'"
+                                   decoration-success="margin_approval_state == 'approved'"/>
+                            <field name="margin_approval_id" invisible="not margin_approval_id"/>
+                            <field name="margin_approval_decided_by_id"
+                                   invisible="margin_approval_state not in ('approved', 'rejected')"/>
+                            <field name="margin_approval_decision_date"
+                                   invisible="margin_approval_state not in ('approved', 'rejected')"/>
+                            <field name="margin_approval_comment"
+                                   invisible="margin_approval_state not in ('approved', 'rejected')"/>
+                        </group>
+                    </group>
+                    <field name="margin_approval_ids" readonly="1">
+                        <list>
+                            <field name="name"/>
+                            <field name="request_date"/>
+                            <field name="requested_by_id" widget="many2one_avatar_user"/>
+                            <field name="reason_id"/>
+                            <field name="lowest_margin" string="Lowest Margin %"/>
+                            <field name="approver_id" widget="many2one_avatar_user"/>
+                            <field name="decision_date"/>
+                            <field name="decision_comment" optional="hide"/>
+                            <field name="state" widget="badge"
+                                   decoration-warning="state == 'pending'" decoration-success="state == 'approved'"
+                                   decoration-danger="state == 'rejected'" decoration-muted="state in ('cleared', 'cancelled')"/>
+                        </list>
+                    </field>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Order lines: Odoo's Margin (%) (sale_margin) shown by default, with the floor and the check next to it -->
+    <record id="sale_order_line_form_inherit_margin_floor" model="ir.ui.view">
+        <field name="name">sale.order.form.line.inherit.margin.floor</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale_margin.sale_margin_sale_order"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='order_line']//list//field[@name='margin_percent']" position="attributes">
+                <attribute name="optional">show</attribute>
+                <attribute name="decoration-danger">margin_floor_status == 'below' and not margin_floor_covered</attribute>
+                <attribute name="decoration-warning">margin_floor_covered</attribute>
+                <attribute name="decoration-bf">margin_floor_status == 'below'</attribute>
+            </xpath>
+            <xpath expr="//field[@name='order_line']//list//field[@name='margin_percent']" position="after">
+                <field name="margin_floor" string="Min. Margin %" optional="show" invisible="margin_floor_status == 'na'"/>
+                <field name="margin_floor_status" string="Margin Check" optional="show" widget="badge" width="120px"
+                       invisible="margin_floor_status == 'na'"
+                       decoration-success="margin_floor_status == 'ok'"
+                       decoration-warning="margin_floor_covered"
+                       decoration-danger="margin_floor_status in ('below', 'cost_missing') and not margin_floor_covered"/>
+            </xpath>
+            <xpath expr="//field[@name='order_line']//form//field[@name='purchase_price']" position="after">
+                <field name="margin_floor_status" invisible="margin_floor_status == 'na'"/>
+                <field name="margin_floor" invisible="margin_floor_status == 'na'"/>
+                <field name="margin_floor_source" invisible="margin_floor_status == 'na'"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_quotation_tree_inherit_margin_floor" model="ir.ui.view">
+        <field name="name">sale.order.quotation.list.inherit.margin.floor</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_quotation_tree"/>
+        <field name="arch" type="xml">
+            <field name="state" position="before">
+                <field name="margin_approval_state" string="Margin Approval" optional="show" widget="badge"
+                       invisible="margin_approval_state == 'not_required' or state not in ('draft', 'sent')"
+                       decoration-danger="margin_approval_state in ('required', 'rejected')"
+                       decoration-warning="margin_approval_state == 'pending'"
+                       decoration-success="margin_approval_state == 'approved'"/>
+            </field>
+        </field>
+    </record>
+
+    <record id="view_sales_order_filter_inherit_margin_floor" model="ir.ui.view">
+        <field name="name">sale.order.search.inherit.margin.floor</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.sale_order_view_search_inherit_quotation"/>
+        <field name="arch" type="xml">
+            <xpath expr="//filter[@name='my_quotation']" position="after">
+                <separator/>
+                <filter name="margin_approval_required" string="Margin Approval Required"
+                        domain="[('margin_approval_state', '=', 'required'), ('state', 'in', ('draft', 'sent'))]"/>
+                <filter name="margin_approval_pending" string="Waiting Margin Approval"
+                        domain="[('margin_approval_state', '=', 'pending'), ('state', 'in', ('draft', 'sent'))]"/>
+                <filter name="margin_approval_approved" string="Margin Exception Approved"
+                        domain="[('margin_approval_state', '=', 'approved')]"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

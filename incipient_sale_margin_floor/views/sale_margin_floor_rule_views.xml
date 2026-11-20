@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="sale_margin_floor_rule_view_list" model="ir.ui.view">
+        <field name="name">sale.margin.floor.rule.list</field>
+        <field name="model">sale.margin.floor.rule</field>
+        <field name="arch" type="xml">
+            <list string="Minimum Margin Overrides" editable="bottom">
+                <field name="sequence" widget="handle"/>
+                <field name="applies_to"/>
+                <field name="partner_id" invisible="applies_to != 'customer'" required="applies_to == 'customer'"/>
+                <field name="pricelist_id" invisible="applies_to != 'pricelist'" required="applies_to == 'pricelist'"
+                       groups="product.group_product_pricelist"/>
+                <field name="categ_id" placeholder="All products"/>
+                <field name="min_margin" string="Minimum Margin %"/>
+                <field name="note" optional="show"/>
+                <field name="company_id" groups="base.group_multi_company" optional="show" placeholder="All companies"/>
+                <field name="active" column_invisible="True"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="sale_margin_floor_rule_view_form" model="ir.ui.view">
+        <field name="name">sale.margin.floor.rule.form</field>
+        <field name="model">sale.margin.floor.rule</field>
+        <field name="arch" type="xml">
+            <form string="Minimum Margin Override">
+                <sheet>
+                    <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active"/>
+                    <group>
+                        <group>
+                            <field name="active" invisible="1"/>
+                            <field name="applies_to" widget="radio" options="{'horizontal': true}"/>
+                            <field name="partner_id" invisible="applies_to != 'customer'" required="applies_to == 'customer'"/>
+                            <field name="pricelist_id" invisible="applies_to != 'pricelist'" required="applies_to == 'pricelist'"/>
+                            <field name="categ_id" placeholder="All products"/>
+                        </group>
+                        <group>
+                            <label for="min_margin"/>
+                            <div class="o_row">
+                                <field name="min_margin" class="oe_inline"/>
+                                <span>%</span>
+                            </div>
+                            <field name="company_id" groups="base.group_multi_company" placeholder="All companies"/>
+                            <field name="note"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="sale_margin_floor_rule_view_search" model="ir.ui.view">
+        <field name="name">sale.margin.floor.rule.search</field>
+        <field name="model">sale.margin.floor.rule</field>
+        <field name="arch" type="xml">
+            <search string="Minimum Margin Overrides">
+                <field name="partner_id"/>
+                <field name="pricelist_id"/>
+                <field name="categ_id"/>
+                <filter name="customer" string="Customer Overrides" domain="[('applies_to', '=', 'customer')]"/>
+                <filter name="pricelist" string="Pricelist Overrides" domain="[('applies_to', '=', 'pricelist')]"/>
+                <separator/>
+                <filter name="archived" string="Archived" domain="[('active', '=', False)]"/>
+                <group>
+                    <filter name="group_applies_to" string="Applies To" context="{'group_by': 'applies_to'}"/>
+                    <filter name="group_categ" string="Product Category" context="{'group_by': 'categ_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_sale_margin_floor_rule" model="ir.actions.act_window">
+        <field name="name">Minimum Margin Overrides</field>
+        <field name="res_model">sale.margin.floor.rule</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Override the minimum margin for a customer or a pricelist</p>
+            <p>Customer overrides take precedence over pricelist overrides, which take precedence over the
+               minimum margin of the product category. Limit an override to a product category, or leave the
+               category empty to apply it to all products.</p>
+        </field>
+    </record>
+</odoo>

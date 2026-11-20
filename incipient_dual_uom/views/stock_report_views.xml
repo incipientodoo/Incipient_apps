@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Inventory > Reporting > Stock -->
+    <record id="product_product_stock_tree_dual_uom" model="ir.ui.view">
+        <field name="name">product.product.stock.list.incipient.dual.uom</field>
+        <field name="model">product.product</field>
+        <field name="inherit_id" ref="stock.product_product_stock_tree"/>
+        <field name="arch" type="xml">
+            <field name="uom_id" position="after">
+                <field name="incipient_secondary_qty_available_display" string="On Hand (Secondary)" optional="show" width="170px"/>
+                <field name="incipient_secondary_free_qty_display" string="Free to Use (Secondary)" optional="hide" width="170px"/>
+            </field>
+        </field>
+    </record>
+
+    <!-- Inventory > Reporting > Locations (managers) -->
+    <record id="view_stock_quant_tree_editable_dual_uom" model="ir.ui.view">
+        <field name="name">stock.quant.list.editable.incipient.dual.uom</field>
+        <field name="model">stock.quant</field>
+        <field name="inherit_id" ref="stock.view_stock_quant_tree_editable"/>
+        <field name="arch" type="xml">
+            <field name="product_uom_id" position="after">
+                <field name="incipient_secondary_display" string="On Hand (Secondary)" optional="show"/>
+            </field>
+        </field>
+    </record>
+
+    <!-- Inventory > Reporting > Locations (other users; also extends stock.view_stock_quant_tree) -->
+    <record id="view_stock_quant_tree_simple_dual_uom" model="ir.ui.view">
+        <field name="name">stock.quant.list.incipient.dual.uom</field>
+        <field name="model">stock.quant</field>
+        <field name="inherit_id" ref="stock.view_stock_quant_tree_simple"/>
+        <field name="arch" type="xml">
+            <field name="product_uom_id" position="after">
+                <field name="incipient_secondary_display" string="On Hand (Secondary)" optional="show"/>
+            </field>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,9 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_crm_competitor_salesman,crm.competitor.salesman,model_crm_competitor,sales_team.group_sale_salesman,1,0,0,0
+access_crm_competitor_manager,crm.competitor.manager,model_crm_competitor,sales_team.group_sale_manager,1,1,1,1
+access_crm_win_reason_salesman,crm.win.reason.salesman,model_crm_win_reason,sales_team.group_sale_salesman,1,0,0,0
+access_crm_win_reason_manager,crm.win.reason.manager,model_crm_win_reason,sales_team.group_sale_manager,1,1,1,1
+access_crm_lead_competitor_salesman,crm.lead.competitor.salesman,model_crm_lead_competitor,sales_team.group_sale_salesman,1,1,1,1
+access_crm_lead_win_salesman,crm.lead.win.salesman,model_crm_lead_win,sales_team.group_sale_salesman,1,1,1,0
+access_crm_win_loss_report_salesman,crm.win.loss.report.salesman,model_crm_win_loss_report,sales_team.group_sale_salesman,1,0,0,0
+access_crm_competitor_report_salesman,crm.competitor.report.salesman,model_crm_competitor_report,sales_team.group_sale_salesman,1,0,0,0

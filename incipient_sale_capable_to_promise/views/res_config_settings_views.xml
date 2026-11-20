@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="res_config_settings_view_form_inherit_ctp" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.inherit.capable.to.promise</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="sale.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//block[@name='quotation_order_setting_container']" position="after">
+                <block title="Promise Date Engine (Capable-to-Promise)" name="ctp_setting_container">
+                    <setting id="ctp_auto_commitment_date" company_dependent="1"
+                             help="Set the quotation delivery date to the latest promise date so it reaches the delivery order">
+                        <field name="ctp_auto_commitment_date"/>
+                    </setting>
+                    <setting id="ctp_include_unplanned_load" company_dependent="1"
+                             help="Count work orders of confirmed but unplanned manufacturing orders as work-center load">
+                        <field name="ctp_include_unplanned_load"/>
+                    </setting>
+                    <setting id="ctp_max_bom_depth" string="Sub-assembly Levels Simulated" company_dependent="1"
+                             help="Bill-of-materials levels simulated below the sold product; deeper levels use their manufacturing lead time">
+                        <field name="ctp_max_bom_depth" class="oe_inline"/>
+                    </setting>
+                </block>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>

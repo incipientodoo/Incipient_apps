@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_crm_win_loss_report" name="Win/Loss Analysis" parent="crm.crm_menu_report"
+              action="action_crm_win_loss_report" sequence="10"/>
+    <menuitem id="menu_crm_competitor_report" name="Competitor Analysis" parent="crm.crm_menu_report"
+              action="action_crm_competitor_report" sequence="11"/>
+    <menuitem id="menu_crm_price_gap_report" name="Price Gap on Lost Deals" parent="crm.crm_menu_report"
+              action="action_crm_price_gap_report" sequence="12"/>
+
+    <menuitem id="menu_crm_competitor" name="Competitors" parent="crm.crm_menu_sales"
+              action="action_crm_competitor" sequence="30"/>
+    <menuitem id="menu_crm_win_reason" name="Win Reasons" parent="crm.menu_crm_config_lead"
+              action="action_crm_win_reason" sequence="5"/>
+    <menuitem id="menu_crm_product_category" name="Product Categories" parent="crm.menu_crm_config_lead"
+              action="product.product_category_action_form" sequence="8"/>
+</odoo>

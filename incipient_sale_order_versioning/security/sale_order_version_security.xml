@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="sale_order_version_company_rule" model="ir.rule">
+        <field name="name">Order Version: multi-company</field>
+        <field name="model_id" ref="model_sale_order_version"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="sale_order_version_personal_rule" model="ir.rule">
+        <field name="name">Order Version: own documents</field>
+        <field name="model_id" ref="model_sale_order_version"/>
+        <field name="domain_force">['|', ('order_user_id', '=', user.id), ('order_user_id', '=', False)]</field>
+        <field name="groups" eval="[Command.link(ref('sales_team.group_sale_salesman'))]"/>
+    </record>
+    <record id="sale_order_version_see_all_rule" model="ir.rule">
+        <field name="name">Order Version: all documents</field>
+        <field name="model_id" ref="model_sale_order_version"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+        <field name="groups" eval="[Command.link(ref('sales_team.group_sale_salesman_all_leads'))]"/>
+    </record>
+
+    <record id="sale_order_version_line_company_rule" model="ir.rule">
+        <field name="name">Order Version Line: multi-company</field>
+        <field name="model_id" ref="model_sale_order_version_line"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="sale_order_version_line_personal_rule" model="ir.rule">
+        <field name="name">Order Version Line: own documents</field>
+        <field name="model_id" ref="model_sale_order_version_line"/>
+        <field name="domain_force">['|', ('version_id.order_user_id', '=', user.id), ('version_id.order_user_id', '=', False)]</field>
+        <field name="groups" eval="[Command.link(ref('sales_team.group_sale_salesman'))]"/>
+    </record>
+    <record id="sale_order_version_line_see_all_rule" model="ir.rule">
+        <field name="name">Order Version Line: all documents</field>
+        <field name="model_id" ref="model_sale_order_version_line"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+        <field name="groups" eval="[Command.link(ref('sales_team.group_sale_salesman_all_leads'))]"/>
+    </record>
+</odoo>

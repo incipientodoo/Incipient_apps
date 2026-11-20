@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="crm_lead_win_view_form" model="ir.ui.view">
+        <field name="name">crm.lead.win.form</field>
+        <field name="model">crm.lead.win</field>
+        <field name="arch" type="xml">
+            <form string="Won Opportunity">
+                <field name="lead_ids" invisible="1"/>
+                <field name="win_reason_id" placeholder="Select a Win Reason..." widget="selection_badge"/>
+                <group>
+                    <label for="win_feedback" class="o_form_label">Closing Note</label>
+                    <field name="win_feedback" placeholder="What made the difference?" nolabel="1" colspan="2"/>
+                </group>
+                <footer>
+                    <button name="action_win_reason_apply" string="Mark as Won" type="object" class="btn-primary"
+                            data-hotkey="q"/>
+                    <button string="Discard" class="btn-secondary" special="cancel" data-hotkey="x"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>

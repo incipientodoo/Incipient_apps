@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="product_template_form_view_reorder" model="ir.ui.view">
+        <field name="name">product.template.form.reorder.prediction</field>
+        <field name="model">product.template</field>
+        <field name="inherit_id" ref="product.product_template_form_view"/>
+        <field name="arch" type="xml">
+            <group name="sale" position="inside">
+                <group string="Reorder Prediction" name="reorder_prediction">
+                    <field name="reorder_excluded"/>
+                </group>
+            </group>
+        </field>
+    </record>
+
+    <record id="product_category_form_view_reorder" model="ir.ui.view">
+        <field name="name">product.category.form.reorder.prediction</field>
+        <field name="model">product.category</field>
+        <field name="inherit_id" ref="product.product_category_form_view"/>
+        <field name="arch" type="xml">
+            <group name="first" position="inside">
+                <field name="reorder_excluded"/>
+            </group>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="product_category_form_view_inherit_margin_floor" model="ir.ui.view">
+        <field name="name">product.category.form.inherit.margin.floor</field>
+        <field name="model">product.category</field>
+        <field name="inherit_id" ref="product.product_category_form_view"/>
+        <field name="arch" type="xml">
+            <group name="first" position="after">
+                <group name="margin_floor" string="Minimum Margin" groups="sales_team.group_sale_salesman">
+                    <field name="margin_floor_set"/>
+                    <label for="margin_floor" invisible="not margin_floor_set"/>
+                    <div class="o_row" invisible="not margin_floor_set">
+                        <field name="margin_floor" class="oe_inline"/>
+                        <span>%</span>
+                    </div>
+                    <field name="margin_floor_effective" invisible="margin_floor_set or not margin_floor_effective_categ_id"/>
+                    <field name="margin_floor_effective_categ_id" string="Inherited From"
+                           invisible="margin_floor_set or not margin_floor_effective_categ_id"/>
+                </group>
+            </group>
+        </field>
+    </record>
+
+    <!-- Editable list of category floors (Sales > Configuration > Minimum Margins) -->
+    <record id="product_category_margin_floor_view_list" model="ir.ui.view">
+        <field name="name">product.category.margin.floor.list</field>
+        <field name="model">product.category</field>
+        <field name="priority">100</field>
+        <field name="arch" type="xml">
+            <list string="Category Minimum Margins" editable="bottom" create="0" delete="0">
+                <field name="display_name" string="Product Category"/>
+                <field name="margin_floor_set" string="Own Floor"/>
+                <field name="margin_floor" string="Minimum Margin %" readonly="not margin_floor_set"
+                       invisible="not margin_floor_set"/>
+                <field name="margin_floor_effective" string="Applied Margin %" invisible="not margin_floor_effective_categ_id"/>
+                <field name="margin_floor_effective_categ_id" string="Applied From"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="product_category_margin_floor_view_search" model="ir.ui.view">
+        <field name="name">product.category.margin.floor.search</field>
+        <field name="model">product.category</field>
+        <field name="priority">100</field>
+        <field name="arch" type="xml">
+            <search string="Category Minimum Margins">
+                <field name="name"/>
+                <filter name="with_floor" string="Own Floor" domain="[('margin_floor_set', '=', True)]"/>
+                <filter name="without_floor" string="Inherited / No Floor" domain="[('margin_floor_set', '=', False)]"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_product_category_margin_floor" model="ir.actions.act_window">
+        <field name="name">Category Minimum Margins</field>
+        <field name="res_model">product.category</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="product_category_margin_floor_view_search"/>
+        <field name="view_ids" eval="[Command.clear(),
+            Command.create({'view_mode': 'list', 'view_id': ref('product_category_margin_floor_view_list')})]"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Set a minimum margin per product category</p>
+            <p>Quotation lines below the minimum margin of their category need a sales manager approval.
+               Sub-categories without their own floor use the floor of their parent.</p>
+        </field>
+    </record>
+</odoo>

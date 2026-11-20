@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="sale_margin_exception_report_view_list" model="ir.ui.view">
+        <field name="name">sale.margin.exception.report.list</field>
+        <field name="model">sale.margin.exception.report</field>
+        <field name="arch" type="xml">
+            <list string="Margin Exceptions" create="0" edit="0" delete="0">
+                <field name="request_date"/>
+                <field name="approval_id" optional="hide"/>
+                <field name="order_id"/>
+                <field name="partner_id"/>
+                <field name="salesperson_id" widget="many2one_avatar_user"/>
+                <field name="product_id" optional="show"/>
+                <field name="categ_id"/>
+                <field name="reason_id"/>
+                <field name="currency_id" column_invisible="True"/>
+                <field name="quantity" sum="Quantity" optional="hide"/>
+                <field name="revenue" sum="Revenue" optional="show"/>
+                <field name="margin" sum="Margin" optional="hide"/>
+                <field name="margin_percent" string="Margin %"/>
+                <field name="floor_percent" string="Min. Margin %"/>
+                <field name="shortfall_amount" sum="Shortfall"/>
+                <field name="approver_id" widget="many2one_avatar_user" optional="show"/>
+                <field name="state" widget="badge" decoration-success="state == 'approved'"
+                       decoration-danger="state == 'rejected'" decoration-warning="state == 'pending'"
+                       decoration-muted="state in ('cleared', 'cancelled')"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="sale_margin_exception_report_view_pivot" model="ir.ui.view">
+        <field name="name">sale.margin.exception.report.pivot</field>
+        <field name="model">sale.margin.exception.report</field>
+        <field name="arch" type="xml">
+            <pivot string="Margin Exceptions" sample="1">
+                <field name="salesperson_id" type="row"/>
+                <field name="state" type="col"/>
+                <field name="line_count" type="measure"/>
+                <field name="shortfall_amount" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+
+    <record id="sale_margin_exception_report_view_graph" model="ir.ui.view">
+        <field name="name">sale.margin.exception.report.graph</field>
+        <field name="model">sale.margin.exception.report</field>
+        <field name="arch" type="xml">
+            <graph string="Margin Exceptions" type="bar" stacked="0" sample="1">
+                <field name="salesperson_id"/>
+                <field name="reason_id"/>
+                <field name="shortfall_amount" type="measure"/>
+            </graph>
+        </field>
+    </record>
+
+    <record id="sale_margin_exception_report_view_search" model="ir.ui.view">
+        <field name="name">sale.margin.exception.report.search</field>
+        <field name="model">sale.margin.exception.report</field>
+        <field name="arch" type="xml">
+            <search string="Margin Exceptions">
+                <field name="order_id"/>
+                <field name="partner_id"/>
+                <field name="salesperson_id"/>
+                <field name="product_id"/>
+                <field name="categ_id"/>
+                <field name="reason_id"/>
+                <filter name="decided" string="Approved &amp; Rejected" domain="[('state', 'in', ('approved', 'rejected'))]"/>
+                <filter name="approved" string="Approved" domain="[('state', '=', 'approved')]"/>
+                <filter name="rejected" string="Rejected" domain="[('state', '=', 'rejected')]"/>
+                <filter name="pending" string="Waiting Approval" domain="[('state', '=', 'pending')]"/>
+                <separator/>
+                <filter name="cost_missing" string="Cost Missing" domain="[('status', '=', 'cost_missing')]"/>
+                <separator/>
+                <filter name="request_date" string="Request Date" date="request_date"/>
+                <group>
+                    <filter name="group_salesperson" string="Salesperson" context="{'group_by': 'salesperson_id'}"/>
+                    <filter name="group_partner" string="Customer" context="{'group_by': 'partner_id'}"/>
+                    <filter name="group_categ" string="Product Category" context="{'group_by': 'categ_id'}"/>
+                    <filter name="group_reason" string="Reason" context="{'group_by': 'reason_id'}"/>
+                    <filter name="group_state" string="Status" context="{'group_by': 'state'}"/>
+                    <filter name="group_month" string="Request Month" context="{'group_by': 'request_date:month'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_sale_margin_exception_report" model="ir.actions.act_window">
+        <field name="name">Margin Exceptions</field>
+        <field name="res_model">sale.margin.exception.report</field>
+        <field name="view_mode">pivot,graph,list</field>
+        <field name="search_view_id" ref="sale_margin_exception_report_view_search"/>
+        <field name="context">{'search_default_decided': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_empty_folder">No margin exceptions yet</p>
+            <p>Approved and rejected margin exceptions by salesperson, customer, product category and reason.</p>
+        </field>
+    </record>
+</odoo>
