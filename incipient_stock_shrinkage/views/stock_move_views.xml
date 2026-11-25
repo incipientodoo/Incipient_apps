@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Moves History (stock.move.line) -->
+    <record id="view_move_line_tree_inherit_shrinkage" model="ir.ui.view">
+        <field name="name">stock.move.line.list.shrinkage</field>
+        <field name="model">stock.move.line</field>
+        <field name="inherit_id" ref="stock.view_move_line_tree"/>
+        <field name="arch" type="xml">
+            <field name="reference" position="after">
+                <field name="adjustment_reason_id" optional="show"/>
+                <field name="adjustment_counted_by_id" optional="hide" widget="many2one_avatar_user"/>
+                <field name="adjustment_applied_by_id" optional="hide" widget="many2one_avatar_user"/>
+                <field name="adjustment_approved_by_id" optional="hide" widget="many2one_avatar_user"/>
+            </field>
+        </field>
+    </record>
+
+    <record id="stock_move_line_view_search_inherit_shrinkage" model="ir.ui.view">
+        <field name="name">stock.move.line.search.shrinkage</field>
+        <field name="model">stock.move.line</field>
+        <field name="inherit_id" ref="stock.stock_move_line_view_search"/>
+        <field name="arch" type="xml">
+            <filter name="groupby_product_id" position="after">
+                <filter string="Adjustment Reason" name="groupby_adjustment_reason"
+                        context="{'group_by': 'adjustment_reason_id'}"/>
+            </filter>
+        </field>
+    </record>
+
+    <!-- Adjustment moves with their audit trail -->
+    <record id="stock_move_view_list_adjustment" model="ir.ui.view">
+        <field name="name">stock.move.list.adjustment</field>
+        <field name="model">stock.move</field>
+        <field name="priority">100</field>
+        <field name="arch" type="xml">
+            <list string="Inventory Adjustments" create="0" edit="0" delete="0"
+                  decoration-danger="adjustment_direction == 'loss'" decoration-success="adjustment_direction == 'gain'">
+                <field name="date"/>
+                <field name="reference"/>
+                <field name="product_id"/>
+                <field name="location_id" string="From"/>
+                <field name="location_dest_id" string="To"/>
+                <field name="product_uom_qty" string="Quantity"/>
+                <field name="product_uom" groups="uom.group_uom" string="Unit"/>
+                <field name="value" sum="Total"/>
+                <field name="adjustment_direction" widget="badge"
+                       decoration-danger="adjustment_direction == 'loss'" decoration-success="adjustment_direction == 'gain'"/>
+                <field name="adjustment_reason_id"/>
+                <field name="adjustment_note" optional="show"/>
+                <field name="adjustment_counted_by_id" widget="many2one_avatar_user" optional="show"/>
+                <field name="adjustment_applied_by_id" widget="many2one_avatar_user" optional="show"/>
+                <field name="adjustment_approved_by_id" widget="many2one_avatar_user" optional="show"/>
+                <field name="adjustment_approval_id" optional="hide"/>
+                <field name="company_currency_id" column_invisible="True"/>
+                <field name="company_id" groups="base.group_multi_company" optional="hide"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="stock_move_view_search_adjustment" model="ir.ui.view">
+        <field name="name">stock.move.search.adjustment</field>
+        <field name="model">stock.move</field>
+        <field name="priority">100</field>
+        <field name="arch" type="xml">
+            <search string="Inventory Adjustments">
+                <field name="product_id"/>
+                <field name="reference"/>
+                <field name="adjustment_reason_id"/>
+                <field name="adjustment_applied_by_id"/>
+                <filter name="losses" string="Losses" domain="[('adjustment_direction', '=', 'loss')]"/>
+                <filter name="gains" string="Gains" domain="[('adjustment_direction', '=', 'gain')]"/>
+                <separator/>
+                <filter name="approved" string="Approved" domain="[('adjustment_approved_by_id', '!=', False)]"/>
+                <filter name="no_reason" string="Without Reason" domain="[('adjustment_reason_id', '=', False)]"/>
+                <separator/>
+                <filter name="date" string="Date" date="date"/>
+                <group>
+                    <filter name="group_reason" string="Reason" context="{'group_by': 'adjustment_reason_id'}"/>
+                    <filter name="group_product" string="Product" context="{'group_by': 'product_id'}"/>
+                    <filter name="group_applied_by" string="Applied By" context="{'group_by': 'adjustment_applied_by_id'}"/>
+                    <filter name="group_date" string="Date" context="{'group_by': 'date:month'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_stock_adjustment_moves" model="ir.actions.act_window">
+        <field name="name">Adjustment Moves</field>
+        <field name="res_model">stock.move</field>
+        <field name="view_mode">list,form</field>
+        <field name="view_id" ref="stock_move_view_list_adjustment"/>
+        <field name="search_view_id" ref="stock_move_view_search_adjustment"/>
+        <field name="domain">[('is_inventory', '=', True), ('state', '=', 'done'), ('adjustment_direction', '!=', False)]</field>
+        <field name="context">{'create': False}</field>
+    </record>
+</odoo>

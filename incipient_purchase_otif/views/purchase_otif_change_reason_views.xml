@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="purchase_otif_change_reason_view_list" model="ir.ui.view">
+        <field name="name">purchase.otif.change.reason.list</field>
+        <field name="model">purchase.otif.change.reason</field>
+        <field name="arch" type="xml">
+            <list string="Date Change Reasons" editable="bottom">
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="supplier_caused"/>
+                <field name="active" column_invisible="True"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="purchase_otif_change_reason_view_search" model="ir.ui.view">
+        <field name="name">purchase.otif.change.reason.search</field>
+        <field name="model">purchase.otif.change.reason</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <filter name="archived" string="Archived" domain="[('active', '=', False)]"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_purchase_otif_change_reason" model="ir.actions.act_window">
+        <field name="name">Date Change Reasons</field>
+        <field name="res_model">purchase.otif.change.reason</field>
+        <field name="view_mode">list</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Create a date change reason</p>
+            <p>Buyers pick a reason each time they reschedule the expected date of a confirmed purchase line.</p>
+        </field>
+    </record>
+</odoo>

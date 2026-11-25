@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="purchase_otif_date_log_view_list" model="ir.ui.view">
+        <field name="name">purchase.otif.date.log.list</field>
+        <field name="model">purchase.otif.date.log</field>
+        <field name="arch" type="xml">
+            <list string="Date Change Log" create="false" edit="false" delete="false"
+                  decoration-danger="shift_days &gt; 0" decoration-success="shift_days &lt; 0">
+                <field name="change_date"/>
+                <field name="order_id"/>
+                <field name="partner_id"/>
+                <field name="product_id"/>
+                <field name="date_type"/>
+                <field name="confirmed_date"/>
+                <field name="old_date"/>
+                <field name="new_date"/>
+                <field name="shift_days" sum="Total shift"/>
+                <field name="reason_id"/>
+                <field name="reason"/>
+                <field name="supplier_caused" optional="hide"/>
+                <field name="user_id" widget="many2one_avatar_user"/>
+                <field name="company_id" groups="base.group_multi_company" optional="hide"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="purchase_otif_date_log_view_form" model="ir.ui.view">
+        <field name="name">purchase.otif.date.log.form</field>
+        <field name="model">purchase.otif.date.log</field>
+        <field name="arch" type="xml">
+            <form string="Date Change" create="false" edit="false" delete="false">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="order_id"/>
+                            <field name="line_id"/>
+                            <field name="partner_id"/>
+                            <field name="product_id"/>
+                        </group>
+                        <group>
+                            <field name="date_type"/>
+                            <field name="confirmed_date"/>
+                            <field name="old_date"/>
+                            <field name="new_date"/>
+                            <field name="shift_days"/>
+                        </group>
+                        <group>
+                            <field name="user_id" widget="many2one_avatar_user"/>
+                            <field name="change_date"/>
+                        </group>
+                        <group>
+                            <field name="reason_id"/>
+                            <field name="supplier_caused"/>
+                        </group>
+                    </group>
+                    <field name="reason"/>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="purchase_otif_date_log_view_search" model="ir.ui.view">
+        <field name="name">purchase.otif.date.log.search</field>
+        <field name="model">purchase.otif.date.log</field>
+        <field name="arch" type="xml">
+            <search string="Date Change Log">
+                <field name="order_id"/>
+                <field name="partner_id"/>
+                <field name="product_id"/>
+                <field name="reason_id"/>
+                <field name="user_id"/>
+                <filter name="expected" string="Expected Date" domain="[('date_type', '=', 'expected')]"/>
+                <filter name="confirmed" string="Confirmed Date" domain="[('date_type', '=', 'confirmed')]"/>
+                <separator/>
+                <filter name="pushed_out" string="Pushed Out" domain="[('shift_days', '&gt;', 0)]"/>
+                <filter name="supplier_caused" string="Caused by Supplier" domain="[('supplier_caused', '=', True)]"/>
+                <separator/>
+                <filter name="change_date" string="Changed On" date="change_date"/>
+                <group>
+                    <filter name="groupby_partner" string="Vendor" context="{'group_by': 'partner_id'}"/>
+                    <filter name="groupby_reason" string="Reason" context="{'group_by': 'reason_id'}"/>
+                    <filter name="groupby_user" string="Changed By" context="{'group_by': 'user_id'}"/>
+                    <filter name="groupby_month" string="Month" context="{'group_by': 'change_date:month'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="purchase_otif_date_log_view_pivot" model="ir.ui.view">
+        <field name="name">purchase.otif.date.log.pivot</field>
+        <field name="model">purchase.otif.date.log</field>
+        <field name="arch" type="xml">
+            <pivot string="Date Changes" sample="1">
+                <field name="partner_id" type="row"/>
+                <field name="reason_id" type="col"/>
+                <field name="shift_days" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+
+    <record id="action_purchase_otif_date_log" model="ir.actions.act_window">
+        <field name="name">Date Change Log</field>
+        <field name="res_model">purchase.otif.date.log</field>
+        <field name="view_mode">list,pivot,form</field>
+        <field name="context">{'search_default_expected': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_empty_folder">No date changes yet</p>
+            <p>Every change of the expected date of a confirmed purchase line is logged here with its reason.</p>
+        </field>
+    </record>
+</odoo>

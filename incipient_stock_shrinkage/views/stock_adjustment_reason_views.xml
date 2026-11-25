@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="stock_adjustment_reason_view_list" model="ir.ui.view">
+        <field name="name">stock.adjustment.reason.list</field>
+        <field name="model">stock.adjustment.reason</field>
+        <field name="arch" type="xml">
+            <list string="Adjustment Reasons">
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="code"/>
+                <field name="direction"/>
+                <field name="loss_location_id"/>
+                <field name="note_required" optional="show"/>
+                <field name="company_id" groups="base.group_multi_company" optional="show"/>
+                <field name="active" column_invisible="True"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="stock_adjustment_reason_view_form" model="ir.ui.view">
+        <field name="name">stock.adjustment.reason.form</field>
+        <field name="model">stock.adjustment.reason</field>
+        <field name="arch" type="xml">
+            <form string="Adjustment Reason">
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_moves" type="object" class="oe_stat_button" icon="fa-exchange">
+                            <field name="move_count" widget="statinfo" string="Adjustments"/>
+                        </button>
+                    </div>
+                    <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active"/>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1><field name="name" placeholder="e.g. Damage"/></h1>
+                    </div>
+                    <group>
+                        <group string="Usage">
+                            <field name="code" placeholder="e.g. DMG"/>
+                            <field name="direction" widget="radio"/>
+                            <field name="note_required"/>
+                            <field name="company_id" groups="base.group_multi_company" options="{'no_create': True}"/>
+                            <field name="active" invisible="1"/>
+                        </group>
+                        <group string="Accounting">
+                            <label for="loss_location_id"/>
+                            <div class="o_row">
+                                <field name="loss_location_id" placeholder="Company default loss location"
+                                       context="{'default_usage': 'inventory'}"/>
+                                <button name="action_create_loss_location" type="object" string="Create"
+                                        class="btn-link" icon="fa-plus" invisible="loss_location_id"
+                                        help="Create a dedicated loss location for this reason"/>
+                            </div>
+                        </group>
+                    </group>
+                    <field name="description" placeholder="When should this reason be used?"/>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="stock_adjustment_reason_view_search" model="ir.ui.view">
+        <field name="name">stock.adjustment.reason.search</field>
+        <field name="model">stock.adjustment.reason</field>
+        <field name="arch" type="xml">
+            <search string="Adjustment Reasons">
+                <field name="name"/>
+                <field name="code"/>
+                <filter name="losses" string="Losses" domain="[('direction', 'in', ('loss', 'both'))]"/>
+                <filter name="gains" string="Gains" domain="[('direction', 'in', ('gain', 'both'))]"/>
+                <separator/>
+                <filter name="archived" string="Archived" domain="[('active', '=', False)]"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_stock_adjustment_reason" model="ir.actions.act_window">
+        <field name="name">Adjustment Reasons</field>
+        <field name="res_model">stock.adjustment.reason</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Create an inventory adjustment reason</p>
+            <p>Every count difference must be applied with a reason. Link a reason to its own loss location
+                to post its losses to a dedicated account.</p>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="purchase_otif_date_log_company_rule" model="ir.rule">
+        <field name="name">Purchase Line Date Change Log: multi-company</field>
+        <field name="model_id" ref="model_purchase_otif_date_log"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+</odoo>

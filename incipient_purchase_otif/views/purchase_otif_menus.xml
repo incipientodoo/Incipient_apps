@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_purchase_otif_expedite" name="Expediting" parent="purchase.menu_procurement_management"
+              action="action_purchase_otif_expedite" sequence="7" groups="purchase.group_purchase_user"/>
+
+    <menuitem id="menu_purchase_otif_analysis" name="OTIF Analysis" parent="purchase.purchase_report_main"
+              action="action_purchase_otif_analysis" sequence="120" groups="purchase.group_purchase_manager"/>
+    <menuitem id="menu_purchase_otif_date_log" name="Date Change Log" parent="purchase.purchase_report_main"
+              action="action_purchase_otif_date_log" sequence="121" groups="purchase.group_purchase_manager"/>
+
+    <menuitem id="menu_purchase_otif_change_reason" name="Date Change Reasons" parent="purchase.menu_purchase_config"
+              action="action_purchase_otif_change_reason" sequence="40" groups="purchase.group_purchase_manager"/>
+</odoo>
