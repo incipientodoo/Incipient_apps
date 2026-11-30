@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <record id="seq_mrp_disruption_event" model="ir.sequence">
+            <field name="name">Manufacturing Disruption</field>
+            <field name="code">mrp.disruption.event</field>
+            <field name="prefix">DSR/</field>
+            <field name="padding">5</field>
+            <field name="company_id" eval="False"/>
+        </record>
+        <record id="seq_mrp_reschedule_proposal" model="ir.sequence">
+            <field name="name">Reschedule Proposal</field>
+            <field name="code">mrp.reschedule.proposal</field>
+            <field name="prefix">RSP/</field>
+            <field name="padding">5</field>
+            <field name="company_id" eval="False"/>
+        </record>
+    </data>
+</odoo>

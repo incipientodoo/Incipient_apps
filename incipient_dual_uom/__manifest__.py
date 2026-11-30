@@ -13,11 +13,9 @@ Dual UoM - Secondary Unit on Orders & Reports
 * Uses the standard Odoo unit conversions, no extra conversion table
     """,
     'author': 'Incipient Corp',
-    'website': 'http://www.incipientcorp.com',
+    'website': 'www.incipientcorp.com',
     'support': 'support@incipientcorp.com',
     'license': 'OPL-1',
-    'price': 49.91,
-    'currency': 'USD',
     'depends': ['sale_stock', 'purchase_stock', 'mrp'],
     'data': [
         'views/product_template_views.xml',
@@ -28,9 +26,11 @@ Dual UoM - Secondary Unit on Orders & Reports
         'views/stock_report_views.xml',
         'report/report_templates.xml',
     ],
-    'images': ['static/description/banner.gif'],
     'pre_init_hook': 'pre_init_hook',
     'installable': True,
     'application': False,
     'auto_install': False,
+    'images': ['static/description/banner.gif'],
+    'price': 49.91,
+    'currency': 'USD',
 }

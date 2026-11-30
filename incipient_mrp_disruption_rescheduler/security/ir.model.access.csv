@@ -1,0 +1,12 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_mrp_disruption_event_user,mrp.disruption.event.user,model_mrp_disruption_event,mrp.group_mrp_user,1,1,0,0
+access_mrp_disruption_event_manager,mrp.disruption.event.manager,model_mrp_disruption_event,mrp.group_mrp_manager,1,1,1,1
+access_mrp_reschedule_proposal_user,mrp.reschedule.proposal.user,model_mrp_reschedule_proposal,mrp.group_mrp_user,1,1,0,0
+access_mrp_reschedule_proposal_manager,mrp.reschedule.proposal.manager,model_mrp_reschedule_proposal,mrp.group_mrp_manager,1,1,1,1
+access_mrp_reschedule_proposal_production_user,mrp.reschedule.proposal.production.user,model_mrp_reschedule_proposal_production,mrp.group_mrp_user,1,0,0,0
+access_mrp_reschedule_proposal_production_manager,mrp.reschedule.proposal.production.manager,model_mrp_reschedule_proposal_production,mrp.group_mrp_manager,1,1,1,1
+access_mrp_reschedule_proposal_workorder_user,mrp.reschedule.proposal.workorder.user,model_mrp_reschedule_proposal_workorder,mrp.group_mrp_user,1,0,0,0
+access_mrp_reschedule_proposal_workorder_manager,mrp.reschedule.proposal.workorder.manager,model_mrp_reschedule_proposal_workorder,mrp.group_mrp_manager,1,1,1,1
+access_mrp_reschedule_proposal_sale_user,mrp.reschedule.proposal.sale.user,model_mrp_reschedule_proposal_sale,mrp.group_mrp_user,1,1,0,0
+access_mrp_reschedule_proposal_sale_manager,mrp.reschedule.proposal.sale.manager,model_mrp_reschedule_proposal_sale,mrp.group_mrp_manager,1,1,1,1
+access_mrp_reschedule_reject_wizard_user,mrp.reschedule.reject.wizard.user,model_mrp_reschedule_reject_wizard,mrp.group_mrp_user,1,1,1,0

@@ -1,6 +1,7 @@
 {
     'name': 'Inventory Adjustment Reasons & Shrinkage Analytics',
     'version': '19.0.1.0.0',
+    'category': 'Inventory/Inventory',
     'summary': 'Mandatory reason codes on inventory adjustments, manager approval above a value threshold, '
                'loss location per reason and a shrinkage dashboard by reason, location, product and user',
     'description': """
@@ -12,7 +13,6 @@ manager approves them. Every adjustment move records who counted, who applied an
 A shrinkage dashboard shows losses and gains by reason, location, product, product category, user and
 period, together with shrinkage as a percentage of the average inventory value of the period.
 """,
-    'category': 'Inventory/Inventory',
     'author': 'Incipient Corp',
     'website': 'www.incipientcorp.com',
     'license': 'OPL-1',

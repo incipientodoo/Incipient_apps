@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="res_config_settings_view_form_inherit_disruption" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.inherit.mrp.disruption</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="mrp.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//app[@name='mrp']" position="inside">
+                <block title="Disruption Auto-Rescheduler" name="mrp_disruption_setting_container">
+                    <setting id="disruption_late_po" company_dependent="1"
+                             help="React when a vendor's expected date on a purchase order line moves later">
+                        <field name="disruption_late_po"/>
+                    </setting>
+                    <setting id="disruption_maintenance" company_dependent="1"
+                             help="React when a maintenance request blocks a work center for a period">
+                        <field name="disruption_maintenance"/>
+                    </setting>
+                    <setting id="disruption_scrap" company_dependent="1"
+                             help="React when components are scrapped">
+                        <field name="disruption_scrap"/>
+                    </setting>
+                    <setting id="disruption_short_receipt" company_dependent="1"
+                             help="React when a receipt is validated with less than the expected quantity">
+                        <field name="disruption_short_receipt"/>
+                    </setting>
+                    <setting id="disruption_min_delay" string="Minimum Delay to React" company_dependent="1"
+                             help="Manufacturing orders delayed by less than this are not proposed">
+                        <div class="content-group">
+                            <div class="mt8">
+                                <field name="disruption_min_delay" class="oe_inline"/> hours
+                            </div>
+                            <div class="mt8">
+                                <button name="%(incipient_mrp_disruption_rescheduler.action_mrp_disruption_event)d"
+                                        icon="oi-arrow-right" type="action" string="Disruptions" class="btn-link"/>
+                                <button name="%(incipient_mrp_disruption_rescheduler.action_mrp_reschedule_proposal)d"
+                                        icon="oi-arrow-right" type="action" string="Reschedule Proposals" class="btn-link"/>
+                            </div>
+                        </div>
+                    </setting>
+                </block>
+            </xpath>
+        </field>
+    </record>
+</odoo>

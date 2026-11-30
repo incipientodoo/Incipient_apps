@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 {
     'name': 'Multi-Image Quality Check Evidence Capture',
     'version': '19.0.1.0.0',

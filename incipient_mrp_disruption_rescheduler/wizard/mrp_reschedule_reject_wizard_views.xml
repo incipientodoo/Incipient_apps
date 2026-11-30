@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="mrp_reschedule_reject_wizard_view_form" model="ir.ui.view">
+        <field name="name">mrp.reschedule.reject.wizard.form</field>
+        <field name="model">mrp.reschedule.reject.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Reject Proposal">
+                <p class="text-muted">
+                    No manufacturing order or sales order is changed. The rejection and its reason are
+                    logged on the proposal.
+                </p>
+                <group>
+                    <field name="proposal_id"/>
+                    <field name="description" string="Event"/>
+                    <field name="reason" placeholder="Optional, e.g. Vendor will expedite by air freight; keep the current plan."/>
+                </group>
+                <footer>
+                    <button name="action_reject" type="object" string="Reject Proposal" class="btn-primary"
+                            data-hotkey="q"/>
+                    <button string="Discard" special="cancel" data-hotkey="x"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="mrp_disruption_event_company_rule" model="ir.rule">
+        <field name="name">Manufacturing Disruption: multi-company</field>
+        <field name="model_id" ref="model_mrp_disruption_event"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="mrp_reschedule_proposal_company_rule" model="ir.rule">
+        <field name="name">Reschedule Proposal: multi-company</field>
+        <field name="model_id" ref="model_mrp_reschedule_proposal"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="mrp_reschedule_proposal_production_company_rule" model="ir.rule">
+        <field name="name">Reschedule Proposal Manufacturing Order: multi-company</field>
+        <field name="model_id" ref="model_mrp_reschedule_proposal_production"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="mrp_reschedule_proposal_workorder_company_rule" model="ir.rule">
+        <field name="name">Reschedule Proposal Work Order: multi-company</field>
+        <field name="model_id" ref="model_mrp_reschedule_proposal_workorder"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="mrp_reschedule_proposal_sale_company_rule" model="ir.rule">
+        <field name="name">Reschedule Proposal Sales Order: multi-company</field>
+        <field name="model_id" ref="model_mrp_reschedule_proposal_sale"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+</odoo>

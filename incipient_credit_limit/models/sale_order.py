@@ -1,4 +1,4 @@
-from odoo import models, fields, api, _
+from odoo import models, fields, api, _, Command
 from odoo.exceptions import UserError
 
 
@@ -32,14 +32,15 @@ class SaleOrder(models.Model):
 
     def _check_credit_limit(self):
         for order in self:
+            partner = order.partner_id.sudo()  # salespeople cannot read credit fields
             # Check Past Due Balance
-            total_overdue = order.partner_id.total_overdue if hasattr(order.partner_id, 'total_overdue') else 0.0
+            total_overdue = partner.total_overdue if hasattr(partner, 'total_overdue') else 0.0
             if total_overdue > 0:
                 order._move_to_credit_hold(reason_type="Past Due")
                 continue
 
             # Check Credit Limit
-            credit_limit = order.partner_id.credit_limit
+            credit_limit = partner.credit_limit
             if not credit_limit:
                 continue
             other_orders = self.env['sale.order'].search([
@@ -56,6 +57,7 @@ class SaleOrder(models.Model):
         for order in self:
             if order.is_credit_hold:
                 continue
+            partner = order.partner_id.sudo()  # salespeople cannot read credit fields
             order.with_context(skip_credit_check=True).write({'is_credit_hold': True})
             order._send_credit_hold_notification()
             
@@ -64,12 +66,12 @@ class SaleOrder(models.Model):
                     "⚠️ Credit limit exceeded.\n"
                     "Credit Limit: %.2f\n"
                     "Order Amount: %.2f"
-                ) % (order.partner_id.credit_limit, order.amount_total)
+                ) % (partner.credit_limit, order.amount_total)
             else:
                 msg = _(
                     "⚠️ Customer has past due balance.\n"
                     "Past Due Amount: %.2f"
-                ) % (order.partner_id.total_overdue if hasattr(order.partner_id, 'total_overdue') else 0.0)
+                ) % (partner.total_overdue if hasattr(partner, 'total_overdue') else 0.0)
                 
             order.message_post(body=msg)
 
@@ -90,10 +92,22 @@ class SaleOrder(models.Model):
                 raise UserError(_("You cannot confirm an order that is on Credit Hold. Please have the accounting team release the hold first."))
         return super().action_confirm()
 
+    def _get_credit_hold_recipients(self):
+        """Partners of the active sales and accounting managers with an email address."""
+        groups = self.env.ref('sales_team.group_sale_manager') | self.env.ref('account.group_account_manager')
+        users = groups.all_user_ids.filtered(lambda user: user.active and user.email)
+        return users.partner_id
+
     def _send_credit_hold_notification(self):
+        """Email the sales and accounting managers that the quotation was put on credit hold."""
         template = self.env.ref(
-            'sale_credit_hold.mail_template_credit_hold_notification',
+            'incipient_credit_limit.mail_template_credit_hold_notification',
             raise_if_not_found=False,
         )
-        if template:
-            template.send_mail(self.id, force_send=True)
+        recipients = self._get_credit_hold_recipients()
+        if template and recipients:
+            template.sudo().send_mail(  # the email shows the credit limit, which salespeople cannot read
+                self.id,
+                force_send=True,
+                email_values={'recipient_ids': [Command.set(recipients.ids)]},
+            )

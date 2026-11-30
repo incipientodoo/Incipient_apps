@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_purchase_match_exception_account" name="Bill Exceptions"
+              parent="account.menu_finance_payables" action="action_purchase_match_exception" sequence="3"
+              groups="account.group_account_invoice"/>
+    <menuitem id="menu_purchase_match_exception_purchase" name="Bill Exceptions"
+              parent="purchase.menu_procurement_management" action="action_purchase_match_exception" sequence="20"
+              groups="purchase.group_purchase_user"/>
+    <menuitem id="menu_purchase_match_exception_analysis" name="Bill Match Exceptions"
+              parent="account.menu_finance_reports" action="action_purchase_match_exception_analysis" sequence="60"
+              groups="account.group_account_invoice"/>
+</odoo>

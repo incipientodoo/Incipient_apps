@@ -1,0 +1,834 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1" name="viewport" />
+    <title>Manufacturing Disruption Auto-Rescheduler | Incipient Corp</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com" rel="preconnect" />
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+    <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;family=Instrument+Serif:ital@0;1&amp;display=swap" rel="stylesheet" />
+    <!-- Bootstrap 5 CSS -->
+    <link href="index_file.css" rel="stylesheet"/>
+</head>
+
+<body style="font-family: 'Geist', system-ui, sans-serif; background-color: #F5F1E9; color: #0E0E0E;" class="py-4 py-md-5">
+    <div class="container p-0 overflow-hidden shadow-lg" style="border-radius: 24px; border: 1px solid #E6E0D4; font-family: 'Geist', system-ui, sans-serif; scroll-behavior: smooth; background-color: #ffffff;">
+
+        <!-- BRAND HEADER -->
+        <header id="top" class="d-flex flex-column flex-md-row align-items-center justify-content-between p-4 px-md-5 border-bottom gap-3" style="background-color: #ffffff; border-bottom: 1px solid #E6E0D4; border-color: #E6E0D4;">
+            <div class="d-flex align-items-center gap-3">
+                <img src="incipient-corp.png" alt="Incipient Corp" style="height: 50px; object-fit: contain;">
+                <div class="border-start ps-3" style="border-color: #E6E0D4;">
+                    <h1 class="h5 mb-1" style="font-family: 'Geist', system-ui, sans-serif; letter-spacing: -0.3px; color: #0E0E0E; font-size: 18px; font-weight: 600;">Manufacturing Disruption Auto-Rescheduler</h1>
+                    <span class="badge px-3 py-1 rounded-pill small" style="font-size: 11px; background-color: #0E0E0E; color: #ffffff; display: inline-block; padding: 5px 14px; font-weight: 600; line-height: 1.4; letter-spacing: 0.3px; border-radius: 50px;">Incipient Enterprise Suite</span>
+                </div>
+            </div>
+            <div class="d-flex align-items-center gap-2">
+                <span style="background-color: #E64A19; color: #0E0E0E; padding: 6px 18px; border-radius: 100px; font-weight: 500; font-size: 12px; display: inline-block; font-family: 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: 0.08em;">Odoo 19.0 Ready</span>
+                <span style="background-color: transparent; color: #0E0E0E; border: 1px solid #0E0E0E; padding: 6px 18px; border-radius: 100px; font-weight: 500; font-size: 12px; display: inline-block; font-family: 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: 0.08em;">Enterprise Certified</span>
+            </div>
+        </header>
+
+        <!-- QUICK-NAV BAR -->
+        <nav class="d-flex align-items-center justify-content-center gap-2 py-2 px-3 border-bottom flex-wrap" style="background-color: #F5F1E9; border-bottom: 1px solid #E6E0D4; border-color: #E6E0D4;">
+            <a href="#overview" class="px-3 py-1.5 rounded-pill text-decoration-none small border shadow-sm" style="border-radius: 50px; color: #0E0E0E; font-weight: 600; font-size: 14px; background-color: #ffffff; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">Overview</a>
+            <a href="#impact" class="px-3 py-1.5 rounded-pill text-decoration-none small border shadow-sm" style="border-radius: 50px; color: #0E0E0E; font-weight: 600; font-size: 14px; background-color: #ffffff; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">Business Impact</a>
+            <a href="#features" class="px-3 py-1.5 rounded-pill text-decoration-none small border shadow-sm" style="border-radius: 50px; color: #0E0E0E; font-weight: 600; font-size: 14px; background-color: #ffffff; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">Feature Suite</a>
+            <a href="#setup" class="px-3 py-1.5 rounded-pill text-decoration-none small border shadow-sm" style="border-radius: 50px; color: #0E0E0E; font-weight: 600; font-size: 14px; background-color: #ffffff; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">Setup</a>
+            <a href="#walkthrough" class="px-3 py-1.5 rounded-pill text-decoration-none small border shadow-sm" style="border-radius: 50px; color: #0E0E0E; font-weight: 600; font-size: 14px; background-color: #ffffff; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">Walkthrough</a>
+            <a href="#recordings" class="px-3 py-1.5 rounded-pill text-decoration-none small border shadow-sm" style="border-radius: 50px; color: #0E0E0E; font-weight: 600; font-size: 14px; background-color: #ffffff; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">Recordings</a>
+            <a href="#faq" class="px-3 py-1.5 rounded-pill text-decoration-none small border shadow-sm" style="border-radius: 50px; color: #0E0E0E; font-weight: 600; font-size: 14px; background-color: #ffffff; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">FAQ</a>
+            <a href="#support" class="px-3 py-1.5 rounded-pill text-decoration-none small border shadow-sm" style="border-radius: 50px; color: #0E0E0E; font-weight: 600; font-size: 14px; background-color: #ffffff; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">Support</a>
+        </nav>
+
+                <!-- EXECUTIVE HERO BANNER SECTION -->
+        <section id="overview" style="background-color: #0E0E0E; color: #ffffff; padding: 40px 30px; border-radius: 0 0 20px 20px; margin: 0 0 30px 0; box-shadow: 0 10px 30px rgba(0,0,0,0.15);">
+            <div class="row align-items-center g-4">
+                <div class="col-lg-8">
+                    <h1 style="color: #ffffff; font-family: 'Geist', system-ui, sans-serif; font-size: 34px; font-weight: 600; letter-spacing: -0.5px; margin-bottom: 16px; line-height: 1.2;">
+                        Re-plan in Minutes<br><span style="font-family: 'Instrument Serif', serif; font-style: italic; font-weight: 400; color: #E64A19; font-size: 42px;">When Supply or Capacity Breaks</span>
+                    </h1>
+                    <p style="color: #c9c2b5; font-size: 16px; line-height: 1.6; max-width: 680px; margin-bottom: 24px;">
+                        Late vendor deliveries, machine downtime, scrap and short receipts are detected as they happen. The app proposes realistic new dates for every affected manufacturing order, lists the customer orders whose promised date is now at risk and, once the planner accepts, updates the plan and warns the salespeople.
+                    </p>
+                    <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+                        <span style="background-color: #1c1c1c; color: #ffffff; border: 1px solid #333333; padding: 8px 16px; border-radius: 8px; font-size: 13px; font-weight: 600; display: inline-block;">✓ Community Edition</span>
+                        <span style="background-color: #1c1c1c; color: #ffffff; border: 1px solid #333333; padding: 8px 16px; border-radius: 8px; font-size: 13px; font-weight: 600; display: inline-block;">✓ Enterprise Edition</span>
+                        <span style="background-color: #1c1c1c; color: #ffffff; border: 1px solid #333333; padding: 8px 16px; border-radius: 8px; font-size: 13px; font-weight: 600; display: inline-block;">✓ Odoo.sh Cloud</span>
+                    </div>
+                </div>
+                <div class="col-lg-4">
+                    <div style="background-color: #161616; border: 1px solid #333333; padding: 24px; border-radius: 16px; text-align: center; box-shadow: 0 10px 25px rgba(0,0,0,0.5);">
+                        <h4 style="color: #ffffff; font-family: 'Geist', system-ui, sans-serif; font-size: 18px; font-weight: 600; margin-bottom: 8px;">Need Setup Assistance?</h4>
+                        <p style="color: #c9c2b5; font-size: 13px; margin-bottom: 16px; line-height: 1.5;">Free pre-sales consultation and lifetime support for every installation.</p>
+                        <a href="mailto:support@incipientcorp.com" style="background-color: #E64A19; color: #0E0E0E; font-family: 'JetBrains Mono', monospace; font-weight: 500; padding: 12px 20px; border-radius: 8px; display: block; text-decoration: none; box-shadow: 0 4px 6px rgba(0,0,0,0.1); text-transform: uppercase; letter-spacing: 0.08em;">Contact Technical Support</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- EXECUTIVE HIGHLIGHTS & KEY CAPABILITIES CARDS -->
+        <section class="p-4 p-md-5 border-bottom" style="background-color: #F5F1E9; border-bottom: 1px solid #E6E0D4; border-color: #E6E0D4;">
+            <div class="text-center mb-5">
+                <span class="badge px-3 py-1.5 rounded-pill mb-2" style="display: inline-block; padding: 5px 14px; font-size: 12px; font-weight: 500; line-height: 1.4; letter-spacing: 0.08em; background-color: #E64A19; color: #0E0E0E; border-radius: 100px; font-family: 'JetBrains Mono', monospace; text-transform: uppercase;">KEY ADVANTAGES</span>
+                <h3 class="h2" style="font-family: 'Geist', system-ui, sans-serif; font-size: 30px; font-weight: 600; color: #0E0E0E;">Built for Make-to-Order <span style="font-family: 'Instrument Serif', serif; font-style: italic; font-weight: 400; color: #E64A19;">Manufacturers</span></h3>
+                <p class="" style="color: #7a766e;">Detect, propose, decide and warn sales: without spreadsheets</p>
+            </div>
+
+            <div class="row g-4 justify-content-center">
+                <div class="col-lg-4 col-md-6">
+                    <div class="p-4 rounded-4 border shadow-sm h-100 position-relative overflow-hidden" style="background-color: #ffffff; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                        <div class="d-flex align-items-center gap-3 mb-3">
+                            <div class="d-flex align-items-center justify-content-center rounded-3 shadow-sm" style="width: 48px; height: 48px; background: #E64A19; font-size: 20px; border-radius: 12px; color: #ffffff; font-weight: 600; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                                ⚡
+                            </div>
+                            <div>
+                                <h4 class="h5 mb-0" style="font-family: 'Geist', system-ui, sans-serif; font-size: 18px; font-weight: 600; color: #0E0E0E;">Automatic Detection</h4>
+                                <span class="badge border rounded-pill" style="display: inline-block; padding: 5px 14px; font-size: 12px; font-weight: 500; line-height: 1.4; letter-spacing: 0.08em; background-color: #E64A19; color: #0E0E0E; border-radius: 100px; font-family: 'JetBrains Mono', monospace; text-transform: uppercase;">4 Event Types</span>
+                            </div>
+                        </div>
+                        <p class="small mb-0" style="line-height: 1.6; color: #55524c; font-size: 14px;">Late purchase orders, maintenance downtime, scrap and short receipts are recorded the moment they happen. No button to press: a scheduled job analyses them every 15 minutes.</p>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 col-md-6">
+                    <div class="p-4 rounded-4 border shadow-sm h-100 position-relative overflow-hidden" style="background-color: #ffffff; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                        <div class="d-flex align-items-center gap-3 mb-3">
+                            <div class="d-flex align-items-center justify-content-center rounded-3 shadow-sm" style="width: 48px; height: 48px; background: #E64A19; font-size: 20px; border-radius: 12px; color: #ffffff; font-weight: 600; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                                📅
+                            </div>
+                            <div>
+                                <h4 class="h5 mb-0" style="font-family: 'Geist', system-ui, sans-serif; font-size: 18px; font-weight: 600; color: #0E0E0E;">Realistic New Dates</h4>
+                                <span class="badge border rounded-pill" style="display: inline-block; padding: 5px 14px; font-size: 12px; font-weight: 500; line-height: 1.4; letter-spacing: 0.08em; background-color: #E64A19; color: #0E0E0E; border-radius: 100px; font-family: 'JetBrains Mono', monospace; text-transform: uppercase;">Material + Capacity</span>
+                            </div>
+                        </div>
+                        <p class="small mb-0" style="line-height: 1.6; color: #55524c; font-size: 14px;">New start and finish dates take component supply, maintenance windows and the work already planned on each work center into account. Nothing moves until the planner accepts.</p>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 col-md-6">
+                    <div class="p-4 rounded-4 border shadow-sm h-100 position-relative overflow-hidden" style="background-color: #ffffff; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                        <div class="d-flex align-items-center gap-3 mb-3">
+                            <div class="d-flex align-items-center justify-content-center rounded-3 shadow-sm" style="width: 48px; height: 48px; background: #E64A19; font-size: 20px; border-radius: 12px; color: #ffffff; font-weight: 600; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                                🚩
+                            </div>
+                            <div>
+                                <h4 class="h5 mb-0" style="font-family: 'Geist', system-ui, sans-serif; font-size: 18px; font-weight: 600; color: #0E0E0E;">Early Sales Warning</h4>
+                                <span class="badge border rounded-pill" style="display: inline-block; padding: 5px 14px; font-size: 12px; font-weight: 500; line-height: 1.4; letter-spacing: 0.08em; background-color: #E64A19; color: #0E0E0E; border-radius: 100px; font-family: 'JetBrains Mono', monospace; text-transform: uppercase;">At Risk + Activity</span>
+                            </div>
+                        </div>
+                        <p class="small mb-0" style="line-height: 1.6; color: #55524c; font-size: 14px;">Accepted proposals flag the sales orders whose committed date is missed, schedule an activity for the salesperson and log the same message in the order chatter.</p>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- PROBLEM VS SOLUTION COMPARISON -->
+        <section id="impact" class="p-4 p-md-5">
+            <div class="text-center mb-5">
+                <span class="badge px-3 py-1.5 rounded-pill mb-2" style="display: inline-block; padding: 5px 14px; font-size: 12px; font-weight: 500; line-height: 1.4; letter-spacing: 0.08em; background-color: #E64A19; color: #0E0E0E; border-radius: 100px; font-family: 'JetBrains Mono', monospace; text-transform: uppercase;">OPERATIONAL IMPACT</span>
+                <h3 class="h2" style="font-family: 'Geist', system-ui, sans-serif; font-size: 30px; font-weight: 600; color: #0E0E0E;">The Business <span style="font-family: 'Instrument Serif', serif; font-style: italic; font-weight: 400; color: #E64A19;">Transformation</span></h3>
+                <p class="" style="color: #7a766e;">From silent delays to an honest plan and early customer communication</p>
+            </div>
+
+            <div class="row g-4">
+                <div class="col-md-6">
+                    <div class="p-4 p-md-5 rounded-4 border h-100 shadow-sm" style="border-radius: 16px; border: 1px solid #7a766e; background-color: #F5F1E9; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                        <div class="d-flex align-items-center gap-2 mb-3">
+                            <span class="badge rounded-pill px-3 py-1" style="display: inline-block; padding: 5px 14px; font-size: 12px; font-weight: 500; line-height: 1.4; letter-spacing: 0.08em; background-color: #E64A19; color: #0E0E0E; border-radius: 100px; font-family: 'JetBrains Mono', monospace; text-transform: uppercase;">WITHOUT APP</span>
+                            <h4 class="h5 mb-0" style="font-family: 'Geist', system-ui, sans-serif; font-size: 18px; font-weight: 600; color: #0E0E0E;">Default Odoo Limitation</h4>
+                        </div>
+                        <ul class="list-unstyled small mb-0 d-flex flex-column gap-2" style="line-height: 1.6; color: #55524c; font-size: 14px;">
+                            <li class="d-flex align-items-start gap-2">
+                                <span style="color: #0E0E0E; font-weight: 600;">✕</span>
+                                <span>Manufacturing orders keep their old dates when a vendor is late or a machine goes down.</span>
+                            </li>
+                            <li class="d-flex align-items-start gap-2">
+                                <span style="color: #0E0E0E; font-weight: 600;">✕</span>
+                                <span>Planners search by hand which orders depend on the missing component or work center.</span>
+                            </li>
+                            <li class="d-flex align-items-start gap-2">
+                                <span style="color: #0E0E0E; font-weight: 600;">✕</span>
+                                <span>Sales hears about the delay after the customer has already been let down.</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="p-4 p-md-5 rounded-4 border h-100 shadow-sm" style="border-radius: 16px; border: 1px solid #0E0E0E; background-color: #0E0E0E; color: #ffffff; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                        <div class="d-flex align-items-center gap-2 mb-3">
+                            <span class="badge rounded-pill px-3 py-1" style="display: inline-block; padding: 5px 14px; font-size: 12px; font-weight: 500; line-height: 1.4; letter-spacing: 0.08em; background-color: #E64A19; color: #0E0E0E; border-radius: 100px; font-family: 'JetBrains Mono', monospace; text-transform: uppercase;">WITH INCIPIENT APP</span>
+                            <h4 class="h5 mb-0" style="font-family: 'Geist', system-ui, sans-serif; font-size: 18px; font-weight: 600; color: #ffffff;">Disruption Auto-Rescheduler</h4>
+                        </div>
+                        <ul class="list-unstyled small mb-0 d-flex flex-column gap-2" style="line-height: 1.6; color: #d6d0c4; font-size: 14px;">
+                            <li class="d-flex align-items-start gap-2">
+                                <span style="color: #E64A19; font-weight: 600;">✓</span>
+                                <span>Every disruption is logged and analysed automatically against the confirmed manufacturing orders.</span>
+                            </li>
+                            <li class="d-flex align-items-start gap-2">
+                                <span style="color: #E64A19; font-weight: 600;">✓</span>
+                                <span>One proposal shows the moved orders, their new dates and the sales orders at risk: accept or reject.</span>
+                            </li>
+                            <li class="d-flex align-items-start gap-2">
+                                <span style="color: #E64A19; font-weight: 600;">✓</span>
+                                <span>Salespeople get an activity and a chatter note the moment the planner accepts.</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ENHANCED FEATURE SUITE -->
+        <section id="features" class="p-4 p-md-5 border-top border-bottom" style="background-color: #F5F1E9; border-top: 1px solid #E6E0D4; border-bottom: 1px solid #E6E0D4; border-color: #E6E0D4;">
+            <div class="text-center mb-5">
+                <span class="badge px-3 py-1.5 rounded-pill mb-2" style="display: inline-block; padding: 5px 14px; font-size: 12px; font-weight: 500; line-height: 1.4; letter-spacing: 0.08em; background-color: #E64A19; color: #0E0E0E; border-radius: 100px; font-family: 'JetBrains Mono', monospace; text-transform: uppercase;">EXTENSIVE CAPABILITIES</span>
+                <h3 class="h2" style="font-family: 'Geist', system-ui, sans-serif; font-size: 30px; font-weight: 600; color: #0E0E0E;">Comprehensive Feature <span style="font-family: 'Instrument Serif', serif; font-style: italic; font-weight: 400; color: #E64A19;">Suite</span></h3>
+                <p class="" style="color: #7a766e;">9 core capabilities for disruption-driven re-planning</p>
+            </div>
+
+            <div class="row g-4">
+                <div class="col-lg-4 col-md-6">
+                    <div class="p-4 rounded-4 border shadow-sm h-100" style="background-color: #ffffff; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                        <div class="d-flex align-items-center gap-2.5 mb-3">
+                            <span class="rounded-circle" style="display: inline-block; width: 12px; height: 12px; min-width: 12px; padding: 0; margin-right: 10px; border-radius: 50%; background-color: #E64A19;"></span>
+                            <h5 class="mb-0" style="font-family: 'Geist', system-ui, sans-serif; font-weight: 600; color: #0E0E0E;">Late Purchase Orders</h5>
+                        </div>
+                        <p class="small mb-0" style="line-height: 1.6; color: #55524c; font-size: 14px;">A vendor date moving later on a confirmed purchase order line still to be received is recorded with the previous and new date.</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="p-4 rounded-4 border shadow-sm h-100" style="background-color: #ffffff; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                        <div class="d-flex align-items-center gap-2.5 mb-3">
+                            <span class="rounded-circle" style="display: inline-block; width: 12px; height: 12px; min-width: 12px; padding: 0; margin-right: 10px; border-radius: 50%; background-color: #E64A19;"></span>
+                            <h5 class="mb-0" style="font-family: 'Geist', system-ui, sans-serif; font-weight: 600; color: #0E0E0E;">Maintenance Downtime</h5>
+                        </div>
+                        <p class="small mb-0" style="line-height: 1.6; color: #55524c; font-size: 14px;">A maintenance request scheduled on equipment linked to a work center (or a work-center request in Enterprise) blocks that work center for its window.</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="p-4 rounded-4 border shadow-sm h-100" style="background-color: #ffffff; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                        <div class="d-flex align-items-center gap-2.5 mb-3">
+                            <span class="rounded-circle" style="display: inline-block; width: 12px; height: 12px; min-width: 12px; padding: 0; margin-right: 10px; border-radius: 50%; background-color: #E64A19;"></span>
+                            <h5 class="mb-0" style="font-family: 'Geist', system-ui, sans-serif; font-weight: 600; color: #0E0E0E;">Scrap &amp; Short Receipts</h5>
+                        </div>
+                        <p class="small mb-0" style="line-height: 1.6; color: #55524c; font-size: 14px;">Scrapped components and receipts validated with less than expected are recorded with the missing quantity.</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="p-4 rounded-4 border shadow-sm h-100" style="background-color: #ffffff; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                        <div class="d-flex align-items-center gap-2.5 mb-3">
+                            <span class="rounded-circle" style="display: inline-block; width: 12px; height: 12px; min-width: 12px; padding: 0; margin-right: 10px; border-radius: 50%; background-color: #E64A19;"></span>
+                            <h5 class="mb-0" style="font-family: 'Geist', system-ui, sans-serif; font-weight: 600; color: #0E0E0E;">Impact Analysis</h5>
+                        </div>
+                        <p class="small mb-0" style="line-height: 1.6; color: #55524c; font-size: 14px;">Component supply is allocated first come first served per warehouse; work orders are re-slotted around maintenance windows and booked work.</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="p-4 rounded-4 border shadow-sm h-100" style="background-color: #ffffff; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                        <div class="d-flex align-items-center gap-2.5 mb-3">
+                            <span class="rounded-circle" style="display: inline-block; width: 12px; height: 12px; min-width: 12px; padding: 0; margin-right: 10px; border-radius: 50%; background-color: #E64A19;"></span>
+                            <h5 class="mb-0" style="font-family: 'Geist', system-ui, sans-serif; font-weight: 600; color: #0E0E0E;">Sub-Assembly Propagation</h5>
+                        </div>
+                        <p class="small mb-0" style="line-height: 1.6; color: #55524c; font-size: 14px;">A delayed sub-assembly order also delays the confirmed orders that consume it.</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="p-4 rounded-4 border shadow-sm h-100" style="background-color: #ffffff; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                        <div class="d-flex align-items-center gap-2.5 mb-3">
+                            <span class="rounded-circle" style="display: inline-block; width: 12px; height: 12px; min-width: 12px; padding: 0; margin-right: 10px; border-radius: 50%; background-color: #E64A19;"></span>
+                            <h5 class="mb-0" style="font-family: 'Geist', system-ui, sans-serif; font-weight: 600; color: #0E0E0E;">No-Impact Filter</h5>
+                        </div>
+                        <p class="small mb-0" style="line-height: 1.6; color: #55524c; font-size: 14px;">When stock on hand or free capacity absorbs the disruption, or the delay is below the minimum threshold, the event is closed as No Impact.</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="p-4 rounded-4 border shadow-sm h-100" style="background-color: #ffffff; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                        <div class="d-flex align-items-center gap-2.5 mb-3">
+                            <span class="rounded-circle" style="display: inline-block; width: 12px; height: 12px; min-width: 12px; padding: 0; margin-right: 10px; border-radius: 50%; background-color: #E64A19;"></span>
+                            <h5 class="mb-0" style="font-family: 'Geist', system-ui, sans-serif; font-weight: 600; color: #0E0E0E;">One Consistent Proposal</h5>
+                        </div>
+                        <p class="small mb-0" style="line-height: 1.6; color: #55524c; font-size: 14px;">Events that hit the same orders are analysed together; a later event supersedes the open proposal instead of creating a conflicting one.</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="p-4 rounded-4 border shadow-sm h-100" style="background-color: #ffffff; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                        <div class="d-flex align-items-center gap-2.5 mb-3">
+                            <span class="rounded-circle" style="display: inline-block; width: 12px; height: 12px; min-width: 12px; padding: 0; margin-right: 10px; border-radius: 50%; background-color: #E64A19;"></span>
+                            <h5 class="mb-0" style="font-family: 'Geist', system-ui, sans-serif; font-weight: 600; color: #0E0E0E;">Accept / Reject</h5>
+                        </div>
+                        <p class="small mb-0" style="line-height: 1.6; color: #55524c; font-size: 14px;">Accept moves the work orders and manufacturing orders; Reject keeps every date and records the optional reason. Both are logged.</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="p-4 rounded-4 border shadow-sm h-100" style="background-color: #ffffff; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                        <div class="d-flex align-items-center gap-2.5 mb-3">
+                            <span class="rounded-circle" style="display: inline-block; width: 12px; height: 12px; min-width: 12px; padding: 0; margin-right: 10px; border-radius: 50%; background-color: #E64A19;"></span>
+                            <h5 class="mb-0" style="font-family: 'Geist', system-ui, sans-serif; font-weight: 600; color: #0E0E0E;">Sales Delivery Risk</h5>
+                        </div>
+                        <p class="small mb-0" style="line-height: 1.6; color: #55524c; font-size: 14px;">A red AT RISK badge and list tag, a Delivery Risk group, an At Risk search filter, an activity for the salesperson and a chatter note.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SETUP STEPS -->
+        <section id="setup" class="p-4 p-md-5 border-bottom" style="background-color: #ffffff; border-bottom: 1px solid #E6E0D4; border-color: #E6E0D4;">
+            <div class="text-center mb-5">
+                <span class="badge px-3 py-1.5 rounded-pill mb-2" style="display: inline-block; padding: 5px 14px; font-size: 12px; font-weight: 500; line-height: 1.4; letter-spacing: 0.08em; background-color: #E64A19; color: #0E0E0E; border-radius: 100px; font-family: 'JetBrains Mono', monospace; text-transform: uppercase;">GET STARTED</span>
+                <h3 class="h2" style="font-family: 'Geist', system-ui, sans-serif; font-size: 30px; font-weight: 600; color: #0E0E0E;">Setup in Six <span style="font-family: 'Instrument Serif', serif; font-style: italic; font-weight: 400; color: #E64A19;">Steps</span></h3>
+                <p class="" style="color: #7a766e;">From installation to the first reschedule proposal</p>
+            </div>
+
+            <div class="row justify-content-center">
+                <div class="col-lg-10">
+                    <ol class="d-flex flex-column gap-3 mb-0" style="line-height: 1.6; color: #55524c; padding-left: 22px;">
+                        <li><strong style="color: #0E0E0E;">Install:</strong> Install <strong>Manufacturing Disruption Auto-Rescheduler</strong> from <strong>Apps</strong>. Manufacturing, Inventory, Purchase, Sales and Maintenance are installed as dependencies.</li>
+                        <li><strong style="color: #0E0E0E;">Choose the events:</strong> Go to <strong>Manufacturing &gt; Configuration &gt; Settings &gt; Disruption Auto-Rescheduler</strong>. Late Purchase Orders, Maintenance, Scrap and Short Receipts are enabled by default.</li>
+                        <li><strong style="color: #0E0E0E;">Set the minimum delay:</strong> Set <strong>Minimum Delay to React</strong> (default 4 hours): manufacturing orders delayed by less are not proposed.</li>
+                        <li><strong style="color: #0E0E0E;">Link equipment to work centers:</strong> On each <strong>Maintenance &gt; Equipment</strong>, set the <strong>Production Work Center</strong> it belongs to. On Enterprise, the native Work Center field of Maintenance is used.</li>
+                        <li><strong style="color: #0E0E0E;">Plan with work centers:</strong> Bills of materials with operations and work centers with a working calendar give the most precise new dates. Sales orders need a <strong>Delivery Date</strong> (commitment date) to be checked for risk.</li>
+                        <li><strong style="color: #0E0E0E;">Grant access:</strong> Planners need <strong>Manufacturing: User</strong> to review, accept and reject proposals. Salespeople need no extra rights. The scheduled job <strong>Manufacturing: Analyse Disruptions and Propose Reschedules</strong> runs every 15 minutes.</li>
+                    </ol>
+                </div>
+            </div>
+        </section>
+
+        <!-- VISUAL WALKTHROUGH -->
+        <section id="walkthrough" class="p-4 p-md-5">
+            <div class="text-center mb-5">
+                <span class="badge px-3 py-1.5 rounded-pill mb-2" style="display: inline-block; padding: 5px 14px; font-size: 12px; font-weight: 500; line-height: 1.4; letter-spacing: 0.08em; background-color: #E64A19; color: #0E0E0E; border-radius: 100px; font-family: 'JetBrains Mono', monospace; text-transform: uppercase;">INTERFACE SHOWCASE</span>
+                <h3 class="h2" style="font-family: 'Geist', system-ui, sans-serif; font-size: 30px; font-weight: 600; color: #0E0E0E;">Step-by-Step Visual <span style="font-family: 'Instrument Serif', serif; font-style: italic; font-weight: 400; color: #E64A19;">Walkthrough</span></h3>
+                <p class="" style="color: #7a766e;">From the disruption to the salesperson notification</p>
+            </div>
+
+            <!-- Step 1 -->
+            <div class="row align-items-center g-4 mb-5 pb-5 border-bottom" style="border-bottom: 1px solid #E6E0D4; border-color: #E6E0D4;">
+                <div class="col-lg-5">
+                    <span class="px-3 py-1 rounded-pill small mb-2 d-inline-block" style="border-radius: 50px; background-color: #E64A19; color: #0E0E0E; font-weight: 500; font-size: 13px; font-family: 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: 0.08em;">Step 01</span>
+                    <h4 class="h3 mb-3" style="font-family: 'Geist', system-ui, sans-serif; font-size: 24px; font-weight: 600; color: #0E0E0E;">Install the App</h4>
+                    <p class="mb-3" style="line-height: 1.6; color: #55524c;">Open <strong>Apps</strong>, search for <strong>Disruption</strong> and click <strong>Activate</strong>.</p>
+                    <p class="small mb-0" style="line-height: 1.6; color: #55524c; font-size: 14px;">Manufacturing, Inventory, Purchase, Sales and Maintenance are installed as dependencies. The app adds no sample data.</p>
+                </div>
+                <div class="col-lg-7">
+                    <div class="p-2 rounded-4 border shadow-sm" style="background-color: #ffffff; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                        <img src="./assets/screenshots/step_1.png" alt="Module in Apps" class="img-fluid rounded-3 w-100" style="border-radius: 12px;">
+                    </div>
+                    <p class="small text-center mt-2 mb-0" style="color: #7a766e; font-size: 13px;">Module in Apps</p>
+                </div>
+            </div>
+            <!-- Step 2 -->
+            <div class="row align-items-center g-4 mb-5 pb-5 border-bottom flex-lg-row-reverse" style="border-bottom: 1px solid #E6E0D4; border-color: #E6E0D4;">
+                <div class="col-lg-5">
+                    <span class="px-3 py-1 rounded-pill small mb-2 d-inline-block" style="border-radius: 50px; background-color: #E64A19; color: #0E0E0E; font-weight: 500; font-size: 13px; font-family: 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: 0.08em;">Step 02</span>
+                    <h4 class="h3 mb-3" style="font-family: 'Geist', system-ui, sans-serif; font-size: 24px; font-weight: 600; color: #0E0E0E;">Choose What to React To</h4>
+                    <p class="mb-3" style="line-height: 1.6; color: #55524c;"><strong>Manufacturing &gt; Configuration &gt; Settings</strong> has a <strong>Disruption Auto-Rescheduler</strong> block: one switch per event type and the <strong>Minimum Delay to React</strong>.</p>
+                    <p class="small mb-0" style="line-height: 1.6; color: #55524c; font-size: 14px;">Settings are per company. A disabled event type is not recorded nor analysed.</p>
+                </div>
+                <div class="col-lg-7">
+                    <div class="p-2 rounded-4 border shadow-sm" style="background-color: #ffffff; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                        <img src="./assets/screenshots/step_2.png" alt="Disruption settings" class="img-fluid rounded-3 w-100" style="border-radius: 12px;">
+                    </div>
+                    <p class="small text-center mt-2 mb-0" style="color: #7a766e; font-size: 13px;">Disruption settings</p>
+                </div>
+            </div>
+            <!-- Step 3 -->
+            <div class="row align-items-center g-4 mb-5 pb-5 border-bottom" style="border-bottom: 1px solid #E6E0D4; border-color: #E6E0D4;">
+                <div class="col-lg-5">
+                    <span class="px-3 py-1 rounded-pill small mb-2 d-inline-block" style="border-radius: 50px; background-color: #E64A19; color: #0E0E0E; font-weight: 500; font-size: 13px; font-family: 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: 0.08em;">Step 03</span>
+                    <h4 class="h3 mb-3" style="font-family: 'Geist', system-ui, sans-serif; font-size: 24px; font-weight: 600; color: #0E0E0E;">Link Equipment to a Work Center</h4>
+                    <p class="mb-3" style="line-height: 1.6; color: #55524c;">On the equipment form, <strong>Production Work Center</strong> tells the app which work center goes down during its maintenance.</p>
+                    <p class="small mb-0" style="line-height: 1.6; color: #55524c; font-size: 14px;">On Odoo Enterprise with Maintenance - MRP, the native work-center link is used and this field is hidden.</p>
+                </div>
+                <div class="col-lg-7">
+                    <div class="p-2 rounded-4 border shadow-sm" style="background-color: #ffffff; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                        <img src="./assets/screenshots/step_3.png" alt="Equipment linked to a work center" class="img-fluid rounded-3 w-100" style="border-radius: 12px;">
+                    </div>
+                    <p class="small text-center mt-2 mb-0" style="color: #7a766e; font-size: 13px;">Equipment linked to a work center</p>
+                </div>
+            </div>
+            <!-- Step 4 -->
+            <div class="row align-items-center g-4 mb-5 pb-5 border-bottom flex-lg-row-reverse" style="border-bottom: 1px solid #E6E0D4; border-color: #E6E0D4;">
+                <div class="col-lg-5">
+                    <span class="px-3 py-1 rounded-pill small mb-2 d-inline-block" style="border-radius: 50px; background-color: #E64A19; color: #0E0E0E; font-weight: 500; font-size: 13px; font-family: 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: 0.08em;">Step 04</span>
+                    <h4 class="h3 mb-3" style="font-family: 'Geist', system-ui, sans-serif; font-size: 24px; font-weight: 600; color: #0E0E0E;">Maintenance Request = Downtime</h4>
+                    <p class="mb-3" style="line-height: 1.6; color: #55524c;">A maintenance request with a scheduled start and end on that equipment blocks the work center for the whole window.</p>
+                    <p class="small mb-0" style="line-height: 1.6; color: #55524c; font-size: 14px;">Rescheduling the request updates the pending disruption; closing or archiving it releases the work center.</p>
+                </div>
+                <div class="col-lg-7">
+                    <div class="p-2 rounded-4 border shadow-sm" style="background-color: #ffffff; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                        <img src="./assets/screenshots/step_4.png" alt="Maintenance request on Sewing Line 2" class="img-fluid rounded-3 w-100" style="border-radius: 12px;">
+                    </div>
+                    <p class="small text-center mt-2 mb-0" style="color: #7a766e; font-size: 13px;">Maintenance request on Sewing Line 2</p>
+                </div>
+            </div>
+            <!-- Step 5 -->
+            <div class="row align-items-center g-4 mb-5 pb-5 border-bottom" style="border-bottom: 1px solid #E6E0D4; border-color: #E6E0D4;">
+                <div class="col-lg-5">
+                    <span class="px-3 py-1 rounded-pill small mb-2 d-inline-block" style="border-radius: 50px; background-color: #E64A19; color: #0E0E0E; font-weight: 500; font-size: 13px; font-family: 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: 0.08em;">Step 05</span>
+                    <h4 class="h3 mb-3" style="font-family: 'Geist', system-ui, sans-serif; font-size: 24px; font-weight: 600; color: #0E0E0E;">A Vendor Confirms a Later Date</h4>
+                    <p class="mb-3" style="line-height: 1.6; color: #55524c;">When the expected arrival of a confirmed purchase order line moves later, a <strong>Late PO</strong> disruption is recorded automatically.</p>
+                    <p class="small mb-0" style="line-height: 1.6; color: #55524c; font-size: 14px;">Here the Cotton Tops due on 12 Nov are now expected on 16 Nov.</p>
+                </div>
+                <div class="col-lg-7">
+                    <div class="p-2 rounded-4 border shadow-sm" style="background-color: #ffffff; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                        <img src="./assets/screenshots/step_5.png" alt="Late vendor date on the purchase order" class="img-fluid rounded-3 w-100" style="border-radius: 12px;">
+                    </div>
+                    <p class="small text-center mt-2 mb-0" style="color: #7a766e; font-size: 13px;">Late vendor date on the purchase order</p>
+                </div>
+            </div>
+            <!-- Step 6 -->
+            <div class="row align-items-center g-4 mb-5 pb-5 border-bottom flex-lg-row-reverse" style="border-bottom: 1px solid #E6E0D4; border-color: #E6E0D4;">
+                <div class="col-lg-5">
+                    <span class="px-3 py-1 rounded-pill small mb-2 d-inline-block" style="border-radius: 50px; background-color: #E64A19; color: #0E0E0E; font-weight: 500; font-size: 13px; font-family: 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: 0.08em;">Step 06</span>
+                    <h4 class="h3 mb-3" style="font-family: 'Geist', system-ui, sans-serif; font-size: 24px; font-weight: 600; color: #0E0E0E;">Two New Planning Menus</h4>
+                    <p class="mb-3" style="line-height: 1.6; color: #55524c;"><strong>Manufacturing &gt; Planning</strong> now has <strong>Disruptions</strong> and <strong>Reschedule Proposals</strong>.</p>
+                    <p class="small mb-0" style="line-height: 1.6; color: #55524c; font-size: 14px;">Both are available to Manufacturing users.</p>
+                </div>
+                <div class="col-lg-7">
+                    <div class="p-2 rounded-4 border shadow-sm" style="background-color: #ffffff; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                        <img src="./assets/screenshots/step_6.png" alt="Planning menu" class="img-fluid rounded-3 w-100" style="border-radius: 12px;">
+                    </div>
+                    <p class="small text-center mt-2 mb-0" style="color: #7a766e; font-size: 13px;">Planning menu</p>
+                </div>
+            </div>
+            <!-- Step 7 -->
+            <div class="row align-items-center g-4 mb-5 pb-5 border-bottom" style="border-bottom: 1px solid #E6E0D4; border-color: #E6E0D4;">
+                <div class="col-lg-5">
+                    <span class="px-3 py-1 rounded-pill small mb-2 d-inline-block" style="border-radius: 50px; background-color: #E64A19; color: #0E0E0E; font-weight: 500; font-size: 13px; font-family: 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: 0.08em;">Step 07</span>
+                    <h4 class="h3 mb-3" style="font-family: 'Geist', system-ui, sans-serif; font-size: 24px; font-weight: 600; color: #0E0E0E;">Disruptions Log</h4>
+                    <p class="mb-3" style="line-height: 1.6; color: #55524c;">Every event with its detection time, type, source document, product or work center and state: <strong>New</strong>, <strong>No Impact</strong>, <strong>Proposed</strong> or <strong>Closed</strong>.</p>
+                    <p class="small mb-0" style="line-height: 1.6; color: #55524c; font-size: 14px;">Filter by type or state, group by day; failed analyses are flagged and retried automatically.</p>
+                </div>
+                <div class="col-lg-7">
+                    <div class="p-2 rounded-4 border shadow-sm" style="background-color: #ffffff; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                        <img src="./assets/screenshots/step_7.png" alt="Disruptions list" class="img-fluid rounded-3 w-100" style="border-radius: 12px;">
+                    </div>
+                    <p class="small text-center mt-2 mb-0" style="color: #7a766e; font-size: 13px;">Disruptions list</p>
+                </div>
+            </div>
+            <!-- Step 8 -->
+            <div class="row align-items-center g-4 mb-5 pb-5 border-bottom flex-lg-row-reverse" style="border-bottom: 1px solid #E6E0D4; border-color: #E6E0D4;">
+                <div class="col-lg-5">
+                    <span class="px-3 py-1 rounded-pill small mb-2 d-inline-block" style="border-radius: 50px; background-color: #E64A19; color: #0E0E0E; font-weight: 500; font-size: 13px; font-family: 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: 0.08em;">Step 08</span>
+                    <h4 class="h3 mb-3" style="font-family: 'Geist', system-ui, sans-serif; font-size: 24px; font-weight: 600; color: #0E0E0E;">Disruption Details</h4>
+                    <p class="mb-3" style="line-height: 1.6; color: #55524c;">The disruption form shows the previous and new vendor date, the quantity, the analysis and buttons to the <strong>Source</strong> document and the <strong>Proposal</strong>.</p>
+                    <p class="small mb-0" style="line-height: 1.6; color: #55524c; font-size: 14px;">The chatter keeps the history of each event.</p>
+                </div>
+                <div class="col-lg-7">
+                    <div class="p-2 rounded-4 border shadow-sm" style="background-color: #ffffff; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                        <img src="./assets/screenshots/step_8.png" alt="Late PO disruption" class="img-fluid rounded-3 w-100" style="border-radius: 12px;">
+                    </div>
+                    <p class="small text-center mt-2 mb-0" style="color: #7a766e; font-size: 13px;">Late PO disruption</p>
+                </div>
+            </div>
+            <!-- Step 9 -->
+            <div class="row align-items-center g-4 mb-5 pb-5 border-bottom" style="border-bottom: 1px solid #E6E0D4; border-color: #E6E0D4;">
+                <div class="col-lg-5">
+                    <span class="px-3 py-1 rounded-pill small mb-2 d-inline-block" style="border-radius: 50px; background-color: #E64A19; color: #0E0E0E; font-weight: 500; font-size: 13px; font-family: 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: 0.08em;">Step 09</span>
+                    <h4 class="h3 mb-3" style="font-family: 'Geist', system-ui, sans-serif; font-size: 24px; font-weight: 600; color: #0E0E0E;">No Impact When Stock Absorbs It</h4>
+                    <p class="mb-3" style="line-height: 1.6; color: #55524c;">This linen delivery is late, but enough linen is on hand for every order, so the event is closed as <strong>No Impact</strong> and no proposal is created.</p>
+                    <p class="small mb-0" style="line-height: 1.6; color: #55524c; font-size: 14px;">The same happens when the delay is shorter than the minimum delay to react.</p>
+                </div>
+                <div class="col-lg-7">
+                    <div class="p-2 rounded-4 border shadow-sm" style="background-color: #ffffff; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                        <img src="./assets/screenshots/step_9.png" alt="No-impact disruption" class="img-fluid rounded-3 w-100" style="border-radius: 12px;">
+                    </div>
+                    <p class="small text-center mt-2 mb-0" style="color: #7a766e; font-size: 13px;">No-impact disruption</p>
+                </div>
+            </div>
+            <!-- Step 10 -->
+            <div class="row align-items-center g-4 mb-5 pb-5 border-bottom flex-lg-row-reverse" style="border-bottom: 1px solid #E6E0D4; border-color: #E6E0D4;">
+                <div class="col-lg-5">
+                    <span class="px-3 py-1 rounded-pill small mb-2 d-inline-block" style="border-radius: 50px; background-color: #E64A19; color: #0E0E0E; font-weight: 500; font-size: 13px; font-family: 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: 0.08em;">Step 10</span>
+                    <h4 class="h3 mb-3" style="font-family: 'Geist', system-ui, sans-serif; font-size: 24px; font-weight: 600; color: #0E0E0E;">Waiting for the Scheduled Job</h4>
+                    <p class="mb-3" style="line-height: 1.6; color: #55524c;">New disruptions stay <strong>New</strong> until the next run of the analysis job.</p>
+                    <p class="small mb-0" style="line-height: 1.6; color: #55524c; font-size: 14px;">There is no manual analysis button: detection and analysis are fully automatic.</p>
+                </div>
+                <div class="col-lg-7">
+                    <div class="p-2 rounded-4 border shadow-sm" style="background-color: #ffffff; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                        <img src="./assets/screenshots/step_10.png" alt="Pending disruption" class="img-fluid rounded-3 w-100" style="border-radius: 12px;">
+                    </div>
+                    <p class="small text-center mt-2 mb-0" style="color: #7a766e; font-size: 13px;">Pending disruption</p>
+                </div>
+            </div>
+            <!-- Step 11 -->
+            <div class="row align-items-center g-4 mb-5 pb-5 border-bottom" style="border-bottom: 1px solid #E6E0D4; border-color: #E6E0D4;">
+                <div class="col-lg-5">
+                    <span class="px-3 py-1 rounded-pill small mb-2 d-inline-block" style="border-radius: 50px; background-color: #E64A19; color: #0E0E0E; font-weight: 500; font-size: 13px; font-family: 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: 0.08em;">Step 11</span>
+                    <h4 class="h3 mb-3" style="font-family: 'Geist', system-ui, sans-serif; font-size: 24px; font-weight: 600; color: #0E0E0E;">Analysis Every 15 Minutes</h4>
+                    <p class="mb-3" style="line-height: 1.6; color: #55524c;">The scheduled action <strong>Manufacturing: Analyse Disruptions and Propose Reschedules</strong> runs every 15 minutes.</p>
+                    <p class="small mb-0" style="line-height: 1.6; color: #55524c; font-size: 14px;">Each group of events is analysed in its own transaction: one failure never blocks the others.</p>
+                </div>
+                <div class="col-lg-7">
+                    <div class="p-2 rounded-4 border shadow-sm" style="background-color: #ffffff; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                        <img src="./assets/screenshots/step_11.png" alt="Scheduled action" class="img-fluid rounded-3 w-100" style="border-radius: 12px;">
+                    </div>
+                    <p class="small text-center mt-2 mb-0" style="color: #7a766e; font-size: 13px;">Scheduled action</p>
+                </div>
+            </div>
+            <!-- Step 12 -->
+            <div class="row align-items-center g-4 mb-5 pb-5 border-bottom flex-lg-row-reverse" style="border-bottom: 1px solid #E6E0D4; border-color: #E6E0D4;">
+                <div class="col-lg-5">
+                    <span class="px-3 py-1 rounded-pill small mb-2 d-inline-block" style="border-radius: 50px; background-color: #E64A19; color: #0E0E0E; font-weight: 500; font-size: 13px; font-family: 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: 0.08em;">Step 12</span>
+                    <h4 class="h3 mb-3" style="font-family: 'Geist', system-ui, sans-serif; font-size: 24px; font-weight: 600; color: #0E0E0E;">Reschedule Proposals</h4>
+                    <p class="mb-3" style="line-height: 1.6; color: #55524c;">Each proposal shows its event type, the number of manufacturing orders, the number of sales orders at risk, the largest delay and its state.</p>
+                    <p class="small mb-0" style="line-height: 1.6; color: #55524c; font-size: 14px;">States: <strong>Open</strong>, <strong>Accepted</strong>, <strong>Rejected</strong>, <strong>Superseded</strong>. The menu opens on open proposals.</p>
+                </div>
+                <div class="col-lg-7">
+                    <div class="p-2 rounded-4 border shadow-sm" style="background-color: #ffffff; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                        <img src="./assets/screenshots/step_12.png" alt="Reschedule proposals list" class="img-fluid rounded-3 w-100" style="border-radius: 12px;">
+                    </div>
+                    <p class="small text-center mt-2 mb-0" style="color: #7a766e; font-size: 13px;">Reschedule proposals list</p>
+                </div>
+            </div>
+            <!-- Step 13 -->
+            <div class="row align-items-center g-4 mb-5 pb-5 border-bottom" style="border-bottom: 1px solid #E6E0D4; border-color: #E6E0D4;">
+                <div class="col-lg-5">
+                    <span class="px-3 py-1 rounded-pill small mb-2 d-inline-block" style="border-radius: 50px; background-color: #E64A19; color: #0E0E0E; font-weight: 500; font-size: 13px; font-family: 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: 0.08em;">Step 13</span>
+                    <h4 class="h3 mb-3" style="font-family: 'Geist', system-ui, sans-serif; font-size: 24px; font-weight: 600; color: #0E0E0E;">Proposal: Moved Manufacturing Orders</h4>
+                    <p class="mb-3" style="line-height: 1.6; color: #55524c;">The header describes the event, e.g. <em>Late PO: P00001, Cotton Tops 12 Nov → 16 Nov</em>. The table lists each MO with current and new start and finish, the delay and the reason.</p>
+                    <p class="small mb-0" style="line-height: 1.6; color: #55524c; font-size: 14px;"><strong>Accept</strong> and <strong>Reject</strong> are only shown while the proposal is open.</p>
+                </div>
+                <div class="col-lg-7">
+                    <div class="p-2 rounded-4 border shadow-sm" style="background-color: #ffffff; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                        <img src="./assets/screenshots/step_13.png" alt="Proposal header and manufacturing orders" class="img-fluid rounded-3 w-100" style="border-radius: 12px;">
+                    </div>
+                    <p class="small text-center mt-2 mb-0" style="color: #7a766e; font-size: 13px;">Proposal header and manufacturing orders</p>
+                </div>
+            </div>
+            <!-- Step 14 -->
+            <div class="row align-items-center g-4 mb-5 pb-5 border-bottom flex-lg-row-reverse" style="border-bottom: 1px solid #E6E0D4; border-color: #E6E0D4;">
+                <div class="col-lg-5">
+                    <span class="px-3 py-1 rounded-pill small mb-2 d-inline-block" style="border-radius: 50px; background-color: #E64A19; color: #0E0E0E; font-weight: 500; font-size: 13px; font-family: 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: 0.08em;">Step 14</span>
+                    <h4 class="h3 mb-3" style="font-family: 'Geist', system-ui, sans-serif; font-size: 24px; font-weight: 600; color: #0E0E0E;">Proposal: Sales Orders at Risk</h4>
+                    <p class="mb-3" style="line-height: 1.6; color: #55524c;">Sales orders linked to the delayed manufacturing orders whose committed date is missed, with customer, committed date, new expected date, days late and salesperson.</p>
+                    <p class="small mb-0" style="line-height: 1.6; color: #55524c; font-size: 14px;">The committed delivery date of the sales order is the reference for the risk.</p>
+                </div>
+                <div class="col-lg-7">
+                    <div class="p-2 rounded-4 border shadow-sm" style="background-color: #ffffff; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                        <img src="./assets/screenshots/step_14.png" alt="Sales orders at risk" class="img-fluid rounded-3 w-100" style="border-radius: 12px;">
+                    </div>
+                    <p class="small text-center mt-2 mb-0" style="color: #7a766e; font-size: 13px;">Sales orders at risk</p>
+                </div>
+            </div>
+            <!-- Step 15 -->
+            <div class="row align-items-center g-4 mb-5 pb-5 border-bottom" style="border-bottom: 1px solid #E6E0D4; border-color: #E6E0D4;">
+                <div class="col-lg-5">
+                    <span class="px-3 py-1 rounded-pill small mb-2 d-inline-block" style="border-radius: 50px; background-color: #E64A19; color: #0E0E0E; font-weight: 500; font-size: 13px; font-family: 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: 0.08em;">Step 15</span>
+                    <h4 class="h3 mb-3" style="font-family: 'Geist', system-ui, sans-serif; font-size: 24px; font-weight: 600; color: #0E0E0E;">Maintenance: Work Orders Moved After the Downtime</h4>
+                    <p class="mb-3" style="line-height: 1.6; color: #55524c;">For a maintenance window, the <strong>Work Orders</strong> tab shows each work order moved after the downtime on its work center.</p>
+                    <p class="small mb-0" style="line-height: 1.6; color: #55524c; font-size: 14px;">Work orders that keep their slot are left untouched.</p>
+                </div>
+                <div class="col-lg-7">
+                    <div class="p-2 rounded-4 border shadow-sm" style="background-color: #ffffff; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                        <img src="./assets/screenshots/step_15.png" alt="Work orders moved after maintenance" class="img-fluid rounded-3 w-100" style="border-radius: 12px;">
+                    </div>
+                    <p class="small text-center mt-2 mb-0" style="color: #7a766e; font-size: 13px;">Work orders moved after maintenance</p>
+                </div>
+            </div>
+            <!-- Step 16 -->
+            <div class="row align-items-center g-4 mb-5 pb-5 border-bottom flex-lg-row-reverse" style="border-bottom: 1px solid #E6E0D4; border-color: #E6E0D4;">
+                <div class="col-lg-5">
+                    <span class="px-3 py-1 rounded-pill small mb-2 d-inline-block" style="border-radius: 50px; background-color: #E64A19; color: #0E0E0E; font-weight: 500; font-size: 13px; font-family: 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: 0.08em;">Step 16</span>
+                    <h4 class="h3 mb-3" style="font-family: 'Geist', system-ui, sans-serif; font-size: 24px; font-weight: 600; color: #0E0E0E;">Scrap Leaves an Order Short</h4>
+                    <p class="mb-3" style="line-height: 1.6; color: #55524c;">Scrapped components that the remaining stock can no longer cover push the manufacturing order to the replenishment lead time.</p>
+                    <p class="small mb-0" style="line-height: 1.6; color: #55524c; font-size: 14px;">The reason column explains the binding constraint for each order.</p>
+                </div>
+                <div class="col-lg-7">
+                    <div class="p-2 rounded-4 border shadow-sm" style="background-color: #ffffff; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                        <img src="./assets/screenshots/step_16.png" alt="Scrap proposal" class="img-fluid rounded-3 w-100" style="border-radius: 12px;">
+                    </div>
+                    <p class="small text-center mt-2 mb-0" style="color: #7a766e; font-size: 13px;">Scrap proposal</p>
+                </div>
+            </div>
+            <!-- Step 17 -->
+            <div class="row align-items-center g-4 mb-5 pb-5 border-bottom" style="border-bottom: 1px solid #E6E0D4; border-color: #E6E0D4;">
+                <div class="col-lg-5">
+                    <span class="px-3 py-1 rounded-pill small mb-2 d-inline-block" style="border-radius: 50px; background-color: #E64A19; color: #0E0E0E; font-weight: 500; font-size: 13px; font-family: 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: 0.08em;">Step 17</span>
+                    <h4 class="h3 mb-3" style="font-family: 'Geist', system-ui, sans-serif; font-size: 24px; font-weight: 600; color: #0E0E0E;">Short Receipt</h4>
+                    <p class="mb-3" style="line-height: 1.6; color: #55524c;">A receipt validated with 60 of 200 units and no backorder leaves the Polo Shirt order short; it appears in a proposal.</p>
+                    <p class="small mb-0" style="line-height: 1.6; color: #55524c; font-size: 14px;">With a backorder, the remaining quantity is still expected from the vendor and is taken into account.</p>
+                </div>
+                <div class="col-lg-7">
+                    <div class="p-2 rounded-4 border shadow-sm" style="background-color: #ffffff; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                        <img src="./assets/screenshots/step_17.png" alt="Short receipt proposal" class="img-fluid rounded-3 w-100" style="border-radius: 12px;">
+                    </div>
+                    <p class="small text-center mt-2 mb-0" style="color: #7a766e; font-size: 13px;">Short receipt proposal</p>
+                </div>
+            </div>
+            <!-- Step 18 -->
+            <div class="row align-items-center g-4 mb-5 pb-5 border-bottom flex-lg-row-reverse" style="border-bottom: 1px solid #E6E0D4; border-color: #E6E0D4;">
+                <div class="col-lg-5">
+                    <span class="px-3 py-1 rounded-pill small mb-2 d-inline-block" style="border-radius: 50px; background-color: #E64A19; color: #0E0E0E; font-weight: 500; font-size: 13px; font-family: 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: 0.08em;">Step 18</span>
+                    <h4 class="h3 mb-3" style="font-family: 'Geist', system-ui, sans-serif; font-size: 24px; font-weight: 600; color: #0E0E0E;">Reject with an Optional Reason</h4>
+                    <p class="mb-3" style="line-height: 1.6; color: #55524c;"><strong>Reject</strong> opens a dialog with an optional reason. No manufacturing or sales order is changed.</p>
+                    <p class="small mb-0" style="line-height: 1.6; color: #55524c; font-size: 14px;">The reason is stored on the proposal and posted in its chatter.</p>
+                </div>
+                <div class="col-lg-7">
+                    <div class="p-2 rounded-4 border shadow-sm" style="background-color: #ffffff; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                        <img src="./assets/screenshots/step_18.png" alt="Reject dialog" class="img-fluid rounded-3 w-100" style="border-radius: 12px;">
+                    </div>
+                    <p class="small text-center mt-2 mb-0" style="color: #7a766e; font-size: 13px;">Reject dialog</p>
+                </div>
+            </div>
+            <!-- Step 19 -->
+            <div class="row align-items-center g-4 mb-5 pb-5 border-bottom" style="border-bottom: 1px solid #E6E0D4; border-color: #E6E0D4;">
+                <div class="col-lg-5">
+                    <span class="px-3 py-1 rounded-pill small mb-2 d-inline-block" style="border-radius: 50px; background-color: #E64A19; color: #0E0E0E; font-weight: 500; font-size: 13px; font-family: 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: 0.08em;">Step 19</span>
+                    <h4 class="h3 mb-3" style="font-family: 'Geist', system-ui, sans-serif; font-size: 24px; font-weight: 600; color: #0E0E0E;">Rejected Proposal</h4>
+                    <p class="mb-3" style="line-height: 1.6; color: #55524c;">The proposal is marked <strong>Rejected</strong> with who decided, when and why; its disruptions are closed.</p>
+                    <p class="small mb-0" style="line-height: 1.6; color: #55524c; font-size: 14px;">Accept and Reject disappear once a decision is taken.</p>
+                </div>
+                <div class="col-lg-7">
+                    <div class="p-2 rounded-4 border shadow-sm" style="background-color: #ffffff; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                        <img src="./assets/screenshots/step_19.png" alt="Rejected proposal" class="img-fluid rounded-3 w-100" style="border-radius: 12px;">
+                    </div>
+                    <p class="small text-center mt-2 mb-0" style="color: #7a766e; font-size: 13px;">Rejected proposal</p>
+                </div>
+            </div>
+            <!-- Step 20 -->
+            <div class="row align-items-center g-4 mb-5 pb-5 border-bottom flex-lg-row-reverse" style="border-bottom: 1px solid #E6E0D4; border-color: #E6E0D4;">
+                <div class="col-lg-5">
+                    <span class="px-3 py-1 rounded-pill small mb-2 d-inline-block" style="border-radius: 50px; background-color: #E64A19; color: #0E0E0E; font-weight: 500; font-size: 13px; font-family: 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: 0.08em;">Step 20</span>
+                    <h4 class="h3 mb-3" style="font-family: 'Geist', system-ui, sans-serif; font-size: 24px; font-weight: 600; color: #0E0E0E;">Accepted Proposal</h4>
+                    <p class="mb-3" style="line-height: 1.6; color: #55524c;">On <strong>Accept</strong>, the new dates are applied, the sales orders are flagged and the salespeople notified. The proposal is locked during the operation and cannot be accepted twice.</p>
+                    <p class="small mb-0" style="line-height: 1.6; color: #55524c; font-size: 14px;">An outdated proposal (an order rescheduled or cancelled in the meantime) is refused with a clear message.</p>
+                </div>
+                <div class="col-lg-7">
+                    <div class="p-2 rounded-4 border shadow-sm" style="background-color: #ffffff; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                        <img src="./assets/screenshots/step_20.png" alt="Accepted proposal" class="img-fluid rounded-3 w-100" style="border-radius: 12px;">
+                    </div>
+                    <p class="small text-center mt-2 mb-0" style="color: #7a766e; font-size: 13px;">Accepted proposal</p>
+                </div>
+            </div>
+            <!-- Step 21 -->
+            <div class="row align-items-center g-4 mb-5 pb-5 border-bottom" style="border-bottom: 1px solid #E6E0D4; border-color: #E6E0D4;">
+                <div class="col-lg-5">
+                    <span class="px-3 py-1 rounded-pill small mb-2 d-inline-block" style="border-radius: 50px; background-color: #E64A19; color: #0E0E0E; font-weight: 500; font-size: 13px; font-family: 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: 0.08em;">Step 21</span>
+                    <h4 class="h3 mb-3" style="font-family: 'Geist', system-ui, sans-serif; font-size: 24px; font-weight: 600; color: #0E0E0E;">Manufacturing Order Rescheduled</h4>
+                    <p class="mb-3" style="line-height: 1.6; color: #55524c;">The manufacturing order and its work orders take the proposed dates; the chatter links to the proposal.</p>
+                    <p class="small mb-0" style="line-height: 1.6; color: #55524c; font-size: 14px;">Dates never change without the planner's acceptance.</p>
+                </div>
+                <div class="col-lg-7">
+                    <div class="p-2 rounded-4 border shadow-sm" style="background-color: #ffffff; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                        <img src="./assets/screenshots/step_21.png" alt="Rescheduled manufacturing order" class="img-fluid rounded-3 w-100" style="border-radius: 12px;">
+                    </div>
+                    <p class="small text-center mt-2 mb-0" style="color: #7a766e; font-size: 13px;">Rescheduled manufacturing order</p>
+                </div>
+            </div>
+            <!-- Step 22 -->
+            <div class="row align-items-center g-4 mb-5 pb-5 border-bottom flex-lg-row-reverse" style="border-bottom: 1px solid #E6E0D4; border-color: #E6E0D4;">
+                <div class="col-lg-5">
+                    <span class="px-3 py-1 rounded-pill small mb-2 d-inline-block" style="border-radius: 50px; background-color: #E64A19; color: #0E0E0E; font-weight: 500; font-size: 13px; font-family: 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: 0.08em;">Step 22</span>
+                    <h4 class="h3 mb-3" style="font-family: 'Geist', system-ui, sans-serif; font-size: 24px; font-weight: 600; color: #0E0E0E;">Sales Order: AT RISK</h4>
+                    <p class="mb-3" style="line-height: 1.6; color: #55524c;">A red <strong>AT RISK</strong> badge on the order and a <strong>Delivery Risk</strong> group: At Risk, Latest Expected Date and At-Risk Reason.</p>
+                    <p class="small mb-0" style="line-height: 1.6; color: #55524c; font-size: 14px;">The flag clears itself when the committed date is moved to the expected date, or with <strong>Clear Delivery Risk</strong>.</p>
+                </div>
+                <div class="col-lg-7">
+                    <div class="p-2 rounded-4 border shadow-sm" style="background-color: #ffffff; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                        <img src="./assets/screenshots/step_22.png" alt="Sales order delivery risk" class="img-fluid rounded-3 w-100" style="border-radius: 12px;">
+                    </div>
+                    <p class="small text-center mt-2 mb-0" style="color: #7a766e; font-size: 13px;">Sales order delivery risk</p>
+                </div>
+            </div>
+            <!-- Step 23 -->
+            <div class="row align-items-center g-4 mb-5 pb-5 border-bottom" style="border-bottom: 1px solid #E6E0D4; border-color: #E6E0D4;">
+                <div class="col-lg-5">
+                    <span class="px-3 py-1 rounded-pill small mb-2 d-inline-block" style="border-radius: 50px; background-color: #E64A19; color: #0E0E0E; font-weight: 500; font-size: 13px; font-family: 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: 0.08em;">Step 23</span>
+                    <h4 class="h3 mb-3" style="font-family: 'Geist', system-ui, sans-serif; font-size: 24px; font-weight: 600; color: #0E0E0E;">At Risk Filter and Tag</h4>
+                    <p class="mb-3" style="line-height: 1.6; color: #55524c;">The sales order list has a red <strong>At Risk</strong> tag and an <strong>At Risk</strong> search filter.</p>
+                    <p class="small mb-0" style="line-height: 1.6; color: #55524c; font-size: 14px;">Salespeople can follow their orders at risk in one click.</p>
+                </div>
+                <div class="col-lg-7">
+                    <div class="p-2 rounded-4 border shadow-sm" style="background-color: #ffffff; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                        <img src="./assets/screenshots/step_23.png" alt="At Risk filter in the sales order list" class="img-fluid rounded-3 w-100" style="border-radius: 12px;">
+                    </div>
+                    <p class="small text-center mt-2 mb-0" style="color: #7a766e; font-size: 13px;">At Risk filter in the sales order list</p>
+                </div>
+            </div>
+            <!-- Step 24 -->
+            <div class="row align-items-center g-4 flex-lg-row-reverse">
+                <div class="col-lg-5">
+                    <span class="px-3 py-1 rounded-pill small mb-2 d-inline-block" style="border-radius: 50px; background-color: #E64A19; color: #0E0E0E; font-weight: 500; font-size: 13px; font-family: 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: 0.08em;">Step 24</span>
+                    <h4 class="h3 mb-3" style="font-family: 'Geist', system-ui, sans-serif; font-size: 24px; font-weight: 600; color: #0E0E0E;">Salesperson Activity and Chatter Note</h4>
+                    <p class="mb-3" style="line-height: 1.6; color: #55524c;">The salesperson receives a <strong>Delivery at Risk</strong> activity and the same note is logged on the order: <em>Delivery at risk: S00007 — expected 13 Nov (committed 12 Nov). Reason: Late PO …</em></p>
+                    <p class="small mb-0" style="line-height: 1.6; color: #55524c; font-size: 14px;">Each accepted proposal notifies each order only once.</p>
+                </div>
+                <div class="col-lg-7">
+                    <div class="p-2 rounded-4 border shadow-sm" style="background-color: #ffffff; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                        <img src="./assets/screenshots/step_24.png" alt="Activity and chatter note" class="img-fluid rounded-3 w-100" style="border-radius: 12px;">
+                    </div>
+                    <p class="small text-center mt-2 mb-0" style="color: #7a766e; font-size: 13px;">Activity and chatter note</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- WORKFLOW RECORDINGS -->
+        <section id="recordings" class="p-4 p-md-5 border-top" style="background-color: #F5F1E9; border-top: 1px solid #E6E0D4; border-color: #E6E0D4;">
+            <div class="text-center mb-5">
+                <span class="badge px-3 py-1.5 rounded-pill mb-2" style="display: inline-block; padding: 5px 14px; font-size: 12px; font-weight: 500; line-height: 1.4; letter-spacing: 0.08em; background-color: #E64A19; color: #0E0E0E; border-radius: 100px; font-family: 'JetBrains Mono', monospace; text-transform: uppercase;">SEE IT IN ACTION</span>
+                <h3 class="h2" style="font-family: 'Geist', system-ui, sans-serif; font-size: 30px; font-weight: 600; color: #0E0E0E;">Workflow <span style="font-family: 'Instrument Serif', serif; font-style: italic; font-weight: 400; color: #E64A19;">Recordings</span></h3>
+                <p class="" style="color: #7a766e;">The main workflows, recorded in Odoo 19</p>
+            </div>
+
+            <div class="row g-4">
+                <div class="col-lg-6">
+                    <div class="p-3 rounded-4 border shadow-sm h-100" style="background-color: #ffffff; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                        <h4 class="h5 mb-2" style="font-family: 'Geist', system-ui, sans-serif; font-size: 18px; font-weight: 600; color: #0E0E0E;">Automatic Detection and Analysis</h4>
+                        <p class="small mb-3" style="line-height: 1.6; color: #55524c; font-size: 14px;">A vendor pushes a delivery; the disruption is recorded as New, the 15-minute job analyses it and the new proposal supersedes the open one for the same order.</p>
+                        <img src="./assets/gifs/detection.gif" alt="Automatic Detection and Analysis" class="img-fluid rounded-3 w-100" style="border-radius: 12px; border: 1px solid #E6E0D4;">
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="p-3 rounded-4 border shadow-sm h-100" style="background-color: #ffffff; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                        <h4 class="h5 mb-2" style="font-family: 'Geist', system-ui, sans-serif; font-size: 18px; font-weight: 600; color: #0E0E0E;">Accept a Proposal</h4>
+                        <p class="small mb-3" style="line-height: 1.6; color: #55524c; font-size: 14px;">Review the moved manufacturing orders and the sales orders at risk, accept, and see the sales order flagged AT RISK with its chatter note.</p>
+                        <img src="./assets/gifs/accept_proposal.gif" alt="Accept a Proposal" class="img-fluid rounded-3 w-100" style="border-radius: 12px; border: 1px solid #E6E0D4;">
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="p-3 rounded-4 border shadow-sm h-100" style="background-color: #ffffff; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                        <h4 class="h5 mb-2" style="font-family: 'Geist', system-ui, sans-serif; font-size: 18px; font-weight: 600; color: #0E0E0E;">Reject a Proposal</h4>
+                        <p class="small mb-3" style="line-height: 1.6; color: #55524c; font-size: 14px;">Reject with an optional reason: no date changes, and the decision is logged.</p>
+                        <img src="./assets/gifs/reject_proposal.gif" alt="Reject a Proposal" class="img-fluid rounded-3 w-100" style="border-radius: 12px; border: 1px solid #E6E0D4;">
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="p-3 rounded-4 border shadow-sm h-100" style="background-color: #ffffff; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                        <h4 class="h5 mb-2" style="font-family: 'Geist', system-ui, sans-serif; font-size: 18px; font-weight: 600; color: #0E0E0E;">Follow Orders at Risk</h4>
+                        <p class="small mb-3" style="line-height: 1.6; color: #55524c; font-size: 14px;">Filter the sales orders at risk and open the Delivery Risk details.</p>
+                        <img src="./assets/gifs/sales_risk.gif" alt="Follow Orders at Risk" class="img-fluid rounded-3 w-100" style="border-radius: 12px; border: 1px solid #E6E0D4;">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FAQ SECTION -->
+        <section id="faq" class="p-4 p-md-5 border-top" style="background-color: #F5F1E9; border-top: 1px solid #E6E0D4; border-color: #E6E0D4;">
+            <div class="text-center mb-5">
+                <h3 class="h2" style="font-family: 'Geist', system-ui, sans-serif; font-size: 30px; font-weight: 600; color: #0E0E0E;">Frequently Asked <span style="font-family: 'Instrument Serif', serif; font-style: italic; font-weight: 400; color: #E64A19;">Questions</span></h3>
+                <p style="color: #7a766e;">Click any question below to expand or collapse details</p>
+            </div>
+            <div class="row justify-content-center">
+                <div class="col-lg-10">
+            <details open style="margin-bottom: 16px; border: 1px solid #E6E0D4; border-radius: 12px; overflow: hidden; box-shadow: 0 2px 4px rgba(0,0,0,0.02); background-color: #ffffff;">
+                <summary style="background-color: #0E0E0E; color: #F5F1E9; font-family: 'Geist', system-ui, sans-serif; font-weight: 600; padding: 14px 20px; font-size: 15px; cursor: pointer; list-style-position: inside; border-left: 4px solid #E64A19;">
+                    1. Is the app compatible with Odoo Community and Enterprise?
+                </summary>
+                <div style="color: #3b3934; font-size: 14px; line-height: 1.6; padding: 16px 20px; border-top: 1px solid #E6E0D4; background-color: #ffffff;">
+                    Yes. It needs Manufacturing, Inventory, Purchase, Sales and Maintenance and works on Odoo 19 Community and Enterprise. With Enterprise Maintenance - MRP, maintenance requests made directly for a work center are supported too.
+                </div>
+            </details>
+            <details style="margin-bottom: 16px; border: 1px solid #E6E0D4; border-radius: 12px; overflow: hidden; box-shadow: 0 2px 4px rgba(0,0,0,0.02); background-color: #ffffff;">
+                <summary style="background-color: #0E0E0E; color: #F5F1E9; font-family: 'Geist', system-ui, sans-serif; font-weight: 600; padding: 14px 20px; font-size: 15px; cursor: pointer; list-style-position: inside; border-left: 4px solid #E64A19;">
+                    2. Do dates change automatically?
+                </summary>
+                <div style="color: #3b3934; font-size: 14px; line-height: 1.6; padding: 16px 20px; border-top: 1px solid #E6E0D4; background-color: #ffffff;">
+                    No. Disruptions are detected and analysed automatically, but manufacturing order dates only change when a planner accepts the proposal.
+                </div>
+            </details>
+            <details style="margin-bottom: 16px; border: 1px solid #E6E0D4; border-radius: 12px; overflow: hidden; box-shadow: 0 2px 4px rgba(0,0,0,0.02); background-color: #ffffff;">
+                <summary style="background-color: #0E0E0E; color: #F5F1E9; font-family: 'Geist', system-ui, sans-serif; font-weight: 600; padding: 14px 20px; font-size: 15px; cursor: pointer; list-style-position: inside; border-left: 4px solid #E64A19;">
+                    3. Which manufacturing orders are included?
+                </summary>
+                <div style="color: #3b3934; font-size: 14px; line-height: 1.6; padding: 16px 20px; border-top: 1px solid #E6E0D4; background-color: #ffffff;">
+                    Confirmed orders that have not started. Orders in progress, done or cancelled are never moved.
+                </div>
+            </details>
+            <details style="margin-bottom: 16px; border: 1px solid #E6E0D4; border-radius: 12px; overflow: hidden; box-shadow: 0 2px 4px rgba(0,0,0,0.02); background-color: #ffffff;">
+                <summary style="background-color: #0E0E0E; color: #F5F1E9; font-family: 'Geist', system-ui, sans-serif; font-weight: 600; padding: 14px 20px; font-size: 15px; cursor: pointer; list-style-position: inside; border-left: 4px solid #E64A19;">
+                    4. What happens when two disruptions hit the same order?
+                </summary>
+                <div style="color: #3b3934; font-size: 14px; line-height: 1.6; padding: 16px 20px; border-top: 1px solid #E6E0D4; background-color: #ffffff;">
+                    Events affecting the same orders are analysed together into one proposal. A later event recalculates the plan with every active disruption and supersedes the open proposal; if it changes nothing, it is closed as No Impact.
+                </div>
+            </details>
+            <details style="margin-bottom: 16px; border: 1px solid #E6E0D4; border-radius: 12px; overflow: hidden; box-shadow: 0 2px 4px rgba(0,0,0,0.02); background-color: #ffffff;">
+                <summary style="background-color: #0E0E0E; color: #F5F1E9; font-family: 'Geist', system-ui, sans-serif; font-weight: 600; padding: 14px 20px; font-size: 15px; cursor: pointer; list-style-position: inside; border-left: 4px solid #E64A19;">
+                    5. How are the new dates calculated?
+                </summary>
+                <div style="color: #3b3934; font-size: 14px; line-height: 1.6; padding: 16px 20px; border-top: 1px solid #E6E0D4; background-color: #ffffff;">
+                    Component supply (stock on hand, receipts at the vendor's expected date, manufacturing outputs) is allocated first come first served per warehouse. Work orders are re-slotted on their work center calendar around maintenance windows and the work already planned. Shortages with no planned supply use the vendor or manufacturing lead time.
+                </div>
+            </details>
+            <details style="margin-bottom: 16px; border: 1px solid #E6E0D4; border-radius: 12px; overflow: hidden; box-shadow: 0 2px 4px rgba(0,0,0,0.02); background-color: #ffffff;">
+                <summary style="background-color: #0E0E0E; color: #F5F1E9; font-family: 'Geist', system-ui, sans-serif; font-weight: 600; padding: 14px 20px; font-size: 15px; cursor: pointer; list-style-position: inside; border-left: 4px solid #E64A19;">
+                    6. When is a sales order at risk?
+                </summary>
+                <div style="color: #3b3934; font-size: 14px; line-height: 1.6; padding: 16px 20px; border-top: 1px solid #E6E0D4; background-color: #ffffff;">
+                    When the new expected date of a linked manufacturing order is later than the sales order's committed delivery date (or its expected date when no commitment date is set).
+                </div>
+            </details>
+            <details style="margin-bottom: 16px; border: 1px solid #E6E0D4; border-radius: 12px; overflow: hidden; box-shadow: 0 2px 4px rgba(0,0,0,0.02); background-color: #ffffff;">
+                <summary style="background-color: #0E0E0E; color: #F5F1E9; font-family: 'Geist', system-ui, sans-serif; font-weight: 600; padding: 14px 20px; font-size: 15px; cursor: pointer; list-style-position: inside; border-left: 4px solid #E64A19;">
+                    7. Who is notified?
+                </summary>
+                <div style="color: #3b3934; font-size: 14px; line-height: 1.6; padding: 16px 20px; border-top: 1px solid #E6E0D4; background-color: #ffffff;">
+                    The salesperson of each sales order at risk receives a Delivery at Risk activity and the same note is logged in the sales order chatter. Customers are never notified automatically.
+                </div>
+            </details>
+            <details style="margin-bottom: 16px; border: 1px solid #E6E0D4; border-radius: 12px; overflow: hidden; box-shadow: 0 2px 4px rgba(0,0,0,0.02); background-color: #ffffff;">
+                <summary style="background-color: #0E0E0E; color: #F5F1E9; font-family: 'Geist', system-ui, sans-serif; font-weight: 600; padding: 14px 20px; font-size: 15px; cursor: pointer; list-style-position: inside; border-left: 4px solid #E64A19;">
+                    8. How do I get technical support?
+                </summary>
+                <div style="color: #3b3934; font-size: 14px; line-height: 1.6; padding: 16px 20px; border-top: 1px solid #E6E0D4; background-color: #ffffff;">
+                    Email our engineering team at <a href="mailto:support@incipientcorp.com" style="color: #E64A19; font-weight: 600;">support@incipientcorp.com</a>. We respond within 24 hours.
+                </div>
+            </details>
+                </div>
+            </div>
+        </section>
+
+        <!-- SERVICE TRUST & CONTACT CARDS -->
+        <section id="support" class="p-4 p-md-5 border-top" style="background-color: #ffffff; border-top: 1px solid #E6E0D4; border-color: #E6E0D4;">
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="p-4 rounded-4 border text-center h-100 shadow-sm" style="background-color: #F5F1E9; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                        <div class="h3 mb-2" style="font-size: 24px;">🌐</div>
+                        <h5 class="mb-1" style="font-family: 'Geist', system-ui, sans-serif; font-weight: 600; color: #0E0E0E;">Pre-Sales Enquiry</h5>
+                        <p class="small mb-2" style="color: #55524c; font-size: 14px;">Schedule a live walkthrough with our technical team.</p>
+                        <a href="mailto:support@incipientcorp.com" class="text-decoration-underline small" style="font-weight: 600; color: #E64A19; font-size: 14px;">support@incipientcorp.com</a>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="p-4 rounded-4 border text-center h-100 shadow-sm" style="background-color: #F5F1E9; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                        <div class="h3 mb-2" style="font-size: 24px;">🛠️</div>
+                        <h5 class="mb-1" style="font-family: 'Geist', system-ui, sans-serif; font-weight: 600; color: #0E0E0E;">Custom Development</h5>
+                        <p class="small mb-2" style="color: #55524c; font-size: 14px;">Request custom Odoo features or workflow tweaks.</p>
+                        <a href="mailto:support@incipientcorp.com" class="text-decoration-underline small" style="font-weight: 600; color: #E64A19; font-size: 14px;">support@incipientcorp.com</a>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="p-4 rounded-4 border text-center h-100 shadow-sm" style="background-color: #F5F1E9; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                        <div class="h3 mb-2" style="font-size: 24px;">🎧</div>
+                        <h5 class="mb-1" style="font-family: 'Geist', system-ui, sans-serif; font-weight: 600; color: #0E0E0E;">Lifetime Support</h5>
+                        <p class="small mb-2" style="color: #55524c; font-size: 14px;">Direct assistance for configuration & upgrades.</p>
+                        <a href="mailto:support@incipientcorp.com" class="text-decoration-underline small" style="font-weight: 600; color: #E64A19; font-size: 14px;">support@incipientcorp.com</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FOOTER BANNER -->
+        <footer style="background-color: #0E0E0E; color: #ffffff; text-align: center; padding: 40px 20px; border-radius: 0 0 24px 24px; border-top: 1px solid #1c1c1c;">
+            <div style="text-align: center;">
+                <img src="incipient-corp.png" alt="Incipient Corp" style="height: 48px; filter: brightness(0) invert(1); margin-bottom: 16px; display: inline-block;">
+            </div>
+            <h3 style="color: #ffffff; font-family: 'Geist', system-ui, sans-serif; font-size: 22px; font-weight: 600; margin-bottom: 8px; text-align: center;">Incipient Corp — Enterprise Odoo Solutions</h3>
+            <p style="color: #c9c2b5; font-size: 14px; max-width: 600px; margin: 0 auto 24px auto; line-height: 1.6; text-align: center;">High-performance, business-tested Odoo apps designed for accounting, sales, and supply chain excellence.</p>
+            <div style="text-align: center; width: 100%; margin-top: 20px;">
+                <a href="mailto:support@incipientcorp.com" style="background-color: #E64A19; color: #0E0E0E; font-family: 'JetBrains Mono', monospace; font-weight: 500; padding: 12px 28px; border-radius: 50px; text-decoration: none; display: inline-block; margin: 6px; box-shadow: 0 4px 10px rgba(0,0,0,0.3); text-transform: uppercase; letter-spacing: 0.08em;">Pre-Sales Enquiries</a>
+                <a href="mailto:support@incipientcorp.com" style="background-color: #E64A19; color: #0E0E0E; font-family: 'JetBrains Mono', monospace; font-weight: 500; padding: 12px 28px; border-radius: 50px; text-decoration: none; display: inline-block; margin: 6px; box-shadow: 0 4px 10px rgba(0,0,0,0.3); text-transform: uppercase; letter-spacing: 0.08em;">Technical Support</a>
+            </div>
+        </footer>
+
+    </div>
+    <!-- Bootstrap 5 JavaScript Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>

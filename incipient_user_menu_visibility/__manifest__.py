@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 {
     'name': 'Incipient Per-User Menu Visibility Control',
     'version': '19.0.1.0.0',

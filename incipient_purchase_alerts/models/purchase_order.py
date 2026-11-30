@@ -42,21 +42,18 @@ class PurchaseOrder(models.Model):
 
                 all_recipients = recipients | order.user_id
                 email_to = ','.join(filter(None, all_recipients.mapped('email')))
-                if email_to:
-                    order.env['mail.mail'].sudo().create({
-                        'subject': f"Price Increase Alert: {order.name}",
-                        'body_html': body,
-                        'email_to': email_to,
-                        'model': 'purchase.order',
-                        'res_id': order.id,
-                        'message_type': 'notification',
-                        'author_id': order.env.user.partner_id.id,
-                    })
-
                 # Log note in chatter
-                order.message_post(
+                message = order.message_post(
                     body=body,
                     subject=f"Price Increase Alert: {order.name}",
                     message_type='notification',
                     subtype_xmlid='mail.mt_note'
                 )
+                # Email the alert as a notification of that note: a mail.mail with its own model/res_id
+                # creates a second chatter message on the order.
+                if email_to:
+                    order.env['mail.mail'].sudo().create({
+                        'mail_message_id': message.id,
+                        'body_html': body,
+                        'email_to': email_to,
+                    })

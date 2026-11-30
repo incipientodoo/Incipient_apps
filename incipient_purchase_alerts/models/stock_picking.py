@@ -31,21 +31,18 @@ class StockPicking(models.Model):
         )) % (self.name, po.name, po.partner_id.display_name, Markup("<br/>").join(lines_summary))
 
         email_to = ','.join(filter(None, recipients.mapped('email')))
-        if email_to:
-            self.env['mail.mail'].sudo().create({
-                'subject': f"Receipt Confirmed: {po.name}",
-                'body_html': body,
-                'email_to': email_to,
-                'model': 'purchase.order',
-                'res_id': po.id,
-                'message_type': 'notification',
-                'author_id': self.env.user.partner_id.id,
-            })
-            
         # Log note in chatter
-        po.message_post(
+        message = po.message_post(
             body=body,
             subject=f"Receipt Confirmed: {po.name}",
             message_type='notification',
             subtype_xmlid='mail.mt_note'
         )
+        # Email the alert as a notification of that note: a mail.mail with its own model/res_id
+        # creates a second chatter message on the order.
+        if email_to:
+            self.env['mail.mail'].sudo().create({
+                'mail_message_id': message.id,
+                'body_html': body,
+                'email_to': email_to,
+            })

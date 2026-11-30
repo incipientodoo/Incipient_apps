@@ -1,6 +1,7 @@
 {
     'name': 'Sale Order Versioning',
     'version': '19.0.1.0.0',
+    'category': 'Sales/Sales',
     'summary': 'Numbered quotation versions with reasons, side-by-side comparison, accepted-version record '
                'and reason-based revisions of confirmed orders',
     'description': """
@@ -14,7 +15,6 @@ online payment or manual confirmation) is recorded so the order shows "Confirmed
 orders can only be changed through "Amend Order", which requires a reason and records a revision with
 its differences. Any previous version can be printed.
 """,
-    'category': 'Sales/Sales',
     'author': 'Incipient Corp',
     'website': 'www.incipientcorp.com',
     'license': 'OPL-1',

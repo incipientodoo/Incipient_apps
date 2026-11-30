@@ -1,6 +1,7 @@
 {
     'name': 'CRM Account Health & Churn Risk',
     'version': '19.0.1.0.0',
+    'category': 'Sales/CRM',
     'summary': 'Score every customer from 0 to 100 on order rhythm, spend trend, overdue invoices and support '
                'tickets, track the trend and alert the account manager when an account starts to decline',
     'description': """
@@ -13,7 +14,6 @@ Scores fall into configurable bands (Healthy, Watch, At risk) and are stored wit
 history. When a customer drops a band or falls by more than the alert threshold, the account manager receives an
 activity listing the main reasons. The Account Health dashboard lists customers by score, trend and revenue at risk.
 """,
-    'category': 'Sales/CRM',
     'author': 'Incipient Corp',
     'website': 'www.incipientcorp.com',
     'license': 'OPL-1',

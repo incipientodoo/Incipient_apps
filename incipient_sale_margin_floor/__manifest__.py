@@ -1,6 +1,7 @@
 {
     'name': 'Sales Margin Floor Approval',
     'version': '19.0.1.0.0',
+    'category': 'Sales/Sales',
     'summary': 'Minimum margins per product category, customer or pricelist, with sales manager approval '
                'before a quotation below the floor can be confirmed',
     'description': """
@@ -13,7 +14,6 @@ after approval and a margin falls further, the approval is cleared and the quota
 An exception report analyses approved and rejected exceptions by salesperson, customer, product category
 and reason.
 """,
-    'category': 'Sales/Sales',
     'author': 'Incipient Corp',
     'website': 'www.incipientcorp.com',
     'license': 'OPL-1',

@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 {
     'name': 'Shop Floor Workcenter-Based Access Restriction',
     'version': '19.0.1.0.0',

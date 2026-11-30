@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_mrp_disruption_event"
+              name="Disruptions"
+              parent="mrp.mrp_planning_menu_root"
+              action="action_mrp_disruption_event"
+              groups="mrp.group_mrp_user"
+              sequence="40"/>
+    <menuitem id="menu_mrp_reschedule_proposal"
+              name="Reschedule Proposals"
+              parent="mrp.mrp_planning_menu_root"
+              action="action_mrp_reschedule_proposal"
+              groups="mrp.group_mrp_user"
+              sequence="41"/>
+</odoo>

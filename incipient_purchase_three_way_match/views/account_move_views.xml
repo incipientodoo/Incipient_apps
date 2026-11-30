@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_move_form_inherit_three_way_match" model="ir.ui.view">
+        <field name="name">account.move.form.inherit.three.way.match</field>
+        <field name="model">account.move</field>
+        <field name="inherit_id" ref="account.view_move_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//header" position="inside">
+                <button name="action_match_resolve" type="object" string="Resolve Match Exception" class="btn-primary"
+                        invisible="move_type != 'in_invoice' or match_open_exception_count == 0"
+                        groups="account.group_account_invoice,purchase.group_purchase_user"/>
+                <button name="action_match_recheck" type="object" string="Re-check Match"
+                        invisible="move_type != 'in_invoice' or match_state == 'none' or state == 'cancel' or not id"
+                        groups="account.group_account_invoice,purchase.group_purchase_user"/>
+            </xpath>
+            <xpath expr="//sheet" position="before">
+                <div class="alert alert-danger mb-0 d-flex align-items-center gap-2" role="alert"
+                     invisible="move_type != 'in_invoice' or match_state != 'exception' or not (match_payment_blocked or match_posting_blocked)">
+                    <i class="fa fa-ban" title="Blocked"/>
+                    <span>
+                        This bill is in <b>three-way match exception</b>:
+                        <span invisible="not match_posting_blocked or not match_payment_blocked">posting and payment</span>
+                        <span invisible="not match_posting_blocked or match_payment_blocked">posting</span>
+                        <span invisible="match_posting_blocked or not match_payment_blocked">payment</span>
+                        blocked until the exception is resolved.
+                    </span>
+                </div>
+            </xpath>
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button name="action_view_match_exceptions" type="object" class="oe_stat_button" icon="fa-balance-scale"
+                        invisible="move_type != 'in_invoice' or match_exception_count == 0"
+                        groups="account.group_account_invoice,purchase.group_purchase_user">
+                    <div class="o_field_widget o_stat_info">
+                        <span class="o_stat_value"><field name="match_open_exception_count"/> / <field name="match_exception_count"/></span>
+                        <span class="o_stat_text">Match Exceptions</span>
+                    </div>
+                </button>
+            </xpath>
+            <xpath expr="//div[@name='button_box']" position="after">
+                <field name="match_state" invisible="1"/>
+                <field name="match_payment_blocked" invisible="1"/>
+                <field name="match_posting_blocked" invisible="1"/>
+                <field name="match_panel_data" invisible="1"/>
+                <widget name="three_way_match_panel" invisible="move_type != 'in_invoice'"/>
+            </xpath>
+            <xpath expr="//field[@name='invoice_line_ids']/list/field[@name='price_unit']" position="after">
+                <field name="match_state" string="Match" optional="show" widget="badge"
+                       decoration-success="match_state == 'matched'" decoration-danger="match_state == 'exception'"
+                       invisible="match_state == 'none'"
+                       column_invisible="parent.move_type != 'in_invoice'"/>
+                <field name="match_label" optional="hide" column_invisible="parent.move_type != 'in_invoice'"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_in_invoice_bill_tree_inherit_three_way_match" model="ir.ui.view">
+        <field name="name">account.move.bill.list.inherit.three.way.match</field>
+        <field name="model">account.move</field>
+        <field name="inherit_id" ref="account.view_in_invoice_bill_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//list" position="inside">
+                <field name="match_state" string="3-Way Match" optional="show" widget="badge"
+                       decoration-success="match_state == 'matched'" decoration-danger="match_state == 'exception'"
+                       invisible="match_state == 'none'"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_account_invoice_filter_inherit_three_way_match" model="ir.ui.view">
+        <field name="name">account.move.search.inherit.three.way.match</field>
+        <field name="model">account.move</field>
+        <field name="inherit_id" ref="account.view_account_invoice_filter"/>
+        <field name="arch" type="xml">
+            <xpath expr="//filter[@name='posted']" position="after">
+                <separator/>
+                <filter name="match_matched" string="3-Way Matched" domain="[('match_state', '=', 'matched')]"/>
+                <filter name="match_exception" string="3-Way Match Exception" domain="[('match_state', '=', 'exception')]"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

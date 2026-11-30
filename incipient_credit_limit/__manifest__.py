@@ -1,6 +1,6 @@
 {
     'name': 'Sale Credit Hold',
-    'version': '19.0.1.0.0',
+    'version': '19.0.1.0.1',
     'category': 'Sales',
     'summary': 'Put sale orders on credit hold when customer exceeds credit limit',
     'author': 'Incipient Corp',
@@ -22,6 +22,7 @@
     ],
     'installable': True,
     'application': False,
+    'auto_install': False,
     'images': ['static/description/banner.gif'],
     'price': 40,
     'currency': 'USD',

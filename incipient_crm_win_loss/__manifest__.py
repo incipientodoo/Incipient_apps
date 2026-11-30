@@ -1,6 +1,7 @@
 {
     'name': 'CRM Competitor & Win/Loss Tracking',
     'version': '19.0.1.0.0',
+    'category': 'Sales/CRM',
     'summary': 'Competitors and competing prices on opportunities, mandatory win and loss reasons, '
                'win rate by competitor, product category, salesperson, team and period, and price gaps on lost deals',
     'description': """
@@ -13,7 +14,6 @@ competitor's price on lost deals. Our price is the untaxed total of the linked q
 then the latest open quotation, then the latest cancelled one), or the expected revenue when no quotation is
 linked. Each competitor shows its history: deals faced, won, lost and lost to it.
 """,
-    'category': 'Sales/CRM',
     'author': 'Incipient Corp',
     'website': 'www.incipientcorp.com',
     'license': 'OPL-1',

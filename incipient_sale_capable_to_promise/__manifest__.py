@@ -1,6 +1,7 @@
 {
     'name': 'Sales Promise Date Engine (Capable-to-Promise)',
     'version': '19.0.1.0.0',
+    'category': 'Sales/Sales',
     'summary': 'Realistic delivery dates on quotations based on work-center load and component supply',
     'description': """
 When a manufactured product is added to a quotation, the module simulates its production
@@ -10,7 +11,6 @@ earliest feasible date together with the binding constraint (work center or comp
 The simulation is read-only: no manufacturing orders, work orders or reservations are created.
 The order delivery date is set automatically from the latest promise date.
 """,
-    'category': 'Sales/Sales',
     'author': 'Incipient Corp',
     'website': 'www.incipientcorp.com',
     'license': 'OPL-1',

@@ -1,0 +1,235 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="purchase_match_exception_view_list" model="ir.ui.view">
+        <field name="name">purchase.match.exception.list</field>
+        <field name="model">purchase.match.exception</field>
+        <field name="arch" type="xml">
+            <list string="Match Exceptions" create="false" sample="1"
+                  decoration-muted="state in ('resolved', 'cancelled')" decoration-danger="state == 'open' and age_days &gt; 7">
+                <header>
+                    <button name="action_recheck" type="object" string="Re-check"/>
+                    <button name="action_approve" type="object" string="Approve Acceptance"
+                            groups="incipient_purchase_three_way_match.group_match_approver"/>
+                </header>
+                <field name="name" decoration-bf="1"/>
+                <field name="bill_id"/>
+                <field name="partner_id"/>
+                <field name="purchase_order_ids" widget="many2many_tags" optional="show"/>
+                <field name="exception_type" widget="badge"
+                       decoration-danger="exception_type == 'price'" decoration-warning="exception_type != 'price'"/>
+                <field name="detail" optional="hide"/>
+                <field name="amount_at_risk" sum="Total at Risk"/>
+                <field name="currency_id" column_invisible="1"/>
+                <field name="user_id" widget="many2one_avatar_user"/>
+                <field name="date_opened" widget="remaining_days" optional="hide"/>
+                <field name="age_days" string="Age (Days)"/>
+                <field name="state" widget="badge"
+                       decoration-info="state == 'open'" decoration-warning="state in ('waiting_receipt', 'credit_note_requested', 'to_approve')"
+                       decoration-success="state == 'resolved'"/>
+                <field name="resolution" optional="show"/>
+                <field name="bill_payment_state" optional="hide" widget="badge"/>
+                <field name="company_id" groups="base.group_multi_company" optional="hide"/>
+                <button name="action_open_bill" type="object" icon="fa-file-text-o" title="Open Bill"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="purchase_match_exception_view_form" model="ir.ui.view">
+        <field name="name">purchase.match.exception.form</field>
+        <field name="model">purchase.match.exception</field>
+        <field name="arch" type="xml">
+            <form string="Match Exception" create="false">
+                <header>
+                    <button name="action_resolve" type="object" string="Resolve" class="btn-primary"
+                            invisible="state not in ('open', 'waiting_receipt', 'credit_note_requested')"/>
+                    <button name="action_approve" type="object" string="Approve Acceptance" class="btn-primary"
+                            invisible="state != 'to_approve'" groups="incipient_purchase_three_way_match.group_match_approver"/>
+                    <button name="action_reject" type="object" string="Reject Acceptance"
+                            invisible="state != 'to_approve'" groups="incipient_purchase_three_way_match.group_match_approver"/>
+                    <button name="action_recheck" type="object" string="Re-check"
+                            invisible="state in ('resolved', 'cancelled')"/>
+                    <field name="state" widget="statusbar" statusbar_visible="open,resolved"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_open_bill" type="object" class="oe_stat_button" icon="fa-file-text-o">
+                            <div class="o_stat_info">
+                                <span class="o_stat_text">Vendor Bill</span>
+                            </div>
+                        </button>
+                    </div>
+                    <widget name="web_ribbon" title="Resolved" bg_color="text-bg-success" invisible="state != 'resolved'"/>
+                    <widget name="web_ribbon" title="Cancelled" bg_color="text-bg-secondary" invisible="state != 'cancelled'"/>
+                    <div class="oe_title">
+                        <h1><field name="name"/></h1>
+                        <field name="exception_type" widget="badge" decoration-danger="1"/>
+                    </div>
+                    <group>
+                        <group string="Bill">
+                            <field name="bill_id"/>
+                            <field name="partner_id"/>
+                            <field name="invoice_date"/>
+                            <field name="purchase_order_ids" widget="many2many_tags"/>
+                            <field name="bill_state"/>
+                            <field name="bill_payment_state"/>
+                        </group>
+                        <group string="Exception">
+                            <field name="user_id" widget="many2one_avatar_user"
+                                   readonly="state in ('resolved', 'cancelled')"/>
+                            <field name="amount_at_risk"/>
+                            <field name="currency_id" invisible="1"/>
+                            <field name="date_opened"/>
+                            <field name="age_days"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                        </group>
+                    </group>
+                    <group string="Details">
+                        <field name="detail" nolabel="1" colspan="2"/>
+                    </group>
+                    <group string="Resolution" invisible="state == 'open' and not reason">
+                        <group>
+                            <field name="resolution" invisible="not resolution"/>
+                            <field name="reason"/>
+                            <field name="credit_note_id" invisible="not credit_note_id"/>
+                        </group>
+                        <group>
+                            <field name="requested_by_id" invisible="not requested_by_id"/>
+                            <field name="approved_by_id" invisible="not approved_by_id"/>
+                            <field name="resolved_by_id" invisible="not resolved_by_id"/>
+                            <field name="date_resolved" invisible="not date_resolved"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Log" name="log">
+                            <field name="log_ids">
+                                <list>
+                                    <field name="date"/>
+                                    <field name="event" widget="badge"
+                                           decoration-success="event == 'resolved'" decoration-danger="event == 'opened'"
+                                           decoration-warning="event in ('waiting_receipt', 'credit_note_requested', 'acceptance_requested', 'correction')"/>
+                                    <field name="note"/>
+                                    <field name="user_id" widget="many2one_avatar_user"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="purchase_match_exception_view_kanban" model="ir.ui.view">
+        <field name="name">purchase.match.exception.kanban</field>
+        <field name="model">purchase.match.exception</field>
+        <field name="arch" type="xml">
+            <kanban default_group_by="state" create="false" sample="1" quick_create="false" group_create="false"
+                    records_draggable="false">
+                <field name="currency_id"/>
+                <templates>
+                    <t t-name="card">
+                        <div class="d-flex justify-content-between">
+                            <field name="name" class="fw-bold"/>
+                            <field name="exception_type" widget="badge" decoration-danger="exception_type == 'price'"
+                                   decoration-warning="exception_type != 'price'"/>
+                        </div>
+                        <field name="bill_id"/>
+                        <field name="partner_id" class="text-muted"/>
+                        <div class="d-flex justify-content-between align-items-center mt-1">
+                            <field name="amount_at_risk" class="fw-bold text-danger"/>
+                            <span class="text-muted"><field name="age_days"/> d</span>
+                            <field name="user_id" widget="many2one_avatar_user"/>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <record id="purchase_match_exception_view_pivot" model="ir.ui.view">
+        <field name="name">purchase.match.exception.pivot</field>
+        <field name="model">purchase.match.exception</field>
+        <field name="arch" type="xml">
+            <pivot string="Match Exceptions" sample="1">
+                <field name="exception_type" type="row"/>
+                <field name="state" type="col"/>
+                <field name="amount_at_risk" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+
+    <record id="purchase_match_exception_view_graph" model="ir.ui.view">
+        <field name="name">purchase.match.exception.graph</field>
+        <field name="model">purchase.match.exception</field>
+        <field name="arch" type="xml">
+            <graph string="Match Exceptions" type="bar" sample="1">
+                <field name="partner_id"/>
+                <field name="exception_type"/>
+                <field name="amount_at_risk" type="measure"/>
+            </graph>
+        </field>
+    </record>
+
+    <record id="purchase_match_exception_view_search" model="ir.ui.view">
+        <field name="name">purchase.match.exception.search</field>
+        <field name="model">purchase.match.exception</field>
+        <field name="arch" type="xml">
+            <search string="Match Exceptions">
+                <field name="name"/>
+                <field name="bill_id"/>
+                <field name="partner_id"/>
+                <field name="purchase_order_ids"/>
+                <field name="user_id"/>
+                <filter name="my_exceptions" string="My Exceptions" domain="[('user_id', '=', uid)]"/>
+                <separator/>
+                <filter name="open" string="Open" domain="[('is_open', '=', True)]"/>
+                <filter name="to_approve" string="Acceptance to Approve" domain="[('state', '=', 'to_approve')]"/>
+                <filter name="waiting" string="Waiting (Receipt / Credit Note)"
+                        domain="[('state', 'in', ('waiting_receipt', 'credit_note_requested'))]"/>
+                <filter name="resolved" string="Resolved" domain="[('state', '=', 'resolved')]"/>
+                <separator/>
+                <filter name="type_not_received" string="Quantity Not Received" domain="[('exception_type', '=', 'not_received')]"/>
+                <filter name="type_over_billed" string="Over-billed Quantity" domain="[('exception_type', '=', 'over_billed')]"/>
+                <filter name="type_price" string="Price Above PO" domain="[('exception_type', '=', 'price')]"/>
+                <separator/>
+                <filter name="older_7" string="Older than 7 Days"
+                        domain="[('date_opened', '&lt;', (context_today() - relativedelta(days=7)).strftime('%Y-%m-%d'))]"/>
+                <filter name="date_opened" string="Opened On" date="date_opened"/>
+                <group>
+                    <filter name="group_type" string="Exception Type" context="{'group_by': 'exception_type'}"/>
+                    <filter name="group_owner" string="Owner" context="{'group_by': 'user_id'}"/>
+                    <filter name="group_vendor" string="Vendor" context="{'group_by': 'partner_id'}"/>
+                    <filter name="group_state" string="Status" context="{'group_by': 'state'}"/>
+                    <filter name="group_resolution" string="Resolution" context="{'group_by': 'resolution'}"/>
+                    <filter name="group_bill" string="Vendor Bill" context="{'group_by': 'bill_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_purchase_match_exception" model="ir.actions.act_window">
+        <field name="name">Bill Exception Workbench</field>
+        <field name="res_model">purchase.match.exception</field>
+        <field name="view_mode">list,kanban,form,pivot,graph</field>
+        <field name="search_view_id" ref="purchase_match_exception_view_search"/>
+        <field name="context">{'search_default_open': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No vendor bill in three-way match exception</p>
+            <p>Vendor bills whose lines do not match the purchase order and the receipts within tolerance appear
+                here with their exception type, amount at risk, owner and age.</p>
+        </field>
+    </record>
+
+    <record id="action_purchase_match_exception_all" model="ir.actions.act_window">
+        <field name="name">Match Exception Log</field>
+        <field name="res_model">purchase.match.exception</field>
+        <field name="view_mode">list,form,pivot,graph</field>
+        <field name="search_view_id" ref="purchase_match_exception_view_search"/>
+    </record>
+
+    <record id="action_purchase_match_exception_analysis" model="ir.actions.act_window">
+        <field name="name">Match Exception Analysis</field>
+        <field name="res_model">purchase.match.exception</field>
+        <field name="view_mode">pivot,graph,list,form</field>
+        <field name="search_view_id" ref="purchase_match_exception_view_search"/>
+    </record>
+</odoo>

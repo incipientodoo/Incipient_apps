@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="purchase_match_resolve_wizard_view_form" model="ir.ui.view">
+        <field name="name">purchase.match.resolve.wizard.form</field>
+        <field name="model">purchase.match.resolve.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Resolve Match Exception">
+                <field name="is_approver" invisible="1"/>
+                <field name="has_qty_exception" invisible="1"/>
+                <field name="only_not_received" invisible="1"/>
+                <group>
+                    <group>
+                        <field name="bill_id"/>
+                        <field name="amount_at_risk"/>
+                        <field name="currency_id" invisible="1"/>
+                    </group>
+                </group>
+                <field name="exception_ids" options="{'no_create': True, 'link': False}">
+                    <list create="0">
+                        <field name="name" width="130px"/>
+                        <field name="exception_type" widget="badge" decoration-danger="1" width="170px"/>
+                        <field name="detail"/>
+                        <field name="user_id" widget="many2one_avatar_user"/>
+                        <field name="amount_at_risk" sum="Total"/>
+                        <field name="currency_id" column_invisible="1"/>
+                        <field name="state" widget="badge" decoration-warning="state != 'open'" decoration-info="state == 'open'"/>
+                    </list>
+                </field>
+                <group>
+                    <field name="action" widget="radio"/>
+                </group>
+                <div class="alert alert-info mb-2" role="alert">
+                    <field name="action_help" class="mb-0"/>
+                </div>
+                <div class="alert alert-warning mb-2" role="alert" invisible="action != 'wait_receipt' or only_not_received">
+                    Only "Quantity Not Received" exceptions can wait for the goods. Remove the other exceptions from the list.
+                </div>
+                <group>
+                    <field name="reason" placeholder="Why is this variance accepted / what was agreed with the vendor?"
+                           required="action == 'accept'"/>
+                </group>
+                <footer>
+                    <button name="action_confirm" type="object" string="Confirm" class="btn-primary" data-hotkey="q"/>
+                    <button string="Cancel" class="btn-secondary" special="cancel" data-hotkey="x"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>

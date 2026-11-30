@@ -17,6 +17,6 @@
     'application': False,
     'auto_install': False,
     'images': ['static/description/banner.gif'],
-    'price':20,
+    'price': 20,
     'currency': 'USD',
 }

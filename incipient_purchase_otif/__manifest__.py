@@ -1,6 +1,7 @@
 {
     'name': 'Purchase Original Promise Date & Supplier OTIF',
     'version': '19.0.1.0.0',
+    'category': 'Inventory/Purchase',
     'summary': 'Requested, locked confirmed and expected dates per PO line, date change log with reasons, '
                'On-Time In-Full (OTIF) scoring, supplier scorecards and a daily expediting list',
     'description': """
@@ -13,7 +14,6 @@ vendor. OTIF analysis reports on-time, in-full and OTIF percentages by vendor, p
 and period, buyers work a daily expediting list of late and at-risk lines, and the vendor's OTIF score is
 shown on the vendor form and on purchase orders.
 """,
-    'category': 'Inventory/Purchase',
     'author': 'Incipient Corp',
     'website': 'www.incipientcorp.com',
     'license': 'OPL-1',

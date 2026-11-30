@@ -1,6 +1,7 @@
 {
     'name': 'Purchase Target Price & Price Variance (PPV)',
     'version': '19.0.1.0.0',
+    'category': 'Inventory/Purchase',
     'summary': 'Target purchase prices per product and period, PPV on purchase orders and vendor bills, '
                'manager approval above a variance threshold and a PPV report',
     'description': """
@@ -12,7 +13,6 @@ lines record the variance against the target and against the purchase order pric
 analyses favourable and unfavourable variance by product, category, vendor, buyer and period, and a
 price history shows target, purchase and billed prices side by side.
 """,
-    'category': 'Inventory/Purchase',
     'author': 'Incipient Corp',
     'website': 'www.incipientcorp.com',
     'license': 'OPL-1',

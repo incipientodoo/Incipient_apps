@@ -1,0 +1,146 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="mrp_disruption_event_view_list" model="ir.ui.view">
+        <field name="name">mrp.disruption.event.list</field>
+        <field name="model">mrp.disruption.event</field>
+        <field name="arch" type="xml">
+            <list string="Disruptions" create="0" delete="0"
+                  decoration-muted="state in ('no_impact', 'closed')" decoration-info="state == 'new'"
+                  decoration-warning="state == 'proposed'">
+                <field name="detected_date" string="Detected"/>
+                <field name="name" optional="show"/>
+                <field name="event_type" widget="badge"
+                       decoration-danger="event_type == 'late_po'" decoration-warning="event_type == 'maintenance'"
+                       decoration-info="event_type == 'scrap'" decoration-primary="event_type == 'short_receipt'"/>
+                <field name="source_document"/>
+                <field name="subject"/>
+                <field name="description" optional="hide"/>
+                <field name="proposal_id" optional="show"/>
+                <field name="company_id" groups="base.group_multi_company" optional="show"/>
+                <field name="error_message" string="Error" optional="hide"/>
+                <field name="state" widget="badge"
+                       decoration-info="state == 'new'" decoration-warning="state == 'proposed'"
+                       decoration-success="state == 'closed'" decoration-muted="state == 'no_impact'"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="mrp_disruption_event_view_form" model="ir.ui.view">
+        <field name="name">mrp.disruption.event.form</field>
+        <field name="model">mrp.disruption.event</field>
+        <field name="arch" type="xml">
+            <form string="Disruption" create="0" delete="0" edit="0">
+                <header>
+                    <field name="state" widget="statusbar" statusbar_visible="new,proposed,closed"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_open_source" type="object" class="oe_stat_button" icon="fa-file-text-o"
+                                invisible="not source_res_id">
+                            <div class="o_stat_info">
+                                <span class="o_stat_text">Source</span>
+                                <span class="o_stat_value"><field name="source_document" readonly="1"/></span>
+                            </div>
+                        </button>
+                        <button name="action_open_proposal" type="object" class="oe_stat_button" icon="fa-calendar"
+                                invisible="not proposal_id">
+                            <div class="o_stat_info">
+                                <span class="o_stat_text">Proposal</span>
+                                <span class="o_stat_value"><field name="proposal_id" readonly="1" options="{'no_open': True}"/></span>
+                            </div>
+                        </button>
+                    </div>
+                    <div class="oe_title mb-3">
+                        <h1><field name="name"/></h1>
+                        <h4 class="text-muted"><field name="description"/></h4>
+                    </div>
+                    <div class="alert alert-danger" role="alert" invisible="not error_message">
+                        <strong>The analysis failed</strong> (attempt <field name="attempt_count" class="oe_inline"/>).
+                        It is retried by the scheduled job.
+                        <field name="error_message" nolabel="1"/>
+                    </div>
+                    <group>
+                        <group string="Event">
+                            <field name="event_type"/>
+                            <field name="detected_date"/>
+                            <field name="source_res_id" invisible="1"/>
+                            <field name="source_model" invisible="1"/>
+                            <field name="source_document"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                        </group>
+                        <group string="Details">
+                            <field name="product_id" invisible="not product_id"/>
+                            <field name="workcenter_id" invisible="not workcenter_id"/>
+                            <field name="purchase_line_id" invisible="not purchase_line_id"/>
+                            <field name="maintenance_request_id" invisible="not maintenance_request_id"/>
+                            <field name="scrap_id" invisible="not scrap_id"/>
+                            <field name="picking_id" invisible="not picking_id"/>
+                            <field name="date_old" string="Previous Vendor Date" invisible="event_type != 'late_po'"/>
+                            <field name="date_new" string="New Vendor Date" invisible="event_type != 'late_po'"/>
+                            <field name="downtime_start" invisible="event_type != 'maintenance'"/>
+                            <field name="downtime_end" invisible="event_type != 'maintenance'"/>
+                            <label for="quantity" invisible="not quantity"/>
+                            <div class="o_row" invisible="not quantity">
+                                <field name="quantity"/>
+                                <field name="uom_id" options="{'no_open': True}"/>
+                            </div>
+                        </group>
+                    </group>
+                    <group string="Analysis">
+                        <field name="processed_date"/>
+                        <field name="proposal_id"/>
+                        <field name="proposal_state" invisible="not proposal_id"/>
+                        <field name="impact_note"/>
+                    </group>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="mrp_disruption_event_view_search" model="ir.ui.view">
+        <field name="name">mrp.disruption.event.search</field>
+        <field name="model">mrp.disruption.event</field>
+        <field name="arch" type="xml">
+            <search string="Disruptions">
+                <field name="name"/>
+                <field name="source_document"/>
+                <field name="product_id"/>
+                <field name="workcenter_id"/>
+                <field name="proposal_id"/>
+                <filter name="filter_new" string="New" domain="[('state', '=', 'new')]"/>
+                <filter name="filter_proposed" string="Proposed" domain="[('state', '=', 'proposed')]"/>
+                <filter name="filter_no_impact" string="No Impact" domain="[('state', '=', 'no_impact')]"/>
+                <filter name="filter_closed" string="Closed" domain="[('state', '=', 'closed')]"/>
+                <separator/>
+                <filter name="filter_late_po" string="Late PO" domain="[('event_type', '=', 'late_po')]"/>
+                <filter name="filter_maintenance" string="Maintenance" domain="[('event_type', '=', 'maintenance')]"/>
+                <filter name="filter_scrap" string="Scrap" domain="[('event_type', '=', 'scrap')]"/>
+                <filter name="filter_short_receipt" string="Short Receipt" domain="[('event_type', '=', 'short_receipt')]"/>
+                <separator/>
+                <filter name="filter_error" string="Failed Analysis" domain="[('error_message', '!=', False)]"/>
+                <filter name="filter_detected" string="Detected On" date="detected_date"/>
+                <group>
+                    <filter name="group_type" string="Event Type" context="{'group_by': 'event_type'}"/>
+                    <filter name="group_state" string="State" context="{'group_by': 'state'}"/>
+                    <filter name="group_detected" string="Detected On" context="{'group_by': 'detected_date:day'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_mrp_disruption_event" model="ir.actions.act_window">
+        <field name="name">Disruptions</field>
+        <field name="res_model">mrp.disruption.event</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="mrp_disruption_event_view_search"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No disruption detected yet</p>
+            <p>
+                Disruptions are recorded automatically when a vendor date moves later, a maintenance
+                request blocks a work center, components are scrapped or a receipt arrives short.
+                They are analysed every 15 minutes.
+            </p>
+        </field>
+    </record>
+</odoo>

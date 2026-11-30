@@ -1,6 +1,7 @@
 {
     'name': 'CRM Reorder-Cycle Prediction',
     'version': '19.0.1.0.0',
+    'category': 'Sales/CRM',
     'summary': "Learn each customer's buying rhythm per product, predict the next order date and usual quantity, "
                'and prompt the salesperson with an activity, opportunity or draft quotation before the reorder is due',
     'description': """
@@ -14,7 +15,6 @@ created for the cycle that was already covered. Customers past their expected da
 appear on the Overdue Reorders list. Irregular buyers are flagged with a confidence level, and customers, products
 or product categories can be excluded from prediction.
 """,
-    'category': 'Sales/CRM',
     'author': 'Incipient Corp',
     'website': 'www.incipientcorp.com',
     'license': 'OPL-1',

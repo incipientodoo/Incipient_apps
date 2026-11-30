@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="res_groups_privilege_three_way_match" model="res.groups.privilege">
+        <field name="name">Three-Way Match</field>
+        <field name="category_id" ref="base.module_category_accounting"/>
+        <field name="sequence">8</field>
+    </record>
+
+    <record id="group_match_approver" model="res.groups">
+        <field name="name">Variance Approver</field>
+        <field name="sequence">10</field>
+        <field name="comment">Can accept price and quantity variances of vendor bills in three-way match exception.</field>
+        <field name="privilege_id" ref="res_groups_privilege_three_way_match"/>
+        <field name="implied_ids" eval="[(4, ref('base.group_user'))]"/>
+        <field name="user_ids" eval="[(4, ref('base.user_root')), (4, ref('base.user_admin'))]"/>
+    </record>
+
+    <record id="purchase_match_exception_company_rule" model="ir.rule">
+        <field name="name">Three-Way Match Exception: multi-company</field>
+        <field name="model_id" ref="model_purchase_match_exception"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="purchase_match_exception_log_company_rule" model="ir.rule">
+        <field name="name">Three-Way Match Exception Log: multi-company</field>
+        <field name="model_id" ref="model_purchase_match_exception_log"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+</odoo>

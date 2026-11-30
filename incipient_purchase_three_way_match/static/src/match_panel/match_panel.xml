@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="incipient_purchase_three_way_match.ThreeWayMatchPanel">
+        <div class="o_twm_anchor" t-ref="root">
+            <t t-if="visible">
+                <t t-set="d" t-value="data"/>
+                <button t-if="isCollapsed" type="button" class="o_twm_tab btn"
+                        t-att-class="d.applicable ? (d.state === 'exception' ? 'o_twm_tab_exception' : 'o_twm_tab_matched') : 'o_twm_tab_none'"
+                        t-att-style="panelStyle" t-on-click="toggle" title="Show the three-way match panel">
+                    <i t-attf-class="fa {{ d.applicable ? statusIcon(d.state) : 'fa-balance-scale' }}"/>
+                    <span>3-Way Match</span>
+                </button>
+                <aside t-else="" class="o_twm_panel" t-att-style="panelStyle">
+                    <header class="o_twm_header">
+                        <div class="d-flex align-items-center gap-2">
+                            <i class="fa fa-balance-scale"/>
+                            <span class="o_twm_title">Three-Way Match</span>
+                            <span t-if="d.applicable" class="badge rounded-pill"
+                                  t-att-class="d.state === 'exception' ? 'text-bg-danger' : 'text-bg-success'">
+                                <i t-attf-class="fa {{ statusIcon(d.state) }} me-1"/>
+                                <t t-esc="d.state === 'exception' ? 'Exception' : 'Matched'"/>
+                            </span>
+                        </div>
+                        <button type="button" class="btn btn-link btn-sm o_twm_close" t-on-click="toggle" title="Hide panel">
+                            <i class="fa fa-angle-double-right"/>
+                        </button>
+                    </header>
+                    <div class="o_twm_body">
+                        <div t-if="!d.applicable" class="o_twm_empty text-muted">
+                            <i class="fa fa-info-circle me-1"/>
+                            <t t-esc="d.message"/>
+                        </div>
+                        <t t-else="">
+                            <div class="o_twm_summary">
+                                <div>
+                                    <span class="text-success fw-bold"><t t-esc="d.matched_count"/></span> matched ·
+                                    <span t-att-class="d.exception_count ? 'text-danger fw-bold' : 'text-muted'"><t t-esc="d.exception_count"/></span> in exception
+                                </div>
+                                <div class="text-muted small" t-att-title="d.tolerance_source">
+                                    <i class="fa fa-sliders me-1"/><t t-esc="d.tolerance"/>
+                                    <span class="ms-1">(<t t-esc="d.tolerance_source"/>)</span>
+                                </div>
+                                <div t-if="d.blocked" class="o_twm_blocked mt-2">
+                                    <i class="fa fa-ban me-1"/>
+                                    <t t-esc="d.blocked"/> blocked until resolved
+                                </div>
+                            </div>
+                            <div t-foreach="d.lines" t-as="line" t-key="line_index"
+                                 class="o_twm_line" t-att-class="line.state === 'exception' ? 'o_twm_line_exception' : 'o_twm_line_matched'">
+                                <div class="o_twm_line_head">
+                                    <i t-attf-class="fa {{ statusIcon(line.state) }} o_twm_icon"
+                                       t-att-title="line.state === 'exception' ? 'Exception' : 'Matched'"/>
+                                    <div class="o_twm_product">
+                                        <div class="fw-bold text-truncate" t-att-title="line.product"><t t-esc="line.product"/></div>
+                                        <div class="text-muted small"><t t-esc="line.po"/> · <t t-esc="line.uom"/>
+                                            <span t-if="line.bill_on_ordered" class="ms-1" title="Bill control: On ordered quantities. The bill is checked against the ordered quantity, not the received quantity.">· <i class="fa fa-file-text-o me-1"/>Billed on ordered qty</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <table class="o_twm_table">
+                                    <thead>
+                                        <tr>
+                                            <th>Ordered</th>
+                                            <th>Received</th>
+                                            <th title="Quantity on other posted bills">Prev. billed</th>
+                                            <th>This bill</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td><t t-esc="line.ordered"/></td>
+                                            <td><t t-esc="line.received"/></td>
+                                            <td><t t-esc="line.prev_billed"/></td>
+                                            <td class="fw-bold"><t t-esc="line.bill_qty"/></td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                                <table class="o_twm_table">
+                                    <thead>
+                                        <tr>
+                                            <th>PO price</th>
+                                            <th>Bill price</th>
+                                            <th>Qty var.</th>
+                                            <th>Price var.</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td><t t-esc="line.po_price"/></td>
+                                            <td class="fw-bold"><t t-esc="line.bill_price"/></td>
+                                            <td t-att-class="variance(line.qty_variance_sign)"><t t-esc="line.qty_variance"/></td>
+                                            <td t-att-class="variance(line.price_variance_sign)">
+                                                <div><t t-esc="line.price_variance"/></div>
+                                                <div class="small"><t t-esc="line.price_variance_pct"/></div>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                                <div class="o_twm_chips">
+                                    <span t-if="!line.chips.length" class="badge text-bg-success">Matched</span>
+                                    <span t-foreach="line.chips" t-as="chip" t-key="chip_index"
+                                          t-attf-class="badge {{ chip.kind === 'danger' ? 'text-bg-danger' : 'text-bg-info' }}">
+                                        <t t-esc="chip.text"/>
+                                    </span>
+                                </div>
+                            </div>
+                            <div class="o_twm_exceptions" t-if="d.exceptions.length">
+                                <div class="o_twm_section_title">Open exceptions</div>
+                                <div t-foreach="d.exceptions" t-as="exc" t-key="exc.id" class="o_twm_exception"
+                                     t-on-click="() => this.onOpenException(exc.id)" role="button">
+                                    <div class="d-flex justify-content-between">
+                                        <span class="fw-bold"><t t-esc="exc.name"/> · <t t-esc="exc.type"/></span>
+                                        <span class="text-danger fw-bold"><t t-esc="exc.amount"/></span>
+                                    </div>
+                                    <div class="d-flex justify-content-between text-muted small">
+                                        <span><i class="fa fa-user me-1"/><t t-esc="exc.owner or '-'"/></span>
+                                        <span><t t-esc="exc.state_label"/> · <t t-esc="exc.age"/> d</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div t-if="!d.saved and d.state === 'exception'" class="text-muted small mt-2">
+                                <i class="fa fa-info-circle me-1"/><t t-esc="d.dirty_note"/>
+                            </div>
+                        </t>
+                    </div>
+                    <footer t-if="d.applicable" class="o_twm_footer">
+                        <button t-if="d.exceptions.length" type="button" class="btn btn-primary btn-sm" t-on-click="onResolve">
+                            <i class="fa fa-gavel me-1"/>Resolve
+                        </button>
+                        <button type="button" class="btn btn-secondary btn-sm" t-on-click="onRecheck">
+                            <i class="fa fa-refresh me-1"/>Re-check
+                        </button>
+                    </footer>
+                </aside>
+            </t>
+        </div>
+    </t>
+</templates>

@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 {
     'name': 'Lot & Receipt-Based Internal Stock Relocation Wizards',
     'version': '19.0.1.0.0',
