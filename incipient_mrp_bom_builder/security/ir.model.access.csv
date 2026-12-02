@@ -1,0 +1,9 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_bom_builder_slot_user,bom.builder.slot user,model_bom_builder_slot,mrp.group_mrp_user,1,0,0,0
+access_bom_builder_slot_manager,bom.builder.slot manager,model_bom_builder_slot,mrp.group_mrp_manager,1,1,1,1
+access_bom_builder_rule_user,bom.builder.rule user,model_bom_builder_rule,mrp.group_mrp_user,1,0,0,0
+access_bom_builder_rule_manager,bom.builder.rule manager,model_bom_builder_rule,mrp.group_mrp_manager,1,1,1,1
+access_bom_builder_batch_manager,bom.builder.batch manager,model_bom_builder_batch,mrp.group_mrp_manager,1,1,1,1
+access_bom_builder_check_manager,bom.builder.check manager,model_bom_builder_check,mrp.group_mrp_manager,1,1,1,1
+access_bom_builder_check_line_manager,bom.builder.check.line manager,model_bom_builder_check_line,mrp.group_mrp_manager,1,1,1,1
+access_bom_builder_import_manager,bom.builder.import manager,model_bom_builder_import,mrp.group_mrp_manager,1,1,1,1

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_bom_builder_root" name="BoM Builder"
+              parent="mrp.menu_mrp_configuration" sequence="90" groups="mrp.group_mrp_manager"/>
+    <menuitem id="menu_bom_builder_rules" name="BoM Rules" parent="menu_bom_builder_root"
+              action="bom_builder_rule_action" sequence="10"/>
+    <menuitem id="menu_bom_builder_import" name="Import Rules" parent="menu_bom_builder_root"
+              action="bom_builder_import_action" sequence="15"/>
+    <menuitem id="menu_bom_builder_slots" name="Slots" parent="menu_bom_builder_root"
+              action="bom_builder_slot_action" sequence="20"/>
+    <menuitem id="menu_bom_builder_check" name="Coverage Check" parent="menu_bom_builder_root"
+              action="bom_builder_check_action" sequence="30"/>
+    <menuitem id="menu_bom_builder_batches" name="Load Batches" parent="menu_bom_builder_root"
+              action="bom_builder_batch_action" sequence="40"/>
+</odoo>

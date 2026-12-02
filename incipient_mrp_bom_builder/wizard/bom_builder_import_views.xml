@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="bom_builder_import_view_form" model="ir.ui.view">
+        <field name="name">bom.builder.import.form</field>
+        <field name="model">bom.builder.import</field>
+        <field name="arch" type="xml">
+            <form string="Import BoM Rules">
+                <field name="state" invisible="1"/>
+                <group>
+                    <field name="file" filename="filename" readonly="state == 'done'"/>
+                    <field name="filename" invisible="1"/>
+                    <field name="template_file" filename="template_filename" invisible="not template_file"/>
+                    <field name="template_filename" invisible="1"/>
+                </group>
+                <group invisible="state == 'upload'">
+                    <field name="valid_count"/>
+                    <field name="error_count"/>
+                    <field name="created_count" invisible="state != 'done'"/>
+                    <field name="updated_count" invisible="state != 'done'"/>
+                </group>
+                <field name="report" invisible="not report" nolabel="1"/>
+                <footer>
+                    <button name="action_check" type="object" string="Check File" class="btn-primary" invisible="state == 'done'"/>
+                    <button name="action_load" type="object" string="Load Rules" invisible="state != 'checked' or error_count"/>
+                    <button name="action_download_template" type="object" string="Get Template" class="btn-secondary"/>
+                    <button string="Close" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="bom_builder_import_action" model="ir.actions.act_window">
+        <field name="name">Import BoM Rules</field>
+        <field name="res_model">bom.builder.import</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+</odoo>

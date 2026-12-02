@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="bom_builder_batch_view_list" model="ir.ui.view">
+        <field name="name">bom.builder.batch.list</field>
+        <field name="model">bom.builder.batch</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="create_date"/>
+                <field name="created_count"/>
+                <field name="updated_count"/>
+                <field name="skipped_count"/>
+                <field name="state" widget="badge" decoration-success="state == 'done'" decoration-muted="state == 'undone'"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="bom_builder_batch_view_form" model="ir.ui.view">
+        <field name="name">bom.builder.batch.form</field>
+        <field name="model">bom.builder.batch</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_generate" type="object" string="Generate BoMs" class="btn-primary" invisible="state != 'draft'"/>
+                    <button name="action_undo" type="object" string="Undo Batch" invisible="state != 'done'"
+                            confirm="Archive the BoMs this batch created?"/>
+                    <field name="state" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <div class="oe_title"><h1><field name="name"/></h1></div>
+                    <group>
+                        <group>
+                            <field name="product_tmpl_ids" widget="many2many_tags" readonly="state != 'draft'"/>
+                        </group>
+                        <group>
+                            <field name="created_count"/>
+                            <field name="updated_count"/>
+                            <field name="skipped_count"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Log" name="log"><field name="log" nolabel="1"/></page>
+                        <page string="BoMs created" name="boms"><field name="bom_ids" nolabel="1"/></page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="bom_builder_batch_action" model="ir.actions.act_window">
+        <field name="name">BoM Load Batches</field>
+        <field name="res_model">bom.builder.batch</field>
+        <field name="view_mode">list,form</field>
+    </record>
+</odoo>

@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="bom_builder_slot_view_list" model="ir.ui.view">
+        <field name="name">bom.builder.slot.list</field>
+        <field name="model">bom.builder.slot</field>
+        <field name="arch" type="xml">
+            <list editable="bottom">
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="required"/>
+                <field name="note"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="bom_builder_slot_action" model="ir.actions.act_window">
+        <field name="name">BoM Slots</field>
+        <field name="res_model">bom.builder.slot</field>
+        <field name="view_mode">list</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Define the slots every BoM must fill</p>
+            <p>For example: Wood module, Light source, Rigging kit.</p>
+        </field>
+    </record>
+</odoo>
