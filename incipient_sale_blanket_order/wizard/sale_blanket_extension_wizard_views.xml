@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="sale_blanket_extension_wizard_view_form" model="ir.ui.view">
+        <field name="name">sale.blanket.extension.wizard.form</field>
+        <field name="model">sale.blanket.extension.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Extend Agreement">
+                <field name="agreement_id" invisible="1"/>
+                <field name="is_sale_manager" invisible="1"/>
+                <div class="alert alert-info" role="alert" invisible="is_sale_manager">
+                    The extension is sent to the sales managers for approval.
+                </div>
+                <group>
+                    <field name="current_date_end"/>
+                    <field name="remaining_qty"/>
+                    <field name="date_end"/>
+                    <field name="reason" placeholder="e.g. Customer will take the remaining volume in Q1"/>
+                </group>
+                <footer>
+                    <button name="action_confirm" type="object" string="Extend" class="btn-primary"
+                            invisible="not is_sale_manager" data-hotkey="q"/>
+                    <button name="action_confirm" type="object" string="Request Approval" class="btn-primary"
+                            invisible="is_sale_manager" data-hotkey="q"/>
+                    <button string="Cancel" special="cancel" class="btn-secondary" data-hotkey="x"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>

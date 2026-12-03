@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="mrp_workorder_list_inherit_dispatch" model="ir.ui.view">
+        <field name="name">mrp.workorder.list.inherit.dispatch</field>
+        <field name="model">mrp.workorder</field>
+        <field name="inherit_id" ref="mrp.mrp_production_workorder_tree_editable_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='name']" position="before">
+                <field name="dispatch_sequence" string="Queue" optional="hide"/>
+            </xpath>
+            <xpath expr="//field[@name='name']" position="after">
+                <field name="dispatch_schedule_id" optional="hide"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="action_server_dispatch_from_workcenters" model="ir.actions.server">
+        <field name="name">Re-sequence by Dispatch Rule</field>
+        <field name="model_id" ref="mrp.model_mrp_workcenter"/>
+        <field name="binding_model_id" ref="mrp.model_mrp_workcenter"/>
+        <field name="binding_view_types">list,kanban</field>
+        <field name="group_ids" eval="[(4, ref('incipient_mrp_dispatch_scheduler.group_dispatch_planner'))]"/>
+        <field name="state">code</field>
+        <field name="code">action = env['mrp.dispatch.schedule'].action_create_from_workcenters(records)</field>
+    </record>
+</odoo>

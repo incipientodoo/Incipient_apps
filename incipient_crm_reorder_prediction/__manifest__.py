@@ -39,6 +39,6 @@ or product categories can be excluded from prediction.
     'application': False,
     'auto_install': False,
     'images': ['static/description/banner.gif'],
-    'price': 0,
+    'price': 49,
     'currency': 'USD',
 }

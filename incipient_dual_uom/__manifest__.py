@@ -31,6 +31,6 @@ Dual UoM - Secondary Unit on Orders & Reports
     'application': False,
     'auto_install': False,
     'images': ['static/description/banner.gif'],
-    'price': 49.91,
+    'price': 19,
     'currency': 'USD',
 }

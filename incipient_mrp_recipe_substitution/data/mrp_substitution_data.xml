@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <record id="seq_mrp_substitution" model="ir.sequence">
+            <field name="name">Component Substitution</field>
+            <field name="code">mrp.substitution</field>
+            <field name="prefix">SUB/%(year)s/</field>
+            <field name="padding">4</field>
+            <field name="company_id" eval="False"/>
+        </record>
+
+        <record id="mail_activity_type_substitution_approval" model="mail.activity.type">
+            <field name="name">Substitution Approval</field>
+            <field name="summary">Approve component substitution</field>
+            <field name="icon">fa-exchange</field>
+            <field name="res_model">mrp.substitution</field>
+            <field name="delay_count">0</field>
+        </record>
+    </data>
+</odoo>

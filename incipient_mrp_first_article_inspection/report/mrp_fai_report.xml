@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_report_mrp_fai" model="ir.actions.report">
+        <field name="name">First-Article Inspection Report</field>
+        <field name="model">mrp.fai</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">incipient_mrp_first_article_inspection.report_mrp_fai</field>
+        <field name="report_file">incipient_mrp_first_article_inspection.report_mrp_fai</field>
+        <field name="print_report_name">'FAI - %s - Rev %s' % (object.product_tmpl_id.default_code or object.product_tmpl_id.name, object.revision)</field>
+        <field name="binding_model_id" ref="model_mrp_fai"/>
+        <field name="binding_type">report</field>
+    </record>
+
+    <template id="report_mrp_fai_document">
+        <t t-call="web.external_layout">
+            <div class="page">
+                <h2>First-Article Inspection <span t-field="o.name"/></h2>
+                <div class="row mt-3 mb-3">
+                    <div class="col-6">
+                        <strong>Part:</strong> <span t-field="o.product_tmpl_id"/><br/>
+                        <t t-if="o.product_id and o.product_id.product_template_attribute_value_ids">
+                            <strong>Variant:</strong> <span t-field="o.product_id"/><br/>
+                        </t>
+                        <strong>Drawing revision:</strong> <span t-field="o.revision"/><br/>
+                        <strong>First manufacturing order:</strong> <span t-field="o.production_id"/><br/>
+                        <t t-if="o.attempt &gt; 1"><strong>Attempt:</strong> <span t-field="o.attempt"/><br/></t>
+                    </div>
+                    <div class="col-6">
+                        <strong>Outcome:</strong> <span t-field="o.state"/><br/>
+                        <strong>Inspected by:</strong> <span t-field="o.inspector_id"/><br/>
+                        <strong>Inspection date:</strong> <span t-field="o.date_inspected"/><br/>
+                        <t t-if="o.failure_reason"><strong>Failure reason:</strong> <span t-field="o.failure_reason"/><br/></t>
+                    </div>
+                </div>
+                <table class="table table-sm o_main_table" t-if="o.check_ids">
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Characteristic</th>
+                            <th class="text-end">Nominal</th>
+                            <th class="text-end">Lower</th>
+                            <th class="text-end">Upper</th>
+                            <th class="text-end">Measured</th>
+                            <th>Unit</th>
+                            <th>Result</th>
+                            <th>Remarks</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr t-foreach="o.check_ids" t-as="check">
+                            <td><t t-out="check_index + 1"/></td>
+                            <td><span t-field="check.title"/><t t-if="check.fai_instrument"><br/><small class="text-muted" t-field="check.fai_instrument"/></t></td>
+                            <t t-if="check.test_type == 'measure'">
+                                <td class="text-end"><span t-field="check.fai_norm"/></td>
+                                <td class="text-end"><span t-field="check.fai_tolerance_min"/></td>
+                                <td class="text-end"><span t-field="check.fai_tolerance_max"/></td>
+                                <td class="text-end"><t t-if="check.quality_state != 'none'"><span t-field="check.measure"/></t></td>
+                            </t>
+                            <t t-else="">
+                                <td colspan="4" class="text-center text-muted">Visual / attribute check</td>
+                            </t>
+                            <td><span t-field="check.fai_unit"/></td>
+                            <td><strong t-if="check.quality_state != 'none'" t-field="check.quality_state"/></td>
+                            <td><span t-field="check.additional_note"/></td>
+                        </tr>
+                    </tbody>
+                </table>
+                <div t-if="o.alert_ids" class="mt-3">
+                    <strong>Quality alerts:</strong>
+                    <span t-out="', '.join(o.alert_ids.mapped('display_name'))"/>
+                </div>
+                <div t-if="o.notes" class="mt-3">
+                    <strong>Inspection notes</strong>
+                    <div t-field="o.notes"/>
+                </div>
+                <div t-if="o.attachment_ids" class="mt-3">
+                    <strong>Evidence files:</strong>
+                    <span t-out="', '.join(o.attachment_ids.mapped('name'))"/>
+                </div>
+            </div>
+        </t>
+    </template>
+
+    <template id="report_mrp_fai">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-call="incipient_mrp_first_article_inspection.report_mrp_fai_document" t-lang="o.user_id.lang or user.lang"/>
+            </t>
+        </t>
+    </template>
+</odoo>

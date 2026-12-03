@@ -1,0 +1,195 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="sale_blanket_order_schedule_view_list" model="ir.ui.view">
+        <field name="name">sale.blanket.order.schedule.list</field>
+        <field name="model">sale.blanket.order.schedule</field>
+        <field name="arch" type="xml">
+            <list string="Agreement Releases" create="0" sample="1"
+                  decoration-muted="state in ('cancelled', 'rejected')" decoration-warning="state == 'to_approve'"
+                  decoration-danger="is_overdue" decoration-success="state == 'ordered'">
+                <header>
+                    <button name="action_release" type="object" string="Release"/>
+                    <button name="action_approve_release" type="object" string="Approve"
+                            groups="sales_team.group_sale_manager"/>
+                </header>
+                <field name="date"/>
+                <field name="agreement_id"/>
+                <field name="partner_id"/>
+                <field name="product_id"/>
+                <field name="quantity" sum="Total"/>
+                <field name="product_uom_id" groups="uom.group_uom" optional="show"/>
+                <field name="forecast_qty" sum="Total" optional="show"/>
+                <field name="price_unit" optional="hide"/>
+                <field name="warehouse_id" groups="stock.group_stock_multi_warehouses" optional="show"/>
+                <field name="user_id" widget="many2one_avatar_user" optional="hide"/>
+                <field name="sale_order_id" optional="show"/>
+                <field name="is_overdue" column_invisible="True"/>
+                <field name="state" widget="badge"
+                       decoration-info="state == 'scheduled'" decoration-warning="state == 'to_approve'"
+                       decoration-primary="state == 'quotation'" decoration-success="state == 'ordered'"
+                       decoration-danger="state == 'rejected'"/>
+                <button name="action_release" type="object" string="Release" icon="fa-paper-plane" class="btn-link"
+                        invisible="state != 'scheduled' or agreement_state != 'confirmed'"/>
+                <button name="action_approve_release" type="object" string="Approve" icon="fa-check"
+                        class="btn-link text-success" groups="sales_team.group_sale_manager"
+                        invisible="state != 'to_approve'"/>
+                <button name="action_reject_release" type="object" string="Reject" icon="fa-times"
+                        class="btn-link text-danger" groups="sales_team.group_sale_manager"
+                        invisible="state != 'to_approve'"/>
+                <button name="action_open_order" type="object" icon="fa-external-link" title="Open order"
+                        class="btn-link" invisible="not sale_order_id"/>
+                <field name="agreement_state" column_invisible="True"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="sale_blanket_order_schedule_view_form" model="ir.ui.view">
+        <field name="name">sale.blanket.order.schedule.form</field>
+        <field name="model">sale.blanket.order.schedule</field>
+        <field name="arch" type="xml">
+            <form string="Agreement Release" create="0">
+                <header>
+                    <button name="action_release" type="object" string="Release" class="btn-primary"
+                            invisible="state != 'scheduled' or agreement_state != 'confirmed'"/>
+                    <button name="action_approve_release" type="object" string="Approve" class="btn-primary"
+                            groups="sales_team.group_sale_manager" invisible="state != 'to_approve'"/>
+                    <button name="action_reject_release" type="object" string="Reject"
+                            groups="sales_team.group_sale_manager" invisible="state != 'to_approve'"/>
+                    <button name="action_reset" type="object" string="Reschedule" invisible="state != 'rejected'"/>
+                    <field name="state" widget="statusbar" statusbar_visible="scheduled,quotation,ordered"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="agreement_id" readonly="1"/>
+                            <field name="partner_id"/>
+                            <field name="agreement_line_id" string="Product" readonly="1"/>
+                            <field name="warehouse_id" groups="stock.group_stock_multi_warehouses"/>
+                            <field name="agreement_state" invisible="1"/>
+                        </group>
+                        <group>
+                            <field name="date" readonly="state not in ('scheduled', 'to_approve', 'rejected')"/>
+                            <field name="quantity" readonly="state not in ('scheduled', 'to_approve', 'rejected')"/>
+                            <field name="price_unit"/>
+                            <field name="forecast_qty"/>
+                            <field name="sale_order_id"/>
+                            <field name="approval_reason" invisible="not approval_reason"/>
+                            <field name="note"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="sale_blanket_order_schedule_view_calendar" model="ir.ui.view">
+        <field name="name">sale.blanket.order.schedule.calendar</field>
+        <field name="model">sale.blanket.order.schedule</field>
+        <field name="arch" type="xml">
+            <calendar string="Release Calendar" date_start="date" color="partner_id" mode="month"
+                      event_open_popup="1" quick_create="0" create="0">
+                <field name="agreement_id"/>
+                <field name="product_id"/>
+                <field name="quantity"/>
+                <field name="state"/>
+            </calendar>
+        </field>
+    </record>
+
+    <record id="sale_blanket_order_schedule_view_pivot" model="ir.ui.view">
+        <field name="name">sale.blanket.order.schedule.pivot</field>
+        <field name="model">sale.blanket.order.schedule</field>
+        <field name="arch" type="xml">
+            <pivot string="Agreement Releases" sample="1">
+                <field name="product_id" type="row"/>
+                <field name="date" interval="month" type="col"/>
+                <field name="quantity" type="measure"/>
+                <field name="forecast_qty" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+
+    <record id="sale_blanket_order_schedule_view_graph" model="ir.ui.view">
+        <field name="name">sale.blanket.order.schedule.graph</field>
+        <field name="model">sale.blanket.order.schedule</field>
+        <field name="arch" type="xml">
+            <graph string="Agreement Releases" type="bar" stacked="1" sample="1">
+                <field name="date" interval="month"/>
+                <field name="product_id"/>
+                <field name="forecast_qty" type="measure"/>
+            </graph>
+        </field>
+    </record>
+
+    <record id="sale_blanket_order_schedule_view_search" model="ir.ui.view">
+        <field name="name">sale.blanket.order.schedule.search</field>
+        <field name="model">sale.blanket.order.schedule</field>
+        <field name="arch" type="xml">
+            <search string="Agreement Releases">
+                <field name="agreement_id"/>
+                <field name="partner_id" operator="child_of"/>
+                <field name="product_id"/>
+                <field name="warehouse_id"/>
+                <field name="sale_order_id"/>
+                <filter name="my" string="My Releases" domain="[('user_id', '=', uid)]"/>
+                <separator/>
+                <filter name="open" string="Open" domain="[('state', 'in', ('scheduled', 'to_approve'))]"/>
+                <filter name="upcoming" string="Next 30 Days"
+                        domain="[('state', 'in', ('scheduled', 'to_approve')), ('date', '&gt;=', context_today().strftime('%Y-%m-%d')), ('date', '&lt;=', (context_today() + relativedelta(days=30)).strftime('%Y-%m-%d'))]"/>
+                <filter name="overdue" string="Overdue" domain="[('is_overdue', '=', True)]"/>
+                <filter name="to_approve" string="To Approve" domain="[('state', '=', 'to_approve')]"/>
+                <filter name="released" string="Released" domain="[('state', 'in', ('quotation', 'ordered'))]"/>
+                <separator/>
+                <filter name="forecast" string="Forecast Demand" domain="[('forecast_qty', '&gt;', 0)]"/>
+                <filter name="active_agreements" string="Confirmed Agreements" domain="[('agreement_state', '=', 'confirmed')]"/>
+                <separator/>
+                <filter name="date" string="Release Date" date="date"/>
+                <group>
+                    <filter name="group_agreement" string="Agreement" context="{'group_by': 'agreement_id'}"/>
+                    <filter name="group_partner" string="Customer" context="{'group_by': 'partner_id'}"/>
+                    <filter name="group_product" string="Product" context="{'group_by': 'product_id'}"/>
+                    <filter name="group_warehouse" string="Warehouse" context="{'group_by': 'warehouse_id'}"/>
+                    <filter name="group_state" string="Status" context="{'group_by': 'state'}"/>
+                    <filter name="group_date" string="Release Month" context="{'group_by': 'date:month'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_sale_blanket_order_schedule" model="ir.actions.act_window">
+        <field name="name">Release Schedule</field>
+        <field name="res_model">sale.blanket.order.schedule</field>
+        <field name="view_mode">list,calendar,pivot,graph,form</field>
+        <field name="search_view_id" ref="sale_blanket_order_schedule_view_search"/>
+        <field name="context">{'search_default_open': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No release scheduled</p>
+            <p>Releases are planned on the Release Schedule tab of a sales agreement.</p>
+        </field>
+    </record>
+
+    <record id="action_sale_blanket_order_overdue" model="ir.actions.act_window">
+        <field name="name">Overdue Releases</field>
+        <field name="res_model">sale.blanket.order.schedule</field>
+        <field name="view_mode">list,calendar,pivot,form</field>
+        <field name="search_view_id" ref="sale_blanket_order_schedule_view_search"/>
+        <field name="context">{'search_default_overdue': 1}</field>
+    </record>
+
+    <record id="action_sale_blanket_order_forecast" model="ir.actions.act_window">
+        <field name="name">Agreement Forecast Demand</field>
+        <field name="res_model">sale.blanket.order.schedule</field>
+        <field name="view_mode">pivot,graph,list,form</field>
+        <field name="search_view_id" ref="sale_blanket_order_schedule_view_search"/>
+        <field name="context">{'pivot_measures': ['forecast_qty'], 'pivot_row_groupby': ['product_id', 'warehouse_id'], 'pivot_column_groupby': ['date:month'], 'create': False}</field>
+        <field name="domain">[('forecast_qty', '&gt;', 0), ('agreement_state', '=', 'confirmed')]</field>
+    </record>
+
+    <record id="action_server_blanket_forecast" model="ir.actions.server">
+        <field name="name">Agreement Forecast Demand</field>
+        <field name="model_id" ref="model_sale_blanket_order_schedule"/>
+        <field name="state">code</field>
+        <field name="code">action = model.action_open_forecast()</field>
+        <field name="group_ids" eval="[Command.set([ref('sales_team.group_sale_salesman'), ref('stock.group_stock_user')])]"/>
+    </record>
+</odoo>

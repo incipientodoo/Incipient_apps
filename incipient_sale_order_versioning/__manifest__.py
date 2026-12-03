@@ -36,6 +36,6 @@ its differences. Any previous version can be printed.
     'application': False,
     'auto_install': False,
     'images': ['static/description/banner.gif'],
-    'price': 0,
+    'price': 29,
     'currency': 'USD',
 }

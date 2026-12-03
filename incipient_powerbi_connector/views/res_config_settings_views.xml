@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="res_config_settings_view_form" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.inherit.incipient.powerbi</field>
+        <field name="model">res.config.settings</field>
+        <field name="priority" eval="95"/>
+        <field name="inherit_id" ref="base.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//form" position="inside">
+                <app data-string="Power BI" string="Power BI" name="incipient_powerbi_connector">
+                    <block title="Connection" name="powerbi_connection">
+                        <setting string="OData Feed" help="In Power BI, Fabric or Excel choose Get data > OData, paste this URL, pick Basic authentication and enter the API token as the password.">
+                            <field name="powerbi_odata_url" widget="CopyClipboardChar" class="w-100"/>
+                        </setting>
+                        <setting string="REST API" help="JSON API for scripts and the Power Query files shipped with the module. Send the token as Authorization: Bearer &lt;token&gt;.">
+                            <field name="powerbi_rest_url" widget="CopyClipboardChar" class="w-100"/>
+                        </setting>
+                    </block>
+                    <block title="Data" name="powerbi_data">
+                        <setting string="Page Size" help="Largest number of rows the API returns in one call.">
+                            <field name="powerbi_max_page_size" class="text-center" style="width: 10ch;"/>
+                            <span class="ms-2">rows</span>
+                        </setting>
+                    </block>
+                    <block title="Logs" name="powerbi_logs">
+                        <setting string="API Audit Trail" help="Number of days API calls are kept. 0 keeps them forever.">
+                            <field name="powerbi_log_retention_days" class="text-center" style="width: 8ch;"/>
+                            <span class="ms-2">days</span>
+                        </setting>
+                        <setting string="Deleted Records" help="Number of days deletions are kept. Keep it longer than the gap between two Power BI refreshes.">
+                            <field name="powerbi_deletion_log_retention_days" class="text-center" style="width: 8ch;"/>
+                            <span class="ms-2">days</span>
+                        </setting>
+                    </block>
+                </app>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="incipient_powerbi_settings_action" model="ir.actions.act_window">
+        <field name="name">Settings</field>
+        <field name="res_model">res.config.settings</field>
+        <field name="view_mode">form</field>
+        <field name="context">{'module': 'incipient_powerbi_connector', 'bin_size': False}</field>
+    </record>
+</odoo>

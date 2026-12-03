@@ -35,6 +35,6 @@ linked. Each competitor shows its history: deals faced, won, lost and lost to it
     'application': False,
     'auto_install': False,
     'images': ['static/description/banner.gif'],
-    'price': 0,
+    'price': 29,
     'currency': 'USD',
 }

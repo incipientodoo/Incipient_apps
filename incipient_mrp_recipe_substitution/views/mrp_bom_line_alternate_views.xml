@@ -1,0 +1,148 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="mrp_bom_line_alternate_view_list" model="ir.ui.view">
+        <field name="name">mrp.bom.line.alternate.list</field>
+        <field name="model">mrp.bom.line.alternate</field>
+        <field name="arch" type="xml">
+            <list string="Approved Alternates" editable="bottom">
+                <field name="company_id" column_invisible="True"/>
+                <field name="currency_id" column_invisible="True"/>
+                <field name="bom_id" optional="show" readonly="1"/>
+                <field name="bom_line_id" options="{'no_create': True}"/>
+                <field name="priority"/>
+                <field name="product_id" options="{'no_create': True}"/>
+                <field name="conversion_ratio"/>
+                <field name="product_uom_id" options="{'no_create': True}" groups="uom.group_uom"/>
+                <field name="allergen_ids" widget="many2many_tags" options="{'color_field': 'color'}" optional="show"/>
+                <field name="requires_approval" optional="show"/>
+                <field name="max_substitution_pct" optional="show"/>
+                <field name="cost_impact_per_unit" widget="monetary" optional="show"
+                       decoration-danger="cost_impact_per_unit &gt; 0" decoration-success="cost_impact_per_unit &lt; 0"/>
+                <field name="quality_notes" optional="hide"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="mrp_bom_line_alternate_view_form" model="ir.ui.view">
+        <field name="name">mrp.bom.line.alternate.form</field>
+        <field name="model">mrp.bom.line.alternate</field>
+        <field name="arch" type="xml">
+            <form string="Approved Alternate">
+                <sheet>
+                    <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active"/>
+                    <group>
+                        <group string="Component">
+                            <field name="company_id" invisible="1"/>
+                            <field name="currency_id" invisible="1"/>
+                            <field name="active" invisible="1"/>
+                            <field name="bom_line_id" options="{'no_create': True}"/>
+                            <field name="bom_id"/>
+                            <field name="original_product_id"/>
+                        </group>
+                        <group string="Alternate">
+                            <field name="product_id" options="{'no_create': True}"/>
+                            <field name="priority"/>
+                            <label for="conversion_ratio"/>
+                            <div class="o_row">
+                                <field name="conversion_ratio"/>
+                                <field name="product_uom_id" options="{'no_create': True}" groups="uom.group_uom"/>
+                                <span>per</span>
+                                <field name="original_uom_id" options="{'no_open': True}"/>
+                            </div>
+                            <field name="unit_cost" widget="monetary"/>
+                            <field name="cost_impact_per_unit" widget="monetary"/>
+                        </group>
+                        <group string="Allergen &amp; Quality Rules">
+                            <field name="allergen_ids" widget="many2many_tags" options="{'color_field': 'color'}"/>
+                            <field name="requires_approval"/>
+                            <field name="max_substitution_pct"/>
+                        </group>
+                    </group>
+                    <field name="quality_notes" placeholder="Quality instructions shown to the operator, e.g. check moisture below 14%"/>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="mrp_bom_line_alternate_view_search" model="ir.ui.view">
+        <field name="name">mrp.bom.line.alternate.search</field>
+        <field name="model">mrp.bom.line.alternate</field>
+        <field name="arch" type="xml">
+            <search string="Approved Alternates">
+                <field name="product_id"/>
+                <field name="original_product_id"/>
+                <field name="bom_id"/>
+                <filter name="requires_approval" string="Requires Approval" domain="[('requires_approval', '=', True)]"/>
+                <separator/>
+                <filter name="archived" string="Archived" domain="[('active', '=', False)]"/>
+                <group>
+                    <filter name="group_bom" string="Bill of Materials" context="{'group_by': 'bom_id'}"/>
+                    <filter name="group_bom_line" string="Component" context="{'group_by': 'bom_line_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_mrp_bom_line_alternate" model="ir.actions.act_window">
+        <field name="name">Approved Alternates</field>
+        <field name="res_model">mrp.bom.line.alternate</field>
+        <field name="view_mode">list,form</field>
+        <field name="context">{'search_default_group_bom': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Define approved alternate components</p>
+            <p>Open a bill of materials and click the exchange icon of a component line to list its approved
+                alternates, with priority, conversion ratio and allergen/quality rules.</p>
+        </field>
+    </record>
+
+    <!-- Dialog opened from a BoM component line -->
+    <record id="mrp_bom_line_alternates_form" model="ir.ui.view">
+        <field name="name">mrp.bom.line.alternates.form</field>
+        <field name="model">mrp.bom.line</field>
+        <field name="priority">100</field>
+        <field name="arch" type="xml">
+            <form string="Approved Alternates">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="bom_id" readonly="1"/>
+                            <field name="product_id" readonly="1" string="Preferred Component"/>
+                        </group>
+                        <group>
+                            <label for="product_qty"/>
+                            <div class="o_row">
+                                <field name="product_qty" readonly="1"/>
+                                <field name="product_uom_id" readonly="1" options="{'no_open': True}"/>
+                            </div>
+                            <field name="company_id" invisible="1"/>
+                        </group>
+                    </group>
+                    <field name="alternate_ids" context="{'default_bom_line_id': id}">
+                        <list editable="bottom">
+                            <field name="company_id" column_invisible="True"/>
+                            <field name="currency_id" column_invisible="True"/>
+                            <field name="priority"/>
+                            <field name="product_id" options="{'no_create': True}" width="280px"/>
+                            <field name="conversion_ratio"/>
+                            <field name="product_uom_id" options="{'no_create': True}" groups="uom.group_uom"/>
+                            <field name="allergen_ids" widget="many2many_tags" options="{'color_field': 'color'}"/>
+                            <field name="requires_approval"/>
+                            <field name="max_substitution_pct"/>
+                            <field name="cost_impact_per_unit" widget="monetary"
+                                   decoration-danger="cost_impact_per_unit &gt; 0" decoration-success="cost_impact_per_unit &lt; 0"/>
+                            <field name="quality_notes" optional="hide"/>
+                        </list>
+                    </field>
+                    <p class="text-muted small mb-0">
+                        Priority: lower number first. Ratio: alternate quantity replacing one unit of the preferred
+                        component. A substitute bringing an allergen absent from the finished product is always blocked.
+                    </p>
+                </sheet>
+                <footer>
+                    <button string="Save" special="save" class="btn-primary" data-hotkey="q"/>
+                    <button string="Discard" special="cancel" data-hotkey="x"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>

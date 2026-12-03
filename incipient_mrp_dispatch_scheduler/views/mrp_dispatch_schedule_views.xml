@@ -1,0 +1,135 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="mrp_dispatch_schedule_view_form" model="ir.ui.view">
+        <field name="name">mrp.dispatch.schedule.form</field>
+        <field name="model">mrp.dispatch.schedule</field>
+        <field name="arch" type="xml">
+            <form string="Dispatch Schedule">
+                <header>
+                    <button name="action_compute" type="object" string="Apply Rule" class="btn-primary"
+                            invisible="state != 'draft'" groups="incipient_mrp_dispatch_scheduler.group_dispatch_planner"/>
+                    <button name="action_open_gantt" type="object" string="Review &amp; Drag" class="btn-primary"
+                            icon="fa-tasks" invisible="state != 'review'"/>
+                    <button name="action_confirm" type="object" string="Confirm Plan" class="btn-primary"
+                            invisible="state != 'review'" groups="incipient_mrp_dispatch_scheduler.group_dispatch_planner"
+                            confirm="The proposed dates will be written on the work orders. Continue?"/>
+                    <button name="action_compute" type="object" string="Re-apply Rule"
+                            invisible="state != 'review'" groups="incipient_mrp_dispatch_scheduler.group_dispatch_planner"
+                            confirm="Re-applying the rule discards manual moves. Continue?"/>
+                    <button name="action_cancel" type="object" string="Cancel"
+                            invisible="state not in ('draft', 'review')" groups="incipient_mrp_dispatch_scheduler.group_dispatch_planner"/>
+                    <button name="action_reset_draft" type="object" string="Reset to Draft"
+                            invisible="state != 'cancel'" groups="incipient_mrp_dispatch_scheduler.group_dispatch_planner"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,review,done"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_open_lines" type="object" class="oe_stat_button" icon="fa-list"
+                                invisible="not line_count">
+                            <field name="line_count" widget="statinfo" string="Work Orders"/>
+                        </button>
+                        <button name="action_open_gantt_before" type="object" class="oe_stat_button" icon="fa-history"
+                                invisible="not line_count" string="Current Plan"/>
+                        <button name="action_open_gantt" type="object" class="oe_stat_button" icon="fa-tasks"
+                                invisible="not line_count" string="Proposed Plan"/>
+                    </div>
+                    <div class="alert alert-warning" role="alert" invisible="not warning_message">
+                        <field name="warning_message" nolabel="1" readonly="1"/>
+                    </div>
+                    <div class="alert alert-success" role="alert" invisible="state != 'done'">
+                        This plan was confirmed: the work orders carry these dates.
+                    </div>
+                    <div class="oe_title">
+                        <h1><field name="name" readonly="1"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="rule" widget="radio" readonly="state not in ('draft', 'review')"/>
+                            <field name="workcenter_ids" widget="many2many_tags" readonly="state not in ('draft', 'review')"
+                                   options="{'no_create': True}"/>
+                            <field name="frozen_horizon" readonly="state not in ('draft', 'review')"/>
+                        </group>
+                        <group>
+                            <field name="user_id" widget="many2one_avatar_user" readonly="state not in ('draft', 'review')"/>
+                            <field name="computed_date" invisible="not computed_date"/>
+                            <field name="horizon_end" invisible="not horizon_end"/>
+                            <field name="confirmed_date" invisible="not confirmed_date"/>
+                            <field name="confirmed_by_id" invisible="not confirmed_by_id"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                        </group>
+                    </group>
+                    <group invisible="not line_count" col="4" string="Summary">
+                        <field name="resequenced_count"/>
+                        <field name="moved_count"/>
+                        <field name="frozen_count"/>
+                        <field name="cascade_count"/>
+                        <field name="late_before_count"/>
+                        <field name="late_after_count"/>
+                    </group>
+                    <notebook invisible="not line_count">
+                        <page string="Before / After" name="lines">
+                            <field name="line_ids" readonly="1"
+                                   context="{'list_view_ref': 'incipient_mrp_dispatch_scheduler.mrp_dispatch_schedule_line_view_list'}"/>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="mrp_dispatch_schedule_view_list" model="ir.ui.view">
+        <field name="name">mrp.dispatch.schedule.list</field>
+        <field name="model">mrp.dispatch.schedule</field>
+        <field name="arch" type="xml">
+            <list decoration-muted="state == 'cancel'" decoration-info="state == 'review'">
+                <field name="name"/>
+                <field name="rule"/>
+                <field name="workcenter_ids" widget="many2many_tags"/>
+                <field name="frozen_horizon" optional="show"/>
+                <field name="user_id" widget="many2one_avatar_user"/>
+                <field name="computed_date" optional="show"/>
+                <field name="line_count" string="Work Orders"/>
+                <field name="moved_count" optional="show"/>
+                <field name="confirmed_date" optional="hide"/>
+                <field name="company_id" groups="base.group_multi_company" optional="hide"/>
+                <field name="state" widget="badge" decoration-info="state == 'review'" decoration-success="state == 'done'"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="mrp_dispatch_schedule_view_search" model="ir.ui.view">
+        <field name="name">mrp.dispatch.schedule.search</field>
+        <field name="model">mrp.dispatch.schedule</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="workcenter_ids"/>
+                <field name="user_id"/>
+                <filter string="My Schedules" name="my" domain="[('user_id', '=', uid)]"/>
+                <separator/>
+                <filter string="Draft" name="draft" domain="[('state', '=', 'draft')]"/>
+                <filter string="To Review" name="review" domain="[('state', '=', 'review')]"/>
+                <filter string="Confirmed" name="done" domain="[('state', '=', 'done')]"/>
+                <filter string="Cancelled" name="cancel" domain="[('state', '=', 'cancel')]"/>
+                <group>
+                    <filter string="Rule" name="groupby_rule" context="{'group_by': 'rule'}"/>
+                    <filter string="Status" name="groupby_state" context="{'group_by': 'state'}"/>
+                    <filter string="Planner" name="groupby_user" context="{'group_by': 'user_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_mrp_dispatch_schedule" model="ir.actions.act_window">
+        <field name="name">Dispatch Scheduler</field>
+        <field name="res_model">mrp.dispatch.schedule</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="mrp_dispatch_schedule_view_search"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Re-sequence a work center queue by a dispatch rule</p>
+            <p>Pick work centers and a rule (earliest due date, customer priority, critical ratio or
+                shortest processing time), review the proposed plan, drag work orders where needed and confirm.</p>
+        </field>
+    </record>
+</odoo>

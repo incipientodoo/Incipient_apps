@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_mrp_substitution"
+              name="Substitutions"
+              parent="mrp.menu_mrp_manufacturing"
+              action="action_mrp_substitution"
+              groups="mrp.group_mrp_user"
+              sequence="40"/>
+    <menuitem id="menu_mrp_substitution_to_approve"
+              name="Substitutions to Approve"
+              parent="mrp.menu_mrp_manufacturing"
+              action="action_mrp_substitution_to_approve"
+              groups="mrp.group_mrp_manager"
+              sequence="41"/>
+    <menuitem id="menu_mrp_bom_line_alternate"
+              name="Approved Alternates"
+              parent="mrp.menu_mrp_bom"
+              action="action_mrp_bom_line_alternate"
+              groups="mrp.group_mrp_user"
+              sequence="30"/>
+    <menuitem id="menu_mrp_substitution_report"
+              name="Substitutions"
+              parent="mrp.menu_mrp_reporting"
+              action="action_mrp_substitution_report"
+              groups="mrp.group_mrp_user"
+              sequence="40"/>
+    <menuitem id="menu_mrp_allergen"
+              name="Allergens"
+              parent="mrp.menu_mrp_configuration"
+              action="action_mrp_allergen"
+              groups="mrp.group_mrp_user"
+              sequence="60"/>
+</odoo>

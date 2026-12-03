@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="mrp_bom_form_view_inherit_yield" model="ir.ui.view">
+        <field name="name">mrp.bom.form.inherit.yield.overage</field>
+        <field name="model">mrp.bom</field>
+        <field name="inherit_id" ref="mrp.mrp_bom_form_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//label[@for='product_qty']/following-sibling::div[1]" position="after">
+                <field name="expected_yield" invisible="type == 'phantom'"/>
+            </xpath>
+            <xpath expr="//field[@name='bom_line_ids']/list/field[@name='product_uom_id']" position="after">
+                <field name="overage_percent" string="Overage %" optional="show"
+                       column_invisible="parent.type == 'phantom'"/>
+                <field name="product_qty_with_overage" optional="show"
+                       column_invisible="parent.type == 'phantom'"/>
+            </xpath>
+            <xpath expr="//page[@name='miscellaneous']" position="before">
+                <page string="Yield &amp; Tolerance" name="yield_overage" invisible="type == 'phantom'">
+                    <group>
+                        <group string="Consumption Control">
+                            <field name="yield_tolerance_control"/>
+                            <label for="consumption_tolerance" invisible="not yield_tolerance_control"/>
+                            <div class="o_row" invisible="not yield_tolerance_control">
+                                <field name="consumption_tolerance" class="oe_inline"/>
+                                <span>% above the planned consumption (overage included)</span>
+                            </div>
+                            <div colspan="2" class="text-muted" invisible="not yield_tolerance_control">
+                                Over-consumption above the tolerance must be approved by a Manufacturing Supervisor
+                                with a reason code before the manufacturing order can be completed.
+                            </div>
+                        </group>
+                        <group string="Planned Cost (BoM quantity)">
+                            <field name="yield_currency_id" invisible="1"/>
+                            <field name="yield_has_overage" invisible="1"/>
+                            <field name="yield_zero_loss_cost"/>
+                            <field name="yield_overage_cost"/>
+                            <field name="yield_planned_cost"/>
+                            <field name="expected_yield" string="Expected Yield (%)" readonly="1"/>
+                            <field name="yield_cost_per_good_unit"/>
+                        </group>
+                    </group>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="mrp_bom_tree_view_inherit_yield" model="ir.ui.view">
+        <field name="name">mrp.bom.list.inherit.yield.overage</field>
+        <field name="model">mrp.bom</field>
+        <field name="inherit_id" ref="mrp.mrp_bom_tree_view"/>
+        <field name="arch" type="xml">
+            <field name="product_uom_id" position="after">
+                <field name="expected_yield" optional="show"/>
+                <field name="yield_tolerance_control" optional="hide"/>
+                <field name="consumption_tolerance" optional="show"/>
+            </field>
+        </field>
+    </record>
+
+    <record id="mrp_bom_line_view_form_inherit_yield" model="ir.ui.view">
+        <field name="name">mrp.bom.line.form.inherit.yield.overage</field>
+        <field name="model">mrp.bom.line</field>
+        <field name="inherit_id" ref="mrp.mrp_bom_line_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='product_qty']/.." position="after">
+                <field name="overage_percent"/>
+                <field name="product_qty_with_overage"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

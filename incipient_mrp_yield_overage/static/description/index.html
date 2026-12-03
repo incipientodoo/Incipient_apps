@@ -1,0 +1,1122 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1" name="viewport"/>
+    <title>Yield &amp; Overage Planner | Incipient Corp</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com" rel="preconnect"/>
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+    <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap"
+          rel="stylesheet"/>
+    <!-- Bootstrap 5 CSS -->
+    <link href="index_file.css" rel="stylesheet"/>
+</head>
+
+<body style="font-family: 'Geist', system-ui, sans-serif; background-color: #F5F1E9; color: #0E0E0E;"
+      class="py-4 py-md-5">
+<div class="container p-0 overflow-hidden shadow-lg"
+     style="border-radius: 24px; border: 1px solid #E6E0D4; font-family: 'Geist', system-ui, sans-serif; scroll-behavior: smooth; background-color: #ffffff;">
+
+    <!-- BRAND HEADER -->
+    <header id="top"
+            class="d-flex flex-column flex-md-row align-items-center justify-content-between p-4 px-md-5 border-bottom gap-3"
+            style="background-color: #ffffff; border-bottom: 1px solid #E6E0D4;">
+        <div class="d-flex align-items-center gap-3">
+            <img src="incipient-corp.png" alt="Incipient Corp" style="height: 50px; object-fit: contain;">
+            <div class="border-start ps-3">
+                <h1 class="h5 mb-1"
+                    style="font-family: 'Geist', system-ui, sans-serif; letter-spacing: -0.3px; color: #0E0E0E; font-size: 18px; font-weight: 600;">
+                    Yield &amp; Overage Planner</h1>
+                <span class="badge px-3 py-1 rounded-pill small"
+                      style="font-size: 11px; background-color: #0E0E0E; color: #ffffff; display: inline-block; padding: 5px 14px; font-weight: 600; line-height: 1.4; letter-spacing: 0.3px; border-radius: 50px;">Incipient Enterprise Suite</span>
+            </div>
+        </div>
+        <div class="d-flex align-items-center gap-2">
+            <span style="background-color: #E64A19; color: #0E0E0E; padding: 6px 18px; border-radius: 100px; font-family: 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: 0.08em; font-weight: 500; font-size: 12px; display: inline-block;">Odoo 19.0 Ready</span>
+            <span style="background-color: transparent; color: #0E0E0E; border: 1px solid #0E0E0E; padding: 6px 18px; border-radius: 100px; font-family: 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: 0.08em; font-weight: 500; font-size: 12px; display: inline-block;">Enterprise Certified</span>
+        </div>
+    </header>
+
+    <!-- QUICK-NAV BAR -->
+    <nav class="d-flex align-items-center justify-content-center gap-2 py-2 px-3 border-bottom flex-wrap"
+         style="background-color: #F5F1E9; border-bottom: 1px solid #E6E0D4;">
+        <a href="#overview" class="px-3 py-1.5 rounded-pill text-decoration-none small border shadow-sm" style="border-radius: 50px; color: #0E0E0E; font-weight: 600; font-size: 14px; background-color: #ffffff; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">Overview</a>
+        <a href="#impact" class="px-3 py-1.5 rounded-pill text-decoration-none small border shadow-sm" style="border-radius: 50px; color: #0E0E0E; font-weight: 600; font-size: 14px; background-color: #ffffff; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">Business Impact</a>
+        <a href="#features" class="px-3 py-1.5 rounded-pill text-decoration-none small border shadow-sm" style="border-radius: 50px; color: #0E0E0E; font-weight: 600; font-size: 14px; background-color: #ffffff; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">Feature Suite</a>
+        <a href="#setup" class="px-3 py-1.5 rounded-pill text-decoration-none small border shadow-sm" style="border-radius: 50px; color: #0E0E0E; font-weight: 600; font-size: 14px; background-color: #ffffff; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">Setup</a>
+        <a href="#walkthrough" class="px-3 py-1.5 rounded-pill text-decoration-none small border shadow-sm" style="border-radius: 50px; color: #0E0E0E; font-weight: 600; font-size: 14px; background-color: #ffffff; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">Walkthrough</a>
+        <a href="#recordings" class="px-3 py-1.5 rounded-pill text-decoration-none small border shadow-sm" style="border-radius: 50px; color: #0E0E0E; font-weight: 600; font-size: 14px; background-color: #ffffff; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">Recordings</a>
+        <a href="#faq" class="px-3 py-1.5 rounded-pill text-decoration-none small border shadow-sm" style="border-radius: 50px; color: #0E0E0E; font-weight: 600; font-size: 14px; background-color: #ffffff; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">FAQ</a>
+        <a href="#support" class="px-3 py-1.5 rounded-pill text-decoration-none small border shadow-sm" style="border-radius: 50px; color: #0E0E0E; font-weight: 600; font-size: 14px; background-color: #ffffff; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">Support</a>
+    </nav>
+
+    <!-- EXECUTIVE HERO BANNER SECTION -->
+    <section id="overview"
+             style="background-color: #0E0E0E; color: #ffffff; padding: 40px 30px; border-radius: 0 0 20px 20px; margin: 0 0 30px 0; box-shadow: 0 10px 30px rgba(0,0,0,0.15);">
+        <div class="row align-items-center g-4">
+            <div class="col-lg-8">
+                <h1 style="color: #ffffff; font-family: 'Geist', system-ui, sans-serif; font-size: 34px; font-weight: 600; letter-spacing: -0.5px; margin-bottom: 16px; line-height: 1.2;">
+                    Plan the Loss You Expect,<br><span
+                        style="font-family: 'Instrument Serif', serif; font-style: italic; font-weight: 400; color: #E64A19; font-size: 42px;">Approve the Loss You Do Not.</span>
+                </h1>
+                <p style="color: #c9c2b5; font-size: 16px; line-height: 1.6; max-width: 680px; margin-bottom: 24px;">
+                    Set a planned overage (waste allowance) on every bill of materials component and an expected yield on every bill of materials. Manufacturing orders require BoM quantity x (1 + overage %), so reservations, reordering rules, purchase suggestions and the planned cost of the order all include the expected loss. When production is recorded, actual consumption is compared with the plan: differences within the BoM tolerance pass automatically, over-consumption above it blocks the order until a Manufacturing Supervisor approves it with a reason code, and every difference is kept in a Consumption Log. For food, process and chemical manufacturers.
+                </p>
+                <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+                    <span style="background-color: #1c1c1c; color: #ffffff; border: 1px solid #333333; padding: 8px 16px; border-radius: 8px; font-size: 13px; font-weight: 600; display: inline-block;">✓ Community &amp; Enterprise</span>
+                    <span style="background-color: #1c1c1c; color: #ffffff; border: 1px solid #333333; padding: 8px 16px; border-radius: 8px; font-size: 13px; font-weight: 600; display: inline-block;">✓ Built on Odoo Manufacturing</span>
+                    <span style="background-color: #1c1c1c; color: #ffffff; border: 1px solid #333333; padding: 8px 16px; border-radius: 8px; font-size: 13px; font-weight: 600; display: inline-block;">✓ Odoo.sh Cloud</span>
+                </div>
+            </div>
+            <div class="col-lg-4">
+                <div style="background-color: #161616; border: 1px solid #2a2a2a; padding: 24px; border-radius: 16px; text-align: center; box-shadow: 0 10px 25px rgba(0,0,0,0.5);">
+                    <h4 style="color: #ffffff; font-family: 'Geist', system-ui, sans-serif; font-size: 18px; font-weight: 600; margin-bottom: 8px;">
+                        Need Setup Assistance?</h4>
+                    <p style="color: #c9c2b5; font-size: 13px; margin-bottom: 16px; line-height: 1.5;">Free pre-sales
+                        consultation and lifetime support for every installation.</p>
+                    <a href="mailto:support@incipientcorp.com"
+                       style="background-color: #E64A19; color: #0E0E0E; font-family: 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: 0.08em; font-weight: 500; padding: 12px 20px; border-radius: 8px; display: block; text-decoration: none; box-shadow: 0 4px 6px rgba(0,0,0,0.1);">Contact
+                        Technical Support</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- EXECUTIVE HIGHLIGHTS & KEY CAPABILITIES CARDS -->
+    <section class="p-4 p-md-5 border-bottom" style="background-color: #F5F1E9; border-bottom: 1px solid #E6E0D4;">
+        <div class="text-center mb-5">
+            <span class="badge px-3 py-1.5 rounded-pill mb-2" style="display: inline-block; padding: 5px 14px; font-size: 12px; font-weight: 600; line-height: 1.4; letter-spacing: 0.3px; background-color: #E64A19; color: #0E0E0E; border-radius: 100px; font-family: 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: 0.08em; font-weight: 500;">KEY ADVANTAGES</span>
+            <h3 class="h2" style="font-family: 'Geist', system-ui, sans-serif; font-size: 30px; font-weight: 600; color: #0E0E0E;">
+                Built for Production Supervisors and <span style="font-family: 'Instrument Serif', serif; font-style: italic; font-weight: 400; color: #E64A19;">Planners</span>
+            </h3>
+            <p style="color: #7a766e;">From the waste allowance on the BoM to the approved and logged difference</p>
+        </div>
+
+        <div class="row g-4 justify-content-center">
+            <div class="col-lg-4 col-md-6">
+                <div class="p-4 rounded-4 border shadow-sm h-100 position-relative overflow-hidden" style="background-color: #ffffff; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                    <div class="d-flex align-items-center gap-3 mb-3">
+                        <div class="d-flex align-items-center justify-content-center rounded-3 shadow-sm"
+                             style="width: 48px; height: 48px; background: #E64A19; font-size: 20px; border-radius: 12px; color: #ffffff; font-weight: 600; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                            ✓
+                        </div>
+                        <div>
+                            <h4 class="h5 mb-0" style="font-family: 'Geist', system-ui, sans-serif; font-size: 18px; font-weight: 600; color: #0E0E0E;">
+                                Buy Enough Material</h4>
+                            <span class="badge border rounded-pill" style="display: inline-block; padding: 5px 14px; font-size: 12px; font-weight: 600; line-height: 1.4; letter-spacing: 0.3px; background-color: #E64A19; color: #0E0E0E; border-radius: 100px; font-family: 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: 0.08em; font-weight: 500; border: 1px solid #0E0E0E;">Planned</span>
+                        </div>
+                    </div>
+                    <p class="small mb-0" style="line-height: 1.6; color: #55524c; font-size: 14px;">Overage is part of the component requirement, so forecasts, reordering rules and RFQs include the expected spillage, trim and start-up waste.</p>
+                </div>
+            </div>
+            <div class="col-lg-4 col-md-6">
+                <div class="p-4 rounded-4 border shadow-sm h-100 position-relative overflow-hidden" style="background-color: #ffffff; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                    <div class="d-flex align-items-center gap-3 mb-3">
+                        <div class="d-flex align-items-center justify-content-center rounded-3 shadow-sm"
+                             style="width: 48px; height: 48px; background: #E64A19; font-size: 20px; border-radius: 12px; color: #ffffff; font-weight: 600; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                            ◎
+                        </div>
+                        <div>
+                            <h4 class="h5 mb-0" style="font-family: 'Geist', system-ui, sans-serif; font-size: 18px; font-weight: 600; color: #0E0E0E;">
+                                Controlled Over-consumption</h4>
+                            <span class="badge border rounded-pill" style="display: inline-block; padding: 5px 14px; font-size: 12px; font-weight: 600; line-height: 1.4; letter-spacing: 0.3px; background-color: #E64A19; color: #0E0E0E; border-radius: 100px; font-family: 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: 0.08em; font-weight: 500; border: 1px solid #0E0E0E;">Approved</span>
+                        </div>
+                    </div>
+                    <p class="small mb-0" style="line-height: 1.6; color: #55524c; font-size: 14px;">Consumption above the BoM tolerance cannot be confirmed by any user: a Manufacturing Supervisor approves it with a reason code first.</p>
+                </div>
+            </div>
+            <div class="col-lg-4 col-md-6">
+                <div class="p-4 rounded-4 border shadow-sm h-100 position-relative overflow-hidden" style="background-color: #ffffff; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                    <div class="d-flex align-items-center gap-3 mb-3">
+                        <div class="d-flex align-items-center justify-content-center rounded-3 shadow-sm"
+                             style="width: 48px; height: 48px; background: #E64A19; font-size: 20px; border-radius: 12px; color: #ffffff; font-weight: 600; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                            ↻
+                        </div>
+                        <div>
+                            <h4 class="h5 mb-0" style="font-family: 'Geist', system-ui, sans-serif; font-size: 18px; font-weight: 600; color: #0E0E0E;">
+                                Real Product Cost</h4>
+                            <span class="badge border rounded-pill" style="display: inline-block; padding: 5px 14px; font-size: 12px; font-weight: 600; line-height: 1.4; letter-spacing: 0.3px; background-color: #E64A19; color: #0E0E0E; border-radius: 100px; font-family: 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: 0.08em; font-weight: 500; border: 1px solid #0E0E0E;">Costed</span>
+                        </div>
+                    </div>
+                    <p class="small mb-0" style="line-height: 1.6; color: #55524c; font-size: 14px;">Planned component cost, planned overage cost, expected good output and planned cost per good unit on every order and BoM.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PROBLEM VS SOLUTION COMPARISON -->
+    <section id="impact" class="p-4 p-md-5">
+        <div class="text-center mb-5">
+            <span class="badge px-3 py-1.5 rounded-pill mb-2" style="display: inline-block; padding: 5px 14px; font-size: 12px; font-weight: 600; line-height: 1.4; letter-spacing: 0.3px; background-color: #E64A19; color: #0E0E0E; border-radius: 100px; font-family: 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: 0.08em; font-weight: 500;">OPERATIONAL IMPACT</span>
+            <h3 class="h2" style="font-family: 'Geist', system-ui, sans-serif; font-size: 30px; font-weight: 600; color: #0E0E0E;">
+                The Business <span style="font-family: 'Instrument Serif', serif; font-style: italic; font-weight: 400; color: #E64A19;">Transformation</span>
+            </h3>
+            <p style="color: #7a766e;">From zero-loss requirements and unexplained differences to planned waste and approved variances</p>
+        </div>
+
+        <div class="row g-4">
+            <div class="col-md-6">
+                <div class="p-4 p-md-5 rounded-4 border h-100 shadow-sm"
+                     style="border-radius: 16px; border: 1px solid #7a766e; background-color: #F5F1E9; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                    <div class="d-flex align-items-center gap-2 mb-3">
+                        <span class="badge rounded-pill px-3 py-1" style="display: inline-block; padding: 5px 14px; font-size: 12px; font-weight: 600; line-height: 1.4; letter-spacing: 0.3px; background-color: #E64A19; color: #0E0E0E; border-radius: 100px; font-family: 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: 0.08em; font-weight: 500; background-color: #E6E0D4;">WITHOUT APP</span>
+                        <h4 class="h5 mb-0" style="font-family: 'Geist', system-ui, sans-serif; font-size: 18px; font-weight: 600; color: #0E0E0E;">
+                            Default Odoo Limitation</h4>
+                    </div>
+                    <ul class="list-unstyled small mb-0 d-flex flex-column gap-2" style="line-height: 1.6; color: #55524c; font-size: 14px;">
+                        <li class="d-flex align-items-start gap-2">
+                            <span style="color: #0E0E0E; font-weight: 600;">✕</span>
+                            <span>Requirements and costs assume zero loss: purchasing under-buys and production runs short of material.</span>
+                        </li>
+                        <li class="d-flex align-items-start gap-2">
+                            <span style="color: #0E0E0E; font-weight: 600;">✕</span>
+                            <span>Over-consumption only raises a warning that any user can confirm; nobody approves or explains the difference.</span>
+                        </li>
+                        <li class="d-flex align-items-start gap-2">
+                            <span style="color: #0E0E0E; font-weight: 600;">✕</span>
+                            <span>There is no record of where and why material is lost, so losses cannot be analysed or reduced.</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="p-4 p-md-5 rounded-4 border h-100 shadow-sm"
+                     style="border-radius: 16px; border: 1px solid #0E0E0E; background-color: #0E0E0E; color: #ffffff; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                    <div class="d-flex align-items-center gap-2 mb-3">
+                        <span class="badge rounded-pill px-3 py-1" style="display: inline-block; padding: 5px 14px; font-size: 12px; font-weight: 600; line-height: 1.4; letter-spacing: 0.3px; background-color: #E64A19; color: #0E0E0E; border-radius: 100px; font-family: 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: 0.08em; font-weight: 500;">WITH INCIPIENT APP</span>
+                        <h4 class="h5 mb-0" style="font-family: 'Geist', system-ui, sans-serif; font-size: 18px; font-weight: 600; color: #ffffff;">
+                            Yield & Overage Planner</h4>
+                    </div>
+                    <ul class="list-unstyled small mb-0 d-flex flex-column gap-2" style="line-height: 1.6; color: #d6d0c4; font-size: 14px;">
+                        <li class="d-flex align-items-start gap-2">
+                            <span style="color: #E64A19; font-weight: 600;">✓</span>
+                            <span>Each BoM line carries its overage %, each BoM its expected yield: the order requires 105 kg for a 100 kg line with 5% overage.</span>
+                        </li>
+                        <li class="d-flex align-items-start gap-2">
+                            <span style="color: #E64A19; font-weight: 600;">✓</span>
+                            <span>Actual vs planned is checked per component at completion; above the tolerance the order waits for a supervisor and a reason code.</span>
+                        </li>
+                        <li class="d-flex align-items-start gap-2">
+                            <span style="color: #E64A19; font-weight: 600;">✓</span>
+                            <span>Every difference, approval, approver, reason, cost impact and date is logged and can be analysed by component and reason.</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ENHANCED FEATURE SUITE -->
+    <section id="features" class="p-4 p-md-5 border-top border-bottom"
+             style="background-color: #F5F1E9; border-top: 1px solid #E6E0D4; border-bottom: 1px solid #E6E0D4;">
+        <div class="text-center mb-5">
+            <span class="badge px-3 py-1.5 rounded-pill mb-2" style="display: inline-block; padding: 5px 14px; font-size: 12px; font-weight: 600; line-height: 1.4; letter-spacing: 0.3px; background-color: #E64A19; color: #0E0E0E; border-radius: 100px; font-family: 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: 0.08em; font-weight: 500;">EXTENSIVE CAPABILITIES</span>
+            <h3 class="h2" style="font-family: 'Geist', system-ui, sans-serif; font-size: 30px; font-weight: 600; color: #0E0E0E;">
+                Comprehensive Feature <span style="font-family: 'Instrument Serif', serif; font-style: italic; font-weight: 400; color: #E64A19;">Suite</span>
+            </h3>
+            <p style="color: #7a766e;">13 capabilities to plan expected loss and control unexpected consumption</p>
+        </div>
+
+        <div class="row g-4">
+            <div class="col-lg-4 col-md-6">
+                <div class="p-4 rounded-4 border shadow-sm h-100" style="background-color: #ffffff; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                    <div class="d-flex align-items-center gap-2.5 mb-3">
+                        <span class="rounded-circle" style="display: inline-block; width: 12px; height: 12px; min-width: 12px; padding: 0; margin-right: 10px; border-radius: 50%; background-color: #E64A19;"></span>
+                        <h5 class="mb-0" style="font-family: 'Geist', system-ui, sans-serif; font-weight: 600; color: #0E0E0E;">
+                            Overage per Component Line</h5>
+                    </div>
+                    <p class="small mb-0" style="line-height: 1.6; color: #55524c; font-size: 14px;">Set an overage (waste allowance) percentage on each bill of materials line; the BoM shows the quantity including overage.</p>
+                </div>
+            </div>
+            <div class="col-lg-4 col-md-6">
+                <div class="p-4 rounded-4 border shadow-sm h-100" style="background-color: #ffffff; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                    <div class="d-flex align-items-center gap-2.5 mb-3">
+                        <span class="rounded-circle" style="display: inline-block; width: 12px; height: 12px; min-width: 12px; padding: 0; margin-right: 10px; border-radius: 50%; background-color: #E64A19;"></span>
+                        <h5 class="mb-0" style="font-family: 'Geist', system-ui, sans-serif; font-weight: 600; color: #0E0E0E;">
+                            Expected Yield per BoM</h5>
+                    </div>
+                    <p class="small mb-0" style="line-height: 1.6; color: #55524c; font-size: 14px;">Set the expected share of good output on each bill of materials (for example 92%); orders keep the yield they were planned with.</p>
+                </div>
+            </div>
+            <div class="col-lg-4 col-md-6">
+                <div class="p-4 rounded-4 border shadow-sm h-100" style="background-color: #ffffff; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                    <div class="d-flex align-items-center gap-2.5 mb-3">
+                        <span class="rounded-circle" style="display: inline-block; width: 12px; height: 12px; min-width: 12px; padding: 0; margin-right: 10px; border-radius: 50%; background-color: #E64A19;"></span>
+                        <h5 class="mb-0" style="font-family: 'Geist', system-ui, sans-serif; font-weight: 600; color: #0E0E0E;">
+                            Overage in Requirements</h5>
+                    </div>
+                    <p class="small mb-0" style="line-height: 1.6; color: #55524c; font-size: 14px;">Manufacturing orders require BoM quantity x (1 + overage %), in draft, on confirmation, on quantity changes and with Update BoM.</p>
+                </div>
+            </div>
+            <div class="col-lg-4 col-md-6">
+                <div class="p-4 rounded-4 border shadow-sm h-100" style="background-color: #ffffff; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                    <div class="d-flex align-items-center gap-2.5 mb-3">
+                        <span class="rounded-circle" style="display: inline-block; width: 12px; height: 12px; min-width: 12px; padding: 0; margin-right: 10px; border-radius: 50%; background-color: #E64A19;"></span>
+                        <h5 class="mb-0" style="font-family: 'Geist', system-ui, sans-serif; font-weight: 600; color: #0E0E0E;">
+                            Planning and Purchasing</h5>
+                    </div>
+                    <p class="small mb-0" style="line-height: 1.6; color: #55524c; font-size: 14px;">The increased requirement is real component demand: forecasts, reordering rules, the Replenishment report and RFQs include it.</p>
+                </div>
+            </div>
+            <div class="col-lg-4 col-md-6">
+                <div class="p-4 rounded-4 border shadow-sm h-100" style="background-color: #ffffff; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                    <div class="d-flex align-items-center gap-2.5 mb-3">
+                        <span class="rounded-circle" style="display: inline-block; width: 12px; height: 12px; min-width: 12px; padding: 0; margin-right: 10px; border-radius: 50%; background-color: #E64A19;"></span>
+                        <h5 class="mb-0" style="font-family: 'Geist', system-ui, sans-serif; font-weight: 600; color: #0E0E0E;">
+                            Planned Cost with Expected Loss</h5>
+                    </div>
+                    <p class="small mb-0" style="line-height: 1.6; color: #55524c; font-size: 14px;">Each order shows planned component cost, planned overage cost, expected good output, unit cost at zero loss and planned cost per good unit.</p>
+                </div>
+            </div>
+            <div class="col-lg-4 col-md-6">
+                <div class="p-4 rounded-4 border shadow-sm h-100" style="background-color: #ffffff; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                    <div class="d-flex align-items-center gap-2.5 mb-3">
+                        <span class="rounded-circle" style="display: inline-block; width: 12px; height: 12px; min-width: 12px; padding: 0; margin-right: 10px; border-radius: 50%; background-color: #E64A19;"></span>
+                        <h5 class="mb-0" style="font-family: 'Geist', system-ui, sans-serif; font-weight: 600; color: #0E0E0E;">
+                            BoM Cost Summary</h5>
+                    </div>
+                    <p class="small mb-0" style="line-height: 1.6; color: #55524c; font-size: 14px;">The BoM shows its component cost at zero loss, planned overage cost, planned cost and planned cost per good unit.</p>
+                </div>
+            </div>
+            <div class="col-lg-4 col-md-6">
+                <div class="p-4 rounded-4 border shadow-sm h-100" style="background-color: #ffffff; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                    <div class="d-flex align-items-center gap-2.5 mb-3">
+                        <span class="rounded-circle" style="display: inline-block; width: 12px; height: 12px; min-width: 12px; padding: 0; margin-right: 10px; border-radius: 50%; background-color: #E64A19;"></span>
+                        <h5 class="mb-0" style="font-family: 'Geist', system-ui, sans-serif; font-weight: 600; color: #0E0E0E;">
+                            Consumption Tolerance per BoM</h5>
+                    </div>
+                    <p class="small mb-0" style="line-height: 1.6; color: #55524c; font-size: 14px;">Set a consumption tolerance in % on each BoM, with a company default for new BoMs in the Manufacturing settings.</p>
+                </div>
+            </div>
+            <div class="col-lg-4 col-md-6">
+                <div class="p-4 rounded-4 border shadow-sm h-100" style="background-color: #ffffff; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                    <div class="d-flex align-items-center gap-2.5 mb-3">
+                        <span class="rounded-circle" style="display: inline-block; width: 12px; height: 12px; min-width: 12px; padding: 0; margin-right: 10px; border-radius: 50%; background-color: #E64A19;"></span>
+                        <h5 class="mb-0" style="font-family: 'Geist', system-ui, sans-serif; font-weight: 600; color: #0E0E0E;">
+                            Actual vs Planned Check</h5>
+                    </div>
+                    <p class="small mb-0" style="line-height: 1.6; color: #55524c; font-size: 14px;">When the order is completed, the picked consumption of each component is compared with its planned consumption, overage included.</p>
+                </div>
+            </div>
+            <div class="col-lg-4 col-md-6">
+                <div class="p-4 rounded-4 border shadow-sm h-100" style="background-color: #ffffff; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                    <div class="d-flex align-items-center gap-2.5 mb-3">
+                        <span class="rounded-circle" style="display: inline-block; width: 12px; height: 12px; min-width: 12px; padding: 0; margin-right: 10px; border-radius: 50%; background-color: #E64A19;"></span>
+                        <h5 class="mb-0" style="font-family: 'Geist', system-ui, sans-serif; font-weight: 600; color: #0E0E0E;">
+                            Within Tolerance Passes</h5>
+                    </div>
+                    <p class="small mb-0" style="line-height: 1.6; color: #55524c; font-size: 14px;">Over-consumption up to the tolerance (equal included) completes without approval and without the standard consumption warning.</p>
+                </div>
+            </div>
+            <div class="col-lg-4 col-md-6">
+                <div class="p-4 rounded-4 border shadow-sm h-100" style="background-color: #ffffff; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                    <div class="d-flex align-items-center gap-2.5 mb-3">
+                        <span class="rounded-circle" style="display: inline-block; width: 12px; height: 12px; min-width: 12px; padding: 0; margin-right: 10px; border-radius: 50%; background-color: #E64A19;"></span>
+                        <h5 class="mb-0" style="font-family: 'Geist', system-ui, sans-serif; font-weight: 600; color: #0E0E0E;">
+                            Supervisor Approval</h5>
+                    </div>
+                    <p class="small mb-0" style="line-height: 1.6; color: #55524c; font-size: 14px;">Above the tolerance the order cannot be completed. Operators request the approval; supervisors receive an activity and approve with a reason code.</p>
+                </div>
+            </div>
+            <div class="col-lg-4 col-md-6">
+                <div class="p-4 rounded-4 border shadow-sm h-100" style="background-color: #ffffff; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                    <div class="d-flex align-items-center gap-2.5 mb-3">
+                        <span class="rounded-circle" style="display: inline-block; width: 12px; height: 12px; min-width: 12px; padding: 0; margin-right: 10px; border-radius: 50%; background-color: #E64A19;"></span>
+                        <h5 class="mb-0" style="font-family: 'Geist', system-ui, sans-serif; font-weight: 600; color: #0E0E0E;">
+                            Manufacturing Supervisor Role</h5>
+                    </div>
+                    <p class="small mb-0" style="line-height: 1.6; color: #55524c; font-size: 14px;">A new Manufacturing access level between User and Administrator. Users without it are refused by the server when they try to approve.</p>
+                </div>
+            </div>
+            <div class="col-lg-4 col-md-6">
+                <div class="p-4 rounded-4 border shadow-sm h-100" style="background-color: #ffffff; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                    <div class="d-flex align-items-center gap-2.5 mb-3">
+                        <span class="rounded-circle" style="display: inline-block; width: 12px; height: 12px; min-width: 12px; padding: 0; margin-right: 10px; border-radius: 50%; background-color: #E64A19;"></span>
+                        <h5 class="mb-0" style="font-family: 'Geist', system-ui, sans-serif; font-weight: 600; color: #0E0E0E;">
+                            Reason Codes</h5>
+                    </div>
+                    <p class="small mb-0" style="line-height: 1.6; color: #55524c; font-size: 14px;">Seven starting reason codes (spillage, start-up waste, trim, evaporation, off-spec, equipment, recipe adjustment) maintained by supervisors.</p>
+                </div>
+            </div>
+            <div class="col-lg-4 col-md-6">
+                <div class="p-4 rounded-4 border shadow-sm h-100" style="background-color: #ffffff; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                    <div class="d-flex align-items-center gap-2.5 mb-3">
+                        <span class="rounded-circle" style="display: inline-block; width: 12px; height: 12px; min-width: 12px; padding: 0; margin-right: 10px; border-radius: 50%; background-color: #E64A19;"></span>
+                        <h5 class="mb-0" style="font-family: 'Geist', system-ui, sans-serif; font-weight: 600; color: #0E0E0E;">
+                            Consumption Log</h5>
+                    </div>
+                    <p class="small mb-0" style="line-height: 1.6; color: #55524c; font-size: 14px;">Every difference with component, planned, actual, difference, %, tolerance, cost impact, status, reason, approver and date, in list, pivot and graph.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SETUP STEPS -->
+    <section id="setup" class="p-4 p-md-5 border-bottom"
+             style="background-color: #ffffff; border-bottom: 1px solid #E6E0D4;">
+        <div class="text-center mb-5">
+            <span class="badge px-3 py-1.5 rounded-pill mb-2" style="display: inline-block; padding: 5px 14px; font-size: 12px; font-weight: 600; line-height: 1.4; letter-spacing: 0.3px; background-color: #E64A19; color: #0E0E0E; border-radius: 100px; font-family: 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: 0.08em; font-weight: 500;">GET STARTED</span>
+            <h3 class="h2" style="font-family: 'Geist', system-ui, sans-serif; font-size: 30px; font-weight: 600; color: #0E0E0E;">
+                Setup in Four <span style="font-family: 'Instrument Serif', serif; font-style: italic; font-weight: 400; color: #E64A19;">Steps</span>
+            </h3>
+            <p style="color: #7a766e;">From installation to the first approved difference</p>
+        </div>
+
+        <div class="row justify-content-center">
+            <div class="col-lg-10">
+                <ol class="d-flex flex-column gap-3 mb-0" style="line-height: 1.6; color: #55524c; padding-left: 22px;">
+                    <li><strong style="color: #0E0E0E;">Install:</strong> Install <strong>Yield &amp; Overage Planner</strong> from <strong>Apps</strong> on Odoo 19 Community or Enterprise. It depends on Manufacturing only; no sample data is added.</li>
+                    <li><strong style="color: #0E0E0E;">Defaults:</strong> In <strong>Manufacturing &gt; Configuration &gt; Settings &gt; Yield &amp; Overage</strong>, set the default consumption tolerance for new bills of materials.</li>
+                    <li><strong style="color: #0E0E0E;">Bills of materials:</strong> Open a bill of materials: set the <strong>Expected Yield</strong>, the <strong>Overage %</strong> of each component and the tolerance in the <strong>Yield &amp; Tolerance</strong> tab.</li>
+                    <li><strong style="color: #0E0E0E;">Supervisors:</strong> Give production supervisors the <strong>Manufacturing: Supervisor</strong> access. They approve in <strong>Operations &gt; Consumption Approvals</strong> and maintain <strong>Consumption Reason Codes</strong>.</li>
+                </ol>
+            </div>
+        </div>
+    </section>
+
+    <!-- VISUAL WALKTHROUGH -->
+    <section id="walkthrough" class="p-4 p-md-5">
+        <div class="text-center mb-5">
+            <span class="badge px-3 py-1.5 rounded-pill mb-2" style="display: inline-block; padding: 5px 14px; font-size: 12px; font-weight: 600; line-height: 1.4; letter-spacing: 0.3px; background-color: #E64A19; color: #0E0E0E; border-radius: 100px; font-family: 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: 0.08em; font-weight: 500;">INTERFACE SHOWCASE</span>
+            <h3 class="h2" style="font-family: 'Geist', system-ui, sans-serif; font-size: 30px; font-weight: 600; color: #0E0E0E;">
+                Step-by-Step Visual <span style="font-family: 'Instrument Serif', serif; font-style: italic; font-weight: 400; color: #E64A19;">Walkthrough</span>
+            </h3>
+            <p style="color: #7a766e;">From the overage on the BoM to the approved difference in the log</p>
+        </div>
+
+        <!-- Step 1 -->
+        <div class="row align-items-center g-4 mb-5 pb-5 border-bottom" style="border-bottom: 1px solid #E6E0D4;">
+            <div class="col-lg-5">
+                <span class="px-3 py-1 rounded-pill small mb-2 d-inline-block"
+                      style="border-radius: 50px; background-color: #E64A19; color: #0E0E0E; font-size: 13px; font-family: 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: 0.08em; font-weight: 500;">Step 01</span>
+                <h4 class="h3 mb-3" style="font-family: 'Geist', system-ui, sans-serif; font-size: 24px; font-weight: 600; color: #0E0E0E;">
+                    Overage on the BoM</h4>
+                <p class="mb-3" style="line-height: 1.6; color: #55524c;">Each component line carries its overage %, the quantity including overage is shown next to it, and the BoM has an expected yield.</p>
+                <p class="small mb-0" style="line-height: 1.6; color: #55524c; font-size: 14px;">Basil 0.50 kg + 10% = 0.55 kg.</p>
+            </div>
+            <div class="col-lg-7">
+                <div class="p-2 rounded-4 border shadow-sm" style="background-color: #ffffff; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                    <img src="./assets/screenshots/step_1.png" alt="Bill of materials with overage columns" class="img-fluid rounded-3 w-100"
+                         style="border-radius: 12px;">
+                </div>
+                <p class="small text-center mt-2 mb-0" style="color: #7a766e; font-size: 13px;">Bill of materials with overage columns</p>
+            </div>
+        </div>
+        <!-- Step 2 -->
+        <div class="row align-items-center g-4 mb-5 pb-5 border-bottom flex-lg-row-reverse" style="border-bottom: 1px solid #E6E0D4;">
+            <div class="col-lg-5">
+                <span class="px-3 py-1 rounded-pill small mb-2 d-inline-block"
+                      style="border-radius: 50px; background-color: #E64A19; color: #0E0E0E; font-size: 13px; font-family: 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: 0.08em; font-weight: 500;">Step 02</span>
+                <h4 class="h3 mb-3" style="font-family: 'Geist', system-ui, sans-serif; font-size: 24px; font-weight: 600; color: #0E0E0E;">
+                    Yield &amp; Tolerance</h4>
+                <p class="mb-3" style="line-height: 1.6; color: #55524c;">The BoM tab holds the consumption tolerance and the planned cost: zero-loss cost, overage cost and planned cost per good unit.</p>
+                <p class="small mb-0" style="line-height: 1.6; color: #55524c; font-size: 14px;">Tolerance 2%: only a difference above it needs approval.</p>
+            </div>
+            <div class="col-lg-7">
+                <div class="p-2 rounded-4 border shadow-sm" style="background-color: #ffffff; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                    <img src="./assets/screenshots/step_2.png" alt="BoM yield and tolerance tab" class="img-fluid rounded-3 w-100"
+                         style="border-radius: 12px;">
+                </div>
+                <p class="small text-center mt-2 mb-0" style="color: #7a766e; font-size: 13px;">BoM yield and tolerance tab</p>
+            </div>
+        </div>
+        <!-- Step 3 -->
+        <div class="row align-items-center g-4 mb-5 pb-5 border-bottom" style="border-bottom: 1px solid #E6E0D4;">
+            <div class="col-lg-5">
+                <span class="px-3 py-1 rounded-pill small mb-2 d-inline-block"
+                      style="border-radius: 50px; background-color: #E64A19; color: #0E0E0E; font-size: 13px; font-family: 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: 0.08em; font-weight: 500;">Step 03</span>
+                <h4 class="h3 mb-3" style="font-family: 'Geist', system-ui, sans-serif; font-size: 24px; font-weight: 600; color: #0E0E0E;">
+                    BoM List</h4>
+                <p class="mb-3" style="line-height: 1.6; color: #55524c;">Expected yield and consumption tolerance are visible for every bill of materials.</p>
+                <p class="small mb-0" style="line-height: 1.6; color: #55524c; font-size: 14px;">The pesto BoM has the control switched off.</p>
+            </div>
+            <div class="col-lg-7">
+                <div class="p-2 rounded-4 border shadow-sm" style="background-color: #ffffff; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                    <img src="./assets/screenshots/step_3.png" alt="Bills of materials list" class="img-fluid rounded-3 w-100"
+                         style="border-radius: 12px;">
+                </div>
+                <p class="small text-center mt-2 mb-0" style="color: #7a766e; font-size: 13px;">Bills of materials list</p>
+            </div>
+        </div>
+        <!-- Step 4 -->
+        <div class="row align-items-center g-4 mb-5 pb-5 border-bottom flex-lg-row-reverse" style="border-bottom: 1px solid #E6E0D4;">
+            <div class="col-lg-5">
+                <span class="px-3 py-1 rounded-pill small mb-2 d-inline-block"
+                      style="border-radius: 50px; background-color: #E64A19; color: #0E0E0E; font-size: 13px; font-family: 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: 0.08em; font-weight: 500;">Step 04</span>
+                <h4 class="h3 mb-3" style="font-family: 'Geist', system-ui, sans-serif; font-size: 24px; font-weight: 600; color: #0E0E0E;">
+                    Settings</h4>
+                <p class="mb-3" style="line-height: 1.6; color: #55524c;">Manufacturing settings: default tolerance control and tolerance for new BoMs, and a shortcut to the reason codes.</p>
+                <p class="small mb-0" style="line-height: 1.6; color: #55524c; font-size: 14px;">Defaults only: each BoM keeps its own values.</p>
+            </div>
+            <div class="col-lg-7">
+                <div class="p-2 rounded-4 border shadow-sm" style="background-color: #ffffff; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                    <img src="./assets/screenshots/step_4.png" alt="Yield and overage settings" class="img-fluid rounded-3 w-100"
+                         style="border-radius: 12px;">
+                </div>
+                <p class="small text-center mt-2 mb-0" style="color: #7a766e; font-size: 13px;">Yield and overage settings</p>
+            </div>
+        </div>
+        <!-- Step 5 -->
+        <div class="row align-items-center g-4 mb-5 pb-5 border-bottom" style="border-bottom: 1px solid #E6E0D4;">
+            <div class="col-lg-5">
+                <span class="px-3 py-1 rounded-pill small mb-2 d-inline-block"
+                      style="border-radius: 50px; background-color: #E64A19; color: #0E0E0E; font-size: 13px; font-family: 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: 0.08em; font-weight: 500;">Step 05</span>
+                <h4 class="h3 mb-3" style="font-family: 'Geist', system-ui, sans-serif; font-size: 24px; font-weight: 600; color: #0E0E0E;">
+                    Reason Codes</h4>
+                <p class="mb-3" style="line-height: 1.6; color: #55524c;">Starting reason codes plus a customer code added by the supervisor, with the number of approved differences.</p>
+                <p class="small mb-0" style="line-height: 1.6; color: #55524c; font-size: 14px;">Archive codes you do not use.</p>
+            </div>
+            <div class="col-lg-7">
+                <div class="p-2 rounded-4 border shadow-sm" style="background-color: #ffffff; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                    <img src="./assets/screenshots/step_5.png" alt="Consumption reason codes" class="img-fluid rounded-3 w-100"
+                         style="border-radius: 12px;">
+                </div>
+                <p class="small text-center mt-2 mb-0" style="color: #7a766e; font-size: 13px;">Consumption reason codes</p>
+            </div>
+        </div>
+        <!-- Step 6 -->
+        <div class="row align-items-center g-4 mb-5 pb-5 border-bottom flex-lg-row-reverse" style="border-bottom: 1px solid #E6E0D4;">
+            <div class="col-lg-5">
+                <span class="px-3 py-1 rounded-pill small mb-2 d-inline-block"
+                      style="border-radius: 50px; background-color: #E64A19; color: #0E0E0E; font-size: 13px; font-family: 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: 0.08em; font-weight: 500;">Step 06</span>
+                <h4 class="h3 mb-3" style="font-family: 'Geist', system-ui, sans-serif; font-size: 24px; font-weight: 600; color: #0E0E0E;">
+                    Supervisor Access</h4>
+                <p class="mb-3" style="line-height: 1.6; color: #55524c;">Manufacturing access is now User, Supervisor or Administrator.</p>
+                <p class="small mb-0" style="line-height: 1.6; color: #55524c; font-size: 14px;">Administrators are supervisors too.</p>
+            </div>
+            <div class="col-lg-7">
+                <div class="p-2 rounded-4 border shadow-sm" style="background-color: #ffffff; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                    <img src="./assets/screenshots/step_6.png" alt="User with Manufacturing Supervisor access" class="img-fluid rounded-3 w-100"
+                         style="border-radius: 12px;">
+                </div>
+                <p class="small text-center mt-2 mb-0" style="color: #7a766e; font-size: 13px;">User with Manufacturing Supervisor access</p>
+            </div>
+        </div>
+        <!-- Step 7 -->
+        <div class="row align-items-center g-4 mb-5 pb-5 border-bottom" style="border-bottom: 1px solid #E6E0D4;">
+            <div class="col-lg-5">
+                <span class="px-3 py-1 rounded-pill small mb-2 d-inline-block"
+                      style="border-radius: 50px; background-color: #E64A19; color: #0E0E0E; font-size: 13px; font-family: 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: 0.08em; font-weight: 500;">Step 07</span>
+                <h4 class="h3 mb-3" style="font-family: 'Geist', system-ui, sans-serif; font-size: 24px; font-weight: 600; color: #0E0E0E;">
+                    Overage in the Requirement</h4>
+                <p class="mb-3" style="line-height: 1.6; color: #55524c;">A 100 kg line with 5% overage requires 105 kg of tomato paste on the manufacturing order.</p>
+                <p class="small mb-0" style="line-height: 1.6; color: #55524c; font-size: 14px;">The Overage % column can be hidden.</p>
+            </div>
+            <div class="col-lg-7">
+                <div class="p-2 rounded-4 border shadow-sm" style="background-color: #ffffff; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                    <img src="./assets/screenshots/step_7.png" alt="Manufacturing order components with overage" class="img-fluid rounded-3 w-100"
+                         style="border-radius: 12px;">
+                </div>
+                <p class="small text-center mt-2 mb-0" style="color: #7a766e; font-size: 13px;">Manufacturing order components with overage</p>
+            </div>
+        </div>
+        <!-- Step 8 -->
+        <div class="row align-items-center g-4 mb-5 pb-5 border-bottom flex-lg-row-reverse" style="border-bottom: 1px solid #E6E0D4;">
+            <div class="col-lg-5">
+                <span class="px-3 py-1 rounded-pill small mb-2 d-inline-block"
+                      style="border-radius: 50px; background-color: #E64A19; color: #0E0E0E; font-size: 13px; font-family: 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: 0.08em; font-weight: 500;">Step 08</span>
+                <h4 class="h3 mb-3" style="font-family: 'Geist', system-ui, sans-serif; font-size: 24px; font-weight: 600; color: #0E0E0E;">
+                    Planned Cost</h4>
+                <p class="mb-3" style="line-height: 1.6; color: #55524c;">Planned component cost, planned overage cost, expected yield and good output, unit cost at zero loss and planned cost per good unit.</p>
+                <p class="small mb-0" style="line-height: 1.6; color: #55524c; font-size: 14px;">Consumption tolerance of the BoM shown next to it.</p>
+            </div>
+            <div class="col-lg-7">
+                <div class="p-2 rounded-4 border shadow-sm" style="background-color: #ffffff; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                    <img src="./assets/screenshots/step_8.png" alt="Yield and cost tab on the order" class="img-fluid rounded-3 w-100"
+                         style="border-radius: 12px;">
+                </div>
+                <p class="small text-center mt-2 mb-0" style="color: #7a766e; font-size: 13px;">Yield and cost tab on the order</p>
+            </div>
+        </div>
+        <!-- Step 9 -->
+        <div class="row align-items-center g-4 mb-5 pb-5 border-bottom" style="border-bottom: 1px solid #E6E0D4;">
+            <div class="col-lg-5">
+                <span class="px-3 py-1 rounded-pill small mb-2 d-inline-block"
+                      style="border-radius: 50px; background-color: #E64A19; color: #0E0E0E; font-size: 13px; font-family: 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: 0.08em; font-weight: 500;">Step 09</span>
+                <h4 class="h3 mb-3" style="font-family: 'Geist', system-ui, sans-serif; font-size: 24px; font-weight: 600; color: #0E0E0E;">
+                    Actual Consumption</h4>
+                <p class="mb-3" style="line-height: 1.6; color: #55524c;">The operator records 111.30 kg consumed instead of 105 kg: 6% above plan.</p>
+                <p class="small mb-0" style="line-height: 1.6; color: #55524c; font-size: 14px;">Standard Odoo consumption recording.</p>
+            </div>
+            <div class="col-lg-7">
+                <div class="p-2 rounded-4 border shadow-sm" style="background-color: #ffffff; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                    <img src="./assets/screenshots/step_9.png" alt="Consumed quantity recorded" class="img-fluid rounded-3 w-100"
+                         style="border-radius: 12px;">
+                </div>
+                <p class="small text-center mt-2 mb-0" style="color: #7a766e; font-size: 13px;">Consumed quantity recorded</p>
+            </div>
+        </div>
+        <!-- Step 10 -->
+        <div class="row align-items-center g-4 mb-5 pb-5 border-bottom flex-lg-row-reverse" style="border-bottom: 1px solid #E6E0D4;">
+            <div class="col-lg-5">
+                <span class="px-3 py-1 rounded-pill small mb-2 d-inline-block"
+                      style="border-radius: 50px; background-color: #E64A19; color: #0E0E0E; font-size: 13px; font-family: 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: 0.08em; font-weight: 500;">Step 10</span>
+                <h4 class="h3 mb-3" style="font-family: 'Geist', system-ui, sans-serif; font-size: 24px; font-weight: 600; color: #0E0E0E;">
+                    Approval Required</h4>
+                <p class="mb-3" style="line-height: 1.6; color: #55524c;">Producing the order opens the approval dialog: component, planned, actual, difference, %, tolerance and cost impact.</p>
+                <p class="small mb-0" style="line-height: 1.6; color: #55524c; font-size: 14px;">The order stays in progress.</p>
+            </div>
+            <div class="col-lg-7">
+                <div class="p-2 rounded-4 border shadow-sm" style="background-color: #ffffff; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                    <img src="./assets/screenshots/step_10.png" alt="Consumption above tolerance dialog" class="img-fluid rounded-3 w-100"
+                         style="border-radius: 12px;">
+                </div>
+                <p class="small text-center mt-2 mb-0" style="color: #7a766e; font-size: 13px;">Consumption above tolerance dialog</p>
+            </div>
+        </div>
+        <!-- Step 11 -->
+        <div class="row align-items-center g-4 mb-5 pb-5 border-bottom" style="border-bottom: 1px solid #E6E0D4;">
+            <div class="col-lg-5">
+                <span class="px-3 py-1 rounded-pill small mb-2 d-inline-block"
+                      style="border-radius: 50px; background-color: #E64A19; color: #0E0E0E; font-size: 13px; font-family: 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: 0.08em; font-weight: 500;">Step 11</span>
+                <h4 class="h3 mb-3" style="font-family: 'Geist', system-ui, sans-serif; font-size: 24px; font-weight: 600; color: #0E0E0E;">
+                    Approval Requested</h4>
+                <p class="mb-3" style="line-height: 1.6; color: #55524c;">The operator requests the approval: supervisors receive an activity and the order shows a warning banner.</p>
+                <p class="small mb-0" style="line-height: 1.6; color: #55524c; font-size: 14px;">Producing again shows the same dialog.</p>
+            </div>
+            <div class="col-lg-7">
+                <div class="p-2 rounded-4 border shadow-sm" style="background-color: #ffffff; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                    <img src="./assets/screenshots/step_11.png" alt="Order waiting for consumption approval" class="img-fluid rounded-3 w-100"
+                         style="border-radius: 12px;">
+                </div>
+                <p class="small text-center mt-2 mb-0" style="color: #7a766e; font-size: 13px;">Order waiting for consumption approval</p>
+            </div>
+        </div>
+        <!-- Step 12 -->
+        <div class="row align-items-center g-4 mb-5 pb-5 border-bottom flex-lg-row-reverse" style="border-bottom: 1px solid #E6E0D4;">
+            <div class="col-lg-5">
+                <span class="px-3 py-1 rounded-pill small mb-2 d-inline-block"
+                      style="border-radius: 50px; background-color: #E64A19; color: #0E0E0E; font-size: 13px; font-family: 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: 0.08em; font-weight: 500;">Step 12</span>
+                <h4 class="h3 mb-3" style="font-family: 'Geist', system-ui, sans-serif; font-size: 24px; font-weight: 600; color: #0E0E0E;">
+                    Request in the Chatter</h4>
+                <p class="mb-3" style="line-height: 1.6; color: #55524c;">The request is posted on the order with the components above tolerance.</p>
+                <p class="small mb-0" style="line-height: 1.6; color: #55524c; font-size: 14px;">Each supervisor gets one activity.</p>
+            </div>
+            <div class="col-lg-7">
+                <div class="p-2 rounded-4 border shadow-sm" style="background-color: #ffffff; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                    <img src="./assets/screenshots/step_12.png" alt="Approval request message" class="img-fluid rounded-3 w-100"
+                         style="border-radius: 12px;">
+                </div>
+                <p class="small text-center mt-2 mb-0" style="color: #7a766e; font-size: 13px;">Approval request message</p>
+            </div>
+        </div>
+        <!-- Step 13 -->
+        <div class="row align-items-center g-4 mb-5 pb-5 border-bottom" style="border-bottom: 1px solid #E6E0D4;">
+            <div class="col-lg-5">
+                <span class="px-3 py-1 rounded-pill small mb-2 d-inline-block"
+                      style="border-radius: 50px; background-color: #E64A19; color: #0E0E0E; font-size: 13px; font-family: 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: 0.08em; font-weight: 500;">Step 13</span>
+                <h4 class="h3 mb-3" style="font-family: 'Geist', system-ui, sans-serif; font-size: 24px; font-weight: 600; color: #0E0E0E;">
+                    Order Filters</h4>
+                <p class="mb-3" style="line-height: 1.6; color: #55524c;">Filter orders waiting for consumption approval; the list shows the approval status.</p>
+                <p class="small mb-0" style="line-height: 1.6; color: #55524c; font-size: 14px;">Also available: Consumption Approved.</p>
+            </div>
+            <div class="col-lg-7">
+                <div class="p-2 rounded-4 border shadow-sm" style="background-color: #ffffff; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                    <img src="./assets/screenshots/step_13.png" alt="Manufacturing orders filtered by approval" class="img-fluid rounded-3 w-100"
+                         style="border-radius: 12px;">
+                </div>
+                <p class="small text-center mt-2 mb-0" style="color: #7a766e; font-size: 13px;">Manufacturing orders filtered by approval</p>
+            </div>
+        </div>
+        <!-- Step 14 -->
+        <div class="row align-items-center g-4 mb-5 pb-5 border-bottom flex-lg-row-reverse" style="border-bottom: 1px solid #E6E0D4;">
+            <div class="col-lg-5">
+                <span class="px-3 py-1 rounded-pill small mb-2 d-inline-block"
+                      style="border-radius: 50px; background-color: #E64A19; color: #0E0E0E; font-size: 13px; font-family: 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: 0.08em; font-weight: 500;">Step 14</span>
+                <h4 class="h3 mb-3" style="font-family: 'Geist', system-ui, sans-serif; font-size: 24px; font-weight: 600; color: #0E0E0E;">
+                    Consumption Approvals</h4>
+                <p class="mb-3" style="line-height: 1.6; color: #55524c;">Supervisors see every order waiting for their approval in Operations.</p>
+                <p class="small mb-0" style="line-height: 1.6; color: #55524c; font-size: 14px;">Hidden from operators.</p>
+            </div>
+            <div class="col-lg-7">
+                <div class="p-2 rounded-4 border shadow-sm" style="background-color: #ffffff; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                    <img src="./assets/screenshots/step_14.png" alt="Consumption approvals list" class="img-fluid rounded-3 w-100"
+                         style="border-radius: 12px;">
+                </div>
+                <p class="small text-center mt-2 mb-0" style="color: #7a766e; font-size: 13px;">Consumption approvals list</p>
+            </div>
+        </div>
+        <!-- Step 15 -->
+        <div class="row align-items-center g-4 mb-5 pb-5 border-bottom" style="border-bottom: 1px solid #E6E0D4;">
+            <div class="col-lg-5">
+                <span class="px-3 py-1 rounded-pill small mb-2 d-inline-block"
+                      style="border-radius: 50px; background-color: #E64A19; color: #0E0E0E; font-size: 13px; font-family: 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: 0.08em; font-weight: 500;">Step 15</span>
+                <h4 class="h3 mb-3" style="font-family: 'Geist', system-ui, sans-serif; font-size: 24px; font-weight: 600; color: #0E0E0E;">
+                    Review the Order</h4>
+                <p class="mb-3" style="line-height: 1.6; color: #55524c;">Supervisors get an Approve Consumption button on the order.</p>
+                <p class="small mb-0" style="line-height: 1.6; color: #55524c; font-size: 14px;">The banner also has a Review button.</p>
+            </div>
+            <div class="col-lg-7">
+                <div class="p-2 rounded-4 border shadow-sm" style="background-color: #ffffff; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                    <img src="./assets/screenshots/step_15.png" alt="Order with Approve Consumption button" class="img-fluid rounded-3 w-100"
+                         style="border-radius: 12px;">
+                </div>
+                <p class="small text-center mt-2 mb-0" style="color: #7a766e; font-size: 13px;">Order with Approve Consumption button</p>
+            </div>
+        </div>
+        <!-- Step 16 -->
+        <div class="row align-items-center g-4 mb-5 pb-5 border-bottom flex-lg-row-reverse" style="border-bottom: 1px solid #E6E0D4;">
+            <div class="col-lg-5">
+                <span class="px-3 py-1 rounded-pill small mb-2 d-inline-block"
+                      style="border-radius: 50px; background-color: #E64A19; color: #0E0E0E; font-size: 13px; font-family: 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: 0.08em; font-weight: 500;">Step 16</span>
+                <h4 class="h3 mb-3" style="font-family: 'Geist', system-ui, sans-serif; font-size: 24px; font-weight: 600; color: #0E0E0E;">
+                    Approve with a Reason</h4>
+                <p class="mb-3" style="line-height: 1.6; color: #55524c;">The supervisor chooses a reason code for all components (or one per component) and a comment.</p>
+                <p class="small mb-0" style="line-height: 1.6; color: #55524c; font-size: 14px;">Approve Only, or Approve &amp; Produce in one click.</p>
+            </div>
+            <div class="col-lg-7">
+                <div class="p-2 rounded-4 border shadow-sm" style="background-color: #ffffff; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                    <img src="./assets/screenshots/step_16.png" alt="Supervisor approval dialog" class="img-fluid rounded-3 w-100"
+                         style="border-radius: 12px;">
+                </div>
+                <p class="small text-center mt-2 mb-0" style="color: #7a766e; font-size: 13px;">Supervisor approval dialog</p>
+            </div>
+        </div>
+        <!-- Step 17 -->
+        <div class="row align-items-center g-4 mb-5 pb-5 border-bottom" style="border-bottom: 1px solid #E6E0D4;">
+            <div class="col-lg-5">
+                <span class="px-3 py-1 rounded-pill small mb-2 d-inline-block"
+                      style="border-radius: 50px; background-color: #E64A19; color: #0E0E0E; font-size: 13px; font-family: 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: 0.08em; font-weight: 500;">Step 17</span>
+                <h4 class="h3 mb-3" style="font-family: 'Geist', system-ui, sans-serif; font-size: 24px; font-weight: 600; color: #0E0E0E;">
+                    Approved and Produced</h4>
+                <p class="mb-3" style="line-height: 1.6; color: #55524c;">The order is done and its Consumption Log shows the approved difference, reason, approver and date.</p>
+                <p class="small mb-0" style="line-height: 1.6; color: #55524c; font-size: 14px;">Activities are closed automatically.</p>
+            </div>
+            <div class="col-lg-7">
+                <div class="p-2 rounded-4 border shadow-sm" style="background-color: #ffffff; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                    <img src="./assets/screenshots/step_17.png" alt="Approved difference on the order" class="img-fluid rounded-3 w-100"
+                         style="border-radius: 12px;">
+                </div>
+                <p class="small text-center mt-2 mb-0" style="color: #7a766e; font-size: 13px;">Approved difference on the order</p>
+            </div>
+        </div>
+        <!-- Step 18 -->
+        <div class="row align-items-center g-4 mb-5 pb-5 border-bottom flex-lg-row-reverse" style="border-bottom: 1px solid #E6E0D4;">
+            <div class="col-lg-5">
+                <span class="px-3 py-1 rounded-pill small mb-2 d-inline-block"
+                      style="border-radius: 50px; background-color: #E64A19; color: #0E0E0E; font-size: 13px; font-family: 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: 0.08em; font-weight: 500;">Step 18</span>
+                <h4 class="h3 mb-3" style="font-family: 'Geist', system-ui, sans-serif; font-size: 24px; font-weight: 600; color: #0E0E0E;">
+                    Approval in the Chatter</h4>
+                <p class="mb-3" style="line-height: 1.6; color: #55524c;">The approval is posted with planned, actual, percentages and reason.</p>
+                <p class="small mb-0" style="line-height: 1.6; color: #55524c; font-size: 14px;">Full audit trail on the order.</p>
+            </div>
+            <div class="col-lg-7">
+                <div class="p-2 rounded-4 border shadow-sm" style="background-color: #ffffff; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                    <img src="./assets/screenshots/step_18.png" alt="Approval message" class="img-fluid rounded-3 w-100"
+                         style="border-radius: 12px;">
+                </div>
+                <p class="small text-center mt-2 mb-0" style="color: #7a766e; font-size: 13px;">Approval message</p>
+            </div>
+        </div>
+        <!-- Step 19 -->
+        <div class="row align-items-center g-4 mb-5 pb-5 border-bottom" style="border-bottom: 1px solid #E6E0D4;">
+            <div class="col-lg-5">
+                <span class="px-3 py-1 rounded-pill small mb-2 d-inline-block"
+                      style="border-radius: 50px; background-color: #E64A19; color: #0E0E0E; font-size: 13px; font-family: 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: 0.08em; font-weight: 500;">Step 19</span>
+                <h4 class="h3 mb-3" style="font-family: 'Geist', system-ui, sans-serif; font-size: 24px; font-weight: 600; color: #0E0E0E;">
+                    Consumption Log</h4>
+                <p class="mb-3" style="line-height: 1.6; color: #55524c;">Reporting &gt; Consumption Log: every difference, under-consumption and within-tolerance included.</p>
+                <p class="small mb-0" style="line-height: 1.6; color: #55524c; font-size: 14px;">Totals of planned, actual, difference and cost impact.</p>
+            </div>
+            <div class="col-lg-7">
+                <div class="p-2 rounded-4 border shadow-sm" style="background-color: #ffffff; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                    <img src="./assets/screenshots/step_19.png" alt="Consumption log list" class="img-fluid rounded-3 w-100"
+                         style="border-radius: 12px;">
+                </div>
+                <p class="small text-center mt-2 mb-0" style="color: #7a766e; font-size: 13px;">Consumption log list</p>
+            </div>
+        </div>
+        <!-- Step 20 -->
+        <div class="row align-items-center g-4 mb-5 pb-5 border-bottom flex-lg-row-reverse" style="border-bottom: 1px solid #E6E0D4;">
+            <div class="col-lg-5">
+                <span class="px-3 py-1 rounded-pill small mb-2 d-inline-block"
+                      style="border-radius: 50px; background-color: #E64A19; color: #0E0E0E; font-size: 13px; font-family: 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: 0.08em; font-weight: 500;">Step 20</span>
+                <h4 class="h3 mb-3" style="font-family: 'Geist', system-ui, sans-serif; font-size: 24px; font-weight: 600; color: #0E0E0E;">
+                    Difference Detail</h4>
+                <p class="mb-3" style="line-height: 1.6; color: #55524c;">Component, BoM, planned, actual, difference, %, tolerance, reason, comment, approver, dates, unit cost and cost impact.</p>
+                <p class="small mb-0" style="line-height: 1.6; color: #55524c; font-size: 14px;">Read-only: the log cannot be edited.</p>
+            </div>
+            <div class="col-lg-7">
+                <div class="p-2 rounded-4 border shadow-sm" style="background-color: #ffffff; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                    <img src="./assets/screenshots/step_20.png" alt="Consumption difference record" class="img-fluid rounded-3 w-100"
+                         style="border-radius: 12px;">
+                </div>
+                <p class="small text-center mt-2 mb-0" style="color: #7a766e; font-size: 13px;">Consumption difference record</p>
+            </div>
+        </div>
+        <!-- Step 21 -->
+        <div class="row align-items-center g-4 mb-5 pb-5 border-bottom" style="border-bottom: 1px solid #E6E0D4;">
+            <div class="col-lg-5">
+                <span class="px-3 py-1 rounded-pill small mb-2 d-inline-block"
+                      style="border-radius: 50px; background-color: #E64A19; color: #0E0E0E; font-size: 13px; font-family: 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: 0.08em; font-weight: 500;">Step 21</span>
+                <h4 class="h3 mb-3" style="font-family: 'Geist', system-ui, sans-serif; font-size: 24px; font-weight: 600; color: #0E0E0E;">
+                    Losses by Reason</h4>
+                <p class="mb-3" style="line-height: 1.6; color: #55524c;">Over-consumption grouped by reason code.</p>
+                <p class="small mb-0" style="line-height: 1.6; color: #55524c; font-size: 14px;">Group also by component, order, finished product or approver.</p>
+            </div>
+            <div class="col-lg-7">
+                <div class="p-2 rounded-4 border shadow-sm" style="background-color: #ffffff; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                    <img src="./assets/screenshots/step_21.png" alt="Consumption log grouped by reason" class="img-fluid rounded-3 w-100"
+                         style="border-radius: 12px;">
+                </div>
+                <p class="small text-center mt-2 mb-0" style="color: #7a766e; font-size: 13px;">Consumption log grouped by reason</p>
+            </div>
+        </div>
+        <!-- Step 22 -->
+        <div class="row align-items-center g-4 mb-5 pb-5 border-bottom flex-lg-row-reverse" style="border-bottom: 1px solid #E6E0D4;">
+            <div class="col-lg-5">
+                <span class="px-3 py-1 rounded-pill small mb-2 d-inline-block"
+                      style="border-radius: 50px; background-color: #E64A19; color: #0E0E0E; font-size: 13px; font-family: 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: 0.08em; font-weight: 500;">Step 22</span>
+                <h4 class="h3 mb-3" style="font-family: 'Geist', system-ui, sans-serif; font-size: 24px; font-weight: 600; color: #0E0E0E;">
+                    Pivot Analysis</h4>
+                <p class="mb-3" style="line-height: 1.6; color: #55524c;">Difference and cost impact by component and reason code.</p>
+                <p class="small mb-0" style="line-height: 1.6; color: #55524c; font-size: 14px;">Where and why material is lost.</p>
+            </div>
+            <div class="col-lg-7">
+                <div class="p-2 rounded-4 border shadow-sm" style="background-color: #ffffff; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                    <img src="./assets/screenshots/step_22.png" alt="Consumption log pivot" class="img-fluid rounded-3 w-100"
+                         style="border-radius: 12px;">
+                </div>
+                <p class="small text-center mt-2 mb-0" style="color: #7a766e; font-size: 13px;">Consumption log pivot</p>
+            </div>
+        </div>
+        <!-- Step 23 -->
+        <div class="row align-items-center g-4 mb-5 pb-5 border-bottom" style="border-bottom: 1px solid #E6E0D4;">
+            <div class="col-lg-5">
+                <span class="px-3 py-1 rounded-pill small mb-2 d-inline-block"
+                      style="border-radius: 50px; background-color: #E64A19; color: #0E0E0E; font-size: 13px; font-family: 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: 0.08em; font-weight: 500;">Step 23</span>
+                <h4 class="h3 mb-3" style="font-family: 'Geist', system-ui, sans-serif; font-size: 24px; font-weight: 600; color: #0E0E0E;">
+                    Graph</h4>
+                <p class="mb-3" style="line-height: 1.6; color: #55524c;">Cost impact by reason code.</p>
+                <p class="small mb-0" style="line-height: 1.6; color: #55524c; font-size: 14px;">Switch to line or pie charts.</p>
+            </div>
+            <div class="col-lg-7">
+                <div class="p-2 rounded-4 border shadow-sm" style="background-color: #ffffff; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                    <img src="./assets/screenshots/step_23.png" alt="Consumption log graph" class="img-fluid rounded-3 w-100"
+                         style="border-radius: 12px;">
+                </div>
+                <p class="small text-center mt-2 mb-0" style="color: #7a766e; font-size: 13px;">Consumption log graph</p>
+            </div>
+        </div>
+        <!-- Step 24 -->
+        <div class="row align-items-center g-4 mb-5 pb-5 border-bottom flex-lg-row-reverse" style="border-bottom: 1px solid #E6E0D4;">
+            <div class="col-lg-5">
+                <span class="px-3 py-1 rounded-pill small mb-2 d-inline-block"
+                      style="border-radius: 50px; background-color: #E64A19; color: #0E0E0E; font-size: 13px; font-family: 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: 0.08em; font-weight: 500;">Step 24</span>
+                <h4 class="h3 mb-3" style="font-family: 'Geist', system-ui, sans-serif; font-size: 24px; font-weight: 600; color: #0E0E0E;">
+                    Reason Code Usage</h4>
+                <p class="mb-3" style="line-height: 1.6; color: #55524c;">Each reason code shows how many differences were approved with it.</p>
+                <p class="small mb-0" style="line-height: 1.6; color: #55524c; font-size: 14px;">Click to open them.</p>
+            </div>
+            <div class="col-lg-7">
+                <div class="p-2 rounded-4 border shadow-sm" style="background-color: #ffffff; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                    <img src="./assets/screenshots/step_24.png" alt="Reason code form" class="img-fluid rounded-3 w-100"
+                         style="border-radius: 12px;">
+                </div>
+                <p class="small text-center mt-2 mb-0" style="color: #7a766e; font-size: 13px;">Reason code form</p>
+            </div>
+        </div>
+        <!-- Step 25 -->
+        <div class="row align-items-center g-4 mb-5 pb-5 border-bottom" style="border-bottom: 1px solid #E6E0D4;">
+            <div class="col-lg-5">
+                <span class="px-3 py-1 rounded-pill small mb-2 d-inline-block"
+                      style="border-radius: 50px; background-color: #E64A19; color: #0E0E0E; font-size: 13px; font-family: 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: 0.08em; font-weight: 500;">Step 25</span>
+                <h4 class="h3 mb-3" style="font-family: 'Geist', system-ui, sans-serif; font-size: 24px; font-weight: 600; color: #0E0E0E;">
+                    Within Tolerance</h4>
+                <p class="mb-3" style="line-height: 1.6; color: #55524c;">A 1% over-consumption with a 2% tolerance completed without approval and is logged as Within Tolerance.</p>
+                <p class="small mb-0" style="line-height: 1.6; color: #55524c; font-size: 14px;">Equal to the tolerance also passes.</p>
+            </div>
+            <div class="col-lg-7">
+                <div class="p-2 rounded-4 border shadow-sm" style="background-color: #ffffff; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                    <img src="./assets/screenshots/step_25.png" alt="Within tolerance log on the order" class="img-fluid rounded-3 w-100"
+                         style="border-radius: 12px;">
+                </div>
+                <p class="small text-center mt-2 mb-0" style="color: #7a766e; font-size: 13px;">Within tolerance log on the order</p>
+            </div>
+        </div>
+        <!-- Step 26 -->
+        <div class="row align-items-center g-4 mb-5 pb-5 border-bottom flex-lg-row-reverse" style="border-bottom: 1px solid #E6E0D4;">
+            <div class="col-lg-5">
+                <span class="px-3 py-1 rounded-pill small mb-2 d-inline-block"
+                      style="border-radius: 50px; background-color: #E64A19; color: #0E0E0E; font-size: 13px; font-family: 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: 0.08em; font-weight: 500;">Step 26</span>
+                <h4 class="h3 mb-3" style="font-family: 'Geist', system-ui, sans-serif; font-size: 24px; font-weight: 600; color: #0E0E0E;">
+                    Replenishment</h4>
+                <p class="mb-3" style="line-height: 1.6; color: #55524c;">Reordering rule suggestions include the overage of the confirmed manufacturing orders.</p>
+                <p class="small mb-0" style="line-height: 1.6; color: #55524c; font-size: 14px;">Standard Replenishment report.</p>
+            </div>
+            <div class="col-lg-7">
+                <div class="p-2 rounded-4 border shadow-sm" style="background-color: #ffffff; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                    <img src="./assets/screenshots/step_26.png" alt="Replenishment with overage demand" class="img-fluid rounded-3 w-100"
+                         style="border-radius: 12px;">
+                </div>
+                <p class="small text-center mt-2 mb-0" style="color: #7a766e; font-size: 13px;">Replenishment with overage demand</p>
+            </div>
+        </div>
+        <!-- Step 27 -->
+        <div class="row align-items-center g-4 mb-5 pb-5 border-bottom" style="border-bottom: 1px solid #E6E0D4;">
+            <div class="col-lg-5">
+                <span class="px-3 py-1 rounded-pill small mb-2 d-inline-block"
+                      style="border-radius: 50px; background-color: #E64A19; color: #0E0E0E; font-size: 13px; font-family: 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: 0.08em; font-weight: 500;">Step 27</span>
+                <h4 class="h3 mb-3" style="font-family: 'Geist', system-ui, sans-serif; font-size: 24px; font-weight: 600; color: #0E0E0E;">
+                    Purchase Suggestion</h4>
+                <p class="mb-3" style="line-height: 1.6; color: #55524c;">The tomato paste RFQ created by the reordering rule covers the 315 kg (300 kg + 5%) of the promotion order.</p>
+                <p class="small mb-0" style="line-height: 1.6; color: #55524c; font-size: 14px;">Origin links to the manufacturing order.</p>
+            </div>
+            <div class="col-lg-7">
+                <div class="p-2 rounded-4 border shadow-sm" style="background-color: #ffffff; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                    <img src="./assets/screenshots/step_27.png" alt="Request for quotation" class="img-fluid rounded-3 w-100"
+                         style="border-radius: 12px;">
+                </div>
+                <p class="small text-center mt-2 mb-0" style="color: #7a766e; font-size: 13px;">Request for quotation</p>
+            </div>
+        </div>
+        <!-- Step 28 -->
+        <div class="row align-items-center g-4 mb-5 pb-5 border-bottom flex-lg-row-reverse" style="border-bottom: 1px solid #E6E0D4;">
+            <div class="col-lg-5">
+                <span class="px-3 py-1 rounded-pill small mb-2 d-inline-block"
+                      style="border-radius: 50px; background-color: #E64A19; color: #0E0E0E; font-size: 13px; font-family: 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: 0.08em; font-weight: 500;">Step 28</span>
+                <h4 class="h3 mb-3" style="font-family: 'Geist', system-ui, sans-serif; font-size: 24px; font-weight: 600; color: #0E0E0E;">
+                    MO Overview</h4>
+                <p class="mb-3" style="line-height: 1.6; color: #55524c;">The standard MO Overview shows the component quantities and MO cost including the overage.</p>
+                <p class="small mb-0" style="line-height: 1.6; color: #55524c; font-size: 14px;">BoM Cost stays the zero-loss reference.</p>
+            </div>
+            <div class="col-lg-7">
+                <div class="p-2 rounded-4 border shadow-sm" style="background-color: #ffffff; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                    <img src="./assets/screenshots/step_28.png" alt="MO overview report" class="img-fluid rounded-3 w-100"
+                         style="border-radius: 12px;">
+                </div>
+                <p class="small text-center mt-2 mb-0" style="color: #7a766e; font-size: 13px;">MO overview report</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- WORKFLOW RECORDINGS -->
+    <section id="recordings" class="p-4 p-md-5 border-top"
+             style="background-color: #F5F1E9; border-top: 1px solid #E6E0D4;">
+        <div class="text-center mb-5">
+            <span class="badge px-3 py-1.5 rounded-pill mb-2" style="display: inline-block; padding: 5px 14px; font-size: 12px; font-weight: 600; line-height: 1.4; letter-spacing: 0.3px; background-color: #E64A19; color: #0E0E0E; border-radius: 100px; font-family: 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: 0.08em; font-weight: 500;">SEE IT IN ACTION</span>
+            <h3 class="h2" style="font-family: 'Geist', system-ui, sans-serif; font-size: 30px; font-weight: 600; color: #0E0E0E;">
+                Workflow <span style="font-family: 'Instrument Serif', serif; font-style: italic; font-weight: 400; color: #E64A19;">Recordings</span>
+            </h3>
+            <p style="color: #7a766e;">The main workflows, recorded in Odoo 19</p>
+        </div>
+
+        <div class="row g-4">
+            <div class="col-lg-6">
+                <div class="p-3 rounded-4 border shadow-sm h-100" style="background-color: #ffffff; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                    <h4 class="h5 mb-2" style="font-family: 'Geist', system-ui, sans-serif; font-size: 18px; font-weight: 600; color: #0E0E0E;">
+                        Overage in Requirements and Cost</h4>
+                    <p class="small mb-3" style="line-height: 1.6; color: #55524c; font-size: 14px;">The BoM sets 5% overage on tomato paste; a new order requires 105 kg and shows its planned cost with the expected loss.</p>
+                    <img src="./assets/gifs/overage_requirements.gif" alt="Overage in Requirements and Cost" class="img-fluid rounded-3 w-100"
+                         style="border-radius: 12px; border: 1px solid #E6E0D4;">
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <div class="p-3 rounded-4 border shadow-sm h-100" style="background-color: #ffffff; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                    <h4 class="h5 mb-2" style="font-family: 'Geist', system-ui, sans-serif; font-size: 18px; font-weight: 600; color: #0E0E0E;">
+                        Within Tolerance</h4>
+                    <p class="small mb-3" style="line-height: 1.6; color: #55524c; font-size: 14px;">106.05 kg consumed instead of 105 kg (1%, tolerance 2%): the order completes and the difference is logged.</p>
+                    <img src="./assets/gifs/within_tolerance.gif" alt="Within Tolerance" class="img-fluid rounded-3 w-100"
+                         style="border-radius: 12px; border: 1px solid #E6E0D4;">
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <div class="p-3 rounded-4 border shadow-sm h-100" style="background-color: #ffffff; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                    <h4 class="h5 mb-2" style="font-family: 'Geist', system-ui, sans-serif; font-size: 18px; font-weight: 600; color: #0E0E0E;">
+                        Above Tolerance: Approval Requested</h4>
+                    <p class="small mb-3" style="line-height: 1.6; color: #55524c; font-size: 14px;">111.30 kg consumed (6%): producing is blocked and the operator requests a supervisor approval.</p>
+                    <img src="./assets/gifs/above_tolerance_request.gif" alt="Above Tolerance: Approval Requested" class="img-fluid rounded-3 w-100"
+                         style="border-radius: 12px; border: 1px solid #E6E0D4;">
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <div class="p-3 rounded-4 border shadow-sm h-100" style="background-color: #ffffff; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                    <h4 class="h5 mb-2" style="font-family: 'Geist', system-ui, sans-serif; font-size: 18px; font-weight: 600; color: #0E0E0E;">
+                        Supervisor Approval with Reason Code</h4>
+                    <p class="small mb-3" style="line-height: 1.6; color: #55524c; font-size: 14px;">The supervisor opens the waiting order, chooses a reason code, approves and produces; the log keeps the approval.</p>
+                    <img src="./assets/gifs/supervisor_approval.gif" alt="Supervisor Approval with Reason Code" class="img-fluid rounded-3 w-100"
+                         style="border-radius: 12px; border: 1px solid #E6E0D4;">
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <div class="p-3 rounded-4 border shadow-sm h-100" style="background-color: #ffffff; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                    <h4 class="h5 mb-2" style="font-family: 'Geist', system-ui, sans-serif; font-size: 18px; font-weight: 600; color: #0E0E0E;">
+                        Planning and Purchasing</h4>
+                    <p class="small mb-3" style="line-height: 1.6; color: #55524c; font-size: 14px;">The overage of a 1,000-jar order flows into the Replenishment report and the tomato paste RFQ.</p>
+                    <img src="./assets/gifs/planning_purchase.gif" alt="Planning and Purchasing" class="img-fluid rounded-3 w-100"
+                         style="border-radius: 12px; border: 1px solid #E6E0D4;">
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <div class="p-3 rounded-4 border shadow-sm h-100" style="background-color: #ffffff; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                    <h4 class="h5 mb-2" style="font-family: 'Geist', system-ui, sans-serif; font-size: 18px; font-weight: 600; color: #0E0E0E;">
+                        Consumption Log Analysis</h4>
+                    <p class="small mb-3" style="line-height: 1.6; color: #55524c; font-size: 14px;">Differences grouped by reason code, analysed in pivot, with the full detail of an approved difference.</p>
+                    <img src="./assets/gifs/consumption_log.gif" alt="Consumption Log Analysis" class="img-fluid rounded-3 w-100"
+                         style="border-radius: 12px; border: 1px solid #E6E0D4;">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ SECTION -->
+    <section id="faq" class="p-4 p-md-5 border-top" style="background-color: #F5F1E9; border-top: 1px solid #E6E0D4;">
+        <div class="text-center mb-5">
+            <h3 class="h2" style="font-family: 'Geist', system-ui, sans-serif; font-size: 30px; font-weight: 600; color: #0E0E0E;">
+                Frequently Asked <span style="font-family: 'Instrument Serif', serif; font-style: italic; font-weight: 400; color: #E64A19;">Questions</span>
+            </h3>
+            <p style="color: #7a766e;">Click any question below to expand or collapse details</p>
+        </div>
+
+        <div class="row justify-content-center">
+            <div class="col-lg-10">
+                <details open style="margin-bottom: 16px; border: 1px solid #E6E0D4; border-radius: 12px; overflow: hidden; box-shadow: 0 2px 4px rgba(0,0,0,0.02); background-color: #ffffff;">
+                    <summary style="background-color: #0E0E0E; color: #F5F1E9; border-left: 4px solid #E64A19; font-family: 'Geist', system-ui, sans-serif; font-weight: 600; padding: 14px 20px; font-size: 15px; cursor: pointer; list-style-position: inside;">
+                        1. Which Odoo edition does the app need?
+                    </summary>
+                    <div style="color: #3b3934; font-size: 14px; line-height: 1.6; padding: 16px 20px; border-top: 1px solid #E6E0D4; background-color: #ffffff;">
+                        Odoo 19 Community or Enterprise (on-premise, Odoo.sh or Odoo Online where custom apps are allowed). It depends on Manufacturing only; install Purchase for purchase suggestions.
+                    </div>
+                </details>
+                <details style="margin-bottom: 16px; border: 1px solid #E6E0D4; border-radius: 12px; overflow: hidden; box-shadow: 0 2px 4px rgba(0,0,0,0.02); background-color: #ffffff;">
+                    <summary style="background-color: #0E0E0E; color: #F5F1E9; border-left: 4px solid #E64A19; font-family: 'Geist', system-ui, sans-serif; font-weight: 600; padding: 14px 20px; font-size: 15px; cursor: pointer; list-style-position: inside;">
+                        2. How is the required quantity computed?
+                    </summary>
+                    <div style="color: #3b3934; font-size: 14px; line-height: 1.6; padding: 16px 20px; border-top: 1px solid #E6E0D4; background-color: #ffffff;">
+                        Required quantity = BoM quantity x (1 + overage %), rounded up to the unit precision. A 100 kg line with 5% overage requires 105 kg for one unit.
+                    </div>
+                </details>
+                <details style="margin-bottom: 16px; border: 1px solid #E6E0D4; border-radius: 12px; overflow: hidden; box-shadow: 0 2px 4px rgba(0,0,0,0.02); background-color: #ffffff;">
+                    <summary style="background-color: #0E0E0E; color: #F5F1E9; border-left: 4px solid #E64A19; font-family: 'Geist', system-ui, sans-serif; font-weight: 600; padding: 14px 20px; font-size: 15px; cursor: pointer; list-style-position: inside;">
+                        3. What does the expected yield change?
+                    </summary>
+                    <div style="color: #3b3934; font-size: 14px; line-height: 1.6; padding: 16px 20px; border-top: 1px solid #E6E0D4; background-color: #ffffff;">
+                        It does not change the component requirement (that is the overage). It gives the expected good output of the order and the planned cost per good unit.
+                    </div>
+                </details>
+                <details style="margin-bottom: 16px; border: 1px solid #E6E0D4; border-radius: 12px; overflow: hidden; box-shadow: 0 2px 4px rgba(0,0,0,0.02); background-color: #ffffff;">
+                    <summary style="background-color: #0E0E0E; color: #F5F1E9; border-left: 4px solid #E64A19; font-family: 'Geist', system-ui, sans-serif; font-weight: 600; padding: 14px 20px; font-size: 15px; cursor: pointer; list-style-position: inside;">
+                        4. Is the tolerance global, per product or per BoM?
+                    </summary>
+                    <div style="color: #3b3934; font-size: 14px; line-height: 1.6; padding: 16px 20px; border-top: 1px solid #E6E0D4; background-color: #ffffff;">
+                        Per bill of materials, with a company default for new BoMs. The tolerance is a percentage of the planned consumption, overage included.
+                    </div>
+                </details>
+                <details style="margin-bottom: 16px; border: 1px solid #E6E0D4; border-radius: 12px; overflow: hidden; box-shadow: 0 2px 4px rgba(0,0,0,0.02); background-color: #ffffff;">
+                    <summary style="background-color: #0E0E0E; color: #F5F1E9; border-left: 4px solid #E64A19; font-family: 'Geist', system-ui, sans-serif; font-weight: 600; padding: 14px 20px; font-size: 15px; cursor: pointer; list-style-position: inside;">
+                        5. Does under-consumption need approval?
+                    </summary>
+                    <div style="color: #3b3934; font-size: 14px; line-height: 1.6; padding: 16px 20px; border-top: 1px solid #E6E0D4; background-color: #ffffff;">
+                        No. Only over-consumption above the tolerance needs approval. Under-consumption is logged and keeps the standard BoM consumption behaviour.
+                    </div>
+                </details>
+                <details style="margin-bottom: 16px; border: 1px solid #E6E0D4; border-radius: 12px; overflow: hidden; box-shadow: 0 2px 4px rgba(0,0,0,0.02); background-color: #ffffff;">
+                    <summary style="background-color: #0E0E0E; color: #F5F1E9; border-left: 4px solid #E64A19; font-family: 'Geist', system-ui, sans-serif; font-weight: 600; padding: 14px 20px; font-size: 15px; cursor: pointer; list-style-position: inside;">
+                        6. What happens exactly at the tolerance?
+                    </summary>
+                    <div style="color: #3b3934; font-size: 14px; line-height: 1.6; padding: 16px 20px; border-top: 1px solid #E6E0D4; background-color: #ffffff;">
+                        A difference equal to the tolerance passes. Only a difference above it needs approval.
+                    </div>
+                </details>
+                <details style="margin-bottom: 16px; border: 1px solid #E6E0D4; border-radius: 12px; overflow: hidden; box-shadow: 0 2px 4px rgba(0,0,0,0.02); background-color: #ffffff;">
+                    <summary style="background-color: #0E0E0E; color: #F5F1E9; border-left: 4px solid #E64A19; font-family: 'Geist', system-ui, sans-serif; font-weight: 600; padding: 14px 20px; font-size: 15px; cursor: pointer; list-style-position: inside;">
+                        7. Who maintains the reason codes?
+                    </summary>
+                    <div style="color: #3b3934; font-size: 14px; line-height: 1.6; padding: 16px 20px; border-top: 1px solid #E6E0D4; background-color: #ffffff;">
+                        Manufacturing Supervisors and Administrators, in Manufacturing &gt; Operations &gt; Consumption Reason Codes. Seven starting codes are provided.
+                    </div>
+                </details>
+                <details style="margin-bottom: 16px; border: 1px solid #E6E0D4; border-radius: 12px; overflow: hidden; box-shadow: 0 2px 4px rgba(0,0,0,0.02); background-color: #ffffff;">
+                    <summary style="background-color: #0E0E0E; color: #F5F1E9; border-left: 4px solid #E64A19; font-family: 'Geist', system-ui, sans-serif; font-weight: 600; padding: 14px 20px; font-size: 15px; cursor: pointer; list-style-position: inside;">
+                        8. Does the app change costing methods?
+                    </summary>
+                    <div style="color: #3b3934; font-size: 14px; line-height: 1.6; padding: 16px 20px; border-top: 1px solid #E6E0D4; background-color: #ffffff;">
+                        No. Standard, average and FIFO costing are unchanged; the consumed quantities (overage included) are valued as usual.
+                    </div>
+                </details>
+                <details style="margin-bottom: 16px; border: 1px solid #E6E0D4; border-radius: 12px; overflow: hidden; box-shadow: 0 2px 4px rgba(0,0,0,0.02); background-color: #ffffff;">
+                    <summary style="background-color: #0E0E0E; color: #F5F1E9; border-left: 4px solid #E64A19; font-family: 'Geist', system-ui, sans-serif; font-weight: 600; padding: 14px 20px; font-size: 15px; cursor: pointer; list-style-position: inside;">
+                        9. Does the app add demo data?
+                    </summary>
+                    <div style="color: #3b3934; font-size: 14px; line-height: 1.6; padding: 16px 20px; border-top: 1px solid #E6E0D4; background-color: #ffffff;">
+                        No. It adds the reason codes, an activity type and the Supervisor access level only.
+                    </div>
+                </details>
+                <details style="margin-bottom: 16px; border: 1px solid #E6E0D4; border-radius: 12px; overflow: hidden; box-shadow: 0 2px 4px rgba(0,0,0,0.02); background-color: #ffffff;">
+                    <summary style="background-color: #0E0E0E; color: #F5F1E9; border-left: 4px solid #E64A19; font-family: 'Geist', system-ui, sans-serif; font-weight: 600; padding: 14px 20px; font-size: 15px; cursor: pointer; list-style-position: inside;">
+                        10. How do I get technical support?
+                    </summary>
+                    <div style="color: #3b3934; font-size: 14px; line-height: 1.6; padding: 16px 20px; border-top: 1px solid #E6E0D4; background-color: #ffffff;">
+                        Email our engineering team at <a href="mailto:support@incipientcorp.com" style="color: #E64A19; font-weight: 600;">support@incipientcorp.com</a>. We respond within 24 hours.
+                    </div>
+                </details>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- SERVICE TRUST & CONTACT CARDS -->
+    <section id="support" class="p-4 p-md-5 border-top"
+             style="background-color: #ffffff; border-top: 1px solid #E6E0D4;">
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="p-4 rounded-4 border text-center h-100 shadow-sm"
+                     style="background-color: #F5F1E9; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                    <div class="h3 mb-2" style="font-size: 24px;">🌐</div>
+                    <h5 class="mb-1" style="font-family: 'Geist', system-ui, sans-serif; font-weight: 600; color: #0E0E0E;">Pre-Sales Enquiry</h5>
+                    <p class="small mb-2" style="color: #55524c; font-size: 14px;">Schedule a live walkthrough with our technical team.</p>
+                    <a href="mailto:support@incipientcorp.com" class="text-decoration-underline small"
+                       style="font-weight: 600; color: #E64A19; font-size: 14px;">support@incipientcorp.com</a>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="p-4 rounded-4 border text-center h-100 shadow-sm"
+                     style="background-color: #F5F1E9; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                    <div class="h3 mb-2" style="font-size: 24px;">🛠️</div>
+                    <h5 class="mb-1" style="font-family: 'Geist', system-ui, sans-serif; font-weight: 600; color: #0E0E0E;">Custom Development</h5>
+                    <p class="small mb-2" style="color: #55524c; font-size: 14px;">Request custom Odoo features or workflow tweaks.</p>
+                    <a href="mailto:support@incipientcorp.com" class="text-decoration-underline small"
+                       style="font-weight: 600; color: #E64A19; font-size: 14px;">support@incipientcorp.com</a>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="p-4 rounded-4 border text-center h-100 shadow-sm"
+                     style="background-color: #F5F1E9; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                    <div class="h3 mb-2" style="font-size: 24px;">🎧</div>
+                    <h5 class="mb-1" style="font-family: 'Geist', system-ui, sans-serif; font-weight: 600; color: #0E0E0E;">Lifetime Support</h5>
+                    <p class="small mb-2" style="color: #55524c; font-size: 14px;">Direct assistance for configuration &amp; upgrades.</p>
+                    <a href="mailto:support@incipientcorp.com" class="text-decoration-underline small"
+                       style="font-weight: 600; color: #E64A19; font-size: 14px;">support@incipientcorp.com</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER BANNER -->
+    <footer style="background-color: #0E0E0E; color: #ffffff; text-align: center; padding: 40px 20px; border-radius: 0 0 24px 24px; border-top: 1px solid #1c1c1c;">
+        <div style="text-align: center;">
+            <img src="incipient-corp.png" alt="Incipient Corp"
+                 style="height: 48px; filter: brightness(0) invert(1); margin-bottom: 16px; display: inline-block;">
+        </div>
+        <h3 style="color: #ffffff; font-family: 'Geist', system-ui, sans-serif; font-size: 22px; font-weight: 600; margin-bottom: 8px; text-align: center;">
+            Incipient Corp — Enterprise Odoo Solutions</h3>
+        <p style="color: #c9c2b5; font-size: 14px; max-width: 600px; margin: 0 auto 24px auto; line-height: 1.6; text-align: center;">
+            High-performance, business-tested Odoo apps designed for accounting, sales, and supply chain excellence.</p>
+        <div style="text-align: center; width: 100%; margin-top: 20px;">
+            <a href="mailto:support@incipientcorp.com"
+               style="background-color: #E64A19; color: #0E0E0E; font-family: 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: 0.08em; font-weight: 500; padding: 12px 28px; border-radius: 50px; text-decoration: none; display: inline-block; margin: 6px; box-shadow: 0 4px 10px rgba(0,0,0,0.3);">Pre-Sales
+                Enquiries</a>
+            <a href="mailto:support@incipientcorp.com"
+               style="background-color: #E64A19; color: #0E0E0E; font-family: 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: 0.08em; font-weight: 500; padding: 12px 28px; border-radius: 50px; text-decoration: none; display: inline-block; margin: 6px; box-shadow: 0 4px 10px rgba(0,0,0,0.3);">Technical
+                Support</a>
+        </div>
+    </footer>
+
+</div>
+<!-- Bootstrap 5 JavaScript Bundle -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>

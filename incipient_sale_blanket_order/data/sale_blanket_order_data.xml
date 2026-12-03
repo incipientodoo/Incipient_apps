@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <record id="seq_sale_blanket_order" model="ir.sequence">
+            <field name="name">Sales Agreement</field>
+            <field name="code">sale.blanket.order</field>
+            <field name="prefix">SA/%(year)s/</field>
+            <field name="padding">4</field>
+            <field name="company_id" eval="False"/>
+        </record>
+
+        <record id="ir_cron_blanket_auto_release" model="ir.cron">
+            <field name="name">Sales Agreements: automatic releases and planning refresh</field>
+            <field name="model_id" ref="model_sale_blanket_order"/>
+            <field name="state">code</field>
+            <field name="code">model._cron_auto_release()</field>
+            <field name="user_id" ref="base.user_root"/>
+            <field name="interval_number">1</field>
+            <field name="interval_type">days</field>
+            <field name="active" eval="True"/>
+        </record>
+
+        <record id="ir_cron_blanket_expire" model="ir.cron">
+            <field name="name">Sales Agreements: expire agreements past their end date</field>
+            <field name="model_id" ref="model_sale_blanket_order"/>
+            <field name="state">code</field>
+            <field name="code">model._cron_expire_agreements()</field>
+            <field name="user_id" ref="base.user_root"/>
+            <field name="interval_number">1</field>
+            <field name="interval_type">days</field>
+            <field name="active" eval="True"/>
+        </record>
+    </data>
+</odoo>

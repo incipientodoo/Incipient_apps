@@ -34,6 +34,6 @@ price history shows target, purchase and billed prices side by side.
     'application': False,
     'auto_install': False,
     'images': ['static/description/banner.gif'],
-    'price': 79,
+    'price': 89,
     'currency': 'USD',
 }

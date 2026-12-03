@@ -35,6 +35,6 @@ shown on the vendor form and on purchase orders.
     'application': False,
     'auto_install': False,
     'images': ['static/description/banner.gif'],
-    'price': 0,
+    'price': 89,
     'currency': 'USD',
 }

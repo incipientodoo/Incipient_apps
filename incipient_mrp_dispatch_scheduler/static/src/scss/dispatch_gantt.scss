@@ -1,0 +1,5 @@
+// Dispatch schedule Gantt: dragging uses the app's own downstream cascade, so Odoo's generic
+// "Auto-Reschedule" method selector does not apply here.
+.o_dispatch_gantt #reschedule-method {
+    display: none;
+}

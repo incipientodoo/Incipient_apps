@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="res_config_settings_view_form_inherit_dispatch" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.inherit.mrp.dispatch</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="mrp.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//app[@name='mrp']" position="inside">
+                <block title="Dispatch-Rule Scheduler" name="mrp_dispatch_setting_container">
+                    <setting id="dispatch_frozen_horizon" string="Frozen Horizon" company_dependent="1"
+                             help="Work orders starting within this time from now keep their dates when a dispatch rule is applied">
+                        <div class="content-group">
+                            <div class="mt8">
+                                <field name="dispatch_frozen_horizon" class="oe_inline"/> hours
+                            </div>
+                        </div>
+                    </setting>
+                    <setting id="dispatch_default_rule" string="Default Dispatch Rule" company_dependent="1"
+                             help="Rule proposed on new dispatch schedules">
+                        <div class="content-group">
+                            <div class="mt8">
+                                <field name="dispatch_default_rule" class="oe_inline"/>
+                            </div>
+                            <div class="mt8">
+                                <button name="%(incipient_mrp_dispatch_scheduler.action_mrp_dispatch_schedule)d"
+                                        icon="oi-arrow-right" type="action" string="Dispatch Schedules" class="btn-link"/>
+                            </div>
+                        </div>
+                    </setting>
+                </block>
+            </xpath>
+        </field>
+    </record>
+</odoo>

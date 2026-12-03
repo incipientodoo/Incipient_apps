@@ -1,0 +1,12 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_mrp_allergen_user,mrp.allergen.user,model_mrp_allergen,base.group_user,1,0,0,0
+access_mrp_allergen_manager,mrp.allergen.manager,model_mrp_allergen,mrp.group_mrp_manager,1,1,1,1
+access_mrp_bom_line_alternate_mrp_user,mrp.bom.line.alternate.mrp.user,model_mrp_bom_line_alternate,mrp.group_mrp_user,1,0,0,0
+access_mrp_bom_line_alternate_stock_user,mrp.bom.line.alternate.stock.user,model_mrp_bom_line_alternate,stock.group_stock_user,1,0,0,0
+access_mrp_bom_line_alternate_manager,mrp.bom.line.alternate.manager,model_mrp_bom_line_alternate,mrp.group_mrp_manager,1,1,1,1
+access_mrp_substitution_stock_user,mrp.substitution.stock.user,model_mrp_substitution,stock.group_stock_user,1,0,0,0
+access_mrp_substitution_mrp_user,mrp.substitution.mrp.user,model_mrp_substitution,mrp.group_mrp_user,1,1,1,0
+access_mrp_substitution_manager,mrp.substitution.manager,model_mrp_substitution,mrp.group_mrp_manager,1,1,1,1
+access_mrp_substitution_wizard_mrp_user,mrp.substitution.wizard.mrp.user,model_mrp_substitution_wizard,mrp.group_mrp_user,1,1,1,1
+access_mrp_substitution_wizard_option_mrp_user,mrp.substitution.wizard.option.mrp.user,model_mrp_substitution_wizard_option,mrp.group_mrp_user,1,1,1,1
+access_mrp_substitution_reject_wizard_manager,mrp.substitution.reject.wizard.manager,model_mrp_substitution_reject_wizard,mrp.group_mrp_manager,1,1,1,1

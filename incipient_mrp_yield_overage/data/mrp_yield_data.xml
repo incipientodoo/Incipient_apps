@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="mail_activity_consumption_approval" model="mail.activity.type">
+        <field name="name">Consumption Approval</field>
+        <field name="summary">Approve consumption above tolerance</field>
+        <field name="icon">fa-balance-scale</field>
+        <field name="res_model">mrp.production</field>
+        <field name="delay_count">0</field>
+    </record>
+
+    <!-- Starting reason codes: maintained by the Manufacturing Supervisors afterwards (BR-05). -->
+    <data noupdate="1">
+        <record id="reason_spillage" model="mrp.consumption.reason">
+            <field name="sequence">10</field>
+            <field name="code">SPILL</field>
+            <field name="name">Spillage / handling loss</field>
+        </record>
+        <record id="reason_startup" model="mrp.consumption.reason">
+            <field name="sequence">20</field>
+            <field name="code">START</field>
+            <field name="name">Start-up / changeover waste</field>
+        </record>
+        <record id="reason_trim" model="mrp.consumption.reason">
+            <field name="sequence">30</field>
+            <field name="code">TRIM</field>
+            <field name="name">Trim / cutting loss</field>
+        </record>
+        <record id="reason_evaporation" model="mrp.consumption.reason">
+            <field name="sequence">40</field>
+            <field name="code">EVAP</field>
+            <field name="name">Evaporation / moisture loss</field>
+        </record>
+        <record id="reason_quality" model="mrp.consumption.reason">
+            <field name="sequence">50</field>
+            <field name="code">QUAL</field>
+            <field name="name">Off-spec material / rework</field>
+        </record>
+        <record id="reason_equipment" model="mrp.consumption.reason">
+            <field name="sequence">60</field>
+            <field name="code">EQUIP</field>
+            <field name="name">Equipment fault</field>
+        </record>
+        <record id="reason_recipe" model="mrp.consumption.reason">
+            <field name="sequence">70</field>
+            <field name="code">ADJ</field>
+            <field name="name">Recipe adjustment by supervisor</field>
+        </record>
+    </data>
+</odoo>

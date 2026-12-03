@@ -33,6 +33,6 @@ activity listing the main reasons. The Account Health dashboard lists customers 
     'application': False,
     'auto_install': False,
     'images': ['static/description/banner.gif'],
-    'price': 0,
+    'price': 49,
     'currency': 'USD',
 }

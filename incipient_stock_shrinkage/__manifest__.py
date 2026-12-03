@@ -40,6 +40,6 @@ period, together with shrinkage as a percentage of the average inventory value o
     'application': False,
     'auto_install': False,
     'images': ['static/description/banner.gif'],
-    'price': 0,
+    'price': 19,
     'currency': 'USD',
 }

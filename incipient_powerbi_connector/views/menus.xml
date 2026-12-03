@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_powerbi_root" name="Power BI" sequence="95"
+              web_icon="incipient_powerbi_connector,static/description/icon.png"
+              groups="group_powerbi_manager"/>
+    <menuitem id="menu_powerbi_models" name="Power BI Models" parent="menu_powerbi_root"
+              action="incipient_powerbi_model_action" sequence="10"/>
+    <menuitem id="menu_powerbi_tokens" name="API Tokens" parent="menu_powerbi_root"
+              action="incipient_powerbi_token_action" sequence="20"/>
+    <menuitem id="menu_powerbi_reporting" name="Logs" parent="menu_powerbi_root" sequence="30"/>
+    <menuitem id="menu_powerbi_logs" name="API Audit Trail" parent="menu_powerbi_reporting"
+              action="incipient_powerbi_api_log_action" sequence="10"/>
+    <menuitem id="menu_powerbi_deletion_log" name="Deleted Records" parent="menu_powerbi_reporting"
+              action="incipient_powerbi_deletion_log_action" sequence="20"/>
+    <menuitem id="menu_powerbi_configuration" name="Configuration" parent="menu_powerbi_root"
+              sequence="90" groups="base.group_system"/>
+    <menuitem id="menu_powerbi_settings" name="Settings" parent="menu_powerbi_configuration"
+              action="incipient_powerbi_settings_action" sequence="10"/>
+</odoo>

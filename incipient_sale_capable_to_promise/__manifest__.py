@@ -23,6 +23,6 @@ The order delivery date is set automatically from the latest promise date.
     'application': False,
     'auto_install': False,
     'images': ['static/description/banner.gif'],
-    'price': 89,
+    'price': 49,
     'currency': 'USD',
 }

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="res_partner_view_form_inherit_sample" model="ir.ui.view">
+        <field name="name">res.partner.form.inherit.sample</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_form"/>
+        <field name="priority" eval="20"/>
+        <field name="arch" type="xml">
+            <div name="button_box" position="inside">
+                <button class="oe_stat_button" type="object" name="action_view_samples" icon="fa-flask"
+                        groups="sales_team.group_sale_salesman" invisible="sample_order_count == 0">
+                    <field string="Samples" name="sample_order_count" widget="statinfo"/>
+                </button>
+            </div>
+        </field>
+    </record>
+</odoo>

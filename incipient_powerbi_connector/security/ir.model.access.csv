@@ -1,0 +1,7 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_incipient_powerbi_token_manager,incipient.powerbi.token manager,model_incipient_powerbi_token,group_powerbi_manager,1,1,1,1
+access_incipient_powerbi_model_manager,incipient.powerbi.model manager,model_incipient_powerbi_model,group_powerbi_manager,1,1,1,1
+access_incipient_powerbi_api_log_manager,incipient.powerbi.api.log manager,model_incipient_powerbi_api_log,group_powerbi_manager,1,0,0,1
+access_incipient_powerbi_token_show_manager,incipient.powerbi.token.show manager,model_incipient_powerbi_token_show,group_powerbi_manager,1,1,1,0
+access_incipient_powerbi_deletion_log_manager,incipient.powerbi.deletion.log manager,model_incipient_powerbi_deletion_log,group_powerbi_manager,1,0,0,1
+access_incipient_powerbi_deletion_log_user,incipient.powerbi.deletion.log user,model_incipient_powerbi_deletion_log,base.group_user,1,0,0,0

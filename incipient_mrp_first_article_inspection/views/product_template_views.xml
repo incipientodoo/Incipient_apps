@@ -1,0 +1,144 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="product_template_form_view_fai" model="ir.ui.view">
+        <field name="name">product.template.form.fai</field>
+        <field name="model">product.template</field>
+        <field name="inherit_id" ref="mrp.product_template_form_view_bom_button"/>
+        <field name="arch" type="xml">
+            <!-- First in the button box: Enterprise adds many product smart buttons and the FAI status must stay visible -->
+            <xpath expr="//div[@name='button_box']/*[1]" position="before">
+                <button class="oe_stat_button" name="action_view_fai" type="object" icon="fa-search"
+                        groups="mrp.group_mrp_user" invisible="not fai_required and fai_count == 0">
+                    <div class="o_field_widget o_stat_info">
+                        <span class="o_stat_value"><field name="fai_status" readonly="1"/></span>
+                        <span class="o_stat_text">FAI (<field name="fai_count" readonly="1"/>)</span>
+                    </div>
+                </button>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="product_template_form_view_fai_page" model="ir.ui.view">
+        <field name="name">product.template.form.fai.page</field>
+        <field name="model">product.template</field>
+        <field name="inherit_id" ref="product.product_template_form_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//page[@name='inventory']" position="after">
+                <page string="First-Article Inspection" name="fai" invisible="type != 'consu'" groups="mrp.group_mrp_user">
+                    <div class="alert alert-warning" role="alert" invisible="fai_status != 'missing_revision'">
+                        This product requires a first-article inspection but has no drawing revision:
+                        manufacturing orders cannot create its inspection until the revision is set.
+                    </div>
+                    <group>
+                        <group name="fai_setup">
+                            <field name="fai_required"/>
+                            <field name="drawing_revision" invisible="not fai_required"
+                                   placeholder="e.g. B"/>
+                        </group>
+                        <group name="fai_status" invisible="not fai_required">
+                            <field name="fai_status" widget="badge"
+                                   decoration-info="fai_status in ('open', 'pending')"
+                                   decoration-warning="fai_status == 'missing_revision'"
+                                   decoration-success="fai_status == 'passed'"
+                                   decoration-danger="fai_status == 'failed'"/>
+                            <field name="fai_current_id" invisible="not fai_current_id"/>
+                        </group>
+                    </group>
+                    <div invisible="not fai_required">
+                        <label for="fai_point_ids" class="fw-bold"/>
+                        <div class="text-muted mb-2">Quality control points measured or checked on every new
+                            first-article inspection of this product.</div>
+                        <field name="fai_point_ids" nolabel="1"
+                               context="{'fai_default_measure': True}"
+                               groups="incipient_mrp_first_article_inspection.group_fai_manager">
+                            <list editable="bottom">
+                                <field name="sequence" widget="handle"/>
+                                <field name="title" string="Characteristic" required="1"
+                                       placeholder="e.g. Bore diameter (balloon 4)"/>
+                                <field name="test_type_id" string="Check Type" required="1"
+                                       options="{'no_create': True, 'no_open': True}"
+                                       domain="[('technical_name', 'in', ('measure', 'passfail'))]"/>
+                                <field name="test_type" column_invisible="1"/>
+                                <field name="norm" string="Nominal" invisible="test_type != 'measure'"/>
+                                <field name="tolerance_min" string="Lower Limit" invisible="test_type != 'measure'"/>
+                                <field name="tolerance_max" string="Upper Limit" invisible="test_type != 'measure'"/>
+                                <field name="norm_unit" string="Unit" invisible="test_type != 'measure'"/>
+                                <field name="fai_instrument" optional="show"/>
+                                <field name="team_id" optional="hide" options="{'no_create': True}"/>
+                                <field name="name" string="Control Point" optional="hide" readonly="1"/>
+                            </list>
+                        </field>
+                        <field name="fai_point_ids" nolabel="1" readonly="1"
+                               groups="!incipient_mrp_first_article_inspection.group_fai_manager">
+                            <list>
+                                <field name="title" string="Characteristic" required="1"
+                                       placeholder="e.g. Bore diameter (balloon 4)"/>
+                                <field name="test_type_id" string="Check Type" required="1"
+                                       options="{'no_create': True, 'no_open': True}"
+                                       domain="[('technical_name', 'in', ('measure', 'passfail'))]"/>
+                                <field name="test_type" column_invisible="1"/>
+                                <field name="norm" string="Nominal" invisible="test_type != 'measure'"/>
+                                <field name="tolerance_min" string="Lower Limit" invisible="test_type != 'measure'"/>
+                                <field name="tolerance_max" string="Upper Limit" invisible="test_type != 'measure'"/>
+                                <field name="norm_unit" string="Unit" invisible="test_type != 'measure'"/>
+                                <field name="fai_instrument" optional="show"/>
+                                <field name="team_id" optional="hide" options="{'no_create': True}"/>
+                                <field name="name" string="Control Point" optional="hide" readonly="1"/>
+                            </list>
+                        </field>
+                    </div>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="product_template_fai_view_list" model="ir.ui.view">
+        <field name="name">product.template.fai.list</field>
+        <field name="model">product.template</field>
+        <field name="priority">100</field>
+        <field name="arch" type="xml">
+            <list string="Products Requiring FAI">
+                <field name="default_code" optional="show"/>
+                <field name="name"/>
+                <field name="drawing_revision"/>
+                <field name="fai_current_id"/>
+                <field name="fai_count" string="Inspections" optional="show"/>
+                <field name="fai_status" widget="badge"
+                       decoration-info="fai_status in ('open', 'pending')"
+                       decoration-warning="fai_status == 'missing_revision'"
+                       decoration-success="fai_status == 'passed'"
+                       decoration-danger="fai_status == 'failed'"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="product_template_search_view_fai" model="ir.ui.view">
+        <field name="name">product.template.search.fai</field>
+        <field name="model">product.template</field>
+        <field name="inherit_id" ref="product.product_template_search_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//filter[@name='filter_to_sell']" position="before">
+                <filter string="Requires FAI" name="fai_required" domain="[('fai_required', '=', True)]"/>
+                <filter string="FAI Revision Missing" name="fai_missing_revision"
+                        domain="[('fai_status', 'in', ['missing_revision'])]"/>
+                <filter string="FAI To Do" name="fai_todo"
+                        domain="[('fai_status', 'in', ['pending', 'open', 'failed'])]"/>
+                <separator/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="action_mrp_fai_products" model="ir.actions.act_window">
+        <field name="name">Products Requiring FAI</field>
+        <field name="res_model">product.template</field>
+        <field name="view_mode">list,kanban,form</field>
+        <field name="view_id" ref="product_template_fai_view_list"/>
+        <field name="domain">[('fai_required', '=', True)]</field>
+        <field name="context">{'default_fai_required': True, 'default_is_storable': True}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No product requires a first-article inspection</p>
+            <p>Open a product, go to the <b>First-Article Inspection</b> tab and tick <b>Requires First-Article
+               Inspection</b>.</p>
+        </field>
+    </record>
+</odoo>

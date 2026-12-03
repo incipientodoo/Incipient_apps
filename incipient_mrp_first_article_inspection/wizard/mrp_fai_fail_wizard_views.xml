@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="mrp_fai_fail_wizard_view_form" model="ir.ui.view">
+        <field name="name">mrp.fai.fail.wizard.form</field>
+        <field name="model">mrp.fai.fail.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Fail Inspection">
+                <field name="fai_id" invisible="1"/>
+                <p>The first article does not meet the specification. Describe the non-conformance; the inspection is
+                   recorded as failed with you as inspector, and a re-inspection can then be opened.</p>
+                <field name="reason" placeholder="e.g. Bore diameter 25.06 mm above the 25.05 mm limit - reamer to be replaced" nolabel="1"/>
+                <footer>
+                    <button name="action_confirm" type="object" string="Fail Inspection" class="btn-danger" data-hotkey="q"/>
+                    <button string="Discard" special="cancel" data-hotkey="x"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>

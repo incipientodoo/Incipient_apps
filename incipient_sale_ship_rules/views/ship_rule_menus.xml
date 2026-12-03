@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_partner_ship_rules"
+              name="Customer Shipping Rules"
+              parent="sale.sale_order_menu"
+              action="action_partner_ship_rules"
+              groups="sales_team.group_sale_salesman"
+              sequence="45"/>
+
+    <menuitem id="menu_ship_rule_override_stock"
+              name="Shipping Rule Overrides"
+              parent="stock.menu_warehouse_report"
+              action="action_ship_rule_override"
+              groups="stock.group_stock_manager"
+              sequence="60"/>
+
+    <menuitem id="menu_ship_rule_override_sale"
+              name="Shipping Rule Overrides"
+              parent="sale.menu_sale_report"
+              action="action_ship_rule_override"
+              groups="sales_team.group_sale_manager"
+              sequence="60"/>
+</odoo>

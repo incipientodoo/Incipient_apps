@@ -1,0 +1,123 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_report_mrp_substitution" model="ir.actions.report">
+        <field name="name">Substitution Record</field>
+        <field name="model">mrp.substitution</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">incipient_mrp_recipe_substitution.report_mrp_substitution</field>
+        <field name="report_file">incipient_mrp_recipe_substitution.report_mrp_substitution</field>
+        <field name="print_report_name">'Substitution - %s' % (object.name or '').replace('/', '-')</field>
+        <field name="binding_model_id" ref="model_mrp_substitution"/>
+        <field name="binding_type">report</field>
+    </record>
+
+    <template id="report_mrp_substitution_document">
+        <t t-call="web.external_layout">
+            <div class="page">
+                <h2>Component Substitution <span t-field="o.name"/></h2>
+                <div class="row mt-3 mb-3">
+                    <div class="col-6">
+                        <strong>Manufacturing order:</strong> <span t-field="o.production_id"/><br/>
+                        <strong>Finished product:</strong> <span t-field="o.product_id"/><br/>
+                        <strong>Status:</strong> <span t-field="o.state"/><br/>
+                        <strong>Allergen check:</strong> <span t-field="o.allergen_check"/>
+                    </div>
+                    <div class="col-6">
+                        <strong>Requested by:</strong> <span t-field="o.requested_by_id"/>
+                        (<span t-field="o.request_date"/>)<br/>
+                        <t t-if="o.approved_by_id">
+                            <strong t-if="o.state != 'rejected'">Approved by:</strong>
+                            <strong t-else="">Rejected by:</strong>
+                            <span t-field="o.approved_by_id"/> (<span t-field="o.approval_date"/>)<br/>
+                        </t>
+                        <t t-if="o.user_id">
+                            <strong>Substituted by:</strong> <span t-field="o.user_id"/>
+                            (<span t-field="o.date"/>)<br/>
+                        </t>
+                    </div>
+                </div>
+                <table class="table table-sm">
+                    <thead>
+                        <tr>
+                            <th></th>
+                            <th>Product</th>
+                            <th class="text-end">Quantity</th>
+                            <th class="text-end">Unit Cost</th>
+                            <th class="text-end">Cost</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Original</strong></td>
+                            <td><span t-field="o.original_product_id"/></td>
+                            <td class="text-end"><span t-field="o.original_qty"/> <span t-field="o.original_uom_id"/></td>
+                            <td class="text-end"><span t-field="o.original_unit_cost"/></td>
+                            <td class="text-end"><span t-field="o.original_cost"/></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Substitute</strong></td>
+                            <td><span t-field="o.substitute_product_id"/> (ratio <span t-field="o.conversion_ratio"/>)</td>
+                            <td class="text-end"><span t-field="o.substitute_qty"/> <span t-field="o.substitute_uom_id"/></td>
+                            <td class="text-end"><span t-field="o.substitute_unit_cost"/></td>
+                            <td class="text-end"><span t-field="o.substitute_cost"/></td>
+                        </tr>
+                        <tr class="fw-bold">
+                            <td colspan="4" class="text-end">Cost impact</td>
+                            <td class="text-end"><span t-field="o.cost_difference"/></td>
+                        </tr>
+                    </tbody>
+                </table>
+                <p t-if="o.is_partial"><strong>Partial substitution:</strong> part of the requirement stays on the original component.</p>
+                <p t-if="o.substitute_lot_ids"><strong>Substitute lots:</strong>
+                    <span t-esc="', '.join(o.substitute_lot_ids.mapped('name'))"/></p>
+                <p t-if="o.quality_notes"><strong>Quality notes:</strong> <span t-field="o.quality_notes"/></p>
+                <p t-if="o.reason"><strong>Reason:</strong> <span t-field="o.reason"/></p>
+                <p t-if="o.reject_reason"><strong>Rejection reason:</strong> <span t-field="o.reject_reason"/></p>
+            </div>
+        </t>
+    </template>
+
+    <template id="report_mrp_substitution">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-call="incipient_mrp_recipe_substitution.report_mrp_substitution_document" t-lang="o.env.user.lang"/>
+            </t>
+        </t>
+    </template>
+
+    <!-- Substitutions on the production order PDF -->
+    <template id="report_mrporder_substitutions" inherit_id="mrp.report_mrporder">
+        <xpath expr="//div[@t-if='o.move_raw_ids']" position="after">
+            <t t-set="done_subs" t-value="o.substitution_ids.filtered(lambda s: s.state == 'done')"/>
+            <div t-if="done_subs" class="mt-3">
+                <h4>Substitutions</h4>
+                <table class="table table-sm">
+                    <thead>
+                        <tr>
+                            <th>Reference</th>
+                            <th>Original</th>
+                            <th>Substitute</th>
+                            <th class="text-end">Ratio</th>
+                            <th class="text-end">Replaced</th>
+                            <th class="text-end">Substitute Qty</th>
+                            <th class="text-end">Cost Impact</th>
+                            <th>By / On</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr t-foreach="done_subs" t-as="sub">
+                            <td><span t-field="sub.name"/></td>
+                            <td><span t-field="sub.original_product_id"/></td>
+                            <td><span t-field="sub.substitute_product_id"/></td>
+                            <td class="text-end"><span t-field="sub.conversion_ratio"/></td>
+                            <td class="text-end"><span t-field="sub.original_qty"/> <span t-field="sub.original_uom_id"/></td>
+                            <td class="text-end"><span t-field="sub.substitute_qty"/> <span t-field="sub.substitute_uom_id"/></td>
+                            <td class="text-end"><span t-field="sub.cost_difference"/></td>
+                            <td><span t-field="sub.user_id"/>, <span t-field="sub.date" t-options="{'widget': 'date'}"/></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </xpath>
+    </template>
+</odoo>

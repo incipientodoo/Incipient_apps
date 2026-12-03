@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="mrp_production_form_view_inherit_yield" model="ir.ui.view">
+        <field name="name">mrp.production.form.inherit.yield.overage</field>
+        <field name="model">mrp.production</field>
+        <field name="inherit_id" ref="mrp.mrp_production_form_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//header/button[@name='action_confirm']" position="before">
+                <button name="action_yield_open_approval" type="object" string="Approve Consumption"
+                        class="oe_highlight" invisible="yield_approval_state != 'pending'"
+                        groups="incipient_mrp_yield_overage.group_mrp_consumption_supervisor"/>
+            </xpath>
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button name="action_view_yield_variances" type="object" class="oe_stat_button" icon="fa-balance-scale"
+                        invisible="yield_variance_count == 0">
+                    <div class="o_field_widget o_stat_info">
+                        <span class="o_stat_value"><field name="yield_variance_count"/></span>
+                        <span class="o_stat_text">Consumption</span>
+                    </div>
+                </button>
+            </xpath>
+            <xpath expr="//div[@name='button_box']" position="after">
+                <div class="alert alert-warning d-flex align-items-center gap-3 mb-3" role="alert"
+                     invisible="yield_approval_state != 'pending'">
+                    <i class="fa fa-balance-scale fa-lg" title="Consumption approval"/>
+                    <div class="flex-grow-1">
+                        <strong>Consumption above tolerance.</strong>
+                        A component was consumed above the BoM tolerance: the order can be completed once a
+                        Manufacturing Supervisor approves the difference with a reason code.
+                    </div>
+                    <button name="action_yield_open_approval" type="object" class="btn btn-sm btn-secondary"
+                            string="Review"/>
+                </div>
+            </xpath>
+            <xpath expr="//field[@name='move_raw_ids']/list/field[@name='product_uom']" position="before">
+                <field name="overage_percent" string="Overage %" optional="show" readonly="1" force_save="1"/>
+                <field name="overage_qty" optional="hide"/>
+            </xpath>
+            <xpath expr="//page[@name='miscellaneous']" position="before">
+                <page string="Yield &amp; Cost" name="yield_overage" invisible="not bom_id">
+                    <group>
+                        <group string="Planned Cost">
+                            <field name="yield_currency_id" invisible="1"/>
+                            <field name="yield_planned_cost"/>
+                            <field name="yield_overage_cost"/>
+                            <field name="expected_yield"/>
+                            <field name="yield_expected_qty"/>
+                            <field name="yield_zero_loss_unit_cost"/>
+                            <field name="yield_planned_unit_cost"/>
+                        </group>
+                        <group string="Consumption Control">
+                            <field name="yield_tolerance_control"/>
+                            <field name="yield_consumption_tolerance" invisible="not yield_tolerance_control"/>
+                            <field name="yield_approval_state" invisible="not yield_tolerance_control"
+                                   widget="badge" decoration-warning="yield_approval_state == 'pending'"
+                                   decoration-success="yield_approval_state == 'approved'"/>
+                        </group>
+                    </group>
+                    <separator string="Consumption Log" invisible="not yield_variance_ids"/>
+                    <field name="yield_variance_ids" readonly="1" invisible="not yield_variance_ids">
+                        <list decoration-warning="state == 'pending'" decoration-success="state == 'approved'"
+                              decoration-muted="state in ('within', 'under')">
+                            <field name="product_id"/>
+                            <field name="planned_qty"/>
+                            <field name="actual_qty"/>
+                            <field name="difference_qty"/>
+                            <field name="product_uom_id" groups="uom.group_uom" string="Unit"/>
+                            <field name="difference_percent" string="Diff. %"/>
+                            <field name="tolerance_percent" string="Tol. %"/>
+                            <field name="state" widget="badge" decoration-warning="state == 'pending'"
+                                   decoration-success="state == 'approved'" decoration-info="state == 'within'"/>
+                            <field name="reason_id"/>
+                            <field name="approver_id" widget="many2one_avatar_user"/>
+                            <field name="approval_date"/>
+                        </list>
+                    </field>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="mrp_production_tree_view_inherit_yield" model="ir.ui.view">
+        <field name="name">mrp.production.list.inherit.yield.overage</field>
+        <field name="model">mrp.production</field>
+        <field name="inherit_id" ref="mrp.mrp_production_tree_view"/>
+        <field name="arch" type="xml">
+            <field name="origin" position="after">
+                <field name="yield_approval_state" optional="show" widget="badge"
+                       invisible="yield_approval_state == 'none'"
+                       decoration-warning="yield_approval_state == 'pending'"
+                       decoration-success="yield_approval_state == 'approved'"/>
+            </field>
+        </field>
+    </record>
+
+    <record id="view_mrp_production_filter_inherit_yield" model="ir.ui.view">
+        <field name="name">mrp.production.search.inherit.yield.overage</field>
+        <field name="model">mrp.production</field>
+        <field name="inherit_id" ref="mrp.view_mrp_production_filter"/>
+        <field name="arch" type="xml">
+            <filter name="filter_ready" position="after">
+                <separator/>
+                <filter string="Consumption Waiting Approval" name="filter_yield_pending"
+                        domain="[('yield_approval_state', '=', 'pending')]"/>
+                <filter string="Consumption Approved" name="filter_yield_approved"
+                        domain="[('yield_approval_state', '=', 'approved')]"/>
+            </filter>
+        </field>
+    </record>
+</odoo>

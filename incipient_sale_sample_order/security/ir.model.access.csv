@@ -1,0 +1,6 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_sale_sample_outcome_reason_user,sale.sample.outcome.reason.user,model_sale_sample_outcome_reason,sales_team.group_sale_salesman,1,0,0,0
+access_sale_sample_outcome_reason_manager,sale.sample.outcome.reason.manager,model_sale_sample_outcome_reason,sales_team.group_sale_manager,1,1,1,1
+access_sale_sample_report_user,sale.sample.report.user,model_sale_sample_report,sales_team.group_sale_salesman,1,0,0,0
+access_sale_sample_approval_wizard_manager,sale.sample.approval.wizard.manager,model_sale_sample_approval_wizard,sales_team.group_sale_manager,1,1,1,0
+access_sale_sample_outcome_wizard_user,sale.sample.outcome.wizard.user,model_sale_sample_outcome_wizard,sales_team.group_sale_salesman,1,1,1,0

@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="res_config_settings_view_form_inherit_sample" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.inherit.sample</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="sale.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <block id="pricing_setting_container" position="after">
+                <block title="Samples &amp; Trial Orders" name="sample_setting_container">
+                    <setting id="sample_cost_limit" company_dependent="1" string="Sample Approval"
+                             help="Samples whose cost (product cost x quantity + shipping) is above this limit need a sales manager approval">
+                        <div class="content-group">
+                            <div class="row mt8">
+                                <label for="sample_cost_limit" string="Cost limit" class="col-lg-5 o_light_label"/>
+                                <field name="sample_cost_limit" class="col-lg-4"/>
+                            </div>
+                        </div>
+                    </setting>
+                    <setting id="sample_followup" company_dependent="1" string="Follow-up and Conversion"
+                             help="Follow-up activity after delivery and window during which a paid order converts the sample">
+                        <div class="content-group">
+                            <div class="row mt8">
+                                <label for="sample_followup_days" string="Follow-up after" class="col-lg-5 o_light_label"/>
+                                <div class="col-lg-5"><field name="sample_followup_days" class="oe_inline"/> days</div>
+                            </div>
+                            <div class="row">
+                                <label for="sample_conversion_days" string="Conversion window" class="col-lg-5 o_light_label"/>
+                                <div class="col-lg-5"><field name="sample_conversion_days" class="oe_inline"/> days</div>
+                            </div>
+                        </div>
+                    </setting>
+                    <setting id="sample_convert_by_category" company_dependent="1"
+                             help="A paid order for another product of the same product category also converts the sample">
+                        <field name="sample_convert_by_category"/>
+                    </setting>
+                    <setting id="sample_post_expense" company_dependent="1"
+                             help="When a sample is delivered, post its cost to a sample / marketing expense account instead of cost of goods sold">
+                        <field name="sample_post_expense"/>
+                        <div class="content-group" invisible="not sample_post_expense">
+                            <div class="row mt8">
+                                <label for="sample_journal_id" string="Journal" class="col-lg-4 o_light_label"/>
+                                <field name="sample_journal_id" class="col-lg-7" required="sample_post_expense"
+                                       options="{'no_create': True}"/>
+                            </div>
+                            <div class="row">
+                                <label for="sample_expense_account_id" string="Expense account" class="col-lg-4 o_light_label"/>
+                                <field name="sample_expense_account_id" class="col-lg-7" required="sample_post_expense"
+                                       options="{'no_create': True}"/>
+                            </div>
+                            <div class="row">
+                                <label for="sample_shipping_account_id" string="Shipping account" class="col-lg-4 o_light_label"/>
+                                <field name="sample_shipping_account_id" class="col-lg-7" required="sample_post_expense"
+                                       options="{'no_create': True}"/>
+                            </div>
+                        </div>
+                    </setting>
+                    <setting id="sample_outcome_reasons" string="Outcome Reasons"
+                             help="Reasons salespeople select when a sample does not convert or is still being tested">
+                        <button name="%(incipient_sale_sample_order.action_sale_sample_outcome_reason)d"
+                                icon="oi-arrow-right" type="action" string="Outcome Reasons" class="btn-link"/>
+                    </setting>
+                </block>
+            </block>
+        </field>
+    </record>
+</odoo>

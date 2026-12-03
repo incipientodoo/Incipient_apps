@@ -1,0 +1,215 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="mrp_substitution_view_list" model="ir.ui.view">
+        <field name="name">mrp.substitution.list</field>
+        <field name="model">mrp.substitution</field>
+        <field name="arch" type="xml">
+            <list string="Substitutions" create="0" decoration-info="state == 'to_approve'"
+                  decoration-muted="state in ('rejected', 'cancel')">
+                <field name="currency_id" column_invisible="True"/>
+                <field name="company_id" column_invisible="True"/>
+                <field name="name"/>
+                <field name="date" optional="show"/>
+                <field name="production_id"/>
+                <field name="product_id" optional="hide"/>
+                <field name="original_product_id"/>
+                <field name="substitute_product_id"/>
+                <field name="conversion_ratio"/>
+                <field name="original_qty"/>
+                <field name="original_uom_id" string="Unit" groups="uom.group_uom" optional="show"/>
+                <field name="substitute_qty"/>
+                <field name="substitute_uom_id" string="Unit" groups="uom.group_uom" optional="show"/>
+                <field name="is_partial" optional="show"/>
+                <field name="cost_difference" sum="Total" decoration-danger="cost_difference &gt; 0"
+                       decoration-success="cost_difference &lt; 0"/>
+                <field name="substitute_lot_ids" widget="many2many_tags" groups="stock.group_production_lot" optional="hide"/>
+                <field name="requested_by_id" optional="hide" widget="many2one_avatar_user"/>
+                <field name="user_id" optional="show" widget="many2one_avatar_user"/>
+                <field name="approved_by_id" optional="hide" widget="many2one_avatar_user"/>
+                <field name="state" widget="badge" decoration-info="state == 'to_approve'"
+                       decoration-success="state == 'done'" decoration-danger="state == 'rejected'"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="mrp_substitution_view_form" model="ir.ui.view">
+        <field name="name">mrp.substitution.form</field>
+        <field name="model">mrp.substitution</field>
+        <field name="arch" type="xml">
+            <form string="Substitution" create="0">
+                <header>
+                    <button name="action_approve" type="object" string="Approve" class="oe_highlight"
+                            invisible="state != 'to_approve'" groups="mrp.group_mrp_manager" data-hotkey="v"/>
+                    <button name="action_open_reject_wizard" type="object" string="Reject"
+                            invisible="state != 'to_approve'" groups="mrp.group_mrp_manager" data-hotkey="r"/>
+                    <button name="action_cancel" type="object" string="Cancel Request"
+                            invisible="state != 'to_approve'" data-hotkey="x"/>
+                    <field name="state" widget="statusbar" statusbar_visible="to_approve,done"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_production" type="object" class="oe_stat_button" icon="fa-wrench">
+                            <div class="o_stat_info">
+                                <span class="o_stat_text">Manufacturing Order</span>
+                            </div>
+                        </button>
+                    </div>
+                    <div class="oe_title">
+                        <h1><field name="name"/></h1>
+                    </div>
+                    <div class="alert alert-danger" role="alert" invisible="state != 'rejected'">
+                        <strong>Rejected:</strong> <field name="reject_reason" class="d-inline"/>
+                    </div>
+                    <group>
+                        <group string="Manufacturing Order">
+                            <field name="currency_id" invisible="1"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                            <field name="production_id"/>
+                            <field name="product_id"/>
+                            <field name="bom_line_id" string="BoM Component"/>
+                            <field name="alternate_id"/>
+                        </group>
+                        <group string="Substitution">
+                            <field name="original_product_id"/>
+                            <label for="original_qty"/>
+                            <div class="o_row">
+                                <field name="original_qty"/>
+                                <field name="original_uom_id" options="{'no_open': True}"/>
+                            </div>
+                            <field name="substitute_product_id"/>
+                            <field name="conversion_ratio"/>
+                            <label for="substitute_qty"/>
+                            <div class="o_row">
+                                <field name="substitute_qty"/>
+                                <field name="substitute_uom_id" options="{'no_open': True}"/>
+                            </div>
+                            <field name="is_partial"/>
+                        </group>
+                        <group string="Cost Impact">
+                            <field name="original_unit_cost"/>
+                            <field name="substitute_unit_cost"/>
+                            <field name="original_cost"/>
+                            <field name="substitute_cost"/>
+                            <field name="cost_difference" decoration-danger="cost_difference &gt; 0"
+                                   decoration-success="cost_difference &lt; 0" decoration-bf="1"/>
+                        </group>
+                        <group string="Rules &amp; Approval">
+                            <field name="allergen_check"/>
+                            <field name="requires_approval"/>
+                            <field name="requested_by_id" widget="many2one_avatar_user"/>
+                            <field name="request_date"/>
+                            <field name="approved_by_id" widget="many2one_avatar_user" invisible="not approved_by_id"/>
+                            <field name="approval_date" invisible="not approval_date"/>
+                            <field name="user_id" widget="many2one_avatar_user" invisible="not user_id"/>
+                            <field name="date" invisible="not date"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Traceability" name="traceability">
+                            <group>
+                                <group>
+                                    <field name="original_move_id" readonly="1" context="{'substitution_component_name': True}"/>
+                                    <field name="substitute_move_id" readonly="1" context="{'substitution_component_name': True}"/>
+                                    <field name="substitute_move_state"/>
+                                </group>
+                                <group>
+                                    <field name="substitute_lot_ids" widget="many2many_tags" groups="stock.group_production_lot"/>
+                                </group>
+                            </group>
+                        </page>
+                        <page string="Notes" name="notes">
+                            <group>
+                                <field name="reason" readonly="state != 'to_approve'" placeholder="Why the substitution is needed"/>
+                                <field name="quality_notes"/>
+                            </group>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="mrp_substitution_view_search" model="ir.ui.view">
+        <field name="name">mrp.substitution.search</field>
+        <field name="model">mrp.substitution</field>
+        <field name="arch" type="xml">
+            <search string="Substitutions">
+                <field name="name"/>
+                <field name="production_id"/>
+                <field name="original_product_id"/>
+                <field name="substitute_product_id"/>
+                <field name="product_id"/>
+                <filter name="to_approve" string="To Approve" domain="[('state', '=', 'to_approve')]"/>
+                <filter name="done" string="Substituted" domain="[('state', '=', 'done')]"/>
+                <filter name="rejected" string="Rejected" domain="[('state', '=', 'rejected')]"/>
+                <separator/>
+                <filter name="partial" string="Partial" domain="[('is_partial', '=', True)]"/>
+                <filter name="cost_increase" string="Cost Increase" domain="[('cost_difference', '&gt;', 0)]"/>
+                <separator/>
+                <filter name="my_requests" string="My Requests" domain="[('requested_by_id', '=', uid)]"/>
+                <filter name="date" string="Substitution Date" date="date"/>
+                <group>
+                    <filter name="group_original" string="Original Component" context="{'group_by': 'original_product_id'}"/>
+                    <filter name="group_substitute" string="Substitute" context="{'group_by': 'substitute_product_id'}"/>
+                    <filter name="group_product" string="Finished Product" context="{'group_by': 'product_id'}"/>
+                    <filter name="group_state" string="Status" context="{'group_by': 'state'}"/>
+                    <filter name="group_date" string="Date" context="{'group_by': 'date:month'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="mrp_substitution_view_pivot" model="ir.ui.view">
+        <field name="name">mrp.substitution.pivot</field>
+        <field name="model">mrp.substitution</field>
+        <field name="arch" type="xml">
+            <pivot string="Substitution Analysis" sample="1">
+                <field name="original_product_id" type="row"/>
+                <field name="substitute_product_id" type="col"/>
+                <field name="cost_difference" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+
+    <record id="mrp_substitution_view_graph" model="ir.ui.view">
+        <field name="name">mrp.substitution.graph</field>
+        <field name="model">mrp.substitution</field>
+        <field name="arch" type="xml">
+            <graph string="Substitution Cost Impact" type="bar" sample="1">
+                <field name="original_product_id"/>
+                <field name="cost_difference" type="measure"/>
+            </graph>
+        </field>
+    </record>
+
+    <record id="action_mrp_substitution" model="ir.actions.act_window">
+        <field name="name">Substitutions</field>
+        <field name="res_model">mrp.substitution</field>
+        <field name="view_mode">list,form,pivot,graph</field>
+        <field name="context">{}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No substitution yet</p>
+            <p>On a confirmed manufacturing order, use "Substitute" to replace a short component with one of its
+                approved alternates. Every substitution is recorded here with its quantities, cost impact, user and date.</p>
+        </field>
+    </record>
+
+    <record id="action_mrp_substitution_to_approve" model="ir.actions.act_window">
+        <field name="name">Substitutions to Approve</field>
+        <field name="res_model">mrp.substitution</field>
+        <field name="view_mode">list,form</field>
+        <field name="context">{'search_default_to_approve': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Nothing to approve</p>
+            <p>Substitutions with an alternate flagged "Requires Approval" wait here for a Manufacturing Administrator.</p>
+        </field>
+    </record>
+
+    <record id="action_mrp_substitution_report" model="ir.actions.act_window">
+        <field name="name">Substitution Analysis</field>
+        <field name="res_model">mrp.substitution</field>
+        <field name="view_mode">pivot,graph,list,form</field>
+        <field name="context">{'search_default_done': 1}</field>
+    </record>
+</odoo>
