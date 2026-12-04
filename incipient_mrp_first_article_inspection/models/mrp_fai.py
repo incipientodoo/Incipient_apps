@@ -38,7 +38,7 @@ class MrpFai(models.Model):
     company_id = fields.Many2one('res.company', required=True, index=True, default=lambda self: self.env.company)
     state = fields.Selection(FAI_STATES, string='Status', required=True, default='open', copy=False,
                              tracking=True, index=True)
-    attempt = fields.Integer(string='Attempt', default=1, readonly=True, copy=False,
+    attempt = fields.Integer(default=1, readonly=True, copy=False,
                              help='Inspection attempt for this product revision (a new attempt follows a failure).')
     user_id = fields.Many2one('res.users', string='Assigned Inspector', tracking=True,
                               domain="[('share', '=', False)]")
@@ -52,14 +52,14 @@ class MrpFai(models.Model):
     alert_ids = fields.One2many('quality.alert', 'fai_id', string='Quality Alerts', copy=False)
     alert_count = fields.Integer(compute='_compute_alert_count')
     notes = fields.Html(string='Inspection Notes')
-    failure_reason = fields.Text(string='Failure Reason', readonly=True, copy=False)
+    failure_reason = fields.Text(readonly=True, copy=False)
     attachment_ids = fields.Many2many('ir.attachment', 'mrp_fai_ir_attachment_rel', 'fai_id', 'attachment_id',
                                       string='Evidence Files', copy=False,
                                       help='Drawings, measurement reports, photos and other evidence.')
     line_count = fields.Integer(compute='_compute_line_stats')
     line_done_count = fields.Integer(compute='_compute_line_stats')
     line_failed_count = fields.Integer(compute='_compute_line_stats')
-    progress = fields.Float(string='Progress', compute='_compute_line_stats')
+    progress = fields.Float(compute='_compute_line_stats')
     is_current_revision = fields.Boolean(compute='_compute_is_current_revision',
                                          help='The FAI revision is the product\'s current drawing revision.')
 
@@ -150,7 +150,7 @@ class MrpFai(models.Model):
         for fai in self:
             orphans = fai.attachment_ids.filtered(lambda a: not a.res_id or a.res_model != self._name)
             if orphans:
-                orphans.sudo().write({'res_model': self._name, 'res_id': fai.id})
+                orphans.sudo().write({'res_model': self._name, 'res_id': fai.id})  # attach orphan attachments
 
     @api.constrains('product_tmpl_id', 'production_id')
     def _check_production_product(self):
@@ -176,7 +176,7 @@ class MrpFai(models.Model):
     @api.model
     def _get_active_fai(self, product_tmpl, revision):
         """Return the open or passed FAI covering ``product_tmpl`` at ``revision`` (sudo), if any."""
-        return self.sudo().with_context(active_test=False).search([
+        return self.sudo().with_context(active_test=False).search([  # FAI lookup is not user-scoped
             ('product_tmpl_id', '=', product_tmpl.id),
             ('revision', '=', revision),
             ('state', 'in', ACTIVE_STATES),
@@ -195,7 +195,7 @@ class MrpFai(models.Model):
     def _prepare_vals_from_production(self, production, revision):
         product_tmpl = production.product_id.product_tmpl_id
         company = production.company_id
-        failed = self.sudo().search_count([
+        failed = self.sudo().search_count([  # count regardless of record rules
             ('product_tmpl_id', '=', product_tmpl.id), ('revision', '=', revision), ('state', '=', 'failed')])
         return {
             'product_tmpl_id': product_tmpl.id,
@@ -214,7 +214,7 @@ class MrpFai(models.Model):
         product = product or self.product_id or product_tmpl.product_variant_id
         company = company or self.company_id or self.env.company
         team = team or self.team_id or self.with_company(company)._default_team_id()
-        points = product_tmpl.sudo().with_context(active_test=True).fai_point_ids
+        points = product_tmpl.sudo().with_context(active_test=True).fai_point_ids  # read points regardless of rights
         return [fields.Command.create(point._prepare_fai_check_vals(product, team, company)) for point in points]
 
     @api.model
@@ -236,10 +236,10 @@ class MrpFai(models.Model):
                     old=old.name or '-', new=production.name))
             return fai
         self._lock_product_templates(product_tmpl)
-        fai = self.sudo().create(self._prepare_vals_from_production(production, revision))
+        fai = self.sudo().create(self._prepare_vals_from_production(production, revision))  # users lack create access
         # Writing on the product makes any concurrent transaction that read the product before us fail to
         # lock it with a serialization error, so its request is retried and finds this FAI.
-        product_tmpl.sudo().fai_last_id = fai
+        product_tmpl.sudo().fai_last_id = fai  # users lack write access on product
         fai.message_post_with_source(
             'mail.message_origin_link',
             render_values={'self': fai, 'origin': production},
@@ -369,7 +369,7 @@ class MrpFai(models.Model):
         production = self.production_id if self.production_id.state not in ('cancel', 'done') else False
         failed = self.search_count([('product_tmpl_id', '=', self.product_tmpl_id.id),
                                     ('revision', '=', self.revision), ('state', '=', 'failed')])
-        new = self.sudo().create({
+        new = self.sudo().create({  # users lack create access on FAI
             'product_tmpl_id': self.product_tmpl_id.id,
             'product_id': self.product_id.id,
             'revision': self.revision,

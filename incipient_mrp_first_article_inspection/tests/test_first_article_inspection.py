@@ -287,7 +287,7 @@ class TestFirstArticleInspection(TransactionCase):
             self.env['mrp.fai'].with_user(self.inspector).create(
                 {'product_tmpl_id': self.part.product_tmpl_id.id, 'revision': 'Z'})
         with self.assertRaises(UserError):
-            fai.sudo().unlink()
+            fai.sudo().unlink()  # bypass unlink restriction
 
     def test_14_cancel_and_check_again(self):
         """A cancelled FAI frees the revision; Check FAI on the order creates a new one."""
@@ -384,7 +384,7 @@ class TestFirstArticleInspection(TransactionCase):
 
     def test_20_uninstall_hook(self):
         """Uninstalling removes the FAI characteristics so they cannot turn into regular control points."""
-        from odoo.addons.incipient_mrp_first_article_inspection import uninstall_hook
+        from .. import uninstall_hook
         mo = self._mo()
         mo.action_confirm()
         self._pass(mo.fai_id)
