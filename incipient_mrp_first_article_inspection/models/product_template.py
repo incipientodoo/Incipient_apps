@@ -1,4 +1,5 @@
 from odoo import api, fields, models
+from odoo.fields import Domain
 
 FAI_STATUS = [
     ('not_required', 'Not Required'),
@@ -18,7 +19,7 @@ class ProductTemplate(models.Model):
         help='The first manufacturing order of this product, and the first one after each drawing revision '
              'change, creates a first-article inspection.')
     drawing_revision = fields.Char(
-        string='Drawing Revision', tracking=True, copy=False,
+        tracking=True, copy=False,
         help='Current revision of the part drawing (e.g. B). Changing it requires a new first-article '
              'inspection on the next manufacturing order.')
     fai_point_ids = fields.One2many('quality.point', 'fai_product_tmpl_id', string='Inspection Characteristics',
@@ -57,7 +58,7 @@ class ProductTemplate(models.Model):
     def _search_fai_status(self, operator, value):
         if operator not in ('in', 'not in'):
             return NotImplemented
-        products = self.with_context(active_test=False).search([]).filtered(lambda p: p.fai_status in value)
+        products = self.with_context(active_test=False).search(Domain.TRUE).filtered(lambda p: p.fai_status in value)
         return [('id', operator, products.ids)]
 
     def write(self, vals):

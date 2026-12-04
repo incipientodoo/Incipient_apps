@@ -108,16 +108,17 @@ class QualityCheck(models.Model):
         fai_checks = self.filtered(lambda c: c.fai_id and c.test_type == 'measure')
         for check in fai_checks:
             check.measure_success = 'pass' if check._fai_measure_passes() else 'fail'
-        super(QualityCheck, self - fai_checks)._compute_measure_success()
+        return super(QualityCheck, self - fai_checks)._compute_measure_success()
 
     @api.depends('measure_success')
     def _compute_warning_message(self):
-        super()._compute_warning_message()
+        res = super()._compute_warning_message()
         for check in self.filtered(lambda c: c.fai_id and c.measure_success == 'fail'):
             check.warning_message = self.env._(
                 'You measured %(measure)s %(unit)s and it should be between %(min)s and %(max)s %(unit)s.',
                 measure=check.measure, unit=check.fai_unit or '', min=check.fai_tolerance_min,
                 max=check.fai_tolerance_max)
+        return res
 
     @api.onchange('measure')
     def _onchange_fai_measure(self):

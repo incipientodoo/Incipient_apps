@@ -384,7 +384,7 @@ class TestFirstArticleInspection(TransactionCase):
 
     def test_20_uninstall_hook(self):
         """Uninstalling removes the FAI characteristics so they cannot turn into regular control points."""
-        from odoo.addons.incipient_mrp_first_article_inspection import uninstall_hook
+        from .. import uninstall_hook
         mo = self._mo()
         mo.action_confirm()
         self._pass(mo.fai_id)

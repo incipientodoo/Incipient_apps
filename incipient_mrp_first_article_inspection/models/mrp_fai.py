@@ -38,7 +38,7 @@ class MrpFai(models.Model):
     company_id = fields.Many2one('res.company', required=True, index=True, default=lambda self: self.env.company)
     state = fields.Selection(FAI_STATES, string='Status', required=True, default='open', copy=False,
                              tracking=True, index=True)
-    attempt = fields.Integer(string='Attempt', default=1, readonly=True, copy=False,
+    attempt = fields.Integer(default=1, readonly=True, copy=False,
                              help='Inspection attempt for this product revision (a new attempt follows a failure).')
     user_id = fields.Many2one('res.users', string='Assigned Inspector', tracking=True,
                               domain="[('share', '=', False)]")
@@ -52,14 +52,14 @@ class MrpFai(models.Model):
     alert_ids = fields.One2many('quality.alert', 'fai_id', string='Quality Alerts', copy=False)
     alert_count = fields.Integer(compute='_compute_alert_count')
     notes = fields.Html(string='Inspection Notes')
-    failure_reason = fields.Text(string='Failure Reason', readonly=True, copy=False)
+    failure_reason = fields.Text(readonly=True, copy=False)
     attachment_ids = fields.Many2many('ir.attachment', 'mrp_fai_ir_attachment_rel', 'fai_id', 'attachment_id',
                                       string='Evidence Files', copy=False,
                                       help='Drawings, measurement reports, photos and other evidence.')
     line_count = fields.Integer(compute='_compute_line_stats')
     line_done_count = fields.Integer(compute='_compute_line_stats')
     line_failed_count = fields.Integer(compute='_compute_line_stats')
-    progress = fields.Float(string='Progress', compute='_compute_line_stats')
+    progress = fields.Float(compute='_compute_line_stats')
     is_current_revision = fields.Boolean(compute='_compute_is_current_revision',
                                          help='The FAI revision is the product\'s current drawing revision.')
 
