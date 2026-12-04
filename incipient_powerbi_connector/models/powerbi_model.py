@@ -41,7 +41,7 @@ class PowerbiModel(models.Model):
     active = fields.Boolean(default=True)
     description = fields.Text()
     model_id = fields.Many2one(
-        'ir.model', string='Model', required=True, ondelete='cascade',
+        'ir.model', required=True, ondelete='cascade',
         domain=[('transient', '=', False)])
     model_name = fields.Char(related='model_id.model', string='Model Technical Name')
     field_ids = fields.Many2many(
@@ -85,18 +85,24 @@ class PowerbiModel(models.Model):
                                         fields=', '.join(wrong_model.mapped('name')), model=record.model_id.model))
             excluded = record.field_ids.filtered(lambda f: f.ttype in EXCLUDED_TTYPES)
             if excluded:
-                raise ValidationError(_('These fields cannot be exported to Power BI: %s', ', '.join(excluded.mapped('name'))))
+                raise ValidationError(_(
+                    'These fields cannot be exported to Power BI: %s', ', '.join(excluded.mapped('name'))))
 
     @api.constrains('domain', 'model_id')
     def _check_domain(self):
         """Refuse a record filter that Odoo cannot evaluate, so API calls never fail on it later."""
         for record in self:
-            try:
-                domain = record._get_domain()
-                # sudo: only validates the domain syntax against the model; no data is returned.
-                self.env[record.model_id.model].sudo().search_count(domain, limit=1)
-            except Exception as e:
-                raise ValidationError(_('Invalid record filter for %(table)s: %(error)s', table=record.name, error=e))
+            record._validate_domain()
+
+    def _validate_domain(self):
+        """Raise a ValidationError when the record filter cannot be evaluated on the model."""
+        self.ensure_one()
+        try:
+            domain = self._get_domain()
+            # sudo: only validates the domain syntax against the model; no data is returned.
+            self.env[self.model_id.model].sudo().search_count(domain, limit=1)  # sudo: syntax check
+        except Exception as e:
+            raise ValidationError(_('Invalid record filter for %(table)s: %(error)s', table=self.name, error=e))
 
     @api.model_create_multi
     def create(self, vals_list):
@@ -147,7 +153,8 @@ class PowerbiModel(models.Model):
         if self.model_id.model == 'incipient.powerbi.deletion.log':
             # Only list deletions of the datasets this user may read through the connector.
             # sudo: reads the dataset configuration; access is then checked for the user of env.
-            datasets = self.sudo().search([('model_id.model', '!=', 'incipient.powerbi.deletion.log')])
+            datasets = self.sudo().search([  # sudo: read config
+                ('model_id.model', '!=', 'incipient.powerbi.deletion.log')])
             readable = datasets.filtered(lambda d: d._is_allowed_for(env)).model_id.mapped('model')
             domain.append(('model_name', 'in', readable))
         return domain

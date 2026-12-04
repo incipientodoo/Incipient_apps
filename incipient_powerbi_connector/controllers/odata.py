@@ -353,7 +353,8 @@ class PowerBIODataController(PowerBIController):
         skip = self._parse_int(args.get('$skip'), '$skip', 0)
 
         # sudo: reads a non-sensitive, system-only paging setting.
-        max_size = int(env['ir.config_parameter'].sudo().get_param('incipient_powerbi_connector.max_page_size', 10000))
+        max_size = int(env['ir.config_parameter'].sudo().get_param(  # sudo: system param
+            'incipient_powerbi_connector.max_page_size', 10000))
         limit = min(DEFAULT_ODATA_PAGE_SIZE, max_size)
         if top is not None:
             limit = min(limit, top)

@@ -25,7 +25,7 @@ class PowerbiDeletionLog(models.Model):
         string='Table Keys', readonly=True,
         help='Power BI table keys published for this model when the record was deleted.')
     res_id = fields.Integer(string='Record ID', required=True, index=True, readonly=True, aggregator=None)
-    deleted_at = fields.Datetime(string='Deleted At', required=True, index=True, readonly=True)
+    deleted_at = fields.Datetime(required=True, index=True, readonly=True)
     user_id = fields.Many2one(
         'res.users', string='Deleted By', readonly=True, index=True, ondelete='set null',
         help='Odoo user whose action deleted the record. Empty when Odoo did not say who '
@@ -69,7 +69,7 @@ class PowerbiDeletionLog(models.Model):
             return
         cr = self.env.cr
         # sudo: reads the dataset configuration only, to decide which tables to watch.
-        datasets = self.env['incipient.powerbi.model'].sudo().search([])
+        datasets = self.env['incipient.powerbi.model'].sudo().search([('active', '=', True)])  # sudo: read config
         wanted = {}
         for dataset in datasets:
             name = dataset.model_id.model
@@ -117,7 +117,7 @@ class PowerbiDeletionLog(models.Model):
     def _gc_old_entries(self):
         """Delete entries older than the retention period (system parameter, default 90 days)."""
         # sudo: ir.config_parameter is system-only; the retention setting is not sensitive.
-        days = int(self.env['ir.config_parameter'].sudo().get_param(
+        days = int(self.env['ir.config_parameter'].sudo().get_param(  # sudo: system param
             'incipient_powerbi_connector.deletion_log_retention_days', 90))
         if days > 0:
             self.search([('deleted_at', '<', fields.Datetime.now() - timedelta(days=days))]).unlink()
