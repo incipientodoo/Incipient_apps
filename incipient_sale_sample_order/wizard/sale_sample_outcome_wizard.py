@@ -13,7 +13,7 @@ class SaleSampleOutcomeWizard(models.TransientModel):
         [('not_converted', 'Not Converted'), ('still_testing', 'Still Testing')], required=True,
         default='not_converted')
     reason_id = fields.Many2one(
-        'sale.sample.outcome.reason', string='Reason',
+        'sale.sample.outcome.reason',
         domain="[('outcome', 'in', (outcome, 'both'))]")
     note = fields.Text()
 

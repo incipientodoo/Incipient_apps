@@ -15,32 +15,32 @@ class SaleSampleReport(models.Model):
     conversion_date = fields.Date(string='Converted On', readonly=True)
     order_id = fields.Many2one('sale.order', string='Sample', readonly=True)
     line_id = fields.Many2one('sale.order.line', string='Sample Line', readonly=True)
-    product_id = fields.Many2one('product.product', string='Product', readonly=True)
+    product_id = fields.Many2one('product.product', readonly=True)
     product_tmpl_id = fields.Many2one('product.template', string='Product Template', readonly=True)
     categ_id = fields.Many2one('product.category', string='Product Category', readonly=True)
     partner_id = fields.Many2one('res.partner', string='Customer', readonly=True)
     user_id = fields.Many2one('res.users', string='Salesperson', readonly=True)
     team_id = fields.Many2one('crm.team', string='Sales Team', readonly=True)
-    opportunity_id = fields.Many2one('crm.lead', string='Opportunity', readonly=True)
+    opportunity_id = fields.Many2one('crm.lead', readonly=True)
     converted_order_id = fields.Many2one('sale.order', string='Converted By', readonly=True)
-    outcome_reason_id = fields.Many2one('sale.sample.outcome.reason', string='Outcome Reason', readonly=True)
-    company_id = fields.Many2one('res.company', string='Company', readonly=True)
-    currency_id = fields.Many2one('res.currency', string='Currency', readonly=True)
+    outcome_reason_id = fields.Many2one('sale.sample.outcome.reason', readonly=True)
+    company_id = fields.Many2one('res.company', readonly=True)
+    currency_id = fields.Many2one('res.currency', readonly=True)
     stage = fields.Selection(SAMPLE_STAGE, string='Sample Status', readonly=True)
     outcome = fields.Selection(SAMPLE_OUTCOME, string='Sample Outcome', readonly=True)
     approval_state = fields.Selection(
         [('not_required', 'Not Required'), ('to_approve', 'Waiting Approval'), ('approved', 'Approved'),
          ('rejected', 'Rejected')], string='Approval', readonly=True)
-    quantity = fields.Float(string='Quantity', readonly=True)
+    quantity = fields.Float(readonly=True)
     sample_count = fields.Integer(string='# Samples', readonly=True, aggregator='sum')
     converted_count = fields.Integer(string='# Converted', readonly=True, aggregator='sum')
     conversion_rate = fields.Float(
         string='Conversion Rate (%)', readonly=True, aggregator='avg',
         help='Share of sample lines converted into a paid order.')
-    product_cost = fields.Monetary(string='Product Cost', readonly=True)
-    shipping_cost = fields.Monetary(string='Shipping Cost', readonly=True)
-    sample_cost = fields.Monetary(string='Sample Cost', readonly=True)
-    converted_revenue = fields.Monetary(string='Converted Revenue', readonly=True)
+    product_cost = fields.Monetary(readonly=True)
+    shipping_cost = fields.Monetary(readonly=True)
+    sample_cost = fields.Monetary(readonly=True)
+    converted_revenue = fields.Monetary(readonly=True)
 
     @property
     def _table_query(self):

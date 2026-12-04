@@ -6,7 +6,7 @@ class ResCompany(models.Model):
     _inherit = 'res.company'
 
     sample_cost_limit = fields.Monetary(
-        string='Sample Cost Limit', currency_field='currency_id', default=75.0,
+        currency_field='currency_id', default=75.0,
         help='Samples whose cost (product cost x quantity + shipping) is above this amount need a sales manager '
              'approval before confirmation. A sample exactly at the limit does not.')
     sample_followup_days = fields.Integer(
@@ -27,11 +27,11 @@ class ResCompany(models.Model):
         'account.journal', string='Sample Cost Journal', check_company=True,
         domain="[('type', '=', 'general')]")
     sample_expense_account_id = fields.Many2one(
-        'account.account', string='Sample Expense Account', check_company=True,
+        'account.account', check_company=True,
         domain="[('account_type', 'in', ('expense', 'expense_direct_cost'))]",
         help='Debited with the product cost and the shipping cost of delivered samples.')
     sample_shipping_account_id = fields.Many2one(
-        'account.account', string='Sample Shipping Account', check_company=True,
+        'account.account', check_company=True,
         help='Credited with the shipping cost of delivered samples (e.g. accrued freight or a freight expense '
              'account).')
 
