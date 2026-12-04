@@ -229,7 +229,7 @@ class TestShipRules(TransactionCase):
         })
         self.assertTrue(order.ship_rule_customized)
         self.assertEqual(order.picking_policy, 'direct')
-        order.sudo().action_confirm()
+        order.sudo().action_confirm()  # test: confirm as superuser
         picking = order.picking_ids
         self.assertEqual(picking.state, 'assigned')
         self._process_backorder(picking.with_user(self.stock_user).button_validate())
