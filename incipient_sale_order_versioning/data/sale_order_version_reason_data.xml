@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="reason_customer_request" model="sale.order.version.reason">
+        <field name="name">Customer request</field>
+        <field name="sequence">10</field>
+    </record>
+    <record id="reason_price_change" model="sale.order.version.reason">
+        <field name="name">Price or discount change</field>
+        <field name="sequence">20</field>
+    </record>
+    <record id="reason_quantity_change" model="sale.order.version.reason">
+        <field name="name">Quantity change</field>
+        <field name="sequence">30</field>
+    </record>
+    <record id="reason_scope_change" model="sale.order.version.reason">
+        <field name="name">Scope or product change</field>
+        <field name="sequence">40</field>
+    </record>
+    <record id="reason_correction" model="sale.order.version.reason">
+        <field name="name">Correction</field>
+        <field name="sequence">50</field>
+    </record>
+</odoo>

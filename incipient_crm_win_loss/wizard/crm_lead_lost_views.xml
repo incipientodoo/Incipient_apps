@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="crm_lead_lost_view_form_inherit_win_loss" model="ir.ui.view">
+        <field name="name">crm.lead.lost.form.inherit.win.loss</field>
+        <field name="model">crm.lead.lost</field>
+        <field name="inherit_id" ref="crm.crm_lead_lost_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='lost_reason_id']" position="attributes">
+                <attribute name="required">require_lost_reason</attribute>
+            </xpath>
+            <xpath expr="//field[@name='lost_reason_id']" position="after">
+                <field name="require_lost_reason" invisible="1"/>
+                <field name="lost_competitor_currency_id" invisible="1"/>
+                <group name="lost_to" invisible="not require_lost_reason">
+                    <field name="lost_competitor_id" placeholder="Unknown" options="{'no_create': True}"/>
+                    <label for="lost_competitor_price" invisible="not lost_competitor_id"/>
+                    <div class="o_row" invisible="not lost_competitor_id">
+                        <field name="lost_competitor_price"/>
+                        <field name="lost_competitor_currency_id" options="{'no_create': True}"
+                               groups="base.group_multi_currency"/>
+                    </div>
+                </group>
+            </xpath>
+        </field>
+    </record>
+</odoo>

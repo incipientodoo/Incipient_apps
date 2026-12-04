@@ -1,0 +1,233 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Differences between two versions: used by the compare wizard, version summaries and the chatter. -->
+    <template id="version_comparison">
+        <div class="o_sale_version_comparison">
+            <p class="mb-2">
+                <strong t-out="version_a.display_name"/> <span class="text-muted" t-out="version_a.name"/>
+                <i class="fa fa-long-arrow-right mx-2" title="compared with"/>
+                <strong t-out="version_b.display_name"/> <span class="text-muted" t-out="version_b.name"/>
+            </p>
+            <div t-if="not has_changes" class="alert alert-info mb-2" role="status">
+                No differences between these versions.
+            </div>
+            <table t-if="rows" class="table table-sm table-bordered mb-3">
+                <thead>
+                    <tr>
+                        <th>Change</th>
+                        <th>Product</th>
+                        <th class="text-end">Quantity</th>
+                        <th class="text-end">Unit Price</th>
+                        <th class="text-end">Discount</th>
+                        <th>Taxes</th>
+                        <th class="text-end">Subtotal</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr t-foreach="rows" t-as="row"
+                        t-att-class="{'added': 'table-success', 'removed': 'table-danger'}.get(row['status'], '')">
+                        <td>
+                            <span t-if="row['status'] == 'added'" class="badge text-bg-success">Added</span>
+                            <span t-elif="row['status'] == 'removed'" class="badge text-bg-danger">Removed</span>
+                            <span t-else="" class="badge text-bg-warning">Changed</span>
+                        </td>
+                        <td t-foreach="row['cells']" t-as="cell"
+                            t-att-class="('text-end ' if cell['numeric'] else '') + ('table-warning fw-bold' if cell['changed'] else '')">
+                            <t t-if="row['status'] == 'added'"><t t-out="cell['new']"/></t>
+                            <t t-elif="row['status'] == 'removed'"><del t-out="cell['old']"/></t>
+                            <t t-elif="cell['changed']">
+                                <del class="text-muted fw-normal" t-out="cell['old']"/>
+                                <i class="fa fa-long-arrow-right mx-1" title="becomes"/>
+                                <t t-out="cell['new']"/>
+                            </t>
+                            <t t-else=""><t t-out="cell['new']"/></t>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+            <table class="table table-sm table-bordered mb-0">
+                <thead>
+                    <tr>
+                        <th/>
+                        <th class="text-end" t-out="version_a.display_name"/>
+                        <th class="text-end" t-out="version_b.display_name"/>
+                        <th class="text-end">Difference</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr t-foreach="totals" t-as="total">
+                        <td><strong t-out="total['label']"/></td>
+                        <td class="text-end" t-out="total['a_display']"/>
+                        <td class="text-end" t-out="total['b_display']"/>
+                        <td t-att-class="'text-end' + (' table-warning fw-bold' if total['changed'] else '')"
+                            t-out="total['difference_display']"/>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </template>
+
+    <record id="view_sale_order_version_list" model="ir.ui.view">
+        <field name="name">sale.order.version.list</field>
+        <field name="model">sale.order.version</field>
+        <field name="arch" type="xml">
+            <list create="0" edit="0" delete="0"
+                  decoration-info="state == 'current'" decoration-warning="state == 'amending'"
+                  decoration-muted="state == 'superseded'">
+                <field name="order_id" optional="show" column_invisible="context.get('hide_order')"/>
+                <field name="display_name" string="Version"/>
+                <field name="name"/>
+                <field name="kind" optional="show"/>
+                <field name="date"/>
+                <field name="user_id" widget="many2one_avatar_user"/>
+                <field name="display_currency_id" column_invisible="1"/>
+                <field name="amount_untaxed" sum="0"/>
+                <field name="amount_total"/>
+                <field name="reason_category_id" optional="hide"/>
+                <field name="reason"/>
+                <field name="is_accepted" optional="show" widget="boolean"/>
+                <field name="state" widget="badge"
+                       decoration-info="state == 'current'" decoration-warning="state == 'amending'"/>
+                <button name="action_print" type="object" icon="fa-print" title="Print this version"/>
+                <button name="action_compare_with_current" type="object" icon="fa-columns"
+                        title="Compare with the current version" invisible="is_current"/>
+                <field name="is_current" column_invisible="1"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_sale_order_version_form" model="ir.ui.view">
+        <field name="name">sale.order.version.form</field>
+        <field name="model">sale.order.version</field>
+        <field name="arch" type="xml">
+            <form create="0" edit="0" delete="0">
+                <header>
+                    <button name="action_print" type="object" string="Print" icon="fa-print" class="btn-primary"/>
+                    <button name="action_compare_with_current" type="object" string="Compare with Current"
+                            icon="fa-columns" invisible="is_current"/>
+                    <field name="state" widget="statusbar" statusbar_visible="current,superseded"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_open_order" type="object" class="oe_stat_button" icon="fa-dollar">
+                            <div class="o_stat_info">
+                                <span class="o_stat_text">Live Order</span>
+                            </div>
+                        </button>
+                    </div>
+                    <widget name="web_ribbon" title="Accepted" bg_color="text-bg-success" invisible="not is_accepted"/>
+                    <widget name="web_ribbon" title="Superseded" bg_color="text-bg-secondary"
+                            invisible="is_accepted or state != 'superseded'"/>
+                    <div class="oe_title">
+                        <h1><field name="display_name" readonly="1"/></h1>
+                        <h3 class="text-muted"><field name="name" readonly="1"/></h3>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="order_id"/>
+                            <field name="kind"/>
+                            <field name="user_id" widget="many2one_avatar_user"/>
+                            <field name="date"/>
+                            <field name="is_current" invisible="1"/>
+                        </group>
+                        <group>
+                            <field name="display_currency_id" invisible="1"/>
+                            <field name="amount_untaxed"/>
+                            <field name="amount_tax"/>
+                            <field name="amount_total"/>
+                        </group>
+                    </group>
+                    <group>
+                        <group string="Reason">
+                            <field name="reason_category_id" invisible="not reason_category_id"/>
+                            <field name="reason" nolabel="1" colspan="2"/>
+                        </group>
+                        <group string="Customer Acceptance" invisible="not is_accepted">
+                            <field name="is_accepted" invisible="1"/>
+                            <field name="acceptance_method"/>
+                            <field name="accepted_by"/>
+                            <field name="accepted_on"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Lines" name="lines">
+                            <div class="alert alert-info" role="status" invisible="not is_current">
+                                This is the current version: its lines are the live order lines.
+                                Open the live order to see or change them.
+                            </div>
+                            <field name="line_ids" invisible="is_current">
+                                <list>
+                                    <field name="sequence" column_invisible="1"/>
+                                    <field name="display_type" column_invisible="1"/>
+                                    <field name="currency_id" column_invisible="1"/>
+                                    <field name="product_id"/>
+                                    <field name="name" optional="show"/>
+                                    <field name="product_uom_qty"/>
+                                    <field name="product_uom_id"/>
+                                    <field name="price_unit"/>
+                                    <field name="discount"/>
+                                    <field name="tax_ids" widget="many2many_tags"/>
+                                    <field name="price_subtotal" sum="Untaxed"/>
+                                    <field name="price_total" optional="hide"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Changes from Previous Version" name="changes" invisible="not change_summary">
+                            <field name="change_summary" nolabel="1"/>
+                        </page>
+                        <page string="Terms" name="terms" invisible="is_current">
+                            <group>
+                                <field name="partner_id"/>
+                                <field name="pricelist_id"/>
+                                <field name="payment_term_id"/>
+                                <field name="validity_date"/>
+                            </group>
+                            <field name="note" nolabel="1"/>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_sale_order_version_search" model="ir.ui.view">
+        <field name="name">sale.order.version.search</field>
+        <field name="model">sale.order.version</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="order_id"/>
+                <field name="name"/>
+                <field name="reason"/>
+                <field name="user_id"/>
+                <field name="reason_category_id"/>
+                <filter name="current" string="Current" domain="[('is_current', '=', True)]"/>
+                <filter name="superseded" string="Superseded" domain="[('is_current', '=', False)]"/>
+                <filter name="accepted" string="Accepted" domain="[('is_accepted', '=', True)]"/>
+                <separator/>
+                <filter name="quotation_versions" string="Quotation Versions" domain="[('kind', '=', 'version')]"/>
+                <filter name="amendments" string="Amendments" domain="[('kind', '=', 'amendment')]"/>
+                <separator/>
+                <filter name="my_versions" string="My Versions" domain="[('user_id', '=', uid)]"/>
+                <filter name="date" string="Date" date="date"/>
+                <group>
+                    <filter name="group_order" string="Order" context="{'group_by': 'order_id'}"/>
+                    <filter name="group_kind" string="Type" context="{'group_by': 'kind'}"/>
+                    <filter name="group_reason" string="Reason Category" context="{'group_by': 'reason_category_id'}"/>
+                    <filter name="group_user" string="Author" context="{'group_by': 'user_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_sale_order_version" model="ir.actions.act_window">
+        <field name="name">Order Versions</field>
+        <field name="res_model">sale.order.version</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="view_sale_order_version_search"/>
+        <field name="context">{'create': False, 'search_default_group_order': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No order versions yet</p>
+            <p>Click "New Version" on a quotation, or "Amend Order" on a confirmed order, to start its version history.</p>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,193 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- OTIF analysis (FR-07) -->
+    <record id="purchase_order_line_otif_view_list" model="ir.ui.view">
+        <field name="name">purchase.order.line.otif.list</field>
+        <field name="model">purchase.order.line</field>
+        <field name="priority">100</field>
+        <field name="arch" type="xml">
+            <list string="OTIF Analysis" create="false" edit="false" delete="false"
+                  decoration-success="otif_ok" decoration-danger="not otif_ok">
+                <field name="order_id"/>
+                <field name="otif_vendor_id"/>
+                <field name="product_id"/>
+                <field name="otif_categ_id" optional="hide"/>
+                <field name="otif_buyer_id" widget="many2one_avatar_user" optional="show"/>
+                <field name="otif_requested_date" string="Requested" optional="hide"/>
+                <field name="otif_confirmed_date" string="Confirmed"/>
+                <field name="otif_unconfirmed" string="Unconf." optional="show"/>
+                <field name="otif_receipt_date"/>
+                <field name="otif_delay_days"/>
+                <field name="product_qty" string="Ordered"/>
+                <field name="qty_received" string="Received"/>
+                <field name="product_uom_id" groups="uom.group_uom" string="Unit"/>
+                <field name="otif_qty_deviation" optional="show"/>
+                <field name="otif_on_time" widget="boolean_toggle" readonly="1"/>
+                <field name="otif_in_full" widget="boolean_toggle" readonly="1"/>
+                <field name="otif_ok" widget="boolean_toggle" readonly="1"/>
+                <field name="otif_on_time_score" optional="hide"/>
+                <field name="otif_in_full_score" optional="hide"/>
+                <field name="otif_score" optional="hide"/>
+                <field name="otif_date_change_count" string="Changes" optional="show"/>
+                <field name="company_id" groups="base.group_multi_company" optional="hide"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="purchase_order_line_otif_view_pivot" model="ir.ui.view">
+        <field name="name">purchase.order.line.otif.pivot</field>
+        <field name="model">purchase.order.line</field>
+        <field name="priority">100</field>
+        <field name="arch" type="xml">
+            <pivot string="OTIF Analysis" disable_linking="0" sample="1">
+                <field name="otif_vendor_id" type="row"/>
+                <field name="otif_score_date" interval="month" type="col"/>
+                <field name="otif_on_time_score" type="measure"/>
+                <field name="otif_in_full_score" type="measure"/>
+                <field name="otif_score" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+
+    <record id="purchase_order_line_otif_view_graph" model="ir.ui.view">
+        <field name="name">purchase.order.line.otif.graph</field>
+        <field name="model">purchase.order.line</field>
+        <field name="priority">100</field>
+        <field name="arch" type="xml">
+            <graph string="OTIF Analysis" type="bar" sample="1">
+                <field name="otif_vendor_id"/>
+                <field name="otif_score" type="measure"/>
+            </graph>
+        </field>
+    </record>
+
+    <record id="purchase_order_line_otif_view_search" model="ir.ui.view">
+        <field name="name">purchase.order.line.otif.search</field>
+        <field name="model">purchase.order.line</field>
+        <field name="priority">100</field>
+        <field name="arch" type="xml">
+            <search string="OTIF">
+                <field name="order_id"/>
+                <field name="otif_vendor_id"/>
+                <field name="product_id"/>
+                <field name="otif_categ_id"/>
+                <field name="otif_buyer_id"/>
+                <filter name="otif_ok" string="OTIF" domain="[('otif_ok', '=', True)]"/>
+                <filter name="not_otif" string="Not OTIF" domain="[('otif_ok', '=', False)]"/>
+                <separator/>
+                <filter name="late" string="Late" domain="[('otif_on_time', '=', False)]"/>
+                <filter name="not_in_full" string="Not In Full" domain="[('otif_in_full', '=', False)]"/>
+                <filter name="unconfirmed" string="Unconfirmed" domain="[('otif_unconfirmed', '=', True)]"/>
+                <separator/>
+                <filter name="score_date" string="Score Date" date="otif_score_date"/>
+                <group>
+                    <filter name="groupby_vendor" string="Vendor" context="{'group_by': 'otif_vendor_id'}"/>
+                    <filter name="groupby_product" string="Product" context="{'group_by': 'product_id'}"/>
+                    <filter name="groupby_categ" string="Product Category" context="{'group_by': 'otif_categ_id'}"/>
+                    <filter name="groupby_buyer" string="Buyer" context="{'group_by': 'otif_buyer_id'}"/>
+                    <filter name="groupby_receipt_month" string="Score Month" context="{'group_by': 'otif_score_date:month'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_purchase_otif_analysis" model="ir.actions.act_window">
+        <field name="name">OTIF Analysis</field>
+        <field name="res_model">purchase.order.line</field>
+        <field name="view_mode">pivot,graph,list</field>
+        <field name="domain">[('otif_state', '=', 'scored')]</field>
+        <field name="context">{'search_default_groupby_vendor': 1}</field>
+        <field name="search_view_id" ref="purchase_order_line_otif_view_search"/>
+        <field name="view_ids" eval="[(5, 0, 0),
+            (0, 0, {'view_mode': 'pivot', 'view_id': ref('purchase_order_line_otif_view_pivot')}),
+            (0, 0, {'view_mode': 'graph', 'view_id': ref('purchase_order_line_otif_view_graph')}),
+            (0, 0, {'view_mode': 'list', 'view_id': ref('purchase_order_line_otif_view_list')})]"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_empty_folder">No scored purchase lines yet</p>
+            <p>A purchase line is scored on time and in full once it is fully received or its remaining quantity
+               is cancelled.</p>
+        </field>
+    </record>
+
+    <!-- Expediting list (FR-08) -->
+    <record id="purchase_order_line_expedite_view_list" model="ir.ui.view">
+        <field name="name">purchase.order.line.expedite.list</field>
+        <field name="model">purchase.order.line</field>
+        <field name="priority">100</field>
+        <field name="arch" type="xml">
+            <list string="Expediting" create="false" delete="false" edit="false" default_order="otif_reference_date"
+                  decoration-danger="otif_expedite_status == 'late'"
+                  decoration-warning="otif_expedite_status in ('due', 'slipped')">
+                <header>
+                    <button name="action_otif_reschedule" type="object" string="Reschedule"/>
+                </header>
+                <field name="order_id"/>
+                <field name="otif_vendor_id"/>
+                <field name="product_id"/>
+                <field name="otif_buyer_id" widget="many2one_avatar_user" optional="show"/>
+                <field name="otif_requested_date" string="Requested" optional="hide"/>
+                <field name="otif_confirmed_date" string="Confirmed"/>
+                <field name="otif_unconfirmed" string="Unconf." optional="show"/>
+                <field name="otif_expected_date" string="Expected"/>
+                <field name="otif_days_to_promise" string="Days Left"/>
+                <field name="product_qty" string="Ordered"/>
+                <field name="qty_received" string="Received"/>
+                <field name="otif_qty_open"/>
+                <field name="product_uom_id" groups="uom.group_uom" string="Unit"/>
+                <field name="otif_date_change_count" string="Changes" optional="show"/>
+                <field name="otif_expedite_status" string="Status" widget="badge"
+                       decoration-danger="otif_expedite_status == 'late'"
+                       decoration-warning="otif_expedite_status in ('due', 'slipped')"
+                       decoration-success="otif_expedite_status == 'on_track'"/>
+                <button name="action_otif_reschedule" type="object" string="Reschedule" icon="fa-calendar"
+                        class="btn-link"/>
+                <button name="action_otif_open_order" type="object" string="Open" icon="fa-external-link"
+                        class="btn-link"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="purchase_order_line_expedite_view_search" model="ir.ui.view">
+        <field name="name">purchase.order.line.expedite.search</field>
+        <field name="model">purchase.order.line</field>
+        <field name="priority">100</field>
+        <field name="arch" type="xml">
+            <search string="Expediting">
+                <field name="order_id"/>
+                <field name="otif_vendor_id"/>
+                <field name="product_id"/>
+                <field name="otif_buyer_id"/>
+                <filter name="to_expedite" string="To Expedite"
+                        domain="[('otif_expedite_status', 'in', ['late', 'due', 'slipped'])]"/>
+                <separator/>
+                <filter name="late" string="Late" domain="[('otif_expedite_status', 'in', ['late'])]"/>
+                <filter name="due" string="Due Soon" domain="[('otif_expedite_status', 'in', ['due'])]"/>
+                <filter name="slipped" string="Slipped" domain="[('otif_expedite_status', 'in', ['slipped'])]"/>
+                <separator/>
+                <filter name="unconfirmed" string="Unconfirmed" domain="[('otif_unconfirmed', '=', True)]"/>
+                <filter name="my_lines" string="My Orders" domain="[('otif_buyer_id', '=', uid)]"/>
+                <group>
+                    <filter name="groupby_vendor" string="Vendor" context="{'group_by': 'otif_vendor_id'}"/>
+                    <filter name="groupby_buyer" string="Buyer" context="{'group_by': 'otif_buyer_id'}"/>
+                    <filter name="groupby_promise" string="Promise Date" context="{'group_by': 'otif_reference_date:day'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_purchase_otif_expedite" model="ir.actions.act_window">
+        <field name="name">Expediting</field>
+        <field name="res_model">purchase.order.line</field>
+        <field name="view_mode">list</field>
+        <field name="domain">[('otif_state', '=', 'open')]</field>
+        <field name="context">{'search_default_to_expedite': 1}</field>
+        <field name="search_view_id" ref="purchase_order_line_expedite_view_search"/>
+        <field name="view_ids" eval="[(5, 0, 0),
+            (0, 0, {'view_mode': 'list', 'view_id': ref('purchase_order_line_expedite_view_list')})]"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Nothing to expedite</p>
+            <p>Open purchase lines that are past their confirmed date, due within the expediting horizon or whose
+               expected date slipped past the confirmed date appear here.</p>
+        </field>
+    </record>
+</odoo>

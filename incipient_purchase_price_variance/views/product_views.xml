@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="product_category_form_view_inherit_ppv" model="ir.ui.view">
+        <field name="name">product.category.form.inherit.ppv</field>
+        <field name="model">product.category</field>
+        <field name="inherit_id" ref="product.product_category_form_view"/>
+        <field name="arch" type="xml">
+            <group name="first" position="after">
+                <group name="ppv" string="Purchase Price Variance" groups="purchase.group_purchase_manager">
+                    <field name="ppv_threshold_override"/>
+                    <field name="ppv_approval_threshold" invisible="not ppv_threshold_override"
+                           required="ppv_threshold_override"/>
+                </group>
+            </group>
+        </field>
+    </record>
+
+    <record id="product_template_form_view_inherit_ppv" model="ir.ui.view">
+        <field name="name">product.template.form.inherit.ppv</field>
+        <field name="model">product.template</field>
+        <field name="inherit_id" ref="product.product_template_form_view"/>
+        <field name="arch" type="xml">
+            <div name="button_box" position="inside">
+                <button class="oe_stat_button" name="action_view_ppv_target_prices" type="object"
+                        icon="fa-bullseye" groups="purchase.group_purchase_user" invisible="not purchase_ok">
+                    <div class="o_field_widget o_stat_info">
+                        <span class="o_stat_value"><field name="ppv_target_price_count"/></span>
+                        <span class="o_stat_text">Target Prices</span>
+                    </div>
+                </button>
+                <button class="oe_stat_button" name="action_view_ppv_price_history" type="object"
+                        icon="fa-line-chart" string="Price History" groups="purchase.group_purchase_user"
+                        invisible="not purchase_ok"/>
+            </div>
+        </field>
+    </record>
+</odoo>

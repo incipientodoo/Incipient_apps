@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="purchase_target_price_company_rule" model="ir.rule">
+        <field name="name">Purchase Target Price: multi-company</field>
+        <field name="model_id" ref="model_purchase_target_price"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="purchase_ppv_report_company_rule" model="ir.rule">
+        <field name="name">Purchase Price Variance Analysis: multi-company</field>
+        <field name="model_id" ref="model_purchase_ppv_report"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="purchase_price_history_company_rule" model="ir.rule">
+        <field name="name">Purchase Price History: multi-company</field>
+        <field name="model_id" ref="model_purchase_price_history"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+</odoo>

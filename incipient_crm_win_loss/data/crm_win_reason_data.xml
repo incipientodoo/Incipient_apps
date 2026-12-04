@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="win_reason_price" model="crm.win.reason">
+        <field name="name">Price</field>
+        <field name="sequence">10</field>
+    </record>
+    <record id="win_reason_lead_time" model="crm.win.reason">
+        <field name="name">Lead time</field>
+        <field name="sequence">20</field>
+    </record>
+    <record id="win_reason_specification" model="crm.win.reason">
+        <field name="name">Specification</field>
+        <field name="sequence">30</field>
+    </record>
+    <record id="win_reason_relationship" model="crm.win.reason">
+        <field name="name">Relationship</field>
+        <field name="sequence">40</field>
+    </record>
+    <record id="win_reason_service" model="crm.win.reason">
+        <field name="name">Service and support</field>
+        <field name="sequence">50</field>
+    </record>
+</odoo>

@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_order_form_inherit_disruption" model="ir.ui.view">
+        <field name="name">sale.order.form.inherit.disruption</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//header" position="inside">
+                <button name="action_clear_delivery_risk" type="object" string="Clear Delivery Risk"
+                        invisible="not delivery_at_risk" groups="sales_team.group_sale_salesman"
+                        confirm="Clear the At Risk flag of this order?"/>
+            </xpath>
+            <xpath expr="//div[hasclass('oe_title')]" position="before">
+                <div class="badge rounded-pill text-bg-danger float-end fs-6 border-0 ms-2"
+                     invisible="not delivery_at_risk">
+                    <i class="fa fa-exclamation-triangle"/> AT RISK
+                </div>
+            </xpath>
+            <xpath expr="//page[@name='other_information']/*[1]" position="before">
+                <group name="delivery_risk" string="Delivery Risk">
+                    <group>
+                        <field name="delivery_at_risk"/>
+                        <field name="delivery_risk_date" invisible="not delivery_risk_date"/>
+                    </group>
+                    <group>
+                        <field name="delivery_risk_reason" invisible="not delivery_risk_reason"/>
+                    </group>
+                </group>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="sale_order_tree_inherit_disruption" model="ir.ui.view">
+        <field name="name">sale.order.list.inherit.disruption</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.sale_order_tree"/>
+        <field name="arch" type="xml">
+            <field name="state" position="before">
+                <field name="delivery_at_risk" column_invisible="True"/>
+                <field name="delivery_risk_badge" widget="badge" decoration-danger="delivery_at_risk"
+                       invisible="not delivery_at_risk" optional="show"/>
+            </field>
+        </field>
+    </record>
+
+    <record id="view_sales_order_filter_inherit_disruption" model="ir.ui.view">
+        <field name="name">sale.order.search.inherit.disruption</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_sales_order_filter"/>
+        <field name="arch" type="xml">
+            <filter name="my_sale_orders_filter" position="after">
+                <separator/>
+                <filter name="delivery_at_risk" string="At Risk" domain="[('delivery_at_risk', '=', True)]"/>
+                <separator/>
+            </filter>
+        </field>
+    </record>
+</odoo>

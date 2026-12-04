@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="res_config_settings_view_form_inherit_three_way_match" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.inherit.three.way.match</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="purchase.res_config_settings_view_form_purchase"/>
+        <field name="arch" type="xml">
+            <setting id="three_way_matching" position="after">
+            <setting id="match_price_tolerance" invisible="not module_account_3way_match" string="Price Tolerance" company_dependent="1"
+                     help="How far the bill unit price may exceed the purchase order price before the line is in exception">
+                <div class="content-group mt8">
+                    <div class="row">
+                        <label for="match_price_tolerance_type" string="Type" class="col-lg-4 o_light_label"/>
+                        <field name="match_price_tolerance_type" class="col-lg-8"/>
+                    </div>
+                    <div class="row" invisible="match_price_tolerance_type == 'amount'">
+                        <label for="match_price_tolerance_pct" string="Percentage" class="col-lg-4 o_light_label"/>
+                        <div class="col-lg-8"><field name="match_price_tolerance_pct" class="oe_inline"/> %</div>
+                    </div>
+                    <div class="row" invisible="match_price_tolerance_type == 'percent'">
+                        <label for="match_price_tolerance_amount" string="Amount / Unit" class="col-lg-4 o_light_label"/>
+                        <div class="col-lg-8"><field name="match_price_tolerance_amount" class="oe_inline"/></div>
+                    </div>
+                </div>
+            </setting>
+            <setting id="match_qty_tolerance" invisible="not module_account_3way_match" string="Quantity Tolerance" company_dependent="1"
+                     help="How much more than received (and not yet billed) may be billed, as % of the ordered quantity or in units">
+                <div class="content-group mt8">
+                    <div class="row">
+                        <label for="match_qty_tolerance_type" string="Type" class="col-lg-4 o_light_label"/>
+                        <field name="match_qty_tolerance_type" class="col-lg-8"/>
+                    </div>
+                    <div class="row" invisible="match_qty_tolerance_type == 'amount'">
+                        <label for="match_qty_tolerance_pct" string="Percentage" class="col-lg-4 o_light_label"/>
+                        <div class="col-lg-8"><field name="match_qty_tolerance_pct" class="oe_inline"/> %</div>
+                    </div>
+                    <div class="row" invisible="match_qty_tolerance_type == 'percent'">
+                        <label for="match_qty_tolerance_qty" string="Units" class="col-lg-4 o_light_label"/>
+                        <div class="col-lg-8"><field name="match_qty_tolerance_qty" class="oe_inline"/></div>
+                    </div>
+                </div>
+                <div class="text-muted mt8">Tolerances can be overridden per vendor (Sales &amp; Purchase tab of the contact).</div>
+            </setting>
+            <setting id="match_block_mode" invisible="not module_account_3way_match" string="Bills in Exception" company_dependent="1"
+                     help="What is prevented while a vendor bill is in three-way match exception">
+                <div class="content-group mt8">
+                    <field name="match_block_mode" widget="radio"/>
+                    <div class="text-muted mt4" invisible="match_block_mode != 'none'">Exceptions are tracked only; bills can be posted and paid.</div>
+                    <div class="text-muted mt4" invisible="match_block_mode != 'payment'">Bills can be posted, but Pay / Register Payment is refused until the exception is resolved.</div>
+                    <div class="text-muted mt4" invisible="match_block_mode != 'posting'">Bills in exception cannot be confirmed (posted); once posted they can be paid.</div>
+                    <div class="text-muted mt4" invisible="match_block_mode != 'both'">Bills in exception can neither be posted nor paid until the exception is resolved.</div>
+                </div>
+            </setting>
+            <setting id="match_owners" invisible="not module_account_3way_match" string="Exception Owners" company_dependent="1"
+                     help="Price exceptions go to the buyer of the purchase order; quantity exceptions to accounts payable">
+                <div class="content-group mt8">
+                    <div class="row">
+                        <label for="match_ap_user_id" string="Accounts Payable" class="col-lg-4 o_light_label"/>
+                        <field name="match_ap_user_id" class="col-lg-8" options="{'no_create': True}"/>
+                    </div>
+                    <div class="row">
+                        <label for="match_approver_id" string="Variance Approver" class="col-lg-4 o_light_label"/>
+                        <field name="match_approver_id" class="col-lg-8" options="{'no_create': True}"/>
+                    </div>
+                    <div class="row mt8">
+                        <div class="col-12"><field name="match_schedule_activity"/>
+                            <label for="match_schedule_activity" string="Schedule an activity for the owner" class="o_light_label"/></div>
+                    </div>
+                </div>
+                <div class="mt8">
+                    <button name="action_match_recheck_all" type="object" string="Re-check Open Bills"
+                            icon="oi-arrow-right" class="btn-link"/>
+                    <button name="%(incipient_purchase_three_way_match.action_purchase_match_exception)d"
+                            type="action" string="Exception Workbench" icon="oi-arrow-right" class="btn-link"/>
+                </div>
+            </setting>
+            </setting>
+        </field>
+    </record>
+</odoo>

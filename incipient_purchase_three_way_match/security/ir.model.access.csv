@@ -1,0 +1,8 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_purchase_match_exception_account_invoice,purchase.match.exception.account.invoice,model_purchase_match_exception,account.group_account_invoice,1,1,0,0
+access_purchase_match_exception_purchase_user,purchase.match.exception.purchase.user,model_purchase_match_exception,purchase.group_purchase_user,1,1,0,0
+access_purchase_match_exception_account_manager,purchase.match.exception.account.manager,model_purchase_match_exception,account.group_account_manager,1,1,0,1
+access_purchase_match_exception_log_account_invoice,purchase.match.exception.log.account.invoice,model_purchase_match_exception_log,account.group_account_invoice,1,0,0,0
+access_purchase_match_exception_log_purchase_user,purchase.match.exception.log.purchase.user,model_purchase_match_exception_log,purchase.group_purchase_user,1,0,0,0
+access_purchase_match_resolve_wizard_account_invoice,purchase.match.resolve.wizard.account.invoice,model_purchase_match_resolve_wizard,account.group_account_invoice,1,1,1,0
+access_purchase_match_resolve_wizard_purchase_user,purchase.match.resolve.wizard.purchase.user,model_purchase_match_resolve_wizard,purchase.group_purchase_user,1,1,1,0

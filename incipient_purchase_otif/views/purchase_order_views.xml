@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="purchase_order_form_inherit_otif" model="ir.ui.view">
+        <field name="name">purchase.order.form.inherit.otif</field>
+        <field name="model">purchase.order</field>
+        <field name="inherit_id" ref="purchase_stock.purchase_order_view_form_inherit"/>
+        <field name="arch" type="xml">
+            <xpath expr="//header/button[@name='action_rfq_send']" position="before">
+                <button name="action_otif_reschedule" string="Reschedule" type="object"
+                        invisible="state != 'purchase' or locked"/>
+            </xpath>
+            <!-- Expected date changes of confirmed orders go through the Reschedule wizard (reason required). -->
+            <field name="date_planned" position="attributes">
+                <attribute name="readonly">state not in ('draft', 'sent', 'to approve')</attribute>
+            </field>
+            <xpath expr="//div[hasclass('oe_button_box')]" position="inside">
+                <button type="object" name="action_otif_view_order_analysis" class="oe_stat_button"
+                        icon="fa-bullseye" invisible="otif_order_scored_count == 0"
+                        groups="purchase.group_purchase_user">
+                    <div class="o_field_widget o_stat_info">
+                        <span class="o_stat_value">
+                            <field name="otif_order_ok_count"/> / <field name="otif_order_scored_count"/>
+                        </span>
+                        <span class="o_stat_text">Lines OTIF</span>
+                    </div>
+                </button>
+            </xpath>
+            <xpath expr="//div[@name='date_planned_div']" position="inside">
+                <div>
+                    <button name="action_otif_view_vendor_analysis" type="object" class="oe_link"
+                            invisible="not partner_id" groups="purchase.group_purchase_user">
+                        <span invisible="otif_vendor_scored_count == 0">
+                            <field name="otif_vendor_rate" digits="[42, 0]" class="oe_inline"/>% OTIF
+                            (<field name="otif_vendor_on_time_rate" digits="[42, 0]" class="oe_inline"/>% on time,
+                            <field name="otif_vendor_in_full_rate" digits="[42, 0]" class="oe_inline"/>% in full)
+                        </span>
+                        <span invisible="otif_vendor_scored_count != 0">No OTIF data yet</span>
+                    </button>
+                    <field name="otif_vendor_scored_count" invisible="1"/>
+                </div>
+            </xpath>
+            <xpath expr="//page/field[@name='order_line']/list/field[@name='date_planned']" position="before">
+                <field name="otif_confirmed_locked" column_invisible="True"/>
+                <field name="otif_requested_date" string="Requested" optional="show"
+                       readonly="state not in ('draft', 'sent', 'to approve')"/>
+                <field name="otif_confirmed_date" string="Confirmed" optional="show" readonly="otif_confirmed_locked"/>
+            </xpath>
+            <xpath expr="//page/field[@name='order_line']/list/field[@name='date_planned']" position="attributes">
+                <attribute name="optional">show</attribute>
+                <attribute name="string">Expected</attribute>
+                <attribute name="readonly">is_downpayment or (state == 'purchase' and id)</attribute>
+            </xpath>
+            <xpath expr="//page/field[@name='order_line']/list/field[@name='date_planned']" position="after">
+                <field name="otif_state" column_invisible="True"/>
+                <field name="otif_ok" column_invisible="True"/>
+                <field name="otif_status_tone" column_invisible="True"/>
+                <!-- Expediting status while open, OTIF result (OTIF / Late +Nd / Short N%) once scored. -->
+                <field name="otif_status_label" string="OTIF" widget="badge" optional="show"
+                       column_invisible="parent.state != 'purchase'" invisible="not otif_status_label"
+                       decoration-danger="otif_status_tone == 'danger'"
+                       decoration-warning="otif_status_tone == 'warning'"
+                       decoration-success="otif_status_tone == 'success'"/>
+                <field name="otif_score" string="OTIF %" optional="hide" column_invisible="parent.state != 'purchase'"
+                       invisible="otif_state != 'scored'"/>
+                <button name="action_otif_reschedule" type="object" icon="fa-calendar" title="Reschedule"
+                        invisible="not id or state != 'purchase' or display_type or otif_state != 'open'"/>
+                <button name="action_otif_view_date_logs" type="object" icon="fa-history" title="Date Change Log"
+                        invisible="not id or otif_date_change_count == 0"/>
+                <field name="otif_date_change_count" column_invisible="True"/>
+            </xpath>
+            <xpath expr="//page/field[@name='order_line']/form//field[@name='date_planned']" position="after">
+                <field name="otif_requested_date" readonly="state not in ('draft', 'sent', 'to approve')"/>
+                <field name="otif_confirmed_locked" invisible="1"/>
+                <field name="otif_confirmed_date" readonly="otif_confirmed_locked"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="purchase_order_view_tree_inherit_otif" model="ir.ui.view">
+        <field name="name">purchase.order.list.inherit.otif</field>
+        <field name="model">purchase.order</field>
+        <field name="inherit_id" ref="purchase.purchase_order_view_tree"/>
+        <field name="arch" type="xml">
+            <field name="date_planned" position="after">
+                <field name="otif_late_line_count" optional="show" string="Late Lines"
+                       decoration-danger="otif_late_line_count &gt; 0"/>
+                <field name="otif_order_scored_count" column_invisible="True"/>
+                <field name="otif_order_rate" string="OTIF %" optional="show" digits="[42, 0]"
+                       invisible="otif_order_scored_count == 0"
+                       decoration-success="otif_order_rate == 100" decoration-danger="otif_order_rate &lt; 100"/>
+            </field>
+        </field>
+    </record>
+</odoo>

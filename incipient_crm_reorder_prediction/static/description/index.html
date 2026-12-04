@@ -1,0 +1,804 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1" name="viewport" />
+    <title>CRM Reorder-Cycle Prediction | Incipient Corp</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com" rel="preconnect" />
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+    <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;family=Instrument+Serif:ital@0;1&amp;display=swap" rel="stylesheet" />
+    <!-- Bootstrap 5 CSS -->
+    <link href="index_file.css" rel="stylesheet"/>
+</head>
+
+<body style="font-family: 'Geist', system-ui, sans-serif; background-color: #F5F1E9; color: #0E0E0E;" class="py-4 py-md-5">
+    <div class="container p-0 overflow-hidden shadow-lg" style="border-radius: 24px; border: 1px solid #E6E0D4; font-family: 'Geist', system-ui, sans-serif; scroll-behavior: smooth; background-color: #ffffff;">
+
+        <!-- BRAND HEADER -->
+        <header id="top" class="d-flex flex-column flex-md-row align-items-center justify-content-between p-4 px-md-5 border-bottom gap-3" style="background-color: #ffffff; border-bottom: 1px solid #E6E0D4; border-color: #E6E0D4;">
+            <div class="d-flex align-items-center gap-3">
+                <img src="incipient-corp.png" alt="Incipient Corp" style="height: 50px; object-fit: contain;">
+                <div class="border-start ps-3" style="border-color: #E6E0D4;">
+                    <h1 class="h5 mb-1" style="font-family: 'Geist', system-ui, sans-serif; letter-spacing: -0.3px; color: #0E0E0E; font-size: 18px; font-weight: 600;">CRM Reorder-Cycle Prediction</h1>
+                    <span class="badge px-3 py-1 rounded-pill small" style="font-size: 11px; background-color: #0E0E0E; color: #ffffff; display: inline-block; padding: 5px 14px; font-weight: 600; line-height: 1.4; letter-spacing: 0.3px; border-radius: 50px;">Incipient Enterprise Suite</span>
+                </div>
+            </div>
+            <div class="d-flex align-items-center gap-2">
+                <span style="background-color: #E64A19; color: #0E0E0E; padding: 6px 18px; border-radius: 100px; font-weight: 500; font-size: 12px; display: inline-block; font-family: 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: 0.08em;">Odoo 19.0 Ready</span>
+                <span style="background-color: transparent; color: #0E0E0E; border: 1px solid #0E0E0E; padding: 6px 18px; border-radius: 100px; font-weight: 500; font-size: 12px; display: inline-block; font-family: 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: 0.08em;">Enterprise Certified</span>
+            </div>
+        </header>
+
+        <!-- QUICK-NAV BAR -->
+        <nav class="d-flex align-items-center justify-content-center gap-2 py-2 px-3 border-bottom flex-wrap" style="background-color: #F5F1E9; border-bottom: 1px solid #E6E0D4; border-color: #E6E0D4;">
+            <a href="#overview" class="px-3 py-1.5 rounded-pill text-decoration-none small border shadow-sm" style="border-radius: 50px; color: #0E0E0E; font-weight: 600; font-size: 14px; background-color: #ffffff; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">Overview</a>
+            <a href="#impact" class="px-3 py-1.5 rounded-pill text-decoration-none small border shadow-sm" style="border-radius: 50px; color: #0E0E0E; font-weight: 600; font-size: 14px; background-color: #ffffff; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">Business Impact</a>
+            <a href="#features" class="px-3 py-1.5 rounded-pill text-decoration-none small border shadow-sm" style="border-radius: 50px; color: #0E0E0E; font-weight: 600; font-size: 14px; background-color: #ffffff; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">Feature Suite</a>
+            <a href="#setup" class="px-3 py-1.5 rounded-pill text-decoration-none small border shadow-sm" style="border-radius: 50px; color: #0E0E0E; font-weight: 600; font-size: 14px; background-color: #ffffff; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">Setup</a>
+            <a href="#walkthrough" class="px-3 py-1.5 rounded-pill text-decoration-none small border shadow-sm" style="border-radius: 50px; color: #0E0E0E; font-weight: 600; font-size: 14px; background-color: #ffffff; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">Walkthrough</a>
+            <a href="#recordings" class="px-3 py-1.5 rounded-pill text-decoration-none small border shadow-sm" style="border-radius: 50px; color: #0E0E0E; font-weight: 600; font-size: 14px; background-color: #ffffff; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">Recordings</a>
+            <a href="#faq" class="px-3 py-1.5 rounded-pill text-decoration-none small border shadow-sm" style="border-radius: 50px; color: #0E0E0E; font-weight: 600; font-size: 14px; background-color: #ffffff; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">FAQ</a>
+            <a href="#support" class="px-3 py-1.5 rounded-pill text-decoration-none small border shadow-sm" style="border-radius: 50px; color: #0E0E0E; font-weight: 600; font-size: 14px; background-color: #ffffff; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">Support</a>
+        </nav>
+
+
+                        <!-- EXECUTIVE HERO BANNER SECTION -->
+        <section id="overview" style="background-color: #0E0E0E; color: #ffffff; padding: 40px 30px; border-radius: 0 0 20px 20px; margin: 0 0 30px 0; box-shadow: 0 10px 30px rgba(0,0,0,0.15);">
+            <div class="row align-items-center g-4">
+                <div class="col-lg-8">
+                    <h1 style="color: #ffffff; font-family: 'Geist', system-ui, sans-serif; font-size: 34px; font-weight: 600; letter-spacing: -0.5px; margin-bottom: 16px; line-height: 1.2;">
+                        Call Your Customers<br><span style="font-family: 'Instrument Serif', serif; font-style: italic; font-weight: 400; color: #E64A19; font-size: 42px;">Before They Reorder Elsewhere</span>
+                    </h1>
+                    <p style="color: #c9c2b5; font-size: 16px; line-height: 1.6; max-width: 680px; margin-bottom: 24px;">
+                        The app learns how often each customer buys each product and how much, predicts the next order date, and a few days before it prompts the salesperson with an activity, an opportunity or a ready-made draft quotation at the usual quantity. Customers who miss their expected date appear on an overdue reorder list for management.
+                    </p>
+                    <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+                        <span style="background-color: #1c1c1c; color: #ffffff; border: 1px solid #333333; padding: 8px 16px; border-radius: 8px; font-size: 13px; font-weight: 600; display: inline-block;">✓ Community Edition</span>
+                        <span style="background-color: #1c1c1c; color: #ffffff; border: 1px solid #333333; padding: 8px 16px; border-radius: 8px; font-size: 13px; font-weight: 600; display: inline-block;">✓ Odoo 19</span>
+                        <span style="background-color: #1c1c1c; color: #ffffff; border: 1px solid #333333; padding: 8px 16px; border-radius: 8px; font-size: 13px; font-weight: 600; display: inline-block;">✓ Sales &amp; CRM</span>
+                    </div>
+                </div>
+                <div class="col-lg-4">
+                    <div style="background-color: #161616; border: 1px solid #333333; padding: 24px; border-radius: 16px; text-align: center; box-shadow: 0 10px 25px rgba(0,0,0,0.5);">
+                        <h4 style="color: #ffffff; font-family: 'Geist', system-ui, sans-serif; font-size: 18px; font-weight: 600; margin-bottom: 8px;">Need Setup Assistance?</h4>
+                        <p style="color: #c9c2b5; font-size: 13px; margin-bottom: 16px; line-height: 1.5;">Free pre-sales consultation and lifetime support for every installation.</p>
+                        <a href="mailto:support@incipientcorp.com" style="background-color: #E64A19; color: #0E0E0E; font-family: 'JetBrains Mono', monospace; font-weight: 500; padding: 12px 20px; border-radius: 8px; display: block; text-decoration: none; box-shadow: 0 4px 6px rgba(0,0,0,0.1); text-transform: uppercase; letter-spacing: 0.08em;">Contact Technical Support</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- EXECUTIVE HIGHLIGHTS & KEY CAPABILITIES CARDS -->
+        <section class="p-4 p-md-5 border-bottom" style="background-color: #F5F1E9; border-bottom: 1px solid #E6E0D4; border-color: #E6E0D4;">
+            <div class="text-center mb-5">
+                <span class="badge px-3 py-1.5 rounded-pill mb-2" style="display: inline-block; padding: 5px 14px; font-size: 12px; font-weight: 500; line-height: 1.4; letter-spacing: 0.08em; background-color: #E64A19; color: #0E0E0E; border-radius: 100px; font-family: 'JetBrains Mono', monospace; text-transform: uppercase;">KEY ADVANTAGES</span>
+                <h3 class="h2" style="font-family: 'Geist', system-ui, sans-serif; font-size: 30px; font-weight: 600; color: #0E0E0E;">Built for Wholesalers and Suppliers of <span style="font-family: 'Instrument Serif', serif; font-style: italic; font-weight: 400; color: #E64A19;">Consumables</span></h3>
+                <p class="" style="color: #7a766e;">Repeat orders captured before the customer buys elsewhere</p>
+            </div>
+
+            <div class="row g-4 justify-content-center">
+                <div class="col-lg-4 col-md-6">
+                    <div class="p-4 rounded-4 border shadow-sm h-100 position-relative overflow-hidden" style="background-color: #ffffff; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                        <div class="d-flex align-items-center gap-3 mb-3">
+                            <div class="d-flex align-items-center justify-content-center rounded-3 shadow-sm" style="width: 48px; height: 48px; background: #E64A19; font-size: 20px; border-radius: 12px; color: #ffffff; font-weight: 600; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                                📅
+                            </div>
+                            <div>
+                                <h4 class="h5 mb-0" style="font-family: 'Geist', system-ui, sans-serif; font-size: 18px; font-weight: 600; color: #0E0E0E;">Predicted Next Order</h4>
+                                <span class="badge border rounded-pill" style="display: inline-block; padding: 5px 14px; font-size: 12px; font-weight: 500; line-height: 1.4; letter-spacing: 0.08em; background-color: #E64A19; color: #0E0E0E; border-radius: 100px; font-family: 'JetBrains Mono', monospace; text-transform: uppercase;">Rhythm + Quantity</span>
+                            </div>
+                        </div>
+                        <p class="small mb-0" style="line-height: 1.6; color: #55524c; font-size: 14px;">For every customer and product ordered at least three times in 12 months: the average interval, the usual quantity and the expected date of the next order.</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="p-4 rounded-4 border shadow-sm h-100 position-relative overflow-hidden" style="background-color: #ffffff; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                        <div class="d-flex align-items-center gap-3 mb-3">
+                            <div class="d-flex align-items-center justify-content-center rounded-3 shadow-sm" style="width: 48px; height: 48px; background: #E64A19; font-size: 20px; border-radius: 12px; color: #ffffff; font-weight: 600; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                                🔔
+                            </div>
+                            <div>
+                                <h4 class="h5 mb-0" style="font-family: 'Geist', system-ui, sans-serif; font-size: 18px; font-weight: 600; color: #0E0E0E;">Prompt at the Right Time</h4>
+                                <span class="badge border rounded-pill" style="display: inline-block; padding: 5px 14px; font-size: 12px; font-weight: 500; line-height: 1.4; letter-spacing: 0.08em; background-color: #E64A19; color: #0E0E0E; border-radius: 100px; font-family: 'JetBrains Mono', monospace; text-transform: uppercase;">Activity, Opportunity or Quotation</span>
+                            </div>
+                        </div>
+                        <p class="small mb-0" style="line-height: 1.6; color: #55524c; font-size: 14px;">Five days before the expected date the salesperson gets the follow-up you choose, pre-filled with the product, the usual quantity and the expected date.</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="p-4 rounded-4 border shadow-sm h-100 position-relative overflow-hidden" style="background-color: #ffffff; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                        <div class="d-flex align-items-center gap-3 mb-3">
+                            <div class="d-flex align-items-center justify-content-center rounded-3 shadow-sm" style="width: 48px; height: 48px; background: #E64A19; font-size: 20px; border-radius: 12px; color: #ffffff; font-weight: 600; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                                ⏰
+                            </div>
+                            <div>
+                                <h4 class="h5 mb-0" style="font-family: 'Geist', system-ui, sans-serif; font-size: 18px; font-weight: 600; color: #0E0E0E;">Overdue Reorder List</h4>
+                                <span class="badge border rounded-pill" style="display: inline-block; padding: 5px 14px; font-size: 12px; font-weight: 500; line-height: 1.4; letter-spacing: 0.08em; background-color: #E64A19; color: #0E0E0E; border-radius: 100px; font-family: 'JetBrains Mono', monospace; text-transform: uppercase;">For Management</span>
+                            </div>
+                        </div>
+                        <p class="small mb-0" style="line-height: 1.6; color: #55524c; font-size: 14px;">Customers more than seven days past their expected date are listed with the days overdue, so nobody drifts to a competitor unnoticed.</p>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- PROBLEM VS SOLUTION COMPARISON -->
+        <section id="impact" class="p-4 p-md-5">
+            <div class="text-center mb-5">
+                <span class="badge px-3 py-1.5 rounded-pill mb-2" style="display: inline-block; padding: 5px 14px; font-size: 12px; font-weight: 500; line-height: 1.4; letter-spacing: 0.08em; background-color: #E64A19; color: #0E0E0E; border-radius: 100px; font-family: 'JetBrains Mono', monospace; text-transform: uppercase;">OPERATIONAL IMPACT</span>
+                <h3 class="h2" style="font-family: 'Geist', system-ui, sans-serif; font-size: 30px; font-weight: 600; color: #0E0E0E;">The Business <span style="font-family: 'Instrument Serif', serif; font-style: italic; font-weight: 400; color: #E64A19;">Transformation</span></h3>
+                <p class="" style="color: #7a766e;">From memory and spreadsheets to a predicted date for every reorder</p>
+            </div>
+
+            <div class="row g-4">
+                <div class="col-md-6">
+                    <div class="p-4 p-md-5 rounded-4 border h-100 shadow-sm" style="border-radius: 16px; border: 1px solid #7a766e; background-color: #F5F1E9; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                        <div class="d-flex align-items-center gap-2 mb-3">
+                            <span class="badge rounded-pill px-3 py-1" style="display: inline-block; padding: 5px 14px; font-size: 12px; font-weight: 500; line-height: 1.4; letter-spacing: 0.08em; background-color: #E64A19; color: #0E0E0E; border-radius: 100px; font-family: 'JetBrains Mono', monospace; text-transform: uppercase;">WITHOUT APP</span>
+                            <h4 class="h5 mb-0" style="font-family: 'Geist', system-ui, sans-serif; font-size: 18px; font-weight: 600; color: #0E0E0E;">Default Odoo Limitation</h4>
+                        </div>
+                        <ul class="list-unstyled small mb-0 d-flex flex-column gap-2" style="line-height: 1.6; color: #55524c; font-size: 14px;">
+                            <li class="d-flex align-items-start gap-2">
+                                <span style="color: #0E0E0E; font-weight: 600;">✕</span>
+                                <span>Odoo does not predict when a customer is likely to reorder.</span>
+                            </li>
+                            <li class="d-flex align-items-start gap-2">
+                                <span style="color: #0E0E0E; font-weight: 600;">✕</span>
+                                <span>Salespeople rely on memory or spreadsheets to know who should be ordering soon.</span>
+                            </li>
+                            <li class="d-flex align-items-start gap-2">
+                                <span style="color: #0E0E0E; font-weight: 600;">✕</span>
+                                <span>Missed reorders go unnoticed until the monthly sales figures drop, and the customer has already bought elsewhere.</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="p-4 p-md-5 rounded-4 border h-100 shadow-sm" style="border-radius: 16px; border: 1px solid #0E0E0E; background-color: #0E0E0E; color: #ffffff; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                        <div class="d-flex align-items-center gap-2 mb-3">
+                            <span class="badge rounded-pill px-3 py-1" style="display: inline-block; padding: 5px 14px; font-size: 12px; font-weight: 500; line-height: 1.4; letter-spacing: 0.08em; background-color: #E64A19; color: #0E0E0E; border-radius: 100px; font-family: 'JetBrains Mono', monospace; text-transform: uppercase;">WITH INCIPIENT APP</span>
+                            <h4 class="h5 mb-0" style="font-family: 'Geist', system-ui, sans-serif; font-size: 18px; font-weight: 600; color: #ffffff;">Reorder-Cycle Prediction</h4>
+                        </div>
+                        <ul class="list-unstyled small mb-0 d-flex flex-column gap-2" style="line-height: 1.6; color: #d6d0c4; font-size: 14px;">
+                            <li class="d-flex align-items-start gap-2">
+                                <span style="color: #E64A19; font-weight: 600;">✓</span>
+                                <span>Every customer and product bought regularly gets a predicted next order date and usual quantity, updated daily and on every confirmed order.</span>
+                            </li>
+                            <li class="d-flex align-items-start gap-2">
+                                <span style="color: #E64A19; font-weight: 600;">✓</span>
+                                <span>The salesperson is prompted a few days before, with a follow-up that is ready to convert into an order.</span>
+                            </li>
+                            <li class="d-flex align-items-start gap-2">
+                                <span style="color: #E64A19; font-weight: 600;">✓</span>
+                                <span>Missed reorders are listed for management, and every dismissal is recorded with its reason.</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ENHANCED FEATURE SUITE -->
+        <section id="features" class="p-4 p-md-5 border-top border-bottom" style="background-color: #F5F1E9; border-top: 1px solid #E6E0D4; border-bottom: 1px solid #E6E0D4; border-color: #E6E0D4;">
+            <div class="text-center mb-5">
+                <span class="badge px-3 py-1.5 rounded-pill mb-2" style="display: inline-block; padding: 5px 14px; font-size: 12px; font-weight: 500; line-height: 1.4; letter-spacing: 0.08em; background-color: #E64A19; color: #0E0E0E; border-radius: 100px; font-family: 'JetBrains Mono', monospace; text-transform: uppercase;">EXTENSIVE CAPABILITIES</span>
+                <h3 class="h2" style="font-family: 'Geist', system-ui, sans-serif; font-size: 30px; font-weight: 600; color: #0E0E0E;">Comprehensive Feature <span style="font-family: 'Instrument Serif', serif; font-style: italic; font-weight: 400; color: #E64A19;">Suite</span></h3>
+                <p class="" style="color: #7a766e;">9 core capabilities for capturing repeat orders</p>
+            </div>
+
+            <div class="row g-4">
+                <div class="col-lg-4 col-md-6">
+                    <div class="p-4 rounded-4 border shadow-sm h-100" style="background-color: #ffffff; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                        <div class="d-flex align-items-center gap-2.5 mb-3">
+                            <span class="rounded-circle" style="display: inline-block; width: 12px; height: 12px; min-width: 12px; padding: 0; margin-right: 10px; border-radius: 50%; background-color: #E64A19;"></span>
+                            <h5 class="mb-0" style="font-family: 'Geist', system-ui, sans-serif; font-weight: 600; color: #0E0E0E;">Buying Rhythm per Product</h5>
+                        </div>
+                        <p class="small mb-0" style="line-height: 1.6; color: #55524c; font-size: 14px;">Confirmed sales of the last 12 months per customer (company) and product variant. Several orders on the same day count once; quantities are converted to the product unit.</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="p-4 rounded-4 border shadow-sm h-100" style="background-color: #ffffff; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                        <div class="d-flex align-items-center gap-2.5 mb-3">
+                            <span class="rounded-circle" style="display: inline-block; width: 12px; height: 12px; min-width: 12px; padding: 0; margin-right: 10px; border-radius: 50%; background-color: #E64A19;"></span>
+                            <h5 class="mb-0" style="font-family: 'Geist', system-ui, sans-serif; font-weight: 600; color: #0E0E0E;">Next Order Date</h5>
+                        </div>
+                        <p class="small mb-0" style="line-height: 1.6; color: #55524c; font-size: 14px;">Last order date plus the average interval between orders. The usual quantity is the average per order, in whole units when the customer always orders whole units.</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="p-4 rounded-4 border shadow-sm h-100" style="background-color: #ffffff; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                        <div class="d-flex align-items-center gap-2.5 mb-3">
+                            <span class="rounded-circle" style="display: inline-block; width: 12px; height: 12px; min-width: 12px; padding: 0; margin-right: 10px; border-radius: 50%; background-color: #E64A19;"></span>
+                            <h5 class="mb-0" style="font-family: 'Geist', system-ui, sans-serif; font-weight: 600; color: #0E0E0E;">Minimum History</h5>
+                        </div>
+                        <p class="small mb-0" style="line-height: 1.6; color: #55524c; font-size: 14px;">Pairs with fewer than three orders in the window are not predicted. The minimum number of orders and the window length are configurable.</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="p-4 rounded-4 border shadow-sm h-100" style="background-color: #ffffff; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                        <div class="d-flex align-items-center gap-2.5 mb-3">
+                            <span class="rounded-circle" style="display: inline-block; width: 12px; height: 12px; min-width: 12px; padding: 0; margin-right: 10px; border-radius: 50%; background-color: #E64A19;"></span>
+                            <h5 class="mb-0" style="font-family: 'Geist', system-ui, sans-serif; font-weight: 600; color: #0E0E0E;">Three Follow-up Types</h5>
+                        </div>
+                        <p class="small mb-0" style="line-height: 1.6; color: #55524c; font-size: 14px;">An activity, an opportunity or a draft quotation, set per company and overridable per customer. Opportunities and quotations group all products due for the same customer.</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="p-4 rounded-4 border shadow-sm h-100" style="background-color: #ffffff; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                        <div class="d-flex align-items-center gap-2.5 mb-3">
+                            <span class="rounded-circle" style="display: inline-block; width: 12px; height: 12px; min-width: 12px; padding: 0; margin-right: 10px; border-radius: 50%; background-color: #E64A19;"></span>
+                            <h5 class="mb-0" style="font-family: 'Geist', system-ui, sans-serif; font-weight: 600; color: #0E0E0E;">No Duplicate Prompts</h5>
+                        </div>
+                        <p class="small mb-0" style="line-height: 1.6; color: #55524c; font-size: 14px;">No follow-up when the customer already ordered or a quotation is already open for the product. When the customer orders, the open reorder activity is closed and the prediction moves forward.</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="p-4 rounded-4 border shadow-sm h-100" style="background-color: #ffffff; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                        <div class="d-flex align-items-center gap-2.5 mb-3">
+                            <span class="rounded-circle" style="display: inline-block; width: 12px; height: 12px; min-width: 12px; padding: 0; margin-right: 10px; border-radius: 50%; background-color: #E64A19;"></span>
+                            <h5 class="mb-0" style="font-family: 'Geist', system-ui, sans-serif; font-weight: 600; color: #0E0E0E;">Right Salesperson</h5>
+                        </div>
+                        <p class="small mb-0" style="line-height: 1.6; color: #55524c; font-size: 14px;">Follow-ups go to the customer's salesperson, else the leader of the sales team, else a default user set in Settings.</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="p-4 rounded-4 border shadow-sm h-100" style="background-color: #ffffff; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                        <div class="d-flex align-items-center gap-2.5 mb-3">
+                            <span class="rounded-circle" style="display: inline-block; width: 12px; height: 12px; min-width: 12px; padding: 0; margin-right: 10px; border-radius: 50%; background-color: #E64A19;"></span>
+                            <h5 class="mb-0" style="font-family: 'Geist', system-ui, sans-serif; font-weight: 600; color: #0E0E0E;">Overdue Reorder List</h5>
+                        </div>
+                        <p class="small mb-0" style="line-height: 1.6; color: #55524c; font-size: 14px;">Customers past their expected date by more than the tolerance (7 days) with the days overdue, in list, pivot and graph views.</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="p-4 rounded-4 border shadow-sm h-100" style="background-color: #ffffff; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                        <div class="d-flex align-items-center gap-2.5 mb-3">
+                            <span class="rounded-circle" style="display: inline-block; width: 12px; height: 12px; min-width: 12px; padding: 0; margin-right: 10px; border-radius: 50%; background-color: #E64A19;"></span>
+                            <h5 class="mb-0" style="font-family: 'Geist', system-ui, sans-serif; font-weight: 600; color: #0E0E0E;">Confidence &amp; Exclusions</h5>
+                        </div>
+                        <p class="small mb-0" style="line-height: 1.6; color: #55524c; font-size: 14px;">Irregular buyers are flagged as low confidence and can be skipped. Customers, products, product categories or single pairs can be excluded.</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="p-4 rounded-4 border shadow-sm h-100" style="background-color: #ffffff; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                        <div class="d-flex align-items-center gap-2.5 mb-3">
+                            <span class="rounded-circle" style="display: inline-block; width: 12px; height: 12px; min-width: 12px; padding: 0; margin-right: 10px; border-radius: 50%; background-color: #E64A19;"></span>
+                            <h5 class="mb-0" style="font-family: 'Geist', system-ui, sans-serif; font-weight: 600; color: #0E0E0E;">Dismiss with a Reason</h5>
+                        </div>
+                        <p class="small mb-0" style="line-height: 1.6; color: #55524c; font-size: 14px;">When the customer will not reorder this time, the salesperson dismisses the follow-up with a reason and a note. Reasons are configurable.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SETUP STEPS -->
+        <section id="setup" class="p-4 p-md-5 border-bottom" style="background-color: #ffffff; border-bottom: 1px solid #E6E0D4; border-color: #E6E0D4;">
+            <div class="text-center mb-5">
+                <span class="badge px-3 py-1.5 rounded-pill mb-2" style="display: inline-block; padding: 5px 14px; font-size: 12px; font-weight: 500; line-height: 1.4; letter-spacing: 0.08em; background-color: #E64A19; color: #0E0E0E; border-radius: 100px; font-family: 'JetBrains Mono', monospace; text-transform: uppercase;">GET STARTED</span>
+                <h3 class="h2" style="font-family: 'Geist', system-ui, sans-serif; font-size: 30px; font-weight: 600; color: #0E0E0E;">Setup in Six <span style="font-family: 'Instrument Serif', serif; font-style: italic; font-weight: 400; color: #E64A19;">Steps</span></h3>
+                <p class="" style="color: #7a766e;">From installation to the first follow-ups</p>
+            </div>
+
+            <div class="row justify-content-center">
+                <div class="col-lg-10">
+                    <ol class="d-flex flex-column gap-3 mb-0" style="line-height: 1.6; color: #55524c; padding-left: 22px;">
+                        <li><strong style="color: #0E0E0E;">Install:</strong> Install <strong>CRM Reorder-Cycle Prediction</strong> from <strong>Apps</strong>. Sales and CRM are installed as dependencies. The app adds no sample data.</li>
+                        <li><strong style="color: #0E0E0E;">Set the salespeople:</strong> Set the <strong>Salesperson</strong> on your customers (<strong>Sales &amp; Purchase</strong> tab) and the leaders of your sales teams. Optionally choose a <strong>Default Follow-up User</strong> for customers without either.</li>
+                        <li><strong style="color: #0E0E0E;">Review the settings:</strong> Open <strong>Sales &gt; Configuration &gt; Settings &gt; Reorder Prediction</strong>: history window (12 months), minimum orders (3), follow-up type, lead time (5 days), overdue tolerance (7 days) and low-confidence follow-ups.</li>
+                        <li><strong style="color: #0E0E0E;">Choose exceptions:</strong> Override the follow-up type on customers who prefer a quotation or an opportunity, and tick <strong>Exclude from Reorder Prediction</strong> on customers, products or categories (deposits, samples) that should not be predicted.</li>
+                        <li><strong style="color: #0E0E0E;">Calculate the predictions:</strong> Go to <strong>Sales &gt; Reorders &gt; Predictions</strong> and click <strong>Update Predictions</strong>, or wait for the daily scheduled action <strong>Sales: Reorder-Cycle Prediction</strong>.</li>
+                        <li><strong style="color: #0E0E0E;">Grant access:</strong> Salespeople (<strong>Sales: User - Own Documents</strong>) see the predictions of their own customers and receive the follow-ups; <strong>All Documents</strong> users and sales managers see everything. Sales administrators change the settings and dismiss reasons.</li>
+                    </ol>
+                </div>
+            </div>
+        </section>
+
+        <!-- VISUAL WALKTHROUGH -->
+        <section id="walkthrough" class="p-4 p-md-5">
+            <div class="text-center mb-5">
+                <span class="badge px-3 py-1.5 rounded-pill mb-2" style="display: inline-block; padding: 5px 14px; font-size: 12px; font-weight: 500; line-height: 1.4; letter-spacing: 0.08em; background-color: #E64A19; color: #0E0E0E; border-radius: 100px; font-family: 'JetBrains Mono', monospace; text-transform: uppercase;">INTERFACE SHOWCASE</span>
+                <h3 class="h2" style="font-family: 'Geist', system-ui, sans-serif; font-size: 30px; font-weight: 600; color: #0E0E0E;">Step-by-Step Visual <span style="font-family: 'Instrument Serif', serif; font-style: italic; font-weight: 400; color: #E64A19;">Walkthrough</span></h3>
+                <p class="" style="color: #7a766e;">From the prediction to the follow-up and the next order</p>
+            </div>
+
+            <!-- Step 1 -->
+            <div class="row align-items-center g-4 mb-5 pb-5 border-bottom" style="border-bottom: 1px solid #E6E0D4; border-color: #E6E0D4;">
+                <div class="col-lg-5">
+                    <span class="px-3 py-1 rounded-pill small mb-2 d-inline-block" style="border-radius: 50px; background-color: #E64A19; color: #0E0E0E; font-weight: 500; font-size: 13px; font-family: 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: 0.08em;">Step 01</span>
+                    <h4 class="h3 mb-3" style="font-family: 'Geist', system-ui, sans-serif; font-size: 24px; font-weight: 600; color: #0E0E0E;">Reorder Predictions</h4>
+                    <p class="mb-3" style="line-height: 1.6; color: #55524c;">Open <strong>Sales &gt; Reorders &gt; Predictions</strong>. Every customer and product bought regularly, with the number of orders, the interval, the usual quantity and the expected next order.</p>
+                    <p class="small mb-0" style="line-height: 1.6; color: #55524c; font-size: 14px;">Overdue reorders are shown in red at the top.</p>
+                </div>
+                <div class="col-lg-7">
+                    <div class="p-2 rounded-4 border shadow-sm" style="background-color: #ffffff; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                        <img src="./assets/screenshots/step_1.png" alt="Reorder predictions" class="img-fluid rounded-3 w-100" style="border-radius: 12px;">
+                    </div>
+                    <p class="small text-center mt-2 mb-0" style="color: #7a766e; font-size: 13px;">Reorder predictions</p>
+                </div>
+            </div>
+            <!-- Step 2 -->
+            <div class="row align-items-center g-4 mb-5 pb-5 border-bottom flex-lg-row-reverse" style="border-bottom: 1px solid #E6E0D4; border-color: #E6E0D4;">
+                <div class="col-lg-5">
+                    <span class="px-3 py-1 rounded-pill small mb-2 d-inline-block" style="border-radius: 50px; background-color: #E64A19; color: #0E0E0E; font-weight: 500; font-size: 13px; font-family: 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: 0.08em;">Step 02</span>
+                    <h4 class="h3 mb-3" style="font-family: 'Geist', system-ui, sans-serif; font-size: 24px; font-weight: 600; color: #0E0E0E;">Buying Rhythm and Next Order</h4>
+                    <p class="mb-3" style="line-height: 1.6; color: #55524c;">Each prediction shows the first and last order, the average interval and its deviation, the confidence, the usual quantity, the expected order date, the follow-up date and the overdue date.</p>
+                    <p class="small mb-0" style="line-height: 1.6; color: #55524c; font-size: 14px;">Next order = last order date + average interval.</p>
+                </div>
+                <div class="col-lg-7">
+                    <div class="p-2 rounded-4 border shadow-sm" style="background-color: #ffffff; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                        <img src="./assets/screenshots/step_2.png" alt="Prediction form" class="img-fluid rounded-3 w-100" style="border-radius: 12px;">
+                    </div>
+                    <p class="small text-center mt-2 mb-0" style="color: #7a766e; font-size: 13px;">Prediction form</p>
+                </div>
+            </div>
+            <!-- Step 3 -->
+            <div class="row align-items-center g-4 mb-5 pb-5 border-bottom" style="border-bottom: 1px solid #E6E0D4; border-color: #E6E0D4;">
+                <div class="col-lg-5">
+                    <span class="px-3 py-1 rounded-pill small mb-2 d-inline-block" style="border-radius: 50px; background-color: #E64A19; color: #0E0E0E; font-weight: 500; font-size: 13px; font-family: 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: 0.08em;">Step 03</span>
+                    <h4 class="h3 mb-3" style="font-family: 'Geist', system-ui, sans-serif; font-size: 24px; font-weight: 600; color: #0E0E0E;">Order History</h4>
+                    <p class="mb-3" style="line-height: 1.6; color: #55524c;">The orders the prediction is learnt from, with their dates and quantities.</p>
+                    <p class="small mb-0" style="line-height: 1.6; color: #55524c; font-size: 14px;">Only confirmed sales orders of the history window are used.</p>
+                </div>
+                <div class="col-lg-7">
+                    <div class="p-2 rounded-4 border shadow-sm" style="background-color: #ffffff; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                        <img src="./assets/screenshots/step_3.png" alt="Order history" class="img-fluid rounded-3 w-100" style="border-radius: 12px;">
+                    </div>
+                    <p class="small text-center mt-2 mb-0" style="color: #7a766e; font-size: 13px;">Order history</p>
+                </div>
+            </div>
+            <!-- Step 4 -->
+            <div class="row align-items-center g-4 mb-5 pb-5 border-bottom flex-lg-row-reverse" style="border-bottom: 1px solid #E6E0D4; border-color: #E6E0D4;">
+                <div class="col-lg-5">
+                    <span class="px-3 py-1 rounded-pill small mb-2 d-inline-block" style="border-radius: 50px; background-color: #E64A19; color: #0E0E0E; font-weight: 500; font-size: 13px; font-family: 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: 0.08em;">Step 04</span>
+                    <h4 class="h3 mb-3" style="font-family: 'Geist', system-ui, sans-serif; font-size: 24px; font-weight: 600; color: #0E0E0E;">Follow-up Activity</h4>
+                    <p class="mb-3" style="line-height: 1.6; color: #55524c;">Five days before the expected date the salesperson gets a <strong>Reorder Follow-up</strong> activity with the product, the usual quantity, the expected date and the rhythm.</p>
+                    <p class="small mb-0" style="line-height: 1.6; color: #55524c; font-size: 14px;">Every update of the prediction is logged in the chatter.</p>
+                </div>
+                <div class="col-lg-7">
+                    <div class="p-2 rounded-4 border shadow-sm" style="background-color: #ffffff; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                        <img src="./assets/screenshots/step_4.png" alt="Reorder follow-up activity" class="img-fluid rounded-3 w-100" style="border-radius: 12px;">
+                    </div>
+                    <p class="small text-center mt-2 mb-0" style="color: #7a766e; font-size: 13px;">Reorder follow-up activity</p>
+                </div>
+            </div>
+            <!-- Step 5 -->
+            <div class="row align-items-center g-4 mb-5 pb-5 border-bottom" style="border-bottom: 1px solid #E6E0D4; border-color: #E6E0D4;">
+                <div class="col-lg-5">
+                    <span class="px-3 py-1 rounded-pill small mb-2 d-inline-block" style="border-radius: 50px; background-color: #E64A19; color: #0E0E0E; font-weight: 500; font-size: 13px; font-family: 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: 0.08em;">Step 05</span>
+                    <h4 class="h3 mb-3" style="font-family: 'Geist', system-ui, sans-serif; font-size: 24px; font-weight: 600; color: #0E0E0E;">Prompt in the Systray</h4>
+                    <p class="mb-3" style="line-height: 1.6; color: #55524c;">The follow-ups appear in the salesperson's activities on the day they are created.</p>
+                    <p class="small mb-0" style="line-height: 1.6; color: #55524c; font-size: 14px;">Emma sees her reorders and the draft quotation prepared for Harbor Foods.</p>
+                </div>
+                <div class="col-lg-7">
+                    <div class="p-2 rounded-4 border shadow-sm" style="background-color: #ffffff; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                        <img src="./assets/screenshots/step_5.png" alt="Activities of the salesperson" class="img-fluid rounded-3 w-100" style="border-radius: 12px;">
+                    </div>
+                    <p class="small text-center mt-2 mb-0" style="color: #7a766e; font-size: 13px;">Activities of the salesperson</p>
+                </div>
+            </div>
+            <!-- Step 6 -->
+            <div class="row align-items-center g-4 mb-5 pb-5 border-bottom flex-lg-row-reverse" style="border-bottom: 1px solid #E6E0D4; border-color: #E6E0D4;">
+                <div class="col-lg-5">
+                    <span class="px-3 py-1 rounded-pill small mb-2 d-inline-block" style="border-radius: 50px; background-color: #E64A19; color: #0E0E0E; font-weight: 500; font-size: 13px; font-family: 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: 0.08em;">Step 06</span>
+                    <h4 class="h3 mb-3" style="font-family: 'Geist', system-ui, sans-serif; font-size: 24px; font-weight: 600; color: #0E0E0E;">Due Follow-ups</h4>
+                    <p class="mb-3" style="line-height: 1.6; color: #55524c;"><strong>Sales &gt; Reorders &gt; Due Follow-ups</strong> lists the open follow-ups. A salesperson with <strong>Own Documents Only</strong> access sees only their customers.</p>
+                    <p class="small mb-0" style="line-height: 1.6; color: #55524c; font-size: 14px;">Calendar view available for planning calls.</p>
+                </div>
+                <div class="col-lg-7">
+                    <div class="p-2 rounded-4 border shadow-sm" style="background-color: #ffffff; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                        <img src="./assets/screenshots/step_6.png" alt="Due follow-ups of the salesperson" class="img-fluid rounded-3 w-100" style="border-radius: 12px;">
+                    </div>
+                    <p class="small text-center mt-2 mb-0" style="color: #7a766e; font-size: 13px;">Due follow-ups of the salesperson</p>
+                </div>
+            </div>
+            <!-- Step 7 -->
+            <div class="row align-items-center g-4 mb-5 pb-5 border-bottom" style="border-bottom: 1px solid #E6E0D4; border-color: #E6E0D4;">
+                <div class="col-lg-5">
+                    <span class="px-3 py-1 rounded-pill small mb-2 d-inline-block" style="border-radius: 50px; background-color: #E64A19; color: #0E0E0E; font-weight: 500; font-size: 13px; font-family: 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: 0.08em;">Step 07</span>
+                    <h4 class="h3 mb-3" style="font-family: 'Geist', system-ui, sans-serif; font-size: 24px; font-weight: 600; color: #0E0E0E;">Draft Quotation Follow-up</h4>
+                    <p class="mb-3" style="line-height: 1.6; color: #55524c;">With the <strong>Draft Quotation</strong> type, one quotation per customer is prepared with every product due, at its usual quantity, plus an activity for the salesperson.</p>
+                    <p class="small mb-0" style="line-height: 1.6; color: #55524c; font-size: 14px;">The salesperson reviews it, sends it or confirms it.</p>
+                </div>
+                <div class="col-lg-7">
+                    <div class="p-2 rounded-4 border shadow-sm" style="background-color: #ffffff; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                        <img src="./assets/screenshots/step_7.png" alt="Draft quotation follow-up" class="img-fluid rounded-3 w-100" style="border-radius: 12px;">
+                    </div>
+                    <p class="small text-center mt-2 mb-0" style="color: #7a766e; font-size: 13px;">Draft quotation follow-up</p>
+                </div>
+            </div>
+            <!-- Step 8 -->
+            <div class="row align-items-center g-4 mb-5 pb-5 border-bottom flex-lg-row-reverse" style="border-bottom: 1px solid #E6E0D4; border-color: #E6E0D4;">
+                <div class="col-lg-5">
+                    <span class="px-3 py-1 rounded-pill small mb-2 d-inline-block" style="border-radius: 50px; background-color: #E64A19; color: #0E0E0E; font-weight: 500; font-size: 13px; font-family: 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: 0.08em;">Step 08</span>
+                    <h4 class="h3 mb-3" style="font-family: 'Geist', system-ui, sans-serif; font-size: 24px; font-weight: 600; color: #0E0E0E;">Opportunity Follow-up</h4>
+                    <p class="mb-3" style="line-height: 1.6; color: #55524c;">With the <strong>Opportunity</strong> type, an opportunity is created with the expected revenue, the expected closing date and the products in its notes.</p>
+                    <p class="small mb-0" style="line-height: 1.6; color: #55524c; font-size: 14px;">Expected revenue uses the customer's pricelist.</p>
+                </div>
+                <div class="col-lg-7">
+                    <div class="p-2 rounded-4 border shadow-sm" style="background-color: #ffffff; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                        <img src="./assets/screenshots/step_8.png" alt="Opportunity follow-up" class="img-fluid rounded-3 w-100" style="border-radius: 12px;">
+                    </div>
+                    <p class="small text-center mt-2 mb-0" style="color: #7a766e; font-size: 13px;">Opportunity follow-up</p>
+                </div>
+            </div>
+            <!-- Step 9 -->
+            <div class="row align-items-center g-4 mb-5 pb-5 border-bottom" style="border-bottom: 1px solid #E6E0D4; border-color: #E6E0D4;">
+                <div class="col-lg-5">
+                    <span class="px-3 py-1 rounded-pill small mb-2 d-inline-block" style="border-radius: 50px; background-color: #E64A19; color: #0E0E0E; font-weight: 500; font-size: 13px; font-family: 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: 0.08em;">Step 09</span>
+                    <h4 class="h3 mb-3" style="font-family: 'Geist', system-ui, sans-serif; font-size: 24px; font-weight: 600; color: #0E0E0E;">Reorder Products</h4>
+                    <p class="mb-3" style="line-height: 1.6; color: #55524c;">The <strong>Reorder Products</strong> tab lists the predictions behind the opportunity. <strong>New Quotation</strong> starts with these products at their usual quantity.</p>
+                    <p class="small mb-0" style="line-height: 1.6; color: #55524c; font-size: 14px;">Marking the opportunity won or lost works as usual.</p>
+                </div>
+                <div class="col-lg-7">
+                    <div class="p-2 rounded-4 border shadow-sm" style="background-color: #ffffff; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                        <img src="./assets/screenshots/step_9.png" alt="Reorder products on the opportunity" class="img-fluid rounded-3 w-100" style="border-radius: 12px;">
+                    </div>
+                    <p class="small text-center mt-2 mb-0" style="color: #7a766e; font-size: 13px;">Reorder products on the opportunity</p>
+                </div>
+            </div>
+            <!-- Step 10 -->
+            <div class="row align-items-center g-4 mb-5 pb-5 border-bottom flex-lg-row-reverse" style="border-bottom: 1px solid #E6E0D4; border-color: #E6E0D4;">
+                <div class="col-lg-5">
+                    <span class="px-3 py-1 rounded-pill small mb-2 d-inline-block" style="border-radius: 50px; background-color: #E64A19; color: #0E0E0E; font-weight: 500; font-size: 13px; font-family: 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: 0.08em;">Step 10</span>
+                    <h4 class="h3 mb-3" style="font-family: 'Geist', system-ui, sans-serif; font-size: 24px; font-weight: 600; color: #0E0E0E;">Prediction Updates Automatically</h4>
+                    <p class="mb-3" style="line-height: 1.6; color: #55524c;">When the customer orders, the prediction is updated immediately: new interval, usual quantity and expected date, and the open reorder activity is closed.</p>
+                    <p class="small mb-0" style="line-height: 1.6; color: #55524c; font-size: 14px;">No follow-up is created for a reorder the customer already placed.</p>
+                </div>
+                <div class="col-lg-7">
+                    <div class="p-2 rounded-4 border shadow-sm" style="background-color: #ffffff; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                        <img src="./assets/screenshots/step_10.png" alt="Prediction history in the chatter" class="img-fluid rounded-3 w-100" style="border-radius: 12px;">
+                    </div>
+                    <p class="small text-center mt-2 mb-0" style="color: #7a766e; font-size: 13px;">Prediction history in the chatter</p>
+                </div>
+            </div>
+            <!-- Step 11 -->
+            <div class="row align-items-center g-4 mb-5 pb-5 border-bottom" style="border-bottom: 1px solid #E6E0D4; border-color: #E6E0D4;">
+                <div class="col-lg-5">
+                    <span class="px-3 py-1 rounded-pill small mb-2 d-inline-block" style="border-radius: 50px; background-color: #E64A19; color: #0E0E0E; font-weight: 500; font-size: 13px; font-family: 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: 0.08em;">Step 11</span>
+                    <h4 class="h3 mb-3" style="font-family: 'Geist', system-ui, sans-serif; font-size: 24px; font-weight: 600; color: #0E0E0E;">Overdue Reorders</h4>
+                    <p class="mb-3" style="line-height: 1.6; color: #55524c;"><strong>Sales &gt; Reorders &gt; Overdue Reorders</strong> lists customers past their expected date by more than the tolerance, with the days overdue.</p>
+                    <p class="small mb-0" style="line-height: 1.6; color: #55524c; font-size: 14px;">Also available in <strong>CRM &gt; Sales</strong>.</p>
+                </div>
+                <div class="col-lg-7">
+                    <div class="p-2 rounded-4 border shadow-sm" style="background-color: #ffffff; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                        <img src="./assets/screenshots/step_11.png" alt="Overdue reorders" class="img-fluid rounded-3 w-100" style="border-radius: 12px;">
+                    </div>
+                    <p class="small text-center mt-2 mb-0" style="color: #7a766e; font-size: 13px;">Overdue reorders</p>
+                </div>
+            </div>
+            <!-- Step 12 -->
+            <div class="row align-items-center g-4 mb-5 pb-5 border-bottom flex-lg-row-reverse" style="border-bottom: 1px solid #E6E0D4; border-color: #E6E0D4;">
+                <div class="col-lg-5">
+                    <span class="px-3 py-1 rounded-pill small mb-2 d-inline-block" style="border-radius: 50px; background-color: #E64A19; color: #0E0E0E; font-weight: 500; font-size: 13px; font-family: 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: 0.08em;">Step 12</span>
+                    <h4 class="h3 mb-3" style="font-family: 'Geist', system-ui, sans-serif; font-size: 24px; font-weight: 600; color: #0E0E0E;">Overdue Customer</h4>
+                    <p class="mb-3" style="line-height: 1.6; color: #55524c;">An overdue prediction keeps its open follow-up and shows the days overdue.</p>
+                    <p class="small mb-0" style="line-height: 1.6; color: #55524c; font-size: 14px;">Northwind Logistics has not reordered stretch wrap for 19 days.</p>
+                </div>
+                <div class="col-lg-7">
+                    <div class="p-2 rounded-4 border shadow-sm" style="background-color: #ffffff; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                        <img src="./assets/screenshots/step_12.png" alt="Overdue prediction" class="img-fluid rounded-3 w-100" style="border-radius: 12px;">
+                    </div>
+                    <p class="small text-center mt-2 mb-0" style="color: #7a766e; font-size: 13px;">Overdue prediction</p>
+                </div>
+            </div>
+            <!-- Step 13 -->
+            <div class="row align-items-center g-4 mb-5 pb-5 border-bottom" style="border-bottom: 1px solid #E6E0D4; border-color: #E6E0D4;">
+                <div class="col-lg-5">
+                    <span class="px-3 py-1 rounded-pill small mb-2 d-inline-block" style="border-radius: 50px; background-color: #E64A19; color: #0E0E0E; font-weight: 500; font-size: 13px; font-family: 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: 0.08em;">Step 13</span>
+                    <h4 class="h3 mb-3" style="font-family: 'Geist', system-ui, sans-serif; font-size: 24px; font-weight: 600; color: #0E0E0E;">Dismiss with a Reason</h4>
+                    <p class="mb-3" style="line-height: 1.6; color: #55524c;">When the customer will not reorder this time, <strong>Dismiss</strong> records the reason and a note and closes the follow-up.</p>
+                    <p class="small mb-0" style="line-height: 1.6; color: #55524c; font-size: 14px;">Reasons: still has stock, bought from a competitor, lower demand, will order later, other.</p>
+                </div>
+                <div class="col-lg-7">
+                    <div class="p-2 rounded-4 border shadow-sm" style="background-color: #ffffff; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                        <img src="./assets/screenshots/step_13.png" alt="Dismiss reorder" class="img-fluid rounded-3 w-100" style="border-radius: 12px;">
+                    </div>
+                    <p class="small text-center mt-2 mb-0" style="color: #7a766e; font-size: 13px;">Dismiss reorder</p>
+                </div>
+            </div>
+            <!-- Step 14 -->
+            <div class="row align-items-center g-4 mb-5 pb-5 border-bottom flex-lg-row-reverse" style="border-bottom: 1px solid #E6E0D4; border-color: #E6E0D4;">
+                <div class="col-lg-5">
+                    <span class="px-3 py-1 rounded-pill small mb-2 d-inline-block" style="border-radius: 50px; background-color: #E64A19; color: #0E0E0E; font-weight: 500; font-size: 13px; font-family: 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: 0.08em;">Step 14</span>
+                    <h4 class="h3 mb-3" style="font-family: 'Geist', system-ui, sans-serif; font-size: 24px; font-weight: 600; color: #0E0E0E;">Dismissed Reorder</h4>
+                    <p class="mb-3" style="line-height: 1.6; color: #55524c;">The reason stays on the prediction and in the chatter. The next order starts a new cycle.</p>
+                    <p class="small mb-0" style="line-height: 1.6; color: #55524c; font-size: 14px;">Dismissed reorders are not listed as overdue.</p>
+                </div>
+                <div class="col-lg-7">
+                    <div class="p-2 rounded-4 border shadow-sm" style="background-color: #ffffff; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                        <img src="./assets/screenshots/step_14.png" alt="Dismissed prediction" class="img-fluid rounded-3 w-100" style="border-radius: 12px;">
+                    </div>
+                    <p class="small text-center mt-2 mb-0" style="color: #7a766e; font-size: 13px;">Dismissed prediction</p>
+                </div>
+            </div>
+            <!-- Step 15 -->
+            <div class="row align-items-center g-4 mb-5 pb-5 border-bottom" style="border-bottom: 1px solid #E6E0D4; border-color: #E6E0D4;">
+                <div class="col-lg-5">
+                    <span class="px-3 py-1 rounded-pill small mb-2 d-inline-block" style="border-radius: 50px; background-color: #E64A19; color: #0E0E0E; font-weight: 500; font-size: 13px; font-family: 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: 0.08em;">Step 15</span>
+                    <h4 class="h3 mb-3" style="font-family: 'Geist', system-ui, sans-serif; font-size: 24px; font-weight: 600; color: #0E0E0E;">Irregular Buyers</h4>
+                    <p class="mb-3" style="line-height: 1.6; color: #55524c;">Customers whose intervals vary by more than 50% are flagged with <strong>Low</strong> confidence. Without a salesperson, the leader of the sales team receives the follow-up.</p>
+                    <p class="small mb-0" style="line-height: 1.6; color: #55524c; font-size: 14px;">Low-confidence follow-ups can be skipped in Settings.</p>
+                </div>
+                <div class="col-lg-7">
+                    <div class="p-2 rounded-4 border shadow-sm" style="background-color: #ffffff; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                        <img src="./assets/screenshots/step_15.png" alt="Low-confidence prediction" class="img-fluid rounded-3 w-100" style="border-radius: 12px;">
+                    </div>
+                    <p class="small text-center mt-2 mb-0" style="color: #7a766e; font-size: 13px;">Low-confidence prediction</p>
+                </div>
+            </div>
+            <!-- Step 16 -->
+            <div class="row align-items-center g-4 mb-5 pb-5 border-bottom flex-lg-row-reverse" style="border-bottom: 1px solid #E6E0D4; border-color: #E6E0D4;">
+                <div class="col-lg-5">
+                    <span class="px-3 py-1 rounded-pill small mb-2 d-inline-block" style="border-radius: 50px; background-color: #E64A19; color: #0E0E0E; font-weight: 500; font-size: 13px; font-family: 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: 0.08em;">Step 16</span>
+                    <h4 class="h3 mb-3" style="font-family: 'Geist', system-ui, sans-serif; font-size: 24px; font-weight: 600; color: #0E0E0E;">Calendar of Reorders</h4>
+                    <p class="mb-3" style="line-height: 1.6; color: #55524c;">The calendar shows the expected reorders of the coming weeks by salesperson.</p>
+                    <p class="small mb-0" style="line-height: 1.6; color: #55524c; font-size: 14px;">Filter by salesperson in the side panel.</p>
+                </div>
+                <div class="col-lg-7">
+                    <div class="p-2 rounded-4 border shadow-sm" style="background-color: #ffffff; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                        <img src="./assets/screenshots/step_16.png" alt="Expected reorders calendar" class="img-fluid rounded-3 w-100" style="border-radius: 12px;">
+                    </div>
+                    <p class="small text-center mt-2 mb-0" style="color: #7a766e; font-size: 13px;">Expected reorders calendar</p>
+                </div>
+            </div>
+            <!-- Step 17 -->
+            <div class="row align-items-center g-4 mb-5 pb-5 border-bottom" style="border-bottom: 1px solid #E6E0D4; border-color: #E6E0D4;">
+                <div class="col-lg-5">
+                    <span class="px-3 py-1 rounded-pill small mb-2 d-inline-block" style="border-radius: 50px; background-color: #E64A19; color: #0E0E0E; font-weight: 500; font-size: 13px; font-family: 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: 0.08em;">Step 17</span>
+                    <h4 class="h3 mb-3" style="font-family: 'Geist', system-ui, sans-serif; font-size: 24px; font-weight: 600; color: #0E0E0E;">Reorders by Salesperson</h4>
+                    <p class="mb-3" style="line-height: 1.6; color: #55524c;">Pivot and graph views count reorders by salesperson, status, confidence, customer or product.</p>
+                    <p class="small mb-0" style="line-height: 1.6; color: #55524c; font-size: 14px;">Group by expected week to plan the workload.</p>
+                </div>
+                <div class="col-lg-7">
+                    <div class="p-2 rounded-4 border shadow-sm" style="background-color: #ffffff; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                        <img src="./assets/screenshots/step_17.png" alt="Reorder analysis" class="img-fluid rounded-3 w-100" style="border-radius: 12px;">
+                    </div>
+                    <p class="small text-center mt-2 mb-0" style="color: #7a766e; font-size: 13px;">Reorder analysis</p>
+                </div>
+            </div>
+            <!-- Step 18 -->
+            <div class="row align-items-center g-4 mb-5 pb-5 border-bottom flex-lg-row-reverse" style="border-bottom: 1px solid #E6E0D4; border-color: #E6E0D4;">
+                <div class="col-lg-5">
+                    <span class="px-3 py-1 rounded-pill small mb-2 d-inline-block" style="border-radius: 50px; background-color: #E64A19; color: #0E0E0E; font-weight: 500; font-size: 13px; font-family: 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: 0.08em;">Step 18</span>
+                    <h4 class="h3 mb-3" style="font-family: 'Geist', system-ui, sans-serif; font-size: 24px; font-weight: 600; color: #0E0E0E;">Settings</h4>
+                    <p class="mb-3" style="line-height: 1.6; color: #55524c;"><strong>Sales &gt; Configuration &gt; Settings &gt; Reorder Prediction</strong>: history window, minimum orders, follow-up type, lead time, default user, overdue tolerance and low-confidence follow-ups.</p>
+                    <p class="small mb-0" style="line-height: 1.6; color: #55524c; font-size: 14px;">Changing a setting recalculates the predictions immediately.</p>
+                </div>
+                <div class="col-lg-7">
+                    <div class="p-2 rounded-4 border shadow-sm" style="background-color: #ffffff; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                        <img src="./assets/screenshots/step_18.png" alt="Reorder Prediction settings" class="img-fluid rounded-3 w-100" style="border-radius: 12px;">
+                    </div>
+                    <p class="small text-center mt-2 mb-0" style="color: #7a766e; font-size: 13px;">Reorder Prediction settings</p>
+                </div>
+            </div>
+            <!-- Step 19 -->
+            <div class="row align-items-center g-4 mb-5 pb-5 border-bottom" style="border-bottom: 1px solid #E6E0D4; border-color: #E6E0D4;">
+                <div class="col-lg-5">
+                    <span class="px-3 py-1 rounded-pill small mb-2 d-inline-block" style="border-radius: 50px; background-color: #E64A19; color: #0E0E0E; font-weight: 500; font-size: 13px; font-family: 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: 0.08em;">Step 19</span>
+                    <h4 class="h3 mb-3" style="font-family: 'Geist', system-ui, sans-serif; font-size: 24px; font-weight: 600; color: #0E0E0E;">On the Customer</h4>
+                    <p class="mb-3" style="line-height: 1.6; color: #55524c;">A <strong>Reorders</strong> smart button on the customer, and on the <strong>Sales &amp; Purchase</strong> tab the follow-up type override and the exclusion option.</p>
+                    <p class="small mb-0" style="line-height: 1.6; color: #55524c; font-size: 14px;">Harbor Foods always receives a draft quotation.</p>
+                </div>
+                <div class="col-lg-7">
+                    <div class="p-2 rounded-4 border shadow-sm" style="background-color: #ffffff; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                        <img src="./assets/screenshots/step_19.png" alt="Customer reorder settings" class="img-fluid rounded-3 w-100" style="border-radius: 12px;">
+                    </div>
+                    <p class="small text-center mt-2 mb-0" style="color: #7a766e; font-size: 13px;">Customer reorder settings</p>
+                </div>
+            </div>
+            <!-- Step 20 -->
+            <div class="row align-items-center g-4 mb-5 pb-5 border-bottom flex-lg-row-reverse" style="border-bottom: 1px solid #E6E0D4; border-color: #E6E0D4;">
+                <div class="col-lg-5">
+                    <span class="px-3 py-1 rounded-pill small mb-2 d-inline-block" style="border-radius: 50px; background-color: #E64A19; color: #0E0E0E; font-weight: 500; font-size: 13px; font-family: 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: 0.08em;">Step 20</span>
+                    <h4 class="h3 mb-3" style="font-family: 'Geist', system-ui, sans-serif; font-size: 24px; font-weight: 600; color: #0E0E0E;">Exclude Products and Categories</h4>
+                    <p class="mb-3" style="line-height: 1.6; color: #55524c;">Tick <strong>Exclude from Reorder Prediction</strong> on a product category (including its subcategories) or on a product.</p>
+                    <p class="small mb-0" style="line-height: 1.6; color: #55524c; font-size: 14px;">Useful for deposits, samples and one-off items.</p>
+                </div>
+                <div class="col-lg-7">
+                    <div class="p-2 rounded-4 border shadow-sm" style="background-color: #ffffff; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                        <img src="./assets/screenshots/step_20.png" alt="Excluded product category" class="img-fluid rounded-3 w-100" style="border-radius: 12px;">
+                    </div>
+                    <p class="small text-center mt-2 mb-0" style="color: #7a766e; font-size: 13px;">Excluded product category</p>
+                </div>
+            </div>
+            <!-- Step 21 -->
+            <div class="row align-items-center g-4 mb-5 pb-5 border-bottom" style="border-bottom: 1px solid #E6E0D4; border-color: #E6E0D4;">
+                <div class="col-lg-5">
+                    <span class="px-3 py-1 rounded-pill small mb-2 d-inline-block" style="border-radius: 50px; background-color: #E64A19; color: #0E0E0E; font-weight: 500; font-size: 13px; font-family: 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: 0.08em;">Step 21</span>
+                    <h4 class="h3 mb-3" style="font-family: 'Geist', system-ui, sans-serif; font-size: 24px; font-weight: 600; color: #0E0E0E;">Excluded Predictions</h4>
+                    <p class="mb-3" style="line-height: 1.6; color: #55524c;">Excluded predictions are kept but receive no follow-up and are never overdue. Use the <strong>Excluded</strong> filter to review them.</p>
+                    <p class="small mb-0" style="line-height: 1.6; color: #55524c; font-size: 14px;">Single customer/product pairs can also be excluded from the prediction form.</p>
+                </div>
+                <div class="col-lg-7">
+                    <div class="p-2 rounded-4 border shadow-sm" style="background-color: #ffffff; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                        <img src="./assets/screenshots/step_21.png" alt="Excluded predictions" class="img-fluid rounded-3 w-100" style="border-radius: 12px;">
+                    </div>
+                    <p class="small text-center mt-2 mb-0" style="color: #7a766e; font-size: 13px;">Excluded predictions</p>
+                </div>
+            </div>
+            <!-- Step 22 -->
+            <div class="row align-items-center g-4 mb-5 pb-5 border-bottom flex-lg-row-reverse" style="border-bottom: 1px solid #E6E0D4; border-color: #E6E0D4;">
+                <div class="col-lg-5">
+                    <span class="px-3 py-1 rounded-pill small mb-2 d-inline-block" style="border-radius: 50px; background-color: #E64A19; color: #0E0E0E; font-weight: 500; font-size: 13px; font-family: 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: 0.08em;">Step 22</span>
+                    <h4 class="h3 mb-3" style="font-family: 'Geist', system-ui, sans-serif; font-size: 24px; font-weight: 600; color: #0E0E0E;">Dismiss Reasons</h4>
+                    <p class="mb-3" style="line-height: 1.6; color: #55524c;"><strong>Sales &gt; Configuration &gt; Reorder Dismiss Reasons</strong>: add, reorder or archive the reasons salespeople choose from.</p>
+                    <p class="small mb-0" style="line-height: 1.6; color: #55524c; font-size: 14px;">Five reasons are installed by default.</p>
+                </div>
+                <div class="col-lg-7">
+                    <div class="p-2 rounded-4 border shadow-sm" style="background-color: #ffffff; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                        <img src="./assets/screenshots/step_22.png" alt="Dismiss reasons" class="img-fluid rounded-3 w-100" style="border-radius: 12px;">
+                    </div>
+                    <p class="small text-center mt-2 mb-0" style="color: #7a766e; font-size: 13px;">Dismiss reasons</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- WORKFLOW RECORDINGS -->
+        <section id="recordings" class="p-4 p-md-5 border-top" style="background-color: #F5F1E9; border-top: 1px solid #E6E0D4; border-color: #E6E0D4;">
+            <div class="text-center mb-5">
+                <span class="badge px-3 py-1.5 rounded-pill mb-2" style="display: inline-block; padding: 5px 14px; font-size: 12px; font-weight: 500; line-height: 1.4; letter-spacing: 0.08em; background-color: #E64A19; color: #0E0E0E; border-radius: 100px; font-family: 'JetBrains Mono', monospace; text-transform: uppercase;">SEE IT IN ACTION</span>
+                <h3 class="h2" style="font-family: 'Geist', system-ui, sans-serif; font-size: 30px; font-weight: 600; color: #0E0E0E;">Workflow <span style="font-family: 'Instrument Serif', serif; font-style: italic; font-weight: 400; color: #E64A19;">Recordings</span></h3>
+                <p class="" style="color: #7a766e;">The main workflows, recorded in Odoo 19</p>
+            </div>
+
+            <div class="row g-4">
+                <div class="col-lg-6">
+                    <div class="p-3 rounded-4 border shadow-sm h-100" style="background-color: #ffffff; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                        <h4 class="h5 mb-2" style="font-family: 'Geist', system-ui, sans-serif; font-size: 18px; font-weight: 600; color: #0E0E0E;">From Follow-up to Order</h4>
+                        <p class="small mb-3" style="line-height: 1.6; color: #55524c; font-size: 14px;">The salesperson opens a due follow-up, creates the quotation at the usual quantity and confirms it. The prediction moves forward and the activity is closed.</p>
+                        <img src="./assets/gifs/activity_to_quotation.gif" alt="From Follow-up to Order" class="img-fluid rounded-3 w-100" style="border-radius: 12px; border: 1px solid #E6E0D4;">
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="p-3 rounded-4 border shadow-sm h-100" style="background-color: #ffffff; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                        <h4 class="h5 mb-2" style="font-family: 'Geist', system-ui, sans-serif; font-size: 18px; font-weight: 600; color: #0E0E0E;">Draft Quotation Follow-up</h4>
+                        <p class="small mb-3" style="line-height: 1.6; color: #55524c; font-size: 14px;">The draft quotation prepared for Harbor Foods is confirmed; the prediction learns from the new order and waits for the next cycle.</p>
+                        <img src="./assets/gifs/quotation_followup.gif" alt="Draft Quotation Follow-up" class="img-fluid rounded-3 w-100" style="border-radius: 12px; border: 1px solid #E6E0D4;">
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="p-3 rounded-4 border shadow-sm h-100" style="background-color: #ffffff; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                        <h4 class="h5 mb-2" style="font-family: 'Geist', system-ui, sans-serif; font-size: 18px; font-weight: 600; color: #0E0E0E;">Overdue Reorder Dismissed</h4>
+                        <p class="small mb-3" style="line-height: 1.6; color: #55524c; font-size: 14px;">The sales manager reviews the overdue reorders, opens one and dismisses it with a reason and a note. It leaves the overdue list.</p>
+                        <img src="./assets/gifs/overdue_dismiss.gif" alt="Overdue Reorder Dismissed" class="img-fluid rounded-3 w-100" style="border-radius: 12px; border: 1px solid #E6E0D4;">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FAQ SECTION -->
+        <section id="faq" class="p-4 p-md-5 border-top" style="background-color: #F5F1E9; border-top: 1px solid #E6E0D4; border-color: #E6E0D4;">
+            <div class="text-center mb-5">
+                <h3 class="h2" style="font-family: 'Geist', system-ui, sans-serif; font-size: 30px; font-weight: 600; color: #0E0E0E;">Frequently Asked <span style="font-family: 'Instrument Serif', serif; font-style: italic; font-weight: 400; color: #E64A19;">Questions</span></h3>
+                <p style="color: #7a766e;">Click any question below to expand or collapse details</p>
+            </div>
+            <div class="row justify-content-center">
+                <div class="col-lg-10">
+            <details open style="margin-bottom: 16px; border: 1px solid #E6E0D4; border-radius: 12px; overflow: hidden; box-shadow: 0 2px 4px rgba(0,0,0,0.02); background-color: #ffffff;">
+                <summary style="background-color: #0E0E0E; color: #F5F1E9; font-family: 'Geist', system-ui, sans-serif; font-weight: 600; padding: 14px 20px; font-size: 15px; cursor: pointer; list-style-position: inside; border-left: 4px solid #E64A19;">
+                    1. Is the app compatible with Odoo Community?
+                </summary>
+                <div style="color: #3b3934; font-size: 14px; line-height: 1.6; padding: 16px 20px; border-top: 1px solid #E6E0D4; background-color: #ffffff;">
+                    Yes. It needs Sales and CRM, both part of Odoo Community, and was tested on Odoo 19 Community.
+                </div>
+            </details>
+            <details style="margin-bottom: 16px; border: 1px solid #E6E0D4; border-radius: 12px; overflow: hidden; box-shadow: 0 2px 4px rgba(0,0,0,0.02); background-color: #ffffff;">
+                <summary style="background-color: #0E0E0E; color: #F5F1E9; font-family: 'Geist', system-ui, sans-serif; font-weight: 600; padding: 14px 20px; font-size: 15px; cursor: pointer; list-style-position: inside; border-left: 4px solid #E64A19;">
+                    2. Which sales are used?
+                </summary>
+                <div style="color: #3b3934; font-size: 14px; line-height: 1.6; padding: 16px 20px; border-top: 1px solid #E6E0D4; background-color: #ffffff;">
+                    Confirmed sales orders of the last 12 months (configurable). Quotations and cancelled orders are ignored. Orders of a contact count for its company, and several orders on the same day count as one order.
+                </div>
+            </details>
+            <details style="margin-bottom: 16px; border: 1px solid #E6E0D4; border-radius: 12px; overflow: hidden; box-shadow: 0 2px 4px rgba(0,0,0,0.02); background-color: #ffffff;">
+                <summary style="background-color: #0E0E0E; color: #F5F1E9; font-family: 'Geist', system-ui, sans-serif; font-weight: 600; padding: 14px 20px; font-size: 15px; cursor: pointer; list-style-position: inside; border-left: 4px solid #E64A19;">
+                    3. How is the next order date calculated?
+                </summary>
+                <div style="color: #3b3934; font-size: 14px; line-height: 1.6; padding: 16px 20px; border-top: 1px solid #E6E0D4; background-color: #ffffff;">
+                    The average number of days between consecutive orders is added to the last order date. Example: orders on 1 Jan, 31 Jan and 2 Mar give an interval of 30 days and an expected order on 1 Apr.
+                </div>
+            </details>
+            <details style="margin-bottom: 16px; border: 1px solid #E6E0D4; border-radius: 12px; overflow: hidden; box-shadow: 0 2px 4px rgba(0,0,0,0.02); background-color: #ffffff;">
+                <summary style="background-color: #0E0E0E; color: #F5F1E9; font-family: 'Geist', system-ui, sans-serif; font-weight: 600; padding: 14px 20px; font-size: 15px; cursor: pointer; list-style-position: inside; border-left: 4px solid #E64A19;">
+                    4. When is the follow-up created?
+                </summary>
+                <div style="color: #3b3934; font-size: 14px; line-height: 1.6; padding: 16px 20px; border-top: 1px solid #E6E0D4; background-color: #ffffff;">
+                    The daily job creates it on the follow-up date (expected date minus the lead time, 5 days by default) or on the next run after it, as long as the reorder is not yet overdue. Only one follow-up is created per expected order.
+                </div>
+            </details>
+            <details style="margin-bottom: 16px; border: 1px solid #E6E0D4; border-radius: 12px; overflow: hidden; box-shadow: 0 2px 4px rgba(0,0,0,0.02); background-color: #ffffff;">
+                <summary style="background-color: #0E0E0E; color: #F5F1E9; font-family: 'Geist', system-ui, sans-serif; font-weight: 600; padding: 14px 20px; font-size: 15px; cursor: pointer; list-style-position: inside; border-left: 4px solid #E64A19;">
+                    5. What happens when the customer orders early?
+                </summary>
+                <div style="color: #3b3934; font-size: 14px; line-height: 1.6; padding: 16px 20px; border-top: 1px solid #E6E0D4; background-color: #ffffff;">
+                    Confirming the order updates the prediction immediately. The expected date moves forward, so no follow-up is created for the order already placed, and an open reorder activity is closed.
+                </div>
+            </details>
+            <details style="margin-bottom: 16px; border: 1px solid #E6E0D4; border-radius: 12px; overflow: hidden; box-shadow: 0 2px 4px rgba(0,0,0,0.02); background-color: #ffffff;">
+                <summary style="background-color: #0E0E0E; color: #F5F1E9; font-family: 'Geist', system-ui, sans-serif; font-weight: 600; padding: 14px 20px; font-size: 15px; cursor: pointer; list-style-position: inside; border-left: 4px solid #E64A19;">
+                    6. Who receives the follow-up?
+                </summary>
+                <div style="color: #3b3934; font-size: 14px; line-height: 1.6; padding: 16px 20px; border-top: 1px solid #E6E0D4; background-color: #ffffff;">
+                    The customer's salesperson, else the leader of the sales team of the customer's last order, else the Default Follow-up User of the company. Without any of them the prediction stays on the list without a follow-up.
+                </div>
+            </details>
+            <details style="margin-bottom: 16px; border: 1px solid #E6E0D4; border-radius: 12px; overflow: hidden; box-shadow: 0 2px 4px rgba(0,0,0,0.02); background-color: #ffffff;">
+                <summary style="background-color: #0E0E0E; color: #F5F1E9; font-family: 'Geist', system-ui, sans-serif; font-weight: 600; padding: 14px 20px; font-size: 15px; cursor: pointer; list-style-position: inside; border-left: 4px solid #E64A19;">
+                    7. How are irregular buyers handled?
+                </summary>
+                <div style="color: #3b3934; font-size: 14px; line-height: 1.6; padding: 16px 20px; border-top: 1px solid #E6E0D4; background-color: #ffffff;">
+                    The confidence is High when the intervals vary by 25% or less, Medium up to 50%, and Low above. Low-confidence pairs are still predicted; you can skip their follow-ups in Settings.
+                </div>
+            </details>
+            <details style="margin-bottom: 16px; border: 1px solid #E6E0D4; border-radius: 12px; overflow: hidden; box-shadow: 0 2px 4px rgba(0,0,0,0.02); background-color: #ffffff;">
+                <summary style="background-color: #0E0E0E; color: #F5F1E9; font-family: 'Geist', system-ui, sans-serif; font-weight: 600; padding: 14px 20px; font-size: 15px; cursor: pointer; list-style-position: inside; border-left: 4px solid #E64A19;">
+                    8. Does the app create orders automatically?
+                </summary>
+                <div style="color: #3b3934; font-size: 14px; line-height: 1.6; padding: 16px 20px; border-top: 1px solid #E6E0D4; background-color: #ffffff;">
+                    No. It prepares draft quotations or opportunities at most; the salesperson always reviews and confirms. It sends no email to customers.
+                </div>
+            </details>
+            <details style="margin-bottom: 16px; border: 1px solid #E6E0D4; border-radius: 12px; overflow: hidden; box-shadow: 0 2px 4px rgba(0,0,0,0.02); background-color: #ffffff;">
+                <summary style="background-color: #0E0E0E; color: #F5F1E9; font-family: 'Geist', system-ui, sans-serif; font-weight: 600; padding: 14px 20px; font-size: 15px; cursor: pointer; list-style-position: inside; border-left: 4px solid #E64A19;">
+                    9. How do I get technical support?
+                </summary>
+                <div style="color: #3b3934; font-size: 14px; line-height: 1.6; padding: 16px 20px; border-top: 1px solid #E6E0D4; background-color: #ffffff;">
+                    Email our engineering team at <a href="mailto:support@incipientcorp.com" style="color: #E64A19; font-weight: 600;">support@incipientcorp.com</a>. We respond within 24 hours.
+                </div>
+            </details>
+                </div>
+            </div>
+        </section>
+
+        <!-- SERVICE TRUST & CONTACT CARDS -->
+        <section id="support" class="p-4 p-md-5 border-top" style="background-color: #ffffff; border-top: 1px solid #E6E0D4; border-color: #E6E0D4;">
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="p-4 rounded-4 border text-center h-100 shadow-sm" style="background-color: #F5F1E9; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                        <div class="h3 mb-2" style="font-size: 24px;">🌐</div>
+                        <h5 class="mb-1" style="font-family: 'Geist', system-ui, sans-serif; font-weight: 600; color: #0E0E0E;">Pre-Sales Enquiry</h5>
+                        <p class="small mb-2" style="color: #55524c; font-size: 14px;">Schedule a live walkthrough with our technical team.</p>
+                        <a href="mailto:support@incipientcorp.com" class="text-decoration-underline small" style="font-weight: 600; color: #E64A19; font-size: 14px;">support@incipientcorp.com</a>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="p-4 rounded-4 border text-center h-100 shadow-sm" style="background-color: #F5F1E9; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                        <div class="h3 mb-2" style="font-size: 24px;">🛠️</div>
+                        <h5 class="mb-1" style="font-family: 'Geist', system-ui, sans-serif; font-weight: 600; color: #0E0E0E;">Custom Development</h5>
+                        <p class="small mb-2" style="color: #55524c; font-size: 14px;">Request custom Odoo features or workflow tweaks.</p>
+                        <a href="mailto:support@incipientcorp.com" class="text-decoration-underline small" style="font-weight: 600; color: #E64A19; font-size: 14px;">support@incipientcorp.com</a>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="p-4 rounded-4 border text-center h-100 shadow-sm" style="background-color: #F5F1E9; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                        <div class="h3 mb-2" style="font-size: 24px;">🎧</div>
+                        <h5 class="mb-1" style="font-family: 'Geist', system-ui, sans-serif; font-weight: 600; color: #0E0E0E;">Lifetime Support</h5>
+                        <p class="small mb-2" style="color: #55524c; font-size: 14px;">Direct assistance for configuration & upgrades.</p>
+                        <a href="mailto:support@incipientcorp.com" class="text-decoration-underline small" style="font-weight: 600; color: #E64A19; font-size: 14px;">support@incipientcorp.com</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FOOTER BANNER -->
+        <footer style="background-color: #0E0E0E; color: #ffffff; text-align: center; padding: 40px 20px; border-radius: 0 0 24px 24px; border-top: 1px solid #1c1c1c;">
+            <div style="text-align: center;">
+                <img src="incipient-corp.png" alt="Incipient Corp" style="height: 48px; filter: brightness(0) invert(1); margin-bottom: 16px; display: inline-block;">
+            </div>
+            <h3 style="color: #ffffff; font-family: 'Geist', system-ui, sans-serif; font-size: 22px; font-weight: 600; margin-bottom: 8px; text-align: center;">Incipient Corp — Enterprise Odoo Solutions</h3>
+            <p style="color: #c9c2b5; font-size: 14px; max-width: 600px; margin: 0 auto 24px auto; line-height: 1.6; text-align: center;">High-performance, business-tested Odoo apps designed for accounting, sales, and supply chain excellence.</p>
+            <div style="text-align: center; width: 100%; margin-top: 20px;">
+                <a href="mailto:support@incipientcorp.com" style="background-color: #E64A19; color: #0E0E0E; font-family: 'JetBrains Mono', monospace; font-weight: 500; padding: 12px 28px; border-radius: 50px; text-decoration: none; display: inline-block; margin: 6px; box-shadow: 0 4px 10px rgba(0,0,0,0.3); text-transform: uppercase; letter-spacing: 0.08em;">Pre-Sales Enquiries</a>
+                <a href="mailto:support@incipientcorp.com" style="background-color: #E64A19; color: #0E0E0E; font-family: 'JetBrains Mono', monospace; font-weight: 500; padding: 12px 28px; border-radius: 50px; text-decoration: none; display: inline-block; margin: 6px; box-shadow: 0 4px 10px rgba(0,0,0,0.3); text-transform: uppercase; letter-spacing: 0.08em;">Technical Support</a>
+            </div>
+        </footer>
+
+    </div>
+    <!-- Bootstrap 5 JavaScript Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>

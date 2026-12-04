@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_sale_order_version_wizard_form" model="ir.ui.view">
+        <field name="name">sale.order.version.wizard.form</field>
+        <field name="model">sale.order.version.wizard</field>
+        <field name="arch" type="xml">
+            <form>
+                <field name="order_id" invisible="1" force_save="1"/>
+                <field name="mode" invisible="1" force_save="1"/>
+                <div class="alert alert-info" role="status" invisible="mode != 'version'">
+                    <strong><field name="current_version_name" class="d-inline"/></strong> will be kept read-only
+                    and you continue on <strong><field name="next_version_name" class="d-inline"/></strong>.
+                    The customer portal and sent documents always show the latest version.
+                </div>
+                <div class="alert alert-warning" role="status" invisible="mode != 'amendment'">
+                    The confirmed order is saved as it is now and its lines are unlocked. A revision
+                    <strong><field name="next_version_name" class="d-inline"/></strong> records your changes when you
+                    click <strong>Finish Amendment</strong>. Deliveries follow the changes as in standard Odoo.
+                </div>
+                <group>
+                    <field name="reason_category_id" options="{'no_create': True}"/>
+                    <field name="reason" placeholder="e.g. Customer requested a 5% discount" required="1"/>
+                </group>
+                <footer>
+                    <button name="action_confirm" type="object" string="Create Version" class="btn-primary"
+                            data-hotkey="q" invisible="mode != 'version'"/>
+                    <button name="action_confirm" type="object" string="Start Amendment" class="btn-primary"
+                            data-hotkey="q" invisible="mode != 'amendment'"/>
+                    <button string="Cancel" class="btn-secondary" special="cancel" data-hotkey="x"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>

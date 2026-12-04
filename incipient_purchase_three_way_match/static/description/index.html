@@ -1,0 +1,983 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1" name="viewport"/>
+    <title>Three-Way Match Panel &amp; Bill Exceptions | Incipient Corp</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com" rel="preconnect"/>
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+    <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap"
+          rel="stylesheet"/>
+    <!-- Bootstrap 5 CSS -->
+    <link href="index_file.css" rel="stylesheet"/>
+</head>
+
+<body style="font-family: 'Geist', system-ui, sans-serif; background-color: #F5F1E9; color: #0E0E0E;"
+      class="py-4 py-md-5">
+<div class="container p-0 overflow-hidden shadow-lg"
+     style="border-radius: 24px; border: 1px solid #E6E0D4; font-family: 'Geist', system-ui, sans-serif; scroll-behavior: smooth; background-color: #ffffff;">
+
+    <!-- BRAND HEADER -->
+    <header id="top"
+            class="d-flex flex-column flex-md-row align-items-center justify-content-between p-4 px-md-5 border-bottom gap-3"
+            style="background-color: #ffffff; border-bottom: 1px solid #E6E0D4;">
+        <div class="d-flex align-items-center gap-3">
+            <img src="incipient-corp.png" alt="Incipient Corp" style="height: 50px; object-fit: contain;">
+            <div class="border-start ps-3">
+                <h1 class="h5 mb-1"
+                    style="font-family: 'Geist', system-ui, sans-serif; letter-spacing: -0.3px; color: #0E0E0E; font-size: 18px; font-weight: 600;">
+                    Three-Way Match Panel &amp; Bill Exceptions</h1>
+                <span class="badge px-3 py-1 rounded-pill small"
+                      style="font-size: 11px; background-color: #0E0E0E; color: #ffffff; display: inline-block; padding: 5px 14px; font-weight: 600; line-height: 1.4; letter-spacing: 0.3px; border-radius: 50px;">Incipient Enterprise Suite</span>
+            </div>
+        </div>
+        <div class="d-flex align-items-center gap-2">
+            <span style="background-color: #E64A19; color: #0E0E0E; padding: 6px 18px; border-radius: 100px; font-family: 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: 0.08em; font-weight: 500; font-size: 12px; display: inline-block;">Odoo 19.0 Ready</span>
+            <span style="background-color: transparent; color: #0E0E0E; border: 1px solid #0E0E0E; padding: 6px 18px; border-radius: 100px; font-family: 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: 0.08em; font-weight: 500; font-size: 12px; display: inline-block;">Enterprise Certified</span>
+        </div>
+    </header>
+
+    <!-- QUICK-NAV BAR -->
+    <nav class="d-flex align-items-center justify-content-center gap-2 py-2 px-3 border-bottom flex-wrap"
+         style="background-color: #F5F1E9; border-bottom: 1px solid #E6E0D4;">
+        <a href="#overview" class="px-3 py-1.5 rounded-pill text-decoration-none small border shadow-sm" style="border-radius: 50px; color: #0E0E0E; font-weight: 600; font-size: 14px; background-color: #ffffff; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">Overview</a>
+        <a href="#impact" class="px-3 py-1.5 rounded-pill text-decoration-none small border shadow-sm" style="border-radius: 50px; color: #0E0E0E; font-weight: 600; font-size: 14px; background-color: #ffffff; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">Business Impact</a>
+        <a href="#features" class="px-3 py-1.5 rounded-pill text-decoration-none small border shadow-sm" style="border-radius: 50px; color: #0E0E0E; font-weight: 600; font-size: 14px; background-color: #ffffff; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">Feature Suite</a>
+        <a href="#setup" class="px-3 py-1.5 rounded-pill text-decoration-none small border shadow-sm" style="border-radius: 50px; color: #0E0E0E; font-weight: 600; font-size: 14px; background-color: #ffffff; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">Setup</a>
+        <a href="#walkthrough" class="px-3 py-1.5 rounded-pill text-decoration-none small border shadow-sm" style="border-radius: 50px; color: #0E0E0E; font-weight: 600; font-size: 14px; background-color: #ffffff; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">Walkthrough</a>
+        <a href="#recordings" class="px-3 py-1.5 rounded-pill text-decoration-none small border shadow-sm" style="border-radius: 50px; color: #0E0E0E; font-weight: 600; font-size: 14px; background-color: #ffffff; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">Recordings</a>
+        <a href="#faq" class="px-3 py-1.5 rounded-pill text-decoration-none small border shadow-sm" style="border-radius: 50px; color: #0E0E0E; font-weight: 600; font-size: 14px; background-color: #ffffff; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">FAQ</a>
+        <a href="#support" class="px-3 py-1.5 rounded-pill text-decoration-none small border shadow-sm" style="border-radius: 50px; color: #0E0E0E; font-weight: 600; font-size: 14px; background-color: #ffffff; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">Support</a>
+    </nav>
+
+    <!-- EXECUTIVE HERO BANNER SECTION -->
+    <section id="overview"
+             style="background-color: #0E0E0E; color: #ffffff; padding: 40px 30px; border-radius: 0 0 20px 20px; margin: 0 0 30px 0; box-shadow: 0 10px 30px rgba(0,0,0,0.15);">
+        <div class="row align-items-center g-4">
+            <div class="col-lg-8">
+                <h1 style="color: #ffffff; font-family: 'Geist', system-ui, sans-serif; font-size: 34px; font-weight: 600; letter-spacing: -0.5px; margin-bottom: 16px; line-height: 1.2;">
+                    Pay Only for What Was Ordered,<br><span
+                        style="font-family: 'Instrument Serif', serif; font-style: italic; font-weight: 400; color: #E64A19; font-size: 42px;">Received and Agreed.</span>
+                </h1>
+                <p style="color: #c9c2b5; font-size: 16px; line-height: 1.6; max-width: 680px; margin-bottom: 24px;">
+                    A panel on the right side of every vendor bill compares each line with its purchase order, its
+                    receipts and earlier bills: ordered, received, previously billed and billed quantities, PO and bill
+                    prices and the variances in amount and percent. Tolerances decide Matched or Exception, bills in
+                    exception can be blocked from posting or payment, and an exception workbench routes every mismatch
+                    to the buyer or accounts payable until it is resolved and logged.
+                </p>
+                <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+                                        <span style="background-color: #1c1c1c; color: #ffffff; border: 1px solid #333333; padding: 8px 16px; border-radius: 8px; font-size: 13px; font-weight: 600; display: inline-block;">✓ Enterprise Edition</span>
+                    <span style="background-color: #1c1c1c; color: #ffffff; border: 1px solid #333333; padding: 8px 16px; border-radius: 8px; font-size: 13px; font-weight: 600; display: inline-block;">✓ Odoo.sh Cloud</span>
+                </div>
+            </div>
+            <div class="col-lg-4">
+                <div style="background-color: #161616; border: 1px solid #2a2a2a; padding: 24px; border-radius: 16px; text-align: center; box-shadow: 0 10px 25px rgba(0,0,0,0.5);">
+                    <h4 style="color: #ffffff; font-family: 'Geist', system-ui, sans-serif; font-size: 18px; font-weight: 600; margin-bottom: 8px;">
+                        Need Setup Assistance?</h4>
+                    <p style="color: #c9c2b5; font-size: 13px; margin-bottom: 16px; line-height: 1.5;">Free pre-sales
+                        consultation and lifetime support for every installation.</p>
+                    <a href="mailto:support@incipientcorp.com"
+                       style="background-color: #E64A19; color: #0E0E0E; font-family: 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: 0.08em; font-weight: 500; padding: 12px 20px; border-radius: 8px; display: block; text-decoration: none; box-shadow: 0 4px 6px rgba(0,0,0,0.1);">Contact
+                        Technical Support</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- EXECUTIVE HIGHLIGHTS & KEY CAPABILITIES CARDS -->
+    <section class="p-4 p-md-5 border-bottom" style="background-color: #F5F1E9; border-bottom: 1px solid #E6E0D4;">
+        <div class="text-center mb-5">
+            <span class="badge px-3 py-1.5 rounded-pill mb-2" style="display: inline-block; padding: 5px 14px; font-size: 12px; font-weight: 600; line-height: 1.4; letter-spacing: 0.3px; background-color: #E64A19; color: #0E0E0E; border-radius: 100px; font-family: 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: 0.08em; font-weight: 500;">KEY ADVANTAGES</span>
+            <h3 class="h2" style="font-family: 'Geist', system-ui, sans-serif; font-size: 30px; font-weight: 600; color: #0E0E0E;">
+                Built for Accounts Payable, Buyers and <span style="font-family: 'Instrument Serif', serif; font-style: italic; font-weight: 400; color: #E64A19;">Controllers</span>
+            </h3>
+            <p style="color: #7a766e;">Only pay for what was ordered and received, at the agreed price</p>
+        </div>
+
+        <div class="row g-4 justify-content-center">
+            <div class="col-lg-4 col-md-6">
+                <div class="p-4 rounded-4 border shadow-sm h-100 position-relative overflow-hidden" style="background-color: #ffffff; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                    <div class="d-flex align-items-center gap-3 mb-3">
+                        <div class="d-flex align-items-center justify-content-center rounded-3 shadow-sm"
+                             style="width: 48px; height: 48px; background: #E64A19; font-size: 20px; border-radius: 12px; color: #ffffff; font-weight: 600; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                            ⚖
+                        </div>
+                        <div>
+                            <h4 class="h5 mb-0" style="font-family: 'Geist', system-ui, sans-serif; font-size: 18px; font-weight: 600; color: #0E0E0E;">
+                                See the Full Match</h4>
+                            <span class="badge border rounded-pill" style="display: inline-block; padding: 5px 14px; font-size: 12px; font-weight: 600; line-height: 1.4; letter-spacing: 0.3px; background-color: #E64A19; color: #0E0E0E; border-radius: 100px; font-family: 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: 0.08em; font-weight: 500; border: 1px solid #0E0E0E;">Order + Receipt + Bill</span>
+                        </div>
+                    </div>
+                    <p class="small mb-0" style="line-height: 1.6; color: #55524c; font-size: 14px;">Ordered, received, previously billed and billed quantities, PO and bill prices and both variances, side by side on every bill line in a right-side panel.</p>
+                </div>
+            </div>
+            <div class="col-lg-4 col-md-6">
+                <div class="p-4 rounded-4 border shadow-sm h-100 position-relative overflow-hidden" style="background-color: #ffffff; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                    <div class="d-flex align-items-center gap-3 mb-3">
+                        <div class="d-flex align-items-center justify-content-center rounded-3 shadow-sm"
+                             style="width: 48px; height: 48px; background: #E64A19; font-size: 20px; border-radius: 12px; color: #ffffff; font-weight: 600; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                            ⛔
+                        </div>
+                        <div>
+                            <h4 class="h5 mb-0" style="font-family: 'Geist', system-ui, sans-serif; font-size: 18px; font-weight: 600; color: #0E0E0E;">
+                                Stop Wrong Payments</h4>
+                            <span class="badge border rounded-pill" style="display: inline-block; padding: 5px 14px; font-size: 12px; font-weight: 600; line-height: 1.4; letter-spacing: 0.3px; background-color: #E64A19; color: #0E0E0E; border-radius: 100px; font-family: 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: 0.08em; font-weight: 500; border: 1px solid #0E0E0E;">Tolerance + Block</span>
+                        </div>
+                    </div>
+                    <p class="small mb-0" style="line-height: 1.6; color: #55524c; font-size: 14px;">Price and quantity tolerances per company or vendor decide Matched or Exception. Bills in exception can be blocked from posting, payment or both.</p>
+                </div>
+            </div>
+            <div class="col-lg-4 col-md-6">
+                <div class="p-4 rounded-4 border shadow-sm h-100 position-relative overflow-hidden" style="background-color: #ffffff; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                    <div class="d-flex align-items-center gap-3 mb-3">
+                        <div class="d-flex align-items-center justify-content-center rounded-3 shadow-sm"
+                             style="width: 48px; height: 48px; background: #E64A19; font-size: 20px; border-radius: 12px; color: #ffffff; font-weight: 600; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                            ✓
+                        </div>
+                        <div>
+                            <h4 class="h5 mb-0" style="font-family: 'Geist', system-ui, sans-serif; font-size: 18px; font-weight: 600; color: #0E0E0E;">
+                                Resolve with an Owner</h4>
+                            <span class="badge border rounded-pill" style="display: inline-block; padding: 5px 14px; font-size: 12px; font-weight: 600; line-height: 1.4; letter-spacing: 0.3px; background-color: #E64A19; color: #0E0E0E; border-radius: 100px; font-family: 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: 0.08em; font-weight: 500; border: 1px solid #0E0E0E;">Workbench + Log</span>
+                        </div>
+                    </div>
+                    <p class="small mb-0" style="line-height: 1.6; color: #55524c; font-size: 14px;">Price exceptions go to the buyer, quantity exceptions to accounts payable, with amount at risk and age. Every exception and resolution is logged.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PROBLEM VS SOLUTION COMPARISON -->
+    <section id="impact" class="p-4 p-md-5">
+        <div class="text-center mb-5">
+            <span class="badge px-3 py-1.5 rounded-pill mb-2" style="display: inline-block; padding: 5px 14px; font-size: 12px; font-weight: 600; line-height: 1.4; letter-spacing: 0.3px; background-color: #E64A19; color: #0E0E0E; border-radius: 100px; font-family: 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: 0.08em; font-weight: 500;">OPERATIONAL IMPACT</span>
+            <h3 class="h2" style="font-family: 'Geist', system-ui, sans-serif; font-size: 30px; font-weight: 600; color: #0E0E0E;">
+                The Business <span style="font-family: 'Instrument Serif', serif; font-style: italic; font-weight: 400; color: #E64A19;">Transformation</span>
+            </h3>
+            <p style="color: #7a766e;">From manual cross-checks to an exception queue with owners</p>
+        </div>
+
+        <div class="row g-4">
+            <div class="col-md-6">
+                <div class="p-4 p-md-5 rounded-4 border h-100 shadow-sm"
+                     style="border-radius: 16px; border: 1px solid #7a766e; background-color: #F5F1E9; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                    <div class="d-flex align-items-center gap-2 mb-3">
+                        <span class="badge rounded-pill px-3 py-1" style="display: inline-block; padding: 5px 14px; font-size: 12px; font-weight: 600; line-height: 1.4; letter-spacing: 0.3px; background-color: #E64A19; color: #0E0E0E; border-radius: 100px; font-family: 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: 0.08em; font-weight: 500; background-color: #E6E0D4;">WITHOUT APP</span>
+                        <h4 class="h5 mb-0" style="font-family: 'Geist', system-ui, sans-serif; font-size: 18px; font-weight: 600; color: #0E0E0E;">
+                            Default Odoo Limitation</h4>
+                    </div>
+                    <ul class="list-unstyled small mb-0 d-flex flex-column gap-2" style="line-height: 1.6; color: #55524c; font-size: 14px;">
+                        <li class="d-flex align-items-start gap-2">
+                            <span style="color: #0E0E0E; font-weight: 600;">✕</span>
+                            <span>The bill, the purchase order and the receipt are on three screens: AP switches between them to check every line.</span>
+                        </li>
+                        <li class="d-flex align-items-start gap-2">
+                            <span style="color: #0E0E0E; font-weight: 600;">✕</span>
+                            <span>There are no price or quantity tolerances: every cent of difference, or none at all, is treated the same way.</span>
+                        </li>
+                        <li class="d-flex align-items-start gap-2">
+                            <span style="color: #0E0E0E; font-weight: 600;">✕</span>
+                            <span>Mismatching bills have no queue, no owner and no history, so they are found late, or paid anyway.</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="p-4 p-md-5 rounded-4 border h-100 shadow-sm"
+                     style="border-radius: 16px; border: 1px solid #0E0E0E; background-color: #0E0E0E; color: #ffffff; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                    <div class="d-flex align-items-center gap-2 mb-3">
+                        <span class="badge rounded-pill px-3 py-1" style="display: inline-block; padding: 5px 14px; font-size: 12px; font-weight: 600; line-height: 1.4; letter-spacing: 0.3px; background-color: #E64A19; color: #0E0E0E; border-radius: 100px; font-family: 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: 0.08em; font-weight: 500;">WITH INCIPIENT APP</span>
+                        <h4 class="h5 mb-0" style="font-family: 'Geist', system-ui, sans-serif; font-size: 18px; font-weight: 600; color: #ffffff;">
+                            Three-Way Match &amp; Exceptions</h4>
+                    </div>
+                    <ul class="list-unstyled small mb-0 d-flex flex-column gap-2" style="line-height: 1.6; color: #d6d0c4; font-size: 14px;">
+                        <li class="d-flex align-items-start gap-2">
+                            <span style="color: #E64A19; font-weight: 600;">✓</span>
+                            <span>A right-side panel shows ordered, received, previously billed and billed figures and the variances for every line.</span>
+                        </li>
+                        <li class="d-flex align-items-start gap-2">
+                            <span style="color: #E64A19; font-weight: 600;">✓</span>
+                            <span>Tolerances per company or vendor separate Matched bills from bills in Exception, which can be blocked from posting or payment.</span>
+                        </li>
+                        <li class="d-flex align-items-start gap-2">
+                            <span style="color: #E64A19; font-weight: 600;">✓</span>
+                            <span>An exception workbench routes each mismatch to the buyer or AP, with amount at risk, age, resolution and a full log.</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ENHANCED FEATURE SUITE -->
+    <section id="features" class="p-4 p-md-5 border-top border-bottom"
+             style="background-color: #F5F1E9; border-top: 1px solid #E6E0D4; border-bottom: 1px solid #E6E0D4;">
+        <div class="text-center mb-5">
+            <span class="badge px-3 py-1.5 rounded-pill mb-2" style="display: inline-block; padding: 5px 14px; font-size: 12px; font-weight: 600; line-height: 1.4; letter-spacing: 0.3px; background-color: #E64A19; color: #0E0E0E; border-radius: 100px; font-family: 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: 0.08em; font-weight: 500;">EXTENSIVE CAPABILITIES</span>
+            <h3 class="h2" style="font-family: 'Geist', system-ui, sans-serif; font-size: 30px; font-weight: 600; color: #0E0E0E;">
+                Comprehensive Feature <span style="font-family: 'Instrument Serif', serif; font-style: italic; font-weight: 400; color: #E64A19;">Suite</span>
+            </h3>
+            <p style="color: #7a766e;">12 core capabilities for matching every vendor bill before it is paid</p>
+        </div>
+
+        <div class="row g-4">
+            <div class="col-lg-4 col-md-6">
+                <div class="p-4 rounded-4 border shadow-sm h-100" style="background-color: #ffffff; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                    <div class="d-flex align-items-center gap-2.5 mb-3">
+                        <span class="rounded-circle" style="display: inline-block; width: 12px; height: 12px; min-width: 12px; padding: 0; margin-right: 10px; border-radius: 50%; background-color: #E64A19;"></span>
+                        <h5 class="mb-0" style="font-family: 'Geist', system-ui, sans-serif; font-weight: 600; color: #0E0E0E;">
+                            Right-Side Match Panel</h5>
+                    </div>
+                    <p class="small mb-0" style="line-height: 1.6; color: #55524c; font-size: 14px;">Opens next to every vendor bill linked to a purchase order. Collapse it to a tab; it follows unsaved edits on the bill while you type.</p>
+                </div>
+            </div>
+            <div class="col-lg-4 col-md-6">
+                <div class="p-4 rounded-4 border shadow-sm h-100" style="background-color: #ffffff; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                    <div class="d-flex align-items-center gap-2.5 mb-3">
+                        <span class="rounded-circle" style="display: inline-block; width: 12px; height: 12px; min-width: 12px; padding: 0; margin-right: 10px; border-radius: 50%; background-color: #E64A19;"></span>
+                        <h5 class="mb-0" style="font-family: 'Geist', system-ui, sans-serif; font-weight: 600; color: #0E0E0E;">
+                            Per-Line Comparison</h5>
+                    </div>
+                    <p class="small mb-0" style="line-height: 1.6; color: #55524c; font-size: 14px;">Ordered, received, previously billed and this bill quantity, PO and bill unit price (after discount, in the PO unit and currency) and quantity and price variance in amount and %.</p>
+                </div>
+            </div>
+            <div class="col-lg-4 col-md-6">
+                <div class="p-4 rounded-4 border shadow-sm h-100" style="background-color: #ffffff; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                    <div class="d-flex align-items-center gap-2.5 mb-3">
+                        <span class="rounded-circle" style="display: inline-block; width: 12px; height: 12px; min-width: 12px; padding: 0; margin-right: 10px; border-radius: 50%; background-color: #E64A19;"></span>
+                        <h5 class="mb-0" style="font-family: 'Geist', system-ui, sans-serif; font-weight: 600; color: #0E0E0E;">
+                            Three Exception Types</h5>
+                    </div>
+                    <p class="small mb-0" style="line-height: 1.6; color: #55524c; font-size: 14px;">Quantity not received, over-billed quantity and price above PO, shown on the line with a clear icon; both a quantity and a price exception can apply to the same line.</p>
+                </div>
+            </div>
+            <div class="col-lg-4 col-md-6">
+                <div class="p-4 rounded-4 border shadow-sm h-100" style="background-color: #ffffff; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                    <div class="d-flex align-items-center gap-2.5 mb-3">
+                        <span class="rounded-circle" style="display: inline-block; width: 12px; height: 12px; min-width: 12px; padding: 0; margin-right: 10px; border-radius: 50%; background-color: #E64A19;"></span>
+                        <h5 class="mb-0" style="font-family: 'Geist', system-ui, sans-serif; font-weight: 600; color: #0E0E0E;">
+                            Price Tolerance</h5>
+                    </div>
+                    <p class="small mb-0" style="line-height: 1.6; color: #55524c; font-size: 14px;">By percentage, amount per unit or both (default 2 %). A price exactly at the limit is Matched; cheaper bills never raise an exception.</p>
+                </div>
+            </div>
+            <div class="col-lg-4 col-md-6">
+                <div class="p-4 rounded-4 border shadow-sm h-100" style="background-color: #ffffff; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                    <div class="d-flex align-items-center gap-2.5 mb-3">
+                        <span class="rounded-circle" style="display: inline-block; width: 12px; height: 12px; min-width: 12px; padding: 0; margin-right: 10px; border-radius: 50%; background-color: #E64A19;"></span>
+                        <h5 class="mb-0" style="font-family: 'Geist', system-ui, sans-serif; font-weight: 600; color: #0E0E0E;">
+                            Quantity Tolerance</h5>
+                    </div>
+                    <p class="small mb-0" style="line-height: 1.6; color: #55524c; font-size: 14px;">By percentage of the ordered quantity, units or both (default 0 %), compared with the quantity received and not yet billed.</p>
+                </div>
+            </div>
+            <div class="col-lg-4 col-md-6">
+                <div class="p-4 rounded-4 border shadow-sm h-100" style="background-color: #ffffff; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                    <div class="d-flex align-items-center gap-2.5 mb-3">
+                        <span class="rounded-circle" style="display: inline-block; width: 12px; height: 12px; min-width: 12px; padding: 0; margin-right: 10px; border-radius: 50%; background-color: #E64A19;"></span>
+                        <h5 class="mb-0" style="font-family: 'Geist', system-ui, sans-serif; font-weight: 600; color: #0E0E0E;">
+                            Vendor Overrides</h5>
+                    </div>
+                    <p class="small mb-0" style="line-height: 1.6; color: #55524c; font-size: 14px;">Give a vendor its own price and quantity tolerances on the contact; open bills are matched again when tolerances change.</p>
+                </div>
+            </div>
+            <div class="col-lg-4 col-md-6">
+                <div class="p-4 rounded-4 border shadow-sm h-100" style="background-color: #ffffff; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                    <div class="d-flex align-items-center gap-2.5 mb-3">
+                        <span class="rounded-circle" style="display: inline-block; width: 12px; height: 12px; min-width: 12px; padding: 0; margin-right: 10px; border-radius: 50%; background-color: #E64A19;"></span>
+                        <h5 class="mb-0" style="font-family: 'Geist', system-ui, sans-serif; font-weight: 600; color: #0E0E0E;">
+                            Posting and Payment Block</h5>
+                    </div>
+                    <p class="small mb-0" style="line-height: 1.6; color: #55524c; font-size: 14px;">Choose to block payment, posting, both or nothing for bills in exception. Pay, batch payments and the payment wizard are all checked.</p>
+                </div>
+            </div>
+            <div class="col-lg-4 col-md-6">
+                <div class="p-4 rounded-4 border shadow-sm h-100" style="background-color: #ffffff; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                    <div class="d-flex align-items-center gap-2.5 mb-3">
+                        <span class="rounded-circle" style="display: inline-block; width: 12px; height: 12px; min-width: 12px; padding: 0; margin-right: 10px; border-radius: 50%; background-color: #E64A19;"></span>
+                        <h5 class="mb-0" style="font-family: 'Geist', system-ui, sans-serif; font-weight: 600; color: #0E0E0E;">
+                            Exception Workbench</h5>
+                    </div>
+                    <p class="small mb-0" style="line-height: 1.6; color: #55524c; font-size: 14px;">All exceptions with type, vendor, purchase orders, amount at risk, owner, age and status, in list, kanban, pivot and graph views.</p>
+                </div>
+            </div>
+            <div class="col-lg-4 col-md-6">
+                <div class="p-4 rounded-4 border shadow-sm h-100" style="background-color: #ffffff; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                    <div class="d-flex align-items-center gap-2.5 mb-3">
+                        <span class="rounded-circle" style="display: inline-block; width: 12px; height: 12px; min-width: 12px; padding: 0; margin-right: 10px; border-radius: 50%; background-color: #E64A19;"></span>
+                        <h5 class="mb-0" style="font-family: 'Geist', system-ui, sans-serif; font-weight: 600; color: #0E0E0E;">
+                            Routing to Owners</h5>
+                    </div>
+                    <p class="small mb-0" style="line-height: 1.6; color: #55524c; font-size: 14px;">Price exceptions go to the buyer on the purchase order, quantity exceptions to the accounts payable owner, each with an activity on the bill.</p>
+                </div>
+            </div>
+            <div class="col-lg-4 col-md-6">
+                <div class="p-4 rounded-4 border shadow-sm h-100" style="background-color: #ffffff; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                    <div class="d-flex align-items-center gap-2.5 mb-3">
+                        <span class="rounded-circle" style="display: inline-block; width: 12px; height: 12px; min-width: 12px; padding: 0; margin-right: 10px; border-radius: 50%; background-color: #E64A19;"></span>
+                        <h5 class="mb-0" style="font-family: 'Geist', system-ui, sans-serif; font-weight: 600; color: #0E0E0E;">
+                            Four Resolutions</h5>
+                    </div>
+                    <p class="small mb-0" style="line-height: 1.6; color: #55524c; font-size: 14px;">Accept the variance (approvers only, with a reason), request a credit note, correct the bill or wait for the goods.</p>
+                </div>
+            </div>
+            <div class="col-lg-4 col-md-6">
+                <div class="p-4 rounded-4 border shadow-sm h-100" style="background-color: #ffffff; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                    <div class="d-flex align-items-center gap-2.5 mb-3">
+                        <span class="rounded-circle" style="display: inline-block; width: 12px; height: 12px; min-width: 12px; padding: 0; margin-right: 10px; border-radius: 50%; background-color: #E64A19;"></span>
+                        <h5 class="mb-0" style="font-family: 'Geist', system-ui, sans-serif; font-weight: 600; color: #0E0E0E;">
+                            Automatic Re-check</h5>
+                    </div>
+                    <p class="small mb-0" style="line-height: 1.6; color: #55524c; font-size: 14px;">The match is checked again when goods are received or returned, the bill or the purchase order changes, a credit note is posted, and every night.</p>
+                </div>
+            </div>
+            <div class="col-lg-4 col-md-6">
+                <div class="p-4 rounded-4 border shadow-sm h-100" style="background-color: #ffffff; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                    <div class="d-flex align-items-center gap-2.5 mb-3">
+                        <span class="rounded-circle" style="display: inline-block; width: 12px; height: 12px; min-width: 12px; padding: 0; margin-right: 10px; border-radius: 50%; background-color: #E64A19;"></span>
+                        <h5 class="mb-0" style="font-family: 'Geist', system-ui, sans-serif; font-weight: 600; color: #0E0E0E;">
+                            Full Exception Log</h5>
+                    </div>
+                    <p class="small mb-0" style="line-height: 1.6; color: #55524c; font-size: 14px;">Every exception keeps its opening, amount changes, requests, approvals and resolution with user and time; the bill chatter shows the same story.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SETUP STEPS -->
+    <section id="setup" class="p-4 p-md-5 border-bottom"
+             style="background-color: #ffffff; border-bottom: 1px solid #E6E0D4;">
+        <div class="text-center mb-5">
+            <span class="badge px-3 py-1.5 rounded-pill mb-2" style="display: inline-block; padding: 5px 14px; font-size: 12px; font-weight: 600; line-height: 1.4; letter-spacing: 0.3px; background-color: #E64A19; color: #0E0E0E; border-radius: 100px; font-family: 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: 0.08em; font-weight: 500;">GET STARTED</span>
+            <h3 class="h2" style="font-family: 'Geist', system-ui, sans-serif; font-size: 30px; font-weight: 600; color: #0E0E0E;">
+                Setup in Six <span style="font-family: 'Instrument Serif', serif; font-style: italic; font-weight: 400; color: #E64A19;">Steps</span>
+            </h3>
+            <p style="color: #7a766e;">From installation to the first resolved exception</p>
+        </div>
+
+        <div class="row justify-content-center">
+            <div class="col-lg-10">
+                <ol class="d-flex flex-column gap-3 mb-0" style="line-height: 1.6; color: #55524c; padding-left: 22px;">
+                    <li><strong style="color: #0E0E0E;">Install:</strong> Install <strong>Three-Way Match Panel &amp; Bill Exceptions</strong> from <strong>Apps</strong>. It needs Odoo Enterprise with Purchase and Inventory, and adds no sample data.</li>
+                    <li><strong style="color: #0E0E0E;">Enable 3-way matching:</strong> In <strong>Purchase &gt; Configuration &gt; Settings &gt; Invoicing</strong>, tick <strong>3-way matching</strong>. The Three-Way Match settings below it appear only once it is enabled.</li>
+                    <li><strong style="color: #0E0E0E;">Set tolerances:</strong> Below <strong>3-way matching</strong>, set the price tolerance (default 2 %) and the quantity tolerance (default 0 %).</li>
+                    <li><strong style="color: #0E0E0E;">Choose what to block:</strong> In the same block, choose whether bills in exception block <strong>payment</strong> (default), <strong>posting</strong>, both or nothing.</li>
+                    <li><strong style="color: #0E0E0E;">Name the owners:</strong> Pick the <strong>Accounts Payable</strong> owner for quantity exceptions and an optional <strong>Variance Approver</strong>; give approvers the <strong>Three-Way Match: Variance Approver</strong> right on their user.</li>
+                    <li><strong style="color: #0E0E0E;">Vendor tolerances (optional):</strong> On a vendor, tab <strong>Sales &amp; Purchase</strong>, tick <strong>Vendor Match Tolerances</strong> to give it its own limits.</li>
+                    <li><strong style="color: #0E0E0E;">Work the exceptions:</strong> Create bills from purchase orders as usual. The panel shows the match; bills in exception appear in <strong>Vendors &gt; Bill Exceptions</strong> (also under <strong>Purchase &gt; Orders</strong>) to be resolved.</li>
+                </ol>
+            </div>
+        </div>
+    </section>
+
+    <!-- VISUAL WALKTHROUGH -->
+    <section id="walkthrough" class="p-4 p-md-5">
+        <div class="text-center mb-5">
+            <span class="badge px-3 py-1.5 rounded-pill mb-2" style="display: inline-block; padding: 5px 14px; font-size: 12px; font-weight: 600; line-height: 1.4; letter-spacing: 0.3px; background-color: #E64A19; color: #0E0E0E; border-radius: 100px; font-family: 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: 0.08em; font-weight: 500;">INTERFACE SHOWCASE</span>
+            <h3 class="h2" style="font-family: 'Geist', system-ui, sans-serif; font-size: 30px; font-weight: 600; color: #0E0E0E;">
+                Step-by-Step Visual <span style="font-family: 'Instrument Serif', serif; font-style: italic; font-weight: 400; color: #E64A19;">Walkthrough</span>
+            </h3>
+            <p style="color: #7a766e;">From tolerances to resolved exceptions</p>
+        </div>
+
+        <!-- Step 1 -->
+        <div class="row align-items-center g-4 mb-5 pb-5 border-bottom" style="border-bottom: 1px solid #E6E0D4;">
+            <div class="col-lg-5">
+                <span class="px-3 py-1 rounded-pill small mb-2 d-inline-block"
+                      style="border-radius: 50px; background-color: #E64A19; color: #0E0E0E; font-size: 13px; font-family: 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: 0.08em; font-weight: 500;">Step 01</span>
+                <h4 class="h3 mb-3" style="font-family: 'Geist', system-ui, sans-serif; font-size: 24px; font-weight: 600; color: #0E0E0E;">
+                    Three-Way Match Settings</h4>
+                <p class="mb-3" style="line-height: 1.6; color: #55524c;">Under <strong>Purchase settings &gt; 3-way matching</strong>, set the <strong>price</strong> and <strong>quantity tolerance</strong> by percentage, amount or both, what is <strong>blocked</strong> for bills in exception and the <strong>owners</strong>.</p>
+                <p class="small mb-0" style="line-height: 1.6; color: #55524c; font-size: 14px;">Re-check Open Bills applies new settings to every open bill.</p>
+            </div>
+            <div class="col-lg-7">
+                <div class="p-2 rounded-4 border shadow-sm" style="background-color: #ffffff; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                    <img src="./assets/screenshots/step_1.png" alt="Three-Way Match settings" class="img-fluid rounded-3 w-100"
+                         style="border-radius: 12px;">
+                </div>
+                <p class="small text-center mt-2 mb-0" style="color: #7a766e; font-size: 13px;">Three-Way Match settings</p>
+            </div>
+        </div>
+        <!-- Step 2 -->
+        <div class="row align-items-center g-4 mb-5 pb-5 border-bottom flex-lg-row-reverse" style="border-bottom: 1px solid #E6E0D4;">
+            <div class="col-lg-5">
+                <span class="px-3 py-1 rounded-pill small mb-2 d-inline-block"
+                      style="border-radius: 50px; background-color: #E64A19; color: #0E0E0E; font-size: 13px; font-family: 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: 0.08em; font-weight: 500;">Step 02</span>
+                <h4 class="h3 mb-3" style="font-family: 'Geist', system-ui, sans-serif; font-size: 24px; font-weight: 600; color: #0E0E0E;">
+                    Tolerances per Vendor</h4>
+                <p class="mb-3" style="line-height: 1.6; color: #55524c;">A vendor can have its own tolerances: here 3 % on price and 2 units on quantity. They replace the company tolerances for this vendor only.</p>
+                <p class="small mb-0" style="line-height: 1.6; color: #55524c; font-size: 14px;">Changing them re-checks the vendor's open bills.</p>
+            </div>
+            <div class="col-lg-7">
+                <div class="p-2 rounded-4 border shadow-sm" style="background-color: #ffffff; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                    <img src="./assets/screenshots/step_2.png" alt="Vendor tolerance override" class="img-fluid rounded-3 w-100"
+                         style="border-radius: 12px;">
+                </div>
+                <p class="small text-center mt-2 mb-0" style="color: #7a766e; font-size: 13px;">Vendor tolerance override</p>
+            </div>
+        </div>
+        <!-- Step 3 -->
+        <div class="row align-items-center g-4 mb-5 pb-5 border-bottom" style="border-bottom: 1px solid #E6E0D4;">
+            <div class="col-lg-5">
+                <span class="px-3 py-1 rounded-pill small mb-2 d-inline-block"
+                      style="border-radius: 50px; background-color: #E64A19; color: #0E0E0E; font-size: 13px; font-family: 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: 0.08em; font-weight: 500;">Step 03</span>
+                <h4 class="h3 mb-3" style="font-family: 'Geist', system-ui, sans-serif; font-size: 24px; font-weight: 600; color: #0E0E0E;">
+                    Match Status on the Bills List</h4>
+                <p class="mb-3" style="line-height: 1.6; color: #55524c;">The vendor bills list shows <strong>3-Way Match</strong> (Matched or Exception) and offers <strong>3-Way Matched</strong> and <strong>3-Way Match Exception</strong> filters.</p>
+                <p class="small mb-0" style="line-height: 1.6; color: #55524c; font-size: 14px;">Bills without a purchase order stay blank: they are excluded.</p>
+            </div>
+            <div class="col-lg-7">
+                <div class="p-2 rounded-4 border shadow-sm" style="background-color: #ffffff; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                    <img src="./assets/screenshots/step_3.png" alt="Vendor bills with match status" class="img-fluid rounded-3 w-100"
+                         style="border-radius: 12px;">
+                </div>
+                <p class="small text-center mt-2 mb-0" style="color: #7a766e; font-size: 13px;">Vendor bills with match status</p>
+            </div>
+        </div>
+        <!-- Step 4 -->
+        <div class="row align-items-center g-4 mb-5 pb-5 border-bottom flex-lg-row-reverse" style="border-bottom: 1px solid #E6E0D4;">
+            <div class="col-lg-5">
+                <span class="px-3 py-1 rounded-pill small mb-2 d-inline-block"
+                      style="border-radius: 50px; background-color: #E64A19; color: #0E0E0E; font-size: 13px; font-family: 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: 0.08em; font-weight: 500;">Step 04</span>
+                <h4 class="h3 mb-3" style="font-family: 'Geist', system-ui, sans-serif; font-size: 24px; font-weight: 600; color: #0E0E0E;">
+                    A Matched Bill</h4>
+                <p class="mb-3" style="line-height: 1.6; color: #55524c;">PO of 100 at $10.00, 100 received, billed 100 at $10.00: the panel shows every figure side by side and the bill is <strong>Matched</strong>, posted and paid.</p>
+                <p class="small mb-0" style="line-height: 1.6; color: #55524c; font-size: 14px;">Acceptance criterion AC-01.</p>
+            </div>
+            <div class="col-lg-7">
+                <div class="p-2 rounded-4 border shadow-sm" style="background-color: #ffffff; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                    <img src="./assets/screenshots/step_4.png" alt="Matched bill with the match panel" class="img-fluid rounded-3 w-100"
+                         style="border-radius: 12px;">
+                </div>
+                <p class="small text-center mt-2 mb-0" style="color: #7a766e; font-size: 13px;">Matched bill with the match panel</p>
+            </div>
+        </div>
+        <!-- Step 5 -->
+        <div class="row align-items-center g-4 mb-5 pb-5 border-bottom" style="border-bottom: 1px solid #E6E0D4;">
+            <div class="col-lg-5">
+                <span class="px-3 py-1 rounded-pill small mb-2 d-inline-block"
+                      style="border-radius: 50px; background-color: #E64A19; color: #0E0E0E; font-size: 13px; font-family: 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: 0.08em; font-weight: 500;">Step 05</span>
+                <h4 class="h3 mb-3" style="font-family: 'Geist', system-ui, sans-serif; font-size: 24px; font-weight: 600; color: #0E0E0E;">
+                    Quantity Not Received</h4>
+                <p class="mb-3" style="line-height: 1.6; color: #55524c;">Only 90 of 100 bolts were received: the line shows <strong>10 not received</strong>, the bill is in Exception and payment is blocked.</p>
+                <p class="small mb-0" style="line-height: 1.6; color: #55524c; font-size: 14px;">The exception goes to accounts payable.</p>
+            </div>
+            <div class="col-lg-7">
+                <div class="p-2 rounded-4 border shadow-sm" style="background-color: #ffffff; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                    <img src="./assets/screenshots/step_5.png" alt="Bill with quantity not received" class="img-fluid rounded-3 w-100"
+                         style="border-radius: 12px;">
+                </div>
+                <p class="small text-center mt-2 mb-0" style="color: #7a766e; font-size: 13px;">Bill with quantity not received</p>
+            </div>
+        </div>
+        <!-- Step 6 -->
+        <div class="row align-items-center g-4 mb-5 pb-5 border-bottom flex-lg-row-reverse" style="border-bottom: 1px solid #E6E0D4;">
+            <div class="col-lg-5">
+                <span class="px-3 py-1 rounded-pill small mb-2 d-inline-block"
+                      style="border-radius: 50px; background-color: #E64A19; color: #0E0E0E; font-size: 13px; font-family: 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: 0.08em; font-weight: 500;">Step 06</span>
+                <h4 class="h3 mb-3" style="font-family: 'Geist', system-ui, sans-serif; font-size: 24px; font-weight: 600; color: #0E0E0E;">
+                    Price Above the PO</h4>
+                <p class="mb-3" style="line-height: 1.6; color: #55524c;">Billed at $1.89 against $1.80 on the order (5 % above, tolerance 2 %): a price exception of $0.09 per unit, owned by the buyer.</p>
+                <p class="small mb-0" style="line-height: 1.6; color: #55524c; font-size: 14px;">Cheaper bills never raise an exception.</p>
+            </div>
+            <div class="col-lg-7">
+                <div class="p-2 rounded-4 border shadow-sm" style="background-color: #ffffff; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                    <img src="./assets/screenshots/step_6.png" alt="Bill with a price exception" class="img-fluid rounded-3 w-100"
+                         style="border-radius: 12px;">
+                </div>
+                <p class="small text-center mt-2 mb-0" style="color: #7a766e; font-size: 13px;">Bill with a price exception</p>
+            </div>
+        </div>
+        <!-- Step 7 -->
+        <div class="row align-items-center g-4 mb-5 pb-5 border-bottom" style="border-bottom: 1px solid #E6E0D4;">
+            <div class="col-lg-5">
+                <span class="px-3 py-1 rounded-pill small mb-2 d-inline-block"
+                      style="border-radius: 50px; background-color: #E64A19; color: #0E0E0E; font-size: 13px; font-family: 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: 0.08em; font-weight: 500;">Step 07</span>
+                <h4 class="h3 mb-3" style="font-family: 'Geist', system-ui, sans-serif; font-size: 24px; font-weight: 600; color: #0E0E0E;">
+                    Within Tolerance</h4>
+                <p class="mb-3" style="line-height: 1.6; color: #55524c;">Billed at $22.33 against $22.00 (1.5 % above): within the 2 % tolerance, so the line is Matched.</p>
+                <p class="small mb-0" style="line-height: 1.6; color: #55524c; font-size: 14px;">A price exactly at the limit is Matched too.</p>
+            </div>
+            <div class="col-lg-7">
+                <div class="p-2 rounded-4 border shadow-sm" style="background-color: #ffffff; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                    <img src="./assets/screenshots/step_7.png" alt="Bill within tolerance" class="img-fluid rounded-3 w-100"
+                         style="border-radius: 12px;">
+                </div>
+                <p class="small text-center mt-2 mb-0" style="color: #7a766e; font-size: 13px;">Bill within tolerance</p>
+            </div>
+        </div>
+        <!-- Step 8 -->
+        <div class="row align-items-center g-4 mb-5 pb-5 border-bottom flex-lg-row-reverse" style="border-bottom: 1px solid #E6E0D4;">
+            <div class="col-lg-5">
+                <span class="px-3 py-1 rounded-pill small mb-2 d-inline-block"
+                      style="border-radius: 50px; background-color: #E64A19; color: #0E0E0E; font-size: 13px; font-family: 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: 0.08em; font-weight: 500;">Step 08</span>
+                <h4 class="h3 mb-3" style="font-family: 'Geist', system-ui, sans-serif; font-size: 24px; font-weight: 600; color: #0E0E0E;">
+                    Two Exceptions on One Line</h4>
+                <p class="mb-3" style="line-height: 1.6; color: #55524c;">320 gloves billed for 300 ordered and received, at $3.68 instead of $3.50: over-billed quantity and price exceptions, each with its own owner.</p>
+                <p class="small mb-0" style="line-height: 1.6; color: #55524c; font-size: 14px;">This vendor uses its own tolerances.</p>
+            </div>
+            <div class="col-lg-7">
+                <div class="p-2 rounded-4 border shadow-sm" style="background-color: #ffffff; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                    <img src="./assets/screenshots/step_8.png" alt="Over-billed quantity and price on the same line" class="img-fluid rounded-3 w-100"
+                         style="border-radius: 12px;">
+                </div>
+                <p class="small text-center mt-2 mb-0" style="color: #7a766e; font-size: 13px;">Over-billed quantity and price on the same line</p>
+            </div>
+        </div>
+        <!-- Step 9 -->
+        <div class="row align-items-center g-4 mb-5 pb-5 border-bottom" style="border-bottom: 1px solid #E6E0D4;">
+            <div class="col-lg-5">
+                <span class="px-3 py-1 rounded-pill small mb-2 d-inline-block"
+                      style="border-radius: 50px; background-color: #E64A19; color: #0E0E0E; font-size: 13px; font-family: 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: 0.08em; font-weight: 500;">Step 09</span>
+                <h4 class="h3 mb-3" style="font-family: 'Geist', system-ui, sans-serif; font-size: 24px; font-weight: 600; color: #0E0E0E;">
+                    Partial Receipts and Bills</h4>
+                <p class="mb-3" style="line-height: 1.6; color: #55524c;">The first bill paid 50 helmets; the second bill of 30 is compared with what was received and not yet billed, and is Matched.</p>
+                <p class="small mb-0" style="line-height: 1.6; color: #55524c; font-size: 14px;">Previously billed counts posted bills minus credit notes.</p>
+            </div>
+            <div class="col-lg-7">
+                <div class="p-2 rounded-4 border shadow-sm" style="background-color: #ffffff; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                    <img src="./assets/screenshots/step_9.png" alt="Second bill matched using previously billed" class="img-fluid rounded-3 w-100"
+                         style="border-radius: 12px;">
+                </div>
+                <p class="small text-center mt-2 mb-0" style="color: #7a766e; font-size: 13px;">Second bill matched using previously billed</p>
+            </div>
+        </div>
+        <!-- Step 10 -->
+        <div class="row align-items-center g-4 mb-5 pb-5 border-bottom flex-lg-row-reverse" style="border-bottom: 1px solid #E6E0D4;">
+            <div class="col-lg-5">
+                <span class="px-3 py-1 rounded-pill small mb-2 d-inline-block"
+                      style="border-radius: 50px; background-color: #E64A19; color: #0E0E0E; font-size: 13px; font-family: 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: 0.08em; font-weight: 500;">Step 10</span>
+                <h4 class="h3 mb-3" style="font-family: 'Geist', system-ui, sans-serif; font-size: 24px; font-weight: 600; color: #0E0E0E;">
+                    Billed on Ordered Quantities</h4>
+                <p class="mb-3" style="line-height: 1.6; color: #55524c;">The drill kit's bill control is <strong>On ordered quantities</strong>: the vendor bills all 12 kits before anything is received, and the line is <strong>Matched</strong> against the ordered quantity.</p>
+                <p class="small mb-0" style="line-height: 1.6; color: #55524c; font-size: 14px;">Only billing beyond the ordered quantity is an exception; the panel marks these lines “Billed on ordered qty”.</p>
+            </div>
+            <div class="col-lg-7">
+                <div class="p-2 rounded-4 border shadow-sm" style="background-color: #ffffff; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                    <img src="./assets/screenshots/step_10.png" alt="Bill matched on ordered quantities" class="img-fluid rounded-3 w-100"
+                         style="border-radius: 12px;">
+                </div>
+                <p class="small text-center mt-2 mb-0" style="color: #7a766e; font-size: 13px;">Bill matched on ordered quantities</p>
+            </div>
+        </div>
+        <!-- Step 11 -->
+        <div class="row align-items-center g-4 mb-5 pb-5 border-bottom" style="border-bottom: 1px solid #E6E0D4;">
+            <div class="col-lg-5">
+                <span class="px-3 py-1 rounded-pill small mb-2 d-inline-block"
+                      style="border-radius: 50px; background-color: #E64A19; color: #0E0E0E; font-size: 13px; font-family: 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: 0.08em; font-weight: 500;">Step 11</span>
+                <h4 class="h3 mb-3" style="font-family: 'Geist', system-ui, sans-serif; font-size: 24px; font-weight: 600; color: #0E0E0E;">
+                    Payment Blocked</h4>
+                <p class="mb-3" style="line-height: 1.6; color: #55524c;">Pay on a bill in exception is refused with the reason, when payment blocking is on.</p>
+                <p class="small mb-0" style="line-height: 1.6; color: #55524c; font-size: 14px;">Posting can be blocked too.</p>
+            </div>
+            <div class="col-lg-7">
+                <div class="p-2 rounded-4 border shadow-sm" style="background-color: #ffffff; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                    <img src="./assets/screenshots/step_11.png" alt="Payment blocked" class="img-fluid rounded-3 w-100"
+                         style="border-radius: 12px;">
+                </div>
+                <p class="small text-center mt-2 mb-0" style="color: #7a766e; font-size: 13px;">Payment blocked</p>
+            </div>
+        </div>
+        <!-- Step 12 -->
+        <div class="row align-items-center g-4 mb-5 pb-5 border-bottom flex-lg-row-reverse" style="border-bottom: 1px solid #E6E0D4;">
+            <div class="col-lg-5">
+                <span class="px-3 py-1 rounded-pill small mb-2 d-inline-block"
+                      style="border-radius: 50px; background-color: #E64A19; color: #0E0E0E; font-size: 13px; font-family: 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: 0.08em; font-weight: 500;">Step 12</span>
+                <h4 class="h3 mb-3" style="font-family: 'Geist', system-ui, sans-serif; font-size: 24px; font-weight: 600; color: #0E0E0E;">
+                    Exception Workbench</h4>
+                <p class="mb-3" style="line-height: 1.6; color: #55524c;">Every open exception with type, vendor, purchase order, amount at risk, owner, age and status; overdue ones in red.</p>
+                <p class="small mb-0" style="line-height: 1.6; color: #55524c; font-size: 14px;">Group by type, owner, vendor or status.</p>
+            </div>
+            <div class="col-lg-7">
+                <div class="p-2 rounded-4 border shadow-sm" style="background-color: #ffffff; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                    <img src="./assets/screenshots/step_12.png" alt="Bill exception workbench" class="img-fluid rounded-3 w-100"
+                         style="border-radius: 12px;">
+                </div>
+                <p class="small text-center mt-2 mb-0" style="color: #7a766e; font-size: 13px;">Bill exception workbench</p>
+            </div>
+        </div>
+        <!-- Step 13 -->
+        <div class="row align-items-center g-4 mb-5 pb-5 border-bottom" style="border-bottom: 1px solid #E6E0D4;">
+            <div class="col-lg-5">
+                <span class="px-3 py-1 rounded-pill small mb-2 d-inline-block"
+                      style="border-radius: 50px; background-color: #E64A19; color: #0E0E0E; font-size: 13px; font-family: 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: 0.08em; font-weight: 500;">Step 13</span>
+                <h4 class="h3 mb-3" style="font-family: 'Geist', system-ui, sans-serif; font-size: 24px; font-weight: 600; color: #0E0E0E;">
+                    Workbench by Status</h4>
+                <p class="mb-3" style="line-height: 1.6; color: #55524c;">The kanban groups exceptions by status: open, waiting for receipt, credit note requested and acceptance to approve.</p>
+                <p class="small mb-0" style="line-height: 1.6; color: #55524c; font-size: 14px;">Also available as pivot and graph.</p>
+            </div>
+            <div class="col-lg-7">
+                <div class="p-2 rounded-4 border shadow-sm" style="background-color: #ffffff; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                    <img src="./assets/screenshots/step_13.png" alt="Workbench kanban" class="img-fluid rounded-3 w-100"
+                         style="border-radius: 12px;">
+                </div>
+                <p class="small text-center mt-2 mb-0" style="color: #7a766e; font-size: 13px;">Workbench kanban</p>
+            </div>
+        </div>
+        <!-- Step 14 -->
+        <div class="row align-items-center g-4 mb-5 pb-5 border-bottom flex-lg-row-reverse" style="border-bottom: 1px solid #E6E0D4;">
+            <div class="col-lg-5">
+                <span class="px-3 py-1 rounded-pill small mb-2 d-inline-block"
+                      style="border-radius: 50px; background-color: #E64A19; color: #0E0E0E; font-size: 13px; font-family: 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: 0.08em; font-weight: 500;">Step 14</span>
+                <h4 class="h3 mb-3" style="font-family: 'Geist', system-ui, sans-serif; font-size: 24px; font-weight: 600; color: #0E0E0E;">
+                    Resolve from the Panel</h4>
+                <p class="mb-3" style="line-height: 1.6; color: #55524c;">Resolve offers four ways: accept the variance, request a credit note, correct the bill or wait for the goods. A buyer without approval rights sends the acceptance for approval.</p>
+                <p class="small mb-0" style="line-height: 1.6; color: #55524c; font-size: 14px;">Accepting always needs a reason.</p>
+            </div>
+            <div class="col-lg-7">
+                <div class="p-2 rounded-4 border shadow-sm" style="background-color: #ffffff; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                    <img src="./assets/screenshots/step_14.png" alt="Resolution wizard" class="img-fluid rounded-3 w-100"
+                         style="border-radius: 12px;">
+                </div>
+                <p class="small text-center mt-2 mb-0" style="color: #7a766e; font-size: 13px;">Resolution wizard</p>
+            </div>
+        </div>
+        <!-- Step 15 -->
+        <div class="row align-items-center g-4 mb-5 pb-5 border-bottom" style="border-bottom: 1px solid #E6E0D4;">
+            <div class="col-lg-5">
+                <span class="px-3 py-1 rounded-pill small mb-2 d-inline-block"
+                      style="border-radius: 50px; background-color: #E64A19; color: #0E0E0E; font-size: 13px; font-family: 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: 0.08em; font-weight: 500;">Step 15</span>
+                <h4 class="h3 mb-3" style="font-family: 'Geist', system-ui, sans-serif; font-size: 24px; font-weight: 600; color: #0E0E0E;">
+                    Approve the Acceptance</h4>
+                <p class="mb-3" style="line-height: 1.6; color: #55524c;">The variance approver sees who asked and why, and approves or rejects the acceptance.</p>
+                <p class="small mb-0" style="line-height: 1.6; color: #55524c; font-size: 14px;">Only users with the Variance Approver right can accept a variance.</p>
+            </div>
+            <div class="col-lg-7">
+                <div class="p-2 rounded-4 border shadow-sm" style="background-color: #ffffff; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                    <img src="./assets/screenshots/step_15.png" alt="Acceptance waiting for approval" class="img-fluid rounded-3 w-100"
+                         style="border-radius: 12px;">
+                </div>
+                <p class="small text-center mt-2 mb-0" style="color: #7a766e; font-size: 13px;">Acceptance waiting for approval</p>
+            </div>
+        </div>
+        <!-- Step 16 -->
+        <div class="row align-items-center g-4 mb-5 pb-5 border-bottom flex-lg-row-reverse" style="border-bottom: 1px solid #E6E0D4;">
+            <div class="col-lg-5">
+                <span class="px-3 py-1 rounded-pill small mb-2 d-inline-block"
+                      style="border-radius: 50px; background-color: #E64A19; color: #0E0E0E; font-size: 13px; font-family: 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: 0.08em; font-weight: 500;">Step 16</span>
+                <h4 class="h3 mb-3" style="font-family: 'Geist', system-ui, sans-serif; font-size: 24px; font-weight: 600; color: #0E0E0E;">
+                    Accepted and Logged</h4>
+                <p class="mb-3" style="line-height: 1.6; color: #55524c;">After approval the bill is Matched; the exception records the resolution, the approver and every step in its log.</p>
+                <p class="small mb-0" style="line-height: 1.6; color: #55524c; font-size: 14px;">A larger variance later opens a new exception.</p>
+            </div>
+            <div class="col-lg-7">
+                <div class="p-2 rounded-4 border shadow-sm" style="background-color: #ffffff; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                    <img src="./assets/screenshots/step_16.png" alt="Resolved exception with its log" class="img-fluid rounded-3 w-100"
+                         style="border-radius: 12px;">
+                </div>
+                <p class="small text-center mt-2 mb-0" style="color: #7a766e; font-size: 13px;">Resolved exception with its log</p>
+            </div>
+        </div>
+        <!-- Step 17 -->
+        <div class="row align-items-center g-4 mb-5 pb-5 border-bottom" style="border-bottom: 1px solid #E6E0D4;">
+            <div class="col-lg-5">
+                <span class="px-3 py-1 rounded-pill small mb-2 d-inline-block"
+                      style="border-radius: 50px; background-color: #E64A19; color: #0E0E0E; font-size: 13px; font-family: 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: 0.08em; font-weight: 500;">Step 17</span>
+                <h4 class="h3 mb-3" style="font-family: 'Geist', system-ui, sans-serif; font-size: 24px; font-weight: 600; color: #0E0E0E;">
+                    Waiting for the Goods</h4>
+                <p class="mb-3" style="line-height: 1.6; color: #55524c;">Accounts payable chose to wait for the remaining 20 brackets. The exception is resolved automatically when they are received.</p>
+                <p class="small mb-0" style="line-height: 1.6; color: #55524c; font-size: 14px;">Acceptance criterion AC-06.</p>
+            </div>
+            <div class="col-lg-7">
+                <div class="p-2 rounded-4 border shadow-sm" style="background-color: #ffffff; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                    <img src="./assets/screenshots/step_17.png" alt="Exception waiting for receipt" class="img-fluid rounded-3 w-100"
+                         style="border-radius: 12px;">
+                </div>
+                <p class="small text-center mt-2 mb-0" style="color: #7a766e; font-size: 13px;">Exception waiting for receipt</p>
+            </div>
+        </div>
+        <!-- Step 18 -->
+        <div class="row align-items-center g-4 mb-5 pb-5 border-bottom flex-lg-row-reverse" style="border-bottom: 1px solid #E6E0D4;">
+            <div class="col-lg-5">
+                <span class="px-3 py-1 rounded-pill small mb-2 d-inline-block"
+                      style="border-radius: 50px; background-color: #E64A19; color: #0E0E0E; font-size: 13px; font-family: 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: 0.08em; font-weight: 500;">Step 18</span>
+                <h4 class="h3 mb-3" style="font-family: 'Geist', system-ui, sans-serif; font-size: 24px; font-weight: 600; color: #0E0E0E;">
+                    Credit Note Requested</h4>
+                <p class="mb-3" style="line-height: 1.6; color: #55524c;">The buyer asked the vendor for a credit note. When a credit note on this bill covering the amount at risk is posted, the exception is resolved.</p>
+                <p class="small mb-0" style="line-height: 1.6; color: #55524c; font-size: 14px;">Smaller credit notes are logged but do not resolve it.</p>
+            </div>
+            <div class="col-lg-7">
+                <div class="p-2 rounded-4 border shadow-sm" style="background-color: #ffffff; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                    <img src="./assets/screenshots/step_18.png" alt="Exception waiting for a credit note" class="img-fluid rounded-3 w-100"
+                         style="border-radius: 12px;">
+                </div>
+                <p class="small text-center mt-2 mb-0" style="color: #7a766e; font-size: 13px;">Exception waiting for a credit note</p>
+            </div>
+        </div>
+        <!-- Step 19 -->
+        <div class="row align-items-center g-4 mb-5 pb-5 border-bottom" style="border-bottom: 1px solid #E6E0D4;">
+            <div class="col-lg-5">
+                <span class="px-3 py-1 rounded-pill small mb-2 d-inline-block"
+                      style="border-radius: 50px; background-color: #E64A19; color: #0E0E0E; font-size: 13px; font-family: 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: 0.08em; font-weight: 500;">Step 19</span>
+                <h4 class="h3 mb-3" style="font-family: 'Geist', system-ui, sans-serif; font-size: 24px; font-weight: 600; color: #0E0E0E;">
+                    Bills Without a Purchase Order</h4>
+                <p class="mb-3" style="line-height: 1.6; color: #55524c;">Utility and service bills without a purchase order are excluded from matching; the panel stays a small tab.</p>
+                <p class="small mb-0" style="line-height: 1.6; color: #55524c; font-size: 14px;">They are never blocked.</p>
+            </div>
+            <div class="col-lg-7">
+                <div class="p-2 rounded-4 border shadow-sm" style="background-color: #ffffff; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                    <img src="./assets/screenshots/step_19.png" alt="Excluded utility bill" class="img-fluid rounded-3 w-100"
+                         style="border-radius: 12px;">
+                </div>
+                <p class="small text-center mt-2 mb-0" style="color: #7a766e; font-size: 13px;">Excluded utility bill</p>
+            </div>
+        </div>
+        <!-- Step 20 -->
+        <div class="row align-items-center g-4 mb-5 pb-5 border-bottom flex-lg-row-reverse" style="border-bottom: 1px solid #E6E0D4;">
+            <div class="col-lg-5">
+                <span class="px-3 py-1 rounded-pill small mb-2 d-inline-block"
+                      style="border-radius: 50px; background-color: #E64A19; color: #0E0E0E; font-size: 13px; font-family: 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: 0.08em; font-weight: 500;">Step 20</span>
+                <h4 class="h3 mb-3" style="font-family: 'Geist', system-ui, sans-serif; font-size: 24px; font-weight: 600; color: #0E0E0E;">
+                    Posting Blocked</h4>
+                <p class="mb-3" style="line-height: 1.6; color: #55524c;">With posting blocking on, confirming a bill in exception is refused with the lines that do not match.</p>
+                <p class="small mb-0" style="line-height: 1.6; color: #55524c; font-size: 14px;">Choose payment, posting or both in Settings.</p>
+            </div>
+            <div class="col-lg-7">
+                <div class="p-2 rounded-4 border shadow-sm" style="background-color: #ffffff; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                    <img src="./assets/screenshots/step_20.png" alt="Posting blocked" class="img-fluid rounded-3 w-100"
+                         style="border-radius: 12px;">
+                </div>
+                <p class="small text-center mt-2 mb-0" style="color: #7a766e; font-size: 13px;">Posting blocked</p>
+            </div>
+        </div>
+        <!-- Step 21 -->
+        <div class="row align-items-center g-4 mb-5 pb-5 border-bottom" style="border-bottom: 1px solid #E6E0D4;">
+            <div class="col-lg-5">
+                <span class="px-3 py-1 rounded-pill small mb-2 d-inline-block"
+                      style="border-radius: 50px; background-color: #E64A19; color: #0E0E0E; font-size: 13px; font-family: 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: 0.08em; font-weight: 500;">Step 21</span>
+                <h4 class="h3 mb-3" style="font-family: 'Geist', system-ui, sans-serif; font-size: 24px; font-weight: 600; color: #0E0E0E;">
+                    Exception Analysis</h4>
+                <p class="mb-3" style="line-height: 1.6; color: #55524c;">Amount at risk by exception type and status, in Reporting.</p>
+                <p class="small mb-0" style="line-height: 1.6; color: #55524c; font-size: 14px;">Export to spreadsheet from the pivot.</p>
+            </div>
+            <div class="col-lg-7">
+                <div class="p-2 rounded-4 border shadow-sm" style="background-color: #ffffff; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                    <img src="./assets/screenshots/step_21.png" alt="Exception analysis" class="img-fluid rounded-3 w-100"
+                         style="border-radius: 12px;">
+                </div>
+                <p class="small text-center mt-2 mb-0" style="color: #7a766e; font-size: 13px;">Exception analysis</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- WORKFLOW RECORDINGS -->
+    <section id="recordings" class="p-4 p-md-5 border-top"
+             style="background-color: #F5F1E9; border-top: 1px solid #E6E0D4;">
+        <div class="text-center mb-5">
+            <span class="badge px-3 py-1.5 rounded-pill mb-2" style="display: inline-block; padding: 5px 14px; font-size: 12px; font-weight: 600; line-height: 1.4; letter-spacing: 0.3px; background-color: #E64A19; color: #0E0E0E; border-radius: 100px; font-family: 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: 0.08em; font-weight: 500;">SEE IT IN ACTION</span>
+            <h3 class="h2" style="font-family: 'Geist', system-ui, sans-serif; font-size: 30px; font-weight: 600; color: #0E0E0E;">
+                Workflow <span style="font-family: 'Instrument Serif', serif; font-style: italic; font-weight: 400; color: #E64A19;">Recordings</span>
+            </h3>
+            <p style="color: #7a766e;">The main workflows, recorded in Odoo 19</p>
+        </div>
+
+        <div class="row g-4">
+            <div class="col-lg-6">
+                <div class="p-3 rounded-4 border shadow-sm h-100" style="background-color: #ffffff; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                    <h4 class="h5 mb-2" style="font-family: 'Geist', system-ui, sans-serif; font-size: 18px; font-weight: 600; color: #0E0E0E;">
+                        The Match Panel</h4>
+                    <p class="small mb-3" style="line-height: 1.6; color: #55524c; font-size: 14px;">Matched, within-tolerance, not-received, price and over-billed bills in turn; the panel collapses to a tab and opens again.</p>
+                    <img src="./assets/gifs/match_panel.gif" alt="The Match Panel" class="img-fluid rounded-3 w-100"
+                         style="border-radius: 12px; border: 1px solid #E6E0D4;">
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <div class="p-3 rounded-4 border shadow-sm h-100" style="background-color: #ffffff; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                    <h4 class="h5 mb-2" style="font-family: 'Geist', system-ui, sans-serif; font-size: 18px; font-weight: 600; color: #0E0E0E;">
+                        Payment Blocked and the Workbench</h4>
+                    <p class="small mb-3" style="line-height: 1.6; color: #55524c; font-size: 14px;">Pay on a bill in exception is refused; the workbench lists the exceptions with owner and age.</p>
+                    <img src="./assets/gifs/payment_blocked.gif" alt="Payment Blocked and the Workbench" class="img-fluid rounded-3 w-100"
+                         style="border-radius: 12px; border: 1px solid #E6E0D4;">
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <div class="p-3 rounded-4 border shadow-sm h-100" style="background-color: #ffffff; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                    <h4 class="h5 mb-2" style="font-family: 'Geist', system-ui, sans-serif; font-size: 18px; font-weight: 600; color: #0E0E0E;">
+                        Buyer Requests, Approver Accepts</h4>
+                    <p class="small mb-3" style="line-height: 1.6; color: #55524c; font-size: 14px;">The buyer asks to accept a price variance with a reason, the approver approves it and the bill is Matched.</p>
+                    <img src="./assets/gifs/acceptance_approval.gif" alt="Buyer Requests, Approver Accepts" class="img-fluid rounded-3 w-100"
+                         style="border-radius: 12px; border: 1px solid #E6E0D4;">
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <div class="p-3 rounded-4 border shadow-sm h-100" style="background-color: #ffffff; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                    <h4 class="h5 mb-2" style="font-family: 'Geist', system-ui, sans-serif; font-size: 18px; font-weight: 600; color: #0E0E0E;">
+                        Goods Arrive, Bill Matches</h4>
+                    <p class="small mb-3" style="line-height: 1.6; color: #55524c; font-size: 14px;">The remaining goods are received and the bill waiting for them becomes Matched automatically.</p>
+                    <img src="./assets/gifs/receipt_resolution.gif" alt="Goods Arrive, Bill Matches" class="img-fluid rounded-3 w-100"
+                         style="border-radius: 12px; border: 1px solid #E6E0D4;">
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <div class="p-3 rounded-4 border shadow-sm h-100" style="background-color: #ffffff; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                    <h4 class="h5 mb-2" style="font-family: 'Geist', system-ui, sans-serif; font-size: 18px; font-weight: 600; color: #0E0E0E;">
+                        Correct the Bill</h4>
+                    <p class="small mb-3" style="line-height: 1.6; color: #55524c; font-size: 14px;">Resolve with Correct the bill: the bill returns to draft, the quantity is fixed and the exception closes as corrected.</p>
+                    <img src="./assets/gifs/correct_bill.gif" alt="Correct the Bill" class="img-fluid rounded-3 w-100"
+                         style="border-radius: 12px; border: 1px solid #E6E0D4;">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ SECTION -->
+    <section id="faq" class="p-4 p-md-5 border-top" style="background-color: #F5F1E9; border-top: 1px solid #E6E0D4;">
+        <div class="text-center mb-5">
+            <h3 class="h2" style="font-family: 'Geist', system-ui, sans-serif; font-size: 30px; font-weight: 600; color: #0E0E0E;">
+                Frequently Asked <span style="font-family: 'Instrument Serif', serif; font-style: italic; font-weight: 400; color: #E64A19;">Questions</span>
+            </h3>
+            <p style="color: #7a766e;">Click any question below to expand or collapse details</p>
+        </div>
+
+        <div class="row justify-content-center">
+            <div class="col-lg-10">
+                <details open style="margin-bottom: 16px; border: 1px solid #E6E0D4; border-radius: 12px; overflow: hidden; box-shadow: 0 2px 4px rgba(0,0,0,0.02); background-color: #ffffff;">
+                    <summary style="background-color: #0E0E0E; color: #F5F1E9; border-left: 4px solid #E64A19; font-family: 'Geist', system-ui, sans-serif; font-weight: 600; padding: 14px 20px; font-size: 15px; cursor: pointer; list-style-position: inside;">
+                        1. Is the app compatible with Odoo Community and Enterprise?
+                    </summary>
+                    <div style="color: #3b3934; font-size: 14px; line-height: 1.6; padding: 16px 20px; border-top: 1px solid #E6E0D4; background-color: #ffffff;">
+                        It is built for Odoo 19 Enterprise. It extends Odoo's own 3-way matching (account_3way_match), so its settings appear in Purchase settings once 3-way matching is enabled. It is not available on Community, where 3-way matching is an Enterprise feature.
+                    </div>
+                </details>
+                <details style="margin-bottom: 16px; border: 1px solid #E6E0D4; border-radius: 12px; overflow: hidden; box-shadow: 0 2px 4px rgba(0,0,0,0.02); background-color: #ffffff;">
+                    <summary style="background-color: #0E0E0E; color: #F5F1E9; border-left: 4px solid #E64A19; font-family: 'Geist', system-ui, sans-serif; font-weight: 600; padding: 14px 20px; font-size: 15px; cursor: pointer; list-style-position: inside;">
+                        2. Which bills are matched?
+                    </summary>
+                    <div style="color: #3b3934; font-size: 14px; line-height: 1.6; padding: 16px 20px; border-top: 1px solid #E6E0D4; background-color: #ffffff;">
+                        Vendor bills with lines linked to purchase order lines. Bills without a purchase order (services, utilities) and lines without a purchase order line are excluded and never blocked. Credit notes are not matched themselves.
+                    </div>
+                </details>
+                <details style="margin-bottom: 16px; border: 1px solid #E6E0D4; border-radius: 12px; overflow: hidden; box-shadow: 0 2px 4px rgba(0,0,0,0.02); background-color: #ffffff;">
+                    <summary style="background-color: #0E0E0E; color: #F5F1E9; border-left: 4px solid #E64A19; font-family: 'Geist', system-ui, sans-serif; font-weight: 600; padding: 14px 20px; font-size: 15px; cursor: pointer; list-style-position: inside;">
+                        3. How are quantities compared?
+                    </summary>
+                    <div style="color: #3b3934; font-size: 14px; line-height: 1.6; padding: 16px 20px; border-top: 1px solid #E6E0D4; background-color: #ffffff;">
+                        This bill quantity is compared with the quantity received minus the quantity on other posted bills (credit notes deducted), in the unit of the purchase order line. Billing beyond the ordered quantity is an over-billed exception; billing beyond what was received is a quantity-not-received exception. Products whose bill control is <strong>On ordered quantities</strong> may be billed before receipt: they are compared with the quantity ordered and not yet billed, so only over-billing raises an exception.
+                    </div>
+                </details>
+                <details style="margin-bottom: 16px; border: 1px solid #E6E0D4; border-radius: 12px; overflow: hidden; box-shadow: 0 2px 4px rgba(0,0,0,0.02); background-color: #ffffff;">
+                    <summary style="background-color: #0E0E0E; color: #F5F1E9; border-left: 4px solid #E64A19; font-family: 'Geist', system-ui, sans-serif; font-weight: 600; padding: 14px 20px; font-size: 15px; cursor: pointer; list-style-position: inside;">
+                        4. How are prices compared?
+                    </summary>
+                    <div style="color: #3b3934; font-size: 14px; line-height: 1.6; padding: 16px 20px; border-top: 1px solid #E6E0D4; background-color: #ffffff;">
+                        The bill unit price after discount, converted to the purchase order unit and currency, is compared with the purchase order price after discount. Only prices above the order raise an exception.
+                    </div>
+                </details>
+                <details style="margin-bottom: 16px; border: 1px solid #E6E0D4; border-radius: 12px; overflow: hidden; box-shadow: 0 2px 4px rgba(0,0,0,0.02); background-color: #ffffff;">
+                    <summary style="background-color: #0E0E0E; color: #F5F1E9; border-left: 4px solid #E64A19; font-family: 'Geist', system-ui, sans-serif; font-weight: 600; padding: 14px 20px; font-size: 15px; cursor: pointer; list-style-position: inside;">
+                        5. How do tolerances work?
+                    </summary>
+                    <div style="color: #3b3934; font-size: 14px; line-height: 1.6; padding: 16px 20px; border-top: 1px solid #E6E0D4; background-color: #ffffff;">
+                        Each tolerance is a percentage, an amount or both (the variance must then stay within both). Limits are inclusive. The company default is 2 % on price and 0 % on quantity; a vendor can have its own.
+                    </div>
+                </details>
+                <details style="margin-bottom: 16px; border: 1px solid #E6E0D4; border-radius: 12px; overflow: hidden; box-shadow: 0 2px 4px rgba(0,0,0,0.02); background-color: #ffffff;">
+                    <summary style="background-color: #0E0E0E; color: #F5F1E9; border-left: 4px solid #E64A19; font-family: 'Geist', system-ui, sans-serif; font-weight: 600; padding: 14px 20px; font-size: 15px; cursor: pointer; list-style-position: inside;">
+                        6. What exactly is blocked?
+                    </summary>
+                    <div style="color: #3b3934; font-size: 14px; line-height: 1.6; padding: 16px 20px; border-top: 1px solid #E6E0D4; background-color: #ffffff;">
+                        You choose: payment (default), posting, both or nothing. Payment blocking covers the Pay button, the payment wizard and batch payments from the bills list.
+                    </div>
+                </details>
+                <details style="margin-bottom: 16px; border: 1px solid #E6E0D4; border-radius: 12px; overflow: hidden; box-shadow: 0 2px 4px rgba(0,0,0,0.02); background-color: #ffffff;">
+                    <summary style="background-color: #0E0E0E; color: #F5F1E9; border-left: 4px solid #E64A19; font-family: 'Geist', system-ui, sans-serif; font-weight: 600; padding: 14px 20px; font-size: 15px; cursor: pointer; list-style-position: inside;">
+                        7. Who can accept a variance?
+                    </summary>
+                    <div style="color: #3b3934; font-size: 14px; line-height: 1.6; padding: 16px 20px; border-top: 1px solid #E6E0D4; background-color: #ffffff;">
+                        Only users with the Three-Way Match: Variance Approver right. Other purchase or accounting users can request an acceptance, which waits for an approver; the configured approver receives an activity.
+                    </div>
+                </details>
+                <details style="margin-bottom: 16px; border: 1px solid #E6E0D4; border-radius: 12px; overflow: hidden; box-shadow: 0 2px 4px rgba(0,0,0,0.02); background-color: #ffffff;">
+                    <summary style="background-color: #0E0E0E; color: #F5F1E9; border-left: 4px solid #E64A19; font-family: 'Geist', system-ui, sans-serif; font-weight: 600; padding: 14px 20px; font-size: 15px; cursor: pointer; list-style-position: inside;">
+                        8. When is the match checked again?
+                    </summary>
+                    <div style="color: #3b3934; font-size: 14px; line-height: 1.6; padding: 16px 20px; border-top: 1px solid #E6E0D4; background-color: #ffffff;">
+                        When goods are received or returned, the bill or its purchase order changes, a credit note is posted, tolerances change, on Re-check, and every night by a scheduled action.
+                    </div>
+                </details>
+                <details style="margin-bottom: 16px; border: 1px solid #E6E0D4; border-radius: 12px; overflow: hidden; box-shadow: 0 2px 4px rgba(0,0,0,0.02); background-color: #ffffff;">
+                    <summary style="background-color: #0E0E0E; color: #F5F1E9; border-left: 4px solid #E64A19; font-family: 'Geist', system-ui, sans-serif; font-weight: 600; padding: 14px 20px; font-size: 15px; cursor: pointer; list-style-position: inside;">
+                        9. Does the app add demo data?
+                    </summary>
+                    <div style="color: #3b3934; font-size: 14px; line-height: 1.6; padding: 16px 20px; border-top: 1px solid #E6E0D4; background-color: #ffffff;">
+                        No. It installs a sequence, two activity types and a nightly re-check only.
+                    </div>
+                </details>
+                <details style="margin-bottom: 16px; border: 1px solid #E6E0D4; border-radius: 12px; overflow: hidden; box-shadow: 0 2px 4px rgba(0,0,0,0.02); background-color: #ffffff;">
+                    <summary style="background-color: #0E0E0E; color: #F5F1E9; border-left: 4px solid #E64A19; font-family: 'Geist', system-ui, sans-serif; font-weight: 600; padding: 14px 20px; font-size: 15px; cursor: pointer; list-style-position: inside;">
+                        10. How do I get technical support?
+                    </summary>
+                    <div style="color: #3b3934; font-size: 14px; line-height: 1.6; padding: 16px 20px; border-top: 1px solid #E6E0D4; background-color: #ffffff;">
+                        Email our engineering team at <a href="mailto:support@incipientcorp.com" style="color: #E64A19; font-weight: 600;">support@incipientcorp.com</a>. We respond within 24 hours.
+                    </div>
+                </details>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- SERVICE TRUST & CONTACT CARDS -->
+    <section id="support" class="p-4 p-md-5 border-top"
+             style="background-color: #ffffff; border-top: 1px solid #E6E0D4;">
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="p-4 rounded-4 border text-center h-100 shadow-sm"
+                     style="background-color: #F5F1E9; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                    <div class="h3 mb-2" style="font-size: 24px;">🌐</div>
+                    <h5 class="mb-1" style="font-family: 'Geist', system-ui, sans-serif; font-weight: 600; color: #0E0E0E;">Pre-Sales Enquiry</h5>
+                    <p class="small mb-2" style="color: #55524c; font-size: 14px;">Schedule a live walkthrough with our technical team.</p>
+                    <a href="mailto:support@incipientcorp.com" class="text-decoration-underline small"
+                       style="font-weight: 600; color: #E64A19; font-size: 14px;">support@incipientcorp.com</a>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="p-4 rounded-4 border text-center h-100 shadow-sm"
+                     style="background-color: #F5F1E9; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                    <div class="h3 mb-2" style="font-size: 24px;">🛠️</div>
+                    <h5 class="mb-1" style="font-family: 'Geist', system-ui, sans-serif; font-weight: 600; color: #0E0E0E;">Custom Development</h5>
+                    <p class="small mb-2" style="color: #55524c; font-size: 14px;">Request custom Odoo features or workflow tweaks.</p>
+                    <a href="mailto:support@incipientcorp.com" class="text-decoration-underline small"
+                       style="font-weight: 600; color: #E64A19; font-size: 14px;">support@incipientcorp.com</a>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="p-4 rounded-4 border text-center h-100 shadow-sm"
+                     style="background-color: #F5F1E9; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                    <div class="h3 mb-2" style="font-size: 24px;">🎧</div>
+                    <h5 class="mb-1" style="font-family: 'Geist', system-ui, sans-serif; font-weight: 600; color: #0E0E0E;">Lifetime Support</h5>
+                    <p class="small mb-2" style="color: #55524c; font-size: 14px;">Direct assistance for configuration &amp; upgrades.</p>
+                    <a href="mailto:support@incipientcorp.com" class="text-decoration-underline small"
+                       style="font-weight: 600; color: #E64A19; font-size: 14px;">support@incipientcorp.com</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER BANNER -->
+    <footer style="background-color: #0E0E0E; color: #ffffff; text-align: center; padding: 40px 20px; border-radius: 0 0 24px 24px; border-top: 1px solid #1c1c1c;">
+        <div style="text-align: center;">
+            <img src="incipient-corp.png" alt="Incipient Corp"
+                 style="height: 48px; filter: brightness(0) invert(1); margin-bottom: 16px; display: inline-block;">
+        </div>
+        <h3 style="color: #ffffff; font-family: 'Geist', system-ui, sans-serif; font-size: 22px; font-weight: 600; margin-bottom: 8px; text-align: center;">
+            Incipient Corp — Enterprise Odoo Solutions</h3>
+        <p style="color: #c9c2b5; font-size: 14px; max-width: 600px; margin: 0 auto 24px auto; line-height: 1.6; text-align: center;">
+            High-performance, business-tested Odoo apps designed for accounting, sales, and supply chain excellence.</p>
+        <div style="text-align: center; width: 100%; margin-top: 20px;">
+            <a href="mailto:support@incipientcorp.com"
+               style="background-color: #E64A19; color: #0E0E0E; font-family: 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: 0.08em; font-weight: 500; padding: 12px 28px; border-radius: 50px; text-decoration: none; display: inline-block; margin: 6px; box-shadow: 0 4px 10px rgba(0,0,0,0.3);">Pre-Sales
+                Enquiries</a>
+            <a href="mailto:support@incipientcorp.com"
+               style="background-color: #E64A19; color: #0E0E0E; font-family: 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: 0.08em; font-weight: 500; padding: 12px 28px; border-radius: 50px; text-decoration: none; display: inline-block; margin: 6px; box-shadow: 0 4px 10px rgba(0,0,0,0.3);">Technical
+                Support</a>
+        </div>
+    </footer>
+
+</div>
+<!-- Bootstrap 5 JavaScript Bundle -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>

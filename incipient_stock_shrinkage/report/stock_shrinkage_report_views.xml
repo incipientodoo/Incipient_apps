@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="stock_shrinkage_report_view_list" model="ir.ui.view">
+        <field name="name">stock.shrinkage.report.list</field>
+        <field name="model">stock.shrinkage.report</field>
+        <field name="arch" type="xml">
+            <list string="Shrinkage Analysis" create="0" edit="0" delete="0"
+                  decoration-danger="direction == 'loss'" decoration-success="direction == 'gain'">
+                <field name="date"/>
+                <field name="reference"/>
+                <field name="product_id"/>
+                <field name="categ_id" optional="hide"/>
+                <field name="location_id"/>
+                <field name="loss_location_id" optional="show"/>
+                <field name="direction" widget="badge" decoration-danger="direction == 'loss'"
+                       decoration-success="direction == 'gain'"/>
+                <field name="reason_id"/>
+                <field name="note" optional="hide"/>
+                <field name="quantity" sum="Total"/>
+                <field name="uom_id" groups="uom.group_uom" optional="show"/>
+                <field name="loss_value" sum="Total"/>
+                <field name="gain_value" sum="Total"/>
+                <field name="net_value" sum="Total" optional="show"/>
+                <field name="counted_by_id" widget="many2one_avatar_user" optional="show"/>
+                <field name="applied_by_id" widget="many2one_avatar_user" optional="show"/>
+                <field name="approved_by_id" widget="many2one_avatar_user" optional="show"/>
+                <field name="company_id" groups="base.group_multi_company" optional="hide"/>
+                <field name="currency_id" column_invisible="True"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="stock_shrinkage_report_view_pivot" model="ir.ui.view">
+        <field name="name">stock.shrinkage.report.pivot</field>
+        <field name="model">stock.shrinkage.report</field>
+        <field name="arch" type="xml">
+            <pivot string="Shrinkage Analysis" sample="1">
+                <field name="reason_id" type="row"/>
+                <field name="date" interval="month" type="col"/>
+                <field name="loss_value" type="measure"/>
+                <field name="gain_value" type="measure"/>
+                <field name="net_value" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+
+    <record id="stock_shrinkage_report_view_graph" model="ir.ui.view">
+        <field name="name">stock.shrinkage.report.graph</field>
+        <field name="model">stock.shrinkage.report</field>
+        <field name="arch" type="xml">
+            <graph string="Shrinkage Analysis" type="bar" sample="1">
+                <field name="reason_id"/>
+                <field name="loss_value" type="measure"/>
+            </graph>
+        </field>
+    </record>
+
+    <record id="stock_shrinkage_report_view_search" model="ir.ui.view">
+        <field name="name">stock.shrinkage.report.search</field>
+        <field name="model">stock.shrinkage.report</field>
+        <field name="arch" type="xml">
+            <search string="Shrinkage Analysis">
+                <field name="product_id"/>
+                <field name="categ_id"/>
+                <field name="location_id"/>
+                <field name="reason_id"/>
+                <field name="applied_by_id"/>
+                <field name="counted_by_id"/>
+                <filter name="losses" string="Losses" domain="[('direction', '=', 'loss')]"/>
+                <filter name="gains" string="Gains" domain="[('direction', '=', 'gain')]"/>
+                <separator/>
+                <filter name="approved" string="Approved Adjustments" domain="[('approved_by_id', '!=', False)]"/>
+                <filter name="no_reason" string="Without Reason" domain="[('reason_id', '=', False)]"/>
+                <separator/>
+                <filter name="date" string="Date" date="date" default_period="month"/>
+                <group>
+                    <filter name="group_reason" string="Reason" context="{'group_by': 'reason_id'}"/>
+                    <filter name="group_location" string="Location" context="{'group_by': 'location_id'}"/>
+                    <filter name="group_warehouse" string="Warehouse" context="{'group_by': 'warehouse_id'}"/>
+                    <filter name="group_product" string="Product" context="{'group_by': 'product_id'}"/>
+                    <filter name="group_category" string="Product Category" context="{'group_by': 'categ_id'}"/>
+                    <filter name="group_applied_by" string="Applied By" context="{'group_by': 'applied_by_id'}"/>
+                    <filter name="group_counted_by" string="Counted By" context="{'group_by': 'counted_by_id'}"/>
+                    <filter name="group_direction" string="Type" context="{'group_by': 'direction'}"/>
+                    <filter name="group_date" string="Period" context="{'group_by': 'date:month'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_stock_shrinkage_report" model="ir.actions.act_window">
+        <field name="name">Shrinkage Analysis</field>
+        <field name="res_model">stock.shrinkage.report</field>
+        <field name="view_mode">pivot,graph,list</field>
+        <field name="context">{'search_default_date': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_empty_folder">No inventory adjustment in this period</p>
+            <p>Losses and gains of applied inventory adjustments by reason, location, product, category and user.</p>
+        </field>
+    </record>
+
+    <record id="action_stock_shrinkage_dashboard" model="ir.actions.client">
+        <field name="name">Shrinkage Dashboard</field>
+        <field name="tag">incipient_stock_shrinkage.dashboard</field>
+    </record>
+</odoo>

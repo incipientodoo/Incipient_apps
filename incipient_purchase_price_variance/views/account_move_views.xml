@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_move_form_inherit_ppv" model="ir.ui.view">
+        <field name="name">account.move.form.inherit.ppv</field>
+        <field name="model">account.move</field>
+        <field name="inherit_id" ref="account.view_move_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='invoice_line_ids']/list/field[@name='price_unit']" position="after">
+                <field name="ppv_target_id" column_invisible="True"/>
+                <field name="purchase_line_id" column_invisible="True"/>
+                <field name="ppv_uom_id" optional="hide" groups="uom.group_uom"
+                       column_invisible="parent.move_type not in ('in_invoice', 'in_refund')"/>
+                <field name="ppv_billed_price" optional="hide"
+                       column_invisible="parent.move_type not in ('in_invoice', 'in_refund')"/>
+                <field name="ppv_target_price" optional="show" invisible="not ppv_target_id"
+                       column_invisible="parent.move_type not in ('in_invoice', 'in_refund')"/>
+                <field name="ppv_variance_unit" string="Var. vs Target" optional="show" invisible="not ppv_target_id"
+                       decoration-danger="ppv_status == 'unfavourable'" decoration-success="ppv_status == 'favourable'"
+                       column_invisible="parent.move_type not in ('in_invoice', 'in_refund')"/>
+                <field name="ppv_variance_total" optional="hide" invisible="not ppv_target_id"
+                       column_invisible="parent.move_type not in ('in_invoice', 'in_refund')"/>
+                <field name="ppv_variance_percent" optional="hide" invisible="not ppv_target_id"
+                       column_invisible="parent.move_type not in ('in_invoice', 'in_refund')"/>
+                <field name="ppv_po_price" optional="hide" invisible="not purchase_line_id"
+                       column_invisible="parent.move_type not in ('in_invoice', 'in_refund')"/>
+                <field name="ppv_po_variance_unit" string="Var. vs PO" optional="show" invisible="not purchase_line_id"
+                       decoration-danger="ppv_po_variance_unit &gt; 0" decoration-success="ppv_po_variance_unit &lt; 0"
+                       column_invisible="parent.move_type not in ('in_invoice', 'in_refund')"/>
+                <field name="ppv_po_variance_total" optional="hide" invisible="not purchase_line_id"
+                       column_invisible="parent.move_type not in ('in_invoice', 'in_refund')"/>
+                <field name="ppv_status" optional="show" widget="badge" width="130px"
+                       decoration-danger="ppv_status == 'unfavourable'" decoration-success="ppv_status == 'favourable'"
+                       decoration-info="ppv_status == 'on_target'" decoration-warning="ppv_status in ('no_target', 'uom_mismatch')"
+                       column_invisible="parent.move_type not in ('in_invoice', 'in_refund')"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

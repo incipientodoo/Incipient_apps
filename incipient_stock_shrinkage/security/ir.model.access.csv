@@ -1,0 +1,11 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_stock_adjustment_reason_user,stock.adjustment.reason.user,model_stock_adjustment_reason,stock.group_stock_user,1,0,0,0
+access_stock_adjustment_reason_manager,stock.adjustment.reason.manager,model_stock_adjustment_reason,stock.group_stock_manager,1,1,1,1
+access_stock_adjustment_approval_user,stock.adjustment.approval.user,model_stock_adjustment_approval,stock.group_stock_user,1,0,0,0
+access_stock_adjustment_approval_manager,stock.adjustment.approval.manager,model_stock_adjustment_approval,stock.group_stock_manager,1,1,0,0
+access_stock_adjustment_approval_line_user,stock.adjustment.approval.line.user,model_stock_adjustment_approval_line,stock.group_stock_user,1,0,0,0
+access_stock_adjustment_approval_line_manager,stock.adjustment.approval.line.manager,model_stock_adjustment_approval_line,stock.group_stock_manager,1,1,0,0
+access_stock_shrinkage_report_manager,stock.shrinkage.report.manager,model_stock_shrinkage_report,stock.group_stock_manager,1,0,0,0
+access_stock_adjustment_reason_wizard_user,stock.adjustment.reason.wizard.user,model_stock_adjustment_reason_wizard,stock.group_stock_user,1,1,1,0
+access_stock_adjustment_reason_wizard_line_user,stock.adjustment.reason.wizard.line.user,model_stock_adjustment_reason_wizard_line,stock.group_stock_user,1,1,1,0
+access_stock_adjustment_reject_wizard_manager,stock.adjustment.reject.wizard.manager,model_stock_adjustment_reject_wizard,stock.group_stock_manager,1,1,1,0

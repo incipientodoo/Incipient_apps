@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="crm_competitor_report_view_search" model="ir.ui.view">
+        <field name="name">crm.competitor.report.view.search</field>
+        <field name="model">crm.competitor.report</field>
+        <field name="arch" type="xml">
+            <search string="Competitor Analysis">
+                <field name="competitor_id"/>
+                <field name="lead_id"/>
+                <field name="partner_id"/>
+                <field name="user_id"/>
+                <field name="team_id"/>
+                <field name="product_categ_id" operator="child_of"/>
+                <filter string="My Opportunities" name="my" domain="[('user_id', '=', uid)]"/>
+                <separator/>
+                <filter string="Won" name="won" domain="[('won_status', '=', 'won')]"/>
+                <filter string="Lost" name="lost" domain="[('won_status', '=', 'lost')]"/>
+                <filter string="Lost to this Competitor" name="is_winner" domain="[('is_winner', '=', True)]"/>
+                <separator/>
+                <filter string="Closed Date" name="date_closed" date="date_closed"/>
+                <group>
+                    <filter string="Competitor" name="group_by_competitor" context="{'group_by': 'competitor_id'}"/>
+                    <filter string="Status" name="group_by_won_status" context="{'group_by': 'won_status'}"/>
+                    <filter string="Product Category" name="group_by_product_categ" context="{'group_by': 'product_categ_id'}"/>
+                    <filter string="Salesperson" name="group_by_user" context="{'group_by': 'user_id'}"/>
+                    <filter string="Sales Team" name="group_by_team" context="{'group_by': 'team_id'}"/>
+                    <filter string="Win Reason" name="group_by_win_reason" context="{'group_by': 'win_reason_id'}"/>
+                    <filter string="Loss Reason" name="group_by_lost_reason" context="{'group_by': 'lost_reason_id'}"/>
+                    <filter string="Company" name="group_by_company" context="{'group_by': 'company_id'}"
+                            groups="base.group_multi_company"/>
+                    <separator/>
+                    <filter string="Closed Date" name="group_by_date_closed" context="{'group_by': 'date_closed:month'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="crm_competitor_report_view_pivot" model="ir.ui.view">
+        <field name="name">crm.competitor.report.view.pivot</field>
+        <field name="model">crm.competitor.report</field>
+        <field name="arch" type="xml">
+            <pivot string="Competitor Analysis" sample="1">
+                <field name="competitor_id" type="row"/>
+                <field name="nbr_deals" type="measure"/>
+                <field name="won_count" type="measure"/>
+                <field name="lost_count" type="measure"/>
+                <field name="win_rate" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+
+    <record id="crm_competitor_report_view_graph" model="ir.ui.view">
+        <field name="name">crm.competitor.report.view.graph</field>
+        <field name="model">crm.competitor.report</field>
+        <field name="arch" type="xml">
+            <graph string="Competitor Analysis" type="bar" sample="1">
+                <field name="competitor_id"/>
+                <field name="win_rate" type="measure"/>
+            </graph>
+        </field>
+    </record>
+
+    <record id="crm_competitor_report_view_list" model="ir.ui.view">
+        <field name="name">crm.competitor.report.view.list</field>
+        <field name="model">crm.competitor.report</field>
+        <field name="arch" type="xml">
+            <list string="Competitor Analysis" create="0" edit="0" delete="0" action="action_open_lead" type="object">
+                <field name="date_closed"/>
+                <field name="competitor_id"/>
+                <field name="lead_id"/>
+                <field name="partner_id" optional="show"/>
+                <field name="user_id" widget="many2one_avatar_user" optional="show"/>
+                <field name="product_categ_id" optional="show"/>
+                <field name="won_status" widget="badge" decoration-success="won_status == 'won'"
+                       decoration-danger="won_status == 'lost'"/>
+                <field name="is_winner" optional="show"/>
+                <field name="currency_id" column_invisible="True"/>
+                <field name="amount"/>
+                <field name="competitor_price"/>
+                <field name="price_gap" optional="show"/>
+                <field name="price_gap_percent" optional="hide"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="action_crm_competitor_report" model="ir.actions.act_window">
+        <field name="name">Competitor Analysis</field>
+        <field name="res_model">crm.competitor.report</field>
+        <field name="view_mode">pivot,graph,list</field>
+        <field name="search_view_id" ref="crm_competitor_report_view_search"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No closed opportunities with competitors yet</p>
+            <p>Win rate against each competitor: won / (won + lost) for closed opportunities where it was recorded.</p>
+        </field>
+    </record>
+</odoo>

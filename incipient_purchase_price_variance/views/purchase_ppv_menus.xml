@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_purchase_target_price" name="Target Prices" parent="purchase.menu_purchase_products"
+              action="action_purchase_target_price" sequence="30" groups="purchase.group_purchase_user"/>
+
+    <menuitem id="menu_purchase_ppv_report" name="Price Variance (PPV)" parent="purchase.purchase_report_main"
+              action="action_purchase_ppv_report" sequence="110" groups="purchase.group_purchase_manager"/>
+    <menuitem id="menu_purchase_order_line_ppv" name="Purchase Line Variance" parent="purchase.purchase_report_main"
+              action="action_purchase_order_line_ppv" sequence="111" groups="purchase.group_purchase_manager"/>
+    <menuitem id="menu_purchase_price_history" name="Price History" parent="purchase.purchase_report_main"
+              action="action_purchase_price_history" sequence="112" groups="purchase.group_purchase_manager"/>
+
+    <menuitem id="menu_account_ppv_report" name="Purchase Price Variance"
+              parent="account.account_reports_management_menu" action="action_purchase_ppv_report" sequence="20"
+              groups="account.group_account_invoice"/>
+</odoo>

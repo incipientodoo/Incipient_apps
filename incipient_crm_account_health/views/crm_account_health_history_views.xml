@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="crm_account_health_history_view_list" model="ir.ui.view">
+        <field name="name">crm.account.health.history.list</field>
+        <field name="model">crm.account.health.history</field>
+        <field name="arch" type="xml">
+            <list create="0" edit="0" decoration-danger="band == 'at_risk'" decoration-warning="band == 'watch'"
+                  decoration-muted="state != 'scored'">
+                <field name="date"/>
+                <field name="partner_id"/>
+                <field name="user_id" widget="many2one_avatar_user" optional="show"/>
+                <field name="company_id" groups="base.group_multi_company" optional="hide"/>
+                <field name="state" optional="hide"/>
+                <field name="score"/>
+                <field name="band" widget="badge" decoration-success="band == 'healthy'"
+                       decoration-warning="band == 'watch'" decoration-danger="band == 'at_risk'"/>
+                <field name="score_change" decoration-danger="score_change &lt; 0"
+                       decoration-success="score_change &gt; 0"/>
+                <field name="alert_sent"/>
+                <field name="main_reasons" optional="show"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="crm_account_health_history_view_form" model="ir.ui.view">
+        <field name="name">crm.account.health.history.form</field>
+        <field name="model">crm.account.health.history</field>
+        <field name="arch" type="xml">
+            <form create="0" edit="0">
+                <sheet>
+                    <div class="oe_title">
+                        <h1><field name="partner_id"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="date"/>
+                            <field name="state"/>
+                            <field name="score" invisible="state != 'scored'"/>
+                            <field name="band" invisible="state != 'scored'"/>
+                            <field name="score_change"/>
+                        </group>
+                        <group>
+                            <field name="health_id"/>
+                            <field name="user_id" widget="many2one_avatar_user"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                            <field name="alert_sent"/>
+                        </group>
+                    </group>
+                    <group string="Main Reasons" invisible="not main_reasons">
+                        <field name="main_reasons" nolabel="1" colspan="2"/>
+                    </group>
+                    <field name="factor_ids"
+                           context="{'list_view_ref': 'incipient_crm_account_health.crm_account_health_factor_view_list'}"/>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="crm_account_health_history_view_graph" model="ir.ui.view">
+        <field name="name">crm.account.health.history.graph</field>
+        <field name="model">crm.account.health.history</field>
+        <field name="arch" type="xml">
+            <graph string="Average Health Score" type="line" stacked="0" sample="1">
+                <field name="date" interval="week"/>
+                <field name="score" type="measure"/>
+            </graph>
+        </field>
+    </record>
+
+    <record id="crm_account_health_history_view_pivot" model="ir.ui.view">
+        <field name="name">crm.account.health.history.pivot</field>
+        <field name="model">crm.account.health.history</field>
+        <field name="arch" type="xml">
+            <pivot string="Health History" sample="1">
+                <field name="partner_id" type="row"/>
+                <field name="date" interval="week" type="col"/>
+                <field name="score" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+
+    <record id="crm_account_health_history_view_search" model="ir.ui.view">
+        <field name="name">crm.account.health.history.search</field>
+        <field name="model">crm.account.health.history</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="partner_id"/>
+                <field name="user_id"/>
+                <filter name="my_customers" string="My Customers" domain="[('user_id', '=', uid)]"/>
+                <separator/>
+                <filter name="scored" string="Scored" domain="[('state', '=', 'scored')]"/>
+                <separator/>
+                <filter name="alert_sent" string="Alerts Sent" domain="[('alert_sent', '=', True)]"/>
+                <filter name="dropped" string="Score Dropped" domain="[('score_change', '&lt;', 0)]"/>
+                <separator/>
+                <filter name="date" string="Calculated On" date="date"/>
+                <group>
+                    <filter name="group_partner" string="Customer" context="{'group_by': 'partner_id'}"/>
+                    <filter name="group_band" string="Band" context="{'group_by': 'band'}"/>
+                    <filter name="group_user" string="Account Manager" context="{'group_by': 'user_id'}"/>
+                    <filter name="group_date" string="Calculated On" context="{'group_by': 'date:week'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_crm_account_health_history" model="ir.actions.act_window">
+        <field name="name">Health History</field>
+        <field name="res_model">crm.account.health.history</field>
+        <field name="view_mode">list,pivot,graph,form</field>
+        <field name="context">{'create': False, 'search_default_scored': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_empty_folder">No health calculation yet</p>
+            <p>Each calculation is kept here with its score, band and factor breakdown.</p>
+        </field>
+    </record>
+</odoo>

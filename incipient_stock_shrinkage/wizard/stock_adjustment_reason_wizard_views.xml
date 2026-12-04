@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="stock_adjustment_reason_wizard_form" model="ir.ui.view">
+        <field name="name">stock.adjustment.reason.wizard.form</field>
+        <field name="model">stock.adjustment.reason.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Adjustment Reasons">
+                <div class="alert alert-info mb-2" role="status">
+                    Select why each counted quantity differs from the quantity on hand before applying it.
+                    Lines shown in bold are above the approval threshold and will wait for an inventory manager.
+                </div>
+                <group>
+                    <group>
+                        <field name="reason_id" options="{'no_create': True, 'no_open': True}"
+                               domain="['|', ('company_id', '=', False), ('company_id', '=', company_id)]"/>
+                        <field name="company_id" invisible="1"/>
+                    </group>
+                    <group>
+                        <field name="inventory_name" invisible="not inventory_name"/>
+                    </group>
+                </group>
+                <field name="line_ids">
+                    <list editable="bottom" create="0" delete="0"
+                          decoration-bf="needs_approval">
+                        <field name="quant_id" column_invisible="True"/>
+                        <field name="company_id" column_invisible="True"/>
+                        <field name="currency_id" column_invisible="True"/>
+                        <field name="direction" column_invisible="True"/>
+                        <field name="needs_approval" column_invisible="True"/>
+                        <field name="product_id" readonly="1"/>
+                        <field name="location_id" readonly="1"/>
+                        <field name="lot_id" readonly="1" groups="stock.group_production_lot" optional="show"/>
+                        <field name="quantity" readonly="1"/>
+                        <field name="inventory_quantity" readonly="1"/>
+                        <field name="difference" readonly="1" decoration-danger="difference &lt; 0"
+                               decoration-success="difference &gt; 0"/>
+                        <field name="uom_id" readonly="1" groups="uom.group_uom"/>
+                        <field name="value" readonly="1" sum="Total"/>
+                        <field name="reason_id" required="1" options="{'no_create': True, 'no_open': True}" width="170px"/>
+                        <field name="note" width="220px"/>
+                    </list>
+                </field>
+                <footer>
+                    <button name="action_apply" type="object" string="Apply" class="btn-primary" data-hotkey="q"/>
+                    <button string="Discard" special="cancel" data-hotkey="x"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>

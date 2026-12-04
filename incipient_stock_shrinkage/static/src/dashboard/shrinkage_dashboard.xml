@@ -1,0 +1,160 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="incipient_stock_shrinkage.ShrinkageDashboard">
+        <div class="o_action o_shrinkage_dashboard h-100 overflow-auto bg-view">
+            <div class="o_shrinkage_header d-flex flex-wrap align-items-center gap-2 px-3 py-2 border-bottom">
+                <h4 class="mb-0 me-3">Shrinkage Dashboard</h4>
+                <div class="btn-group flex-wrap" role="group">
+                    <t t-foreach="periods" t-as="period" t-key="period.key">
+                        <button type="button" class="btn btn-sm"
+                                t-att-class="state.period === period.key ? 'btn-primary' : 'btn-secondary'"
+                                t-on-click="() => this.selectPeriod(period.key)" t-esc="period.label"/>
+                    </t>
+                </div>
+                <div class="d-flex align-items-center gap-1 ms-md-auto">
+                    <input type="date" class="form-control form-control-sm o_shrinkage_date" name="date_from"
+                           t-att-value="state.dateFrom" t-on-change="(ev) => this.onDateChange('dateFrom', ev)"/>
+                    <i class="fa fa-long-arrow-right text-muted"/>
+                    <input type="date" class="form-control form-control-sm o_shrinkage_date" name="date_to"
+                           t-att-value="state.dateTo" t-on-change="(ev) => this.onDateChange('dateTo', ev)"/>
+                    <button class="btn btn-sm btn-link" t-on-click="() => this.openAnalysis()">
+                        <i class="fa fa-table me-1"/>Analysis
+                    </button>
+                </div>
+            </div>
+            <div t-if="state.data" class="p-3">
+                <t t-set="kpi" t-value="state.data.kpi"/>
+                <div class="o_shrinkage_kpis row g-3 mb-3">
+                    <div class="col-6 col-lg-2">
+                        <div class="o_shrinkage_card card h-100 border-danger-subtle" role="button"
+                             t-on-click="() => this.openAnalysis([['direction', '=', 'loss']], 'Losses', 'reason_id')">
+                            <div class="card-body">
+                                <div class="text-muted small text-uppercase">Shrinkage (Losses)</div>
+                                <div class="fs-4 fw-bold text-danger o_kpi_loss" t-esc="money(kpi.loss)"/>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-6 col-lg-2">
+                        <div class="o_shrinkage_card card h-100 border-primary-subtle">
+                            <div class="card-body">
+                                <div class="text-muted small text-uppercase">Shrinkage Rate</div>
+                                <div class="fs-4 fw-bold o_kpi_rate" t-esc="percent(kpi.shrinkage_rate)"/>
+                                <div class="small text-muted">of average inventory value</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-6 col-lg-2">
+                        <div class="o_shrinkage_card card h-100 border-success-subtle" role="button"
+                             t-on-click="() => this.openAnalysis([['direction', '=', 'gain']], 'Gains', 'reason_id')">
+                            <div class="card-body">
+                                <div class="text-muted small text-uppercase">Gains (Found Stock)</div>
+                                <div class="fs-4 fw-bold text-success o_kpi_gain" t-esc="money(kpi.gain)"/>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-6 col-lg-2">
+                        <div class="o_shrinkage_card card h-100">
+                            <div class="card-body">
+                                <div class="text-muted small text-uppercase">Net Adjustment</div>
+                                <div class="fs-4 fw-bold" t-att-class="kpi.net &lt; 0 ? 'text-danger' : 'text-success'"
+                                     t-esc="money(kpi.net)"/>
+                                <div class="small text-muted"><t t-esc="kpi.count"/> adjustment moves</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-6 col-lg-2">
+                        <div class="o_shrinkage_card card h-100">
+                            <div class="card-body">
+                                <div class="text-muted small text-uppercase">Average Inventory</div>
+                                <div class="fs-4 fw-bold o_kpi_average" t-esc="money(kpi.average_value)"/>
+                                <div class="small text-muted" t-att-title="'Opening ' + money(kpi.opening_value) + ' / Closing ' + money(kpi.closing_value)">
+                                    <t t-if="kpi.value_points &lt;= 2">(opening + closing) / 2</t>
+                                    <t t-else="">opening + <t t-esc="kpi.value_points - 1"/> month ends</t>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-6 col-lg-2">
+                        <div class="o_shrinkage_card card h-100 border-warning-subtle" role="button" t-on-click="openApprovals">
+                            <div class="card-body">
+                                <div class="text-muted small text-uppercase">Waiting Approval</div>
+                                <div class="fs-4 fw-bold text-warning" t-esc="kpi.pending_count"/>
+                                <div class="small text-muted" t-esc="money(kpi.pending_value)"/>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card mb-3" t-if="state.data.trend.length">
+                    <div class="card-header fw-bold"><i class="fa fa-bar-chart me-2"/>By Period</div>
+                    <div class="card-body">
+                        <div class="o_shrinkage_trend d-flex align-items-end gap-3">
+                            <t t-foreach="state.data.trend" t-as="month" t-key="month_index">
+                                <div class="o_shrinkage_trend_col d-flex flex-column align-items-center">
+                                    <div class="d-flex align-items-end gap-1 o_shrinkage_trend_bars">
+                                        <div class="o_bar_loss" t-att-style="'height:' + trendHeight(month.loss) + '%'"
+                                             t-att-title="'Losses ' + money(month.loss)"/>
+                                        <div class="o_bar_gain" t-att-style="'height:' + trendHeight(month.gain) + '%'"
+                                             t-att-title="'Gains ' + money(month.gain)"/>
+                                    </div>
+                                    <div class="small fw-bold text-danger mt-1" t-esc="money(month.loss)"/>
+                                    <div class="small text-muted" t-esc="month.label"/>
+                                </div>
+                            </t>
+                        </div>
+                        <div class="small text-muted mt-2">
+                            <span class="o_legend o_legend_loss"/> Losses
+                            <span class="o_legend o_legend_gain ms-3"/> Gains
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row g-3">
+                    <t t-foreach="sections" t-as="section" t-key="section.key">
+                        <t t-set="rows" t-value="state.data[section.key]"/>
+                        <div class="col-12 col-xl-6">
+                            <div class="card h-100 o_shrinkage_section" t-att-data-section="section.key">
+                                <div class="card-header fw-bold d-flex">
+                                    <span><i t-attf-class="fa {{section.icon}} me-2"/><t t-esc="section.title"/></span>
+                                    <a href="#" class="ms-auto small fw-normal"
+                                       t-on-click.prevent="() => this.openAnalysis([], section.title, section.field)">Details</a>
+                                </div>
+                                <div class="card-body p-0">
+                                    <table class="table table-sm table-hover mb-0 o_shrinkage_table">
+                                        <thead>
+                                            <tr>
+                                                <th class="ps-3">Name</th>
+                                                <th class="w-25"/>
+                                                <th class="text-end">Losses</th>
+                                                <th class="text-end">Gains</th>
+                                                <th class="text-end pe-3">Net</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr t-if="!rows.length">
+                                                <td colspan="5" class="text-muted text-center py-3">No adjustment in this period</td>
+                                            </tr>
+                                            <tr t-foreach="rows" t-as="row" t-key="row_index" role="button"
+                                                t-on-click="() => this.openRow(section, row)">
+                                                <td class="ps-3 text-truncate o_shrinkage_name" t-esc="row.name"/>
+                                                <td class="align-middle">
+                                                    <div class="o_shrinkage_bar">
+                                                        <div class="o_bar_loss" t-att-style="'width:' + barWidth(row, rows) + '%'"/>
+                                                        <div class="o_bar_gain" t-att-style="'width:' + gainWidth(row, rows) + '%'"/>
+                                                    </div>
+                                                </td>
+                                                <td class="text-end text-danger" t-esc="money(row.loss)"/>
+                                                <td class="text-end text-success" t-esc="money(row.gain)"/>
+                                                <td class="text-end pe-3 fw-bold" t-esc="money(row.net)"/>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </t>
+                </div>
+            </div>
+        </div>
+    </t>
+</templates>

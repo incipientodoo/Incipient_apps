@@ -1,0 +1,52 @@
+.o_shrinkage_dashboard {
+    .o_shrinkage_date {
+        width: 9.5rem;
+    }
+    .o_shrinkage_card[role="button"]:hover {
+        box-shadow: 0 0 0 1px $primary inset;
+    }
+    .o_shrinkage_name {
+        max-width: 14rem;
+    }
+    .o_shrinkage_table tbody tr[role="button"] {
+        cursor: pointer;
+    }
+    .o_shrinkage_bar {
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+        .o_bar_loss, .o_bar_gain {
+            height: 6px;
+            border-radius: 3px;
+        }
+    }
+    .o_bar_loss {
+        background-color: $danger;
+    }
+    .o_bar_gain {
+        background-color: $success;
+    }
+    .o_shrinkage_trend {
+        overflow-x: auto;
+        min-height: 12rem;
+        .o_shrinkage_trend_col {
+            min-width: 5rem;
+        }
+        .o_shrinkage_trend_bars {
+            height: 8rem;
+            .o_bar_loss, .o_bar_gain {
+                width: 1.25rem;
+                border-radius: 3px 3px 0 0;
+            }
+        }
+    }
+    .o_legend {
+        display: inline-block;
+        width: 0.75rem;
+        height: 0.75rem;
+        border-radius: 2px;
+        vertical-align: middle;
+        &.o_legend_loss { background-color: $danger; }
+        &.o_legend_gain { background-color: $success; }
+    }
+}

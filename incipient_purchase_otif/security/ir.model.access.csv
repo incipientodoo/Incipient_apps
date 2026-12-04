@@ -1,0 +1,7 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_purchase_otif_change_reason_user,purchase.otif.change.reason.user,model_purchase_otif_change_reason,purchase.group_purchase_user,1,0,0,0
+access_purchase_otif_change_reason_manager,purchase.otif.change.reason.manager,model_purchase_otif_change_reason,purchase.group_purchase_manager,1,1,1,1
+access_purchase_otif_date_log_user,purchase.otif.date.log.user,model_purchase_otif_date_log,purchase.group_purchase_user,1,0,0,0
+access_purchase_otif_date_log_stock,purchase.otif.date.log.stock,model_purchase_otif_date_log,stock.group_stock_user,1,0,0,0
+access_purchase_otif_reschedule_wizard_user,purchase.otif.reschedule.wizard.user,model_purchase_otif_reschedule_wizard,purchase.group_purchase_user,1,1,1,0
+access_purchase_otif_reschedule_wizard_line_user,purchase.otif.reschedule.wizard.line.user,model_purchase_otif_reschedule_wizard_line,purchase.group_purchase_user,1,1,1,1

@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_stock_quant_tree_inventory_editable_inherit_shrinkage" model="ir.ui.view">
+        <field name="name">stock.quant.inventory.list.editable.shrinkage</field>
+        <field name="model">stock.quant</field>
+        <field name="inherit_id" ref="stock.view_stock_quant_tree_inventory_editable"/>
+        <field name="arch" type="xml">
+            <field name="inventory_diff_quantity" position="after">
+                <field name="currency_id" column_invisible="True"/>
+                <field name="adjustment_approval_id" column_invisible="True"/>
+                <field name="adjustment_needs_approval" column_invisible="True"/>
+                <field name="adjustment_value" string="Value" optional="show"
+                       invisible="not inventory_quantity_set or inventory_diff_quantity == 0"
+                       decoration-danger="adjustment_value &lt; 0" decoration-success="adjustment_value &gt; 0"
+                       decoration-bf="adjustment_needs_approval"/>
+                <field name="adjustment_reason_id" options="{'no_create': True, 'no_open': True}"
+                       invisible="not inventory_quantity_set or inventory_diff_quantity == 0"
+                       domain="[('direction', 'in', ['both', 'gain' if inventory_diff_quantity &gt; 0 else 'loss']), '|', ('company_id', '=', False), ('company_id', '=', company_id)]"/>
+                <field name="adjustment_note" optional="show" placeholder="Note"
+                       invisible="not inventory_quantity_set or inventory_diff_quantity == 0"/>
+                <field name="adjustment_counted_by_id" optional="hide" widget="many2one_avatar_user"/>
+                <field name="adjustment_approval_state" string="Approval" widget="badge" optional="show"
+                       invisible="not adjustment_approval_id"
+                       decoration-info="adjustment_approval_state == 'to_approve'"
+                       decoration-danger="adjustment_approval_state == 'rejected'"/>
+            </field>
+        </field>
+    </record>
+
+    <record id="quant_search_view_inherit_shrinkage" model="ir.ui.view">
+        <field name="name">stock.quant.search.shrinkage</field>
+        <field name="model">stock.quant</field>
+        <field name="inherit_id" ref="stock.quant_search_view"/>
+        <field name="arch" type="xml">
+            <filter name="to_apply" position="after">
+                <filter name="adjustment_waiting_approval" string="Waiting Approval"
+                        domain="[('adjustment_approval_id.state', '=', 'to_approve')]"/>
+            </filter>
+        </field>
+    </record>
+</odoo>

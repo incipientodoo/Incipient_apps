@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_report_sale_order_version" model="ir.actions.report">
+        <field name="name">Order Version</field>
+        <field name="model">sale.order.version</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">incipient_sale_order_versioning.report_sale_order_version</field>
+        <field name="report_file">incipient_sale_order_versioning.report_sale_order_version</field>
+        <field name="print_report_name">'%s - %s' % (object.name, object.display_name)</field>
+        <field name="binding_model_id" ref="model_sale_order_version"/>
+        <field name="binding_type">report</field>
+    </record>
+
+    <template id="report_sale_order_version_document">
+        <t t-call="web.external_layout">
+            <t t-set="o" t-value="doc"/>
+            <t t-set="order" t-value="doc.order_id"/>
+            <t t-set="partner" t-value="doc.partner_id if not doc.is_current else order.partner_id"/>
+            <t t-set="currency" t-value="doc.display_currency_id"/>
+            <t t-set="address">
+                <div t-field="partner.self" t-options="{'widget': 'contact', 'fields': ['address', 'name'], 'no_marker': True}"/>
+            </t>
+            <div class="page">
+                <h2 class="mt-4">
+                    <span t-if="order.state in ('draft', 'sent') or doc.kind == 'version'">Quotation # </span>
+                    <span t-else="">Order # </span>
+                    <span t-field="doc.name"/>
+                    <small class="text-muted ms-2" t-out="doc.display_name"/>
+                </h2>
+                <div t-if="not doc.is_current" class="alert alert-secondary mb-3">
+                    <strong>Superseded version.</strong>
+                    This is a previous version of <span t-field="order.name"/> kept for reference; it is not the current offer.
+                </div>
+                <div class="row mb-3" id="informations">
+                    <div class="col-auto">
+                        <strong>Version date</strong>
+                        <div t-field="doc.date" t-options="{'widget': 'date'}"/>
+                    </div>
+                    <div class="col-auto">
+                        <strong>Author</strong>
+                        <div t-field="doc.user_id"/>
+                    </div>
+                    <div class="col-auto" t-if="(doc.validity_date if not doc.is_current else order.validity_date)">
+                        <strong>Expiration</strong>
+                        <div t-out="doc.validity_date if not doc.is_current else order.validity_date"
+                             t-options="{'widget': 'date'}"/>
+                    </div>
+                    <div class="col-auto" t-if="doc.is_accepted">
+                        <strong>Accepted</strong>
+                        <div><span t-field="doc.acceptance_method"/> - <span t-field="doc.accepted_by"/></div>
+                    </div>
+                </div>
+                <p><strong>Reason: </strong><span t-field="doc.reason"/></p>
+
+                <table class="table table-sm o_main_table mt-3">
+                    <thead>
+                        <tr>
+                            <th class="text-start">Description</th>
+                            <th class="text-end">Quantity</th>
+                            <th class="text-end">Unit Price</th>
+                            <th class="text-end">Disc.%</th>
+                            <th class="text-end">Taxes</th>
+                            <th class="text-end">Amount</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <t t-foreach="doc._get_line_values()" t-as="line">
+                            <tr t-if="line['display_type'] in ('line_section', 'line_subsection')" class="bg-light">
+                                <td colspan="6"><strong t-out="line['name']"/></td>
+                            </tr>
+                            <tr t-elif="line['display_type'] == 'line_note'">
+                                <td colspan="6"><em t-out="line['name']"/></td>
+                            </tr>
+                            <tr t-else="">
+                                <td><span t-out="line['name']"/></td>
+                                <td class="text-end">
+                                    <span t-out="line['product_uom_qty']" t-options="{'widget': 'float', 'precision': 2}"/>
+                                    <span t-out="line['uom'].name"/>
+                                </td>
+                                <td class="text-end">
+                                    <span t-out="line['price_unit']" t-options="{'widget': 'float', 'precision': 2}"/>
+                                </td>
+                                <td class="text-end">
+                                    <span t-if="line['discount']" t-out="line['discount']"
+                                          t-options="{'widget': 'float', 'precision': 2}"/>
+                                </td>
+                                <td class="text-end"><span t-out="', '.join(line['taxes'].mapped('name'))"/></td>
+                                <td class="text-end">
+                                    <span t-out="line['price_subtotal']"
+                                          t-options="{'widget': 'monetary', 'display_currency': currency}"/>
+                                </td>
+                            </tr>
+                        </t>
+                    </tbody>
+                </table>
+
+                <div class="row justify-content-end">
+                    <div class="col-5">
+                        <table class="table table-sm">
+                            <tr>
+                                <td><strong>Untaxed Amount</strong></td>
+                                <td class="text-end"><span t-field="doc.amount_untaxed"/></td>
+                            </tr>
+                            <tr>
+                                <td>Taxes</td>
+                                <td class="text-end"><span t-field="doc.amount_tax"/></td>
+                            </tr>
+                            <tr class="border-black">
+                                <td><strong>Total</strong></td>
+                                <td class="text-end"><strong t-field="doc.amount_total"/></td>
+                            </tr>
+                        </table>
+                    </div>
+                </div>
+                <div t-if="not doc.is_current and doc.note" class="mt-3" t-field="doc.note"/>
+            </div>
+        </t>
+    </template>
+
+    <template id="report_sale_order_version">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="doc">
+                <t t-call="incipient_sale_order_versioning.report_sale_order_version_document"
+                   t-lang="(doc.order_id.partner_id.lang or doc.env.lang)"/>
+            </t>
+        </t>
+    </template>
+</odoo>

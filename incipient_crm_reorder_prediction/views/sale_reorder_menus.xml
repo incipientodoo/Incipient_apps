@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_sale_reorder_root" name="Reorders" parent="sale.sale_menu_root" sequence="15"
+              groups="sales_team.group_sale_salesman">
+        <menuitem id="menu_sale_reorder_due" name="Due Follow-ups" action="action_sale_reorder_prediction_due"
+                  sequence="10"/>
+        <menuitem id="menu_sale_reorder_prediction" name="Predictions" action="action_sale_reorder_prediction"
+                  sequence="20"/>
+        <menuitem id="menu_sale_reorder_overdue" name="Overdue Reorders"
+                  action="action_sale_reorder_prediction_overdue" sequence="30"/>
+    </menuitem>
+    <menuitem id="menu_sale_reorder_dismiss_reason" name="Reorder Dismiss Reasons"
+              parent="sale.menu_sales_config" action="action_sale_reorder_dismiss_reason" sequence="40"/>
+
+    <menuitem id="menu_crm_reorder_prediction" name="Reorder Predictions" parent="crm.crm_menu_sales"
+              action="action_sale_reorder_prediction" sequence="40" groups="sales_team.group_sale_salesman"/>
+    <menuitem id="menu_crm_reorder_overdue" name="Overdue Reorders" parent="crm.crm_menu_sales"
+              action="action_sale_reorder_prediction_overdue" sequence="41" groups="sales_team.group_sale_salesman"/>
+</odoo>

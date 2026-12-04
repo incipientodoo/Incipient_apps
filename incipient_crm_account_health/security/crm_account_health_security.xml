@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="crm_account_health_rule_personal" model="ir.rule">
+        <field name="name">Account Health: own customers</field>
+        <field name="model_id" ref="model_crm_account_health"/>
+        <field name="domain_force">['|', ('user_id', '=', user.id), ('user_id', '=', False)]</field>
+        <field name="groups" eval="[(4, ref('sales_team.group_sale_salesman'))]"/>
+    </record>
+    <record id="crm_account_health_rule_all" model="ir.rule">
+        <field name="name">Account Health: all customers</field>
+        <field name="model_id" ref="model_crm_account_health"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+        <field name="groups" eval="[(4, ref('sales_team.group_sale_salesman_all_leads'))]"/>
+    </record>
+    <record id="crm_account_health_rule_company" model="ir.rule">
+        <field name="name">Account Health: multi-company</field>
+        <field name="model_id" ref="model_crm_account_health"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+
+    <record id="crm_account_health_history_rule_personal" model="ir.rule">
+        <field name="name">Account Health History: own customers</field>
+        <field name="model_id" ref="model_crm_account_health_history"/>
+        <field name="domain_force">['|', ('user_id', '=', user.id), ('user_id', '=', False)]</field>
+        <field name="groups" eval="[(4, ref('sales_team.group_sale_salesman'))]"/>
+    </record>
+    <record id="crm_account_health_history_rule_all" model="ir.rule">
+        <field name="name">Account Health History: all customers</field>
+        <field name="model_id" ref="model_crm_account_health_history"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+        <field name="groups" eval="[(4, ref('sales_team.group_sale_salesman_all_leads'))]"/>
+    </record>
+    <record id="crm_account_health_history_rule_company" model="ir.rule">
+        <field name="name">Account Health History: multi-company</field>
+        <field name="model_id" ref="model_crm_account_health_history"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+
+    <record id="crm_account_health_factor_rule_personal" model="ir.rule">
+        <field name="name">Account Health Factors: own customers</field>
+        <field name="model_id" ref="model_crm_account_health_factor"/>
+        <field name="domain_force">['|', ('user_id', '=', user.id), ('user_id', '=', False)]</field>
+        <field name="groups" eval="[(4, ref('sales_team.group_sale_salesman'))]"/>
+    </record>
+    <record id="crm_account_health_factor_rule_all" model="ir.rule">
+        <field name="name">Account Health Factors: all customers</field>
+        <field name="model_id" ref="model_crm_account_health_factor"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+        <field name="groups" eval="[(4, ref('sales_team.group_sale_salesman_all_leads'))]"/>
+    </record>
+    <record id="crm_account_health_factor_rule_company" model="ir.rule">
+        <field name="name">Account Health Factors: multi-company</field>
+        <field name="model_id" ref="model_crm_account_health_factor"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+
+</odoo>

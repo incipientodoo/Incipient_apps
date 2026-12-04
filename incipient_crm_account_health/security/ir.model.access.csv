@@ -1,0 +1,7 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_crm_account_health_salesman,crm.account.health.salesman,model_crm_account_health,sales_team.group_sale_salesman,1,0,0,0
+access_crm_account_health_manager,crm.account.health.manager,model_crm_account_health,sales_team.group_sale_manager,1,1,0,1
+access_crm_account_health_history_salesman,crm.account.health.history.salesman,model_crm_account_health_history,sales_team.group_sale_salesman,1,0,0,0
+access_crm_account_health_history_manager,crm.account.health.history.manager,model_crm_account_health_history,sales_team.group_sale_manager,1,0,0,1
+access_crm_account_health_factor_salesman,crm.account.health.factor.salesman,model_crm_account_health_factor,sales_team.group_sale_salesman,1,0,0,0
+access_crm_account_health_factor_manager,crm.account.health.factor.manager,model_crm_account_health_factor,sales_team.group_sale_manager,1,0,0,1

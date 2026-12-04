@@ -1,0 +1,270 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="crm_account_health_factor_view_list" model="ir.ui.view">
+        <field name="name">crm.account.health.factor.list</field>
+        <field name="model">crm.account.health.factor</field>
+        <field name="arch" type="xml">
+            <list create="0" edit="0" delete="0"
+                  decoration-danger="subscore &lt; 40" decoration-warning="subscore &gt;= 40 and subscore &lt; 70"
+                  decoration-success="subscore &gt;= 70">
+                <field name="factor"/>
+                <field name="value_display"/>
+                <field name="subscore" widget="progressbar"/>
+                <field name="weight" optional="hide"/>
+                <field name="effective_weight"/>
+                <field name="contribution" sum="Score"/>
+                <field name="points_lost" sum="Points Lost"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="crm_account_health_view_list" model="ir.ui.view">
+        <field name="name">crm.account.health.list</field>
+        <field name="model">crm.account.health</field>
+        <field name="arch" type="xml">
+            <list create="0" decoration-muted="state != 'scored'"
+                  decoration-danger="state == 'scored' and band == 'at_risk'"
+                  decoration-warning="state == 'scored' and band == 'watch'">
+                <header>
+                    <button name="action_recompute_all" type="object" string="Recalculate All" class="btn-primary"
+                            display="always" groups="sales_team.group_sale_manager"/>
+                    <button name="action_recompute" type="object" string="Recalculate"/>
+                </header>
+                <field name="partner_id"/>
+                <field name="user_id" widget="many2one_avatar_user"/>
+                <field name="company_id" groups="base.group_multi_company" optional="show"/>
+                <field name="currency_id" column_invisible="1"/>
+                <field name="score" invisible="state != 'scored'"/>
+                <field name="band" widget="badge" invisible="state != 'scored'"
+                       decoration-success="band == 'healthy'" decoration-warning="band == 'watch'"
+                       decoration-danger="band == 'at_risk'"/>
+                <field name="state" widget="badge" invisible="state == 'scored'" optional="hide"/>
+                <field name="score_change" string="Change" decoration-danger="score_change &lt; 0"
+                       decoration-success="score_change &gt; 0"/>
+                <field name="trend" widget="badge" decoration-danger="trend == 'down'"
+                       decoration-success="trend == 'up'" decoration-info="trend == 'new'"/>
+                <field name="previous_score" optional="hide"/>
+                <field name="days_since_last_order" string="Days Since Order" optional="show"/>
+                <field name="avg_order_interval" string="Usual Interval" optional="show"/>
+                <field name="overdue_amount" string="Overdue" optional="show"/>
+                <field name="open_ticket_count" optional="hide"/>
+                <field name="revenue_12m" string="Revenue (12m)" sum="Revenue" optional="show"/>
+                <field name="revenue_at_risk" sum="Revenue at Risk"/>
+                <field name="last_computed" optional="hide"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="crm_account_health_view_form" model="ir.ui.view">
+        <field name="name">crm.account.health.form</field>
+        <field name="model">crm.account.health</field>
+        <field name="arch" type="xml">
+            <form create="0">
+                <header>
+                    <button name="action_recompute" type="object" string="Recalculate" class="btn-primary"/>
+                    <field name="state" widget="statusbar" statusbar_visible="scored"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_open_partner" type="object" class="oe_stat_button" icon="fa-user"
+                                string="Customer"/>
+                        <button name="action_view_history" type="object" class="oe_stat_button" icon="fa-history">
+                            <field name="history_count" widget="statinfo" string="Calculations"/>
+                        </button>
+                    </div>
+                    <widget name="web_ribbon" title="Healthy" bg_color="text-bg-success"
+                            invisible="state != 'scored' or band != 'healthy'"/>
+                    <widget name="web_ribbon" title="Watch" bg_color="text-bg-warning"
+                            invisible="state != 'scored' or band != 'watch'"/>
+                    <widget name="web_ribbon" title="At risk" bg_color="text-bg-danger"
+                            invisible="state != 'scored' or band != 'at_risk'"/>
+                    <div class="oe_title">
+                        <h1><field name="partner_id" readonly="1"/></h1>
+                        <h2 invisible="state != 'scored'">
+                            <field name="score" class="oe_inline" readonly="1"/> / 100
+                            <span class="fs-5 ms-2 text-danger" invisible="score_change &gt;= 0">
+                                (<field name="score_change" class="oe_inline" readonly="1"/>)
+                            </span>
+                            <span class="fs-5 ms-2 text-success" invisible="score_change &lt;= 0">
+                                (+<field name="score_change" class="oe_inline" readonly="1"/>)
+                            </span>
+                        </h2>
+                    </div>
+                    <group>
+                        <group string="Health">
+                            <field name="band" readonly="1" invisible="state != 'scored'"/>
+                            <field name="trend" readonly="1"/>
+                            <field name="previous_score" readonly="1" invisible="not previous_band"/>
+                            <field name="previous_band" readonly="1" invisible="not previous_band"/>
+                            <field name="user_id" widget="many2one_avatar_user"/>
+                            <field name="company_id" groups="base.group_multi_company" readonly="1"/>
+                            <field name="last_computed"/>
+                        </group>
+                        <group string="Activity">
+                            <field name="currency_id" invisible="1"/>
+                            <field name="order_count" readonly="1"/>
+                            <field name="last_order_date" readonly="1"/>
+                            <field name="days_since_last_order" readonly="1"/>
+                            <field name="avg_order_interval" readonly="1"/>
+                            <field name="spend_current" readonly="1"/>
+                            <field name="spend_previous" readonly="1"/>
+                            <field name="overdue_amount" readonly="1"/>
+                            <field name="overdue_days" readonly="1" invisible="not overdue_amount"/>
+                            <field name="open_ticket_count" readonly="1" invisible="not open_ticket_count"/>
+                            <field name="complaint_count" readonly="1" invisible="not open_ticket_count"/>
+                            <field name="revenue_12m" readonly="1"/>
+                            <field name="revenue_at_risk"/>
+                        </group>
+                    </group>
+                    <group string="Main Reasons" invisible="not main_reasons">
+                        <field name="main_reasons" nolabel="1" colspan="2" readonly="1"/>
+                    </group>
+                    <notebook>
+                        <page string="Factor Breakdown" name="factors" invisible="state != 'scored'">
+                            <field name="factor_ids" readonly="1"
+                                   context="{'list_view_ref': 'incipient_crm_account_health.crm_account_health_factor_view_list'}"/>
+                        </page>
+                        <page string="History" name="history">
+                            <field name="history_ids" readonly="1">
+                                <list>
+                                    <field name="date"/>
+                                    <field name="state" optional="hide"/>
+                                    <field name="score"/>
+                                    <field name="band" widget="badge" decoration-success="band == 'healthy'"
+                                           decoration-warning="band == 'watch'" decoration-danger="band == 'at_risk'"/>
+                                    <field name="score_change" decoration-danger="score_change &lt; 0"
+                                           decoration-success="score_change &gt; 0"/>
+                                    <field name="alert_sent"/>
+                                    <field name="main_reasons"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="crm_account_health_view_kanban" model="ir.ui.view">
+        <field name="name">crm.account.health.kanban</field>
+        <field name="model">crm.account.health</field>
+        <field name="arch" type="xml">
+            <kanban create="0" group_create="0" group_delete="0" group_edit="0" records_draggable="0"
+                    default_group_by="band" class="o_kanban_small_column">
+                <field name="state"/>
+                <field name="band"/>
+                <field name="currency_id"/>
+                <templates>
+                    <t t-name="card">
+                        <div class="d-flex justify-content-between align-items-start">
+                            <field name="partner_id" class="fw-bold fs-5"/>
+                            <span t-if="record.state.raw_value == 'scored'"
+                                  t-attf-class="badge rounded-pill fs-6 text-bg-#{record.band.raw_value == 'healthy' ? 'success' : record.band.raw_value == 'watch' ? 'warning' : 'danger'}">
+                                <field name="score"/>
+                            </span>
+                            <span t-else="" class="badge rounded-pill text-bg-secondary">
+                                <field name="state"/>
+                            </span>
+                        </div>
+                        <div class="text-muted small">
+                            <field name="trend"/>
+                            <span t-if="record.score_change.raw_value"> (<field name="score_change"/>)</span>
+                        </div>
+                        <field name="main_reasons" class="small text-wrap"/>
+                        <footer class="pt-1">
+                            <div class="small">At risk: <field name="revenue_at_risk" widget="monetary"/></div>
+                            <field name="user_id" widget="many2one_avatar_user" class="ms-auto"/>
+                        </footer>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <record id="crm_account_health_view_pivot" model="ir.ui.view">
+        <field name="name">crm.account.health.pivot</field>
+        <field name="model">crm.account.health</field>
+        <field name="arch" type="xml">
+            <pivot string="Account Health" sample="1">
+                <field name="user_id" type="row"/>
+                <field name="band" type="col"/>
+                <field name="revenue_at_risk" type="measure"/>
+                <field name="score" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+
+    <record id="crm_account_health_view_graph" model="ir.ui.view">
+        <field name="name">crm.account.health.graph</field>
+        <field name="model">crm.account.health</field>
+        <field name="arch" type="xml">
+            <graph string="Revenue at Risk" type="bar" sample="1">
+                <field name="user_id"/>
+                <field name="revenue_at_risk" type="measure"/>
+            </graph>
+        </field>
+    </record>
+
+    <record id="crm_account_health_view_search" model="ir.ui.view">
+        <field name="name">crm.account.health.search</field>
+        <field name="model">crm.account.health</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="partner_id"/>
+                <field name="user_id"/>
+                <filter name="my_customers" string="My Customers" domain="[('user_id', '=', uid)]"/>
+                <separator/>
+                <filter name="scored" string="Scored" domain="[('state', '=', 'scored')]"/>
+                <filter name="insufficient" string="Not Enough History" domain="[('state', '=', 'insufficient')]"/>
+                <filter name="inactive" string="No Recent Sales" domain="[('state', '=', 'inactive')]"/>
+                <separator/>
+                <filter name="healthy" string="Healthy" domain="[('state', '=', 'scored'), ('band', '=', 'healthy')]"/>
+                <filter name="watch" string="Watch" domain="[('state', '=', 'scored'), ('band', '=', 'watch')]"/>
+                <filter name="at_risk" string="At Risk" domain="[('state', '=', 'scored'), ('band', '=', 'at_risk')]"/>
+                <separator/>
+                <filter name="declining" string="Declining" domain="[('trend', '=', 'down')]"/>
+                <filter name="revenue_at_risk" string="Revenue at Risk" domain="[('revenue_at_risk', '&gt;', 0)]"/>
+                <separator/>
+                <filter name="archived" string="Archived" domain="[('active', '=', False)]"/>
+                <group>
+                    <filter name="group_band" string="Band" context="{'group_by': 'band'}"/>
+                    <filter name="group_user" string="Account Manager" context="{'group_by': 'user_id'}"/>
+                    <filter name="group_trend" string="Trend" context="{'group_by': 'trend'}"/>
+                    <filter name="group_state" string="Status" context="{'group_by': 'state'}"/>
+                    <filter name="group_company" string="Company" context="{'group_by': 'company_id'}"
+                            groups="base.group_multi_company"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_crm_account_health" model="ir.actions.act_window">
+        <field name="name">Account Health</field>
+        <field name="res_model">crm.account.health</field>
+        <field name="view_mode">list,kanban,form,pivot,graph</field>
+        <field name="context">{'search_default_scored': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No account health scores yet</p>
+            <p>Scores are calculated weekly for every customer with confirmed sales in the look-back window.
+                Use <b>Recalculate All</b> to score your customers now.</p>
+        </field>
+    </record>
+
+    <record id="action_crm_account_health_at_risk" model="ir.actions.act_window">
+        <field name="name">At-Risk Accounts</field>
+        <field name="res_model">crm.account.health</field>
+        <field name="view_mode">kanban,list,form,pivot,graph</field>
+        <field name="context">{'search_default_scored': 1, 'search_default_revenue_at_risk': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No customer is at risk</p>
+            <p>Customers in the Watch or At risk band appear here with their revenue at risk.</p>
+        </field>
+    </record>
+
+    <record id="action_crm_account_health_analysis" model="ir.actions.act_window">
+        <field name="name">Revenue at Risk</field>
+        <field name="res_model">crm.account.health</field>
+        <field name="view_mode">pivot,graph,list,form</field>
+        <field name="context">{'search_default_scored': 1}</field>
+    </record>
+</odoo>

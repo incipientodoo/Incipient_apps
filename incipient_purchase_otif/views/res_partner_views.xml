@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="res_partner_view_form_inherit_otif" model="ir.ui.view">
+        <field name="name">res.partner.form.inherit.otif</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="purchase.view_partner_property_form"/>
+        <field name="arch" type="xml">
+            <div name="button_box" position="inside">
+                <button class="oe_stat_button" name="action_view_otif_analysis" type="object" icon="fa-bullseye"
+                        groups="purchase.group_purchase_user" invisible="otif_scored_count == 0">
+                    <div class="o_form_field o_stat_info">
+                        <div class="o_row">
+                            <span class="o_stat_value"><field name="otif_rate" digits="[42, 0]"/></span>
+                            <span class="o_stat_value">%</span>
+                        </div>
+                        <span class="o_stat_text">OTIF</span>
+                    </div>
+                </button>
+            </div>
+            <group name="purchase" position="after">
+                <group string="Delivery Performance (OTIF)" name="otif" groups="purchase.group_purchase_user">
+                    <field name="otif_scored_count" invisible="1"/>
+                    <label for="otif_rate" string="Score"/>
+                    <div class="o_row" name="otif_score">
+                        <span invisible="otif_scored_count == 0">
+                            <field name="otif_rate" digits="[42, 0]" class="oe_inline"/>% OTIF ·
+                            <field name="otif_on_time_rate" digits="[42, 0]" class="oe_inline"/>% on time ·
+                            <field name="otif_in_full_rate" digits="[42, 0]" class="oe_inline"/>% in full
+                            (<field name="otif_scored_count" class="oe_inline"/> lines)
+                        </span>
+                        <span invisible="otif_scored_count != 0" class="text-muted">No scored deliveries yet</span>
+                    </div>
+                    <field name="otif_tolerance_override"/>
+                    <field name="otif_on_time_tolerance" invisible="not otif_tolerance_override"/>
+                    <field name="otif_qty_tolerance" invisible="not otif_tolerance_override"/>
+                    <field name="otif_early_limit" invisible="not otif_tolerance_override"/>
+                </group>
+            </group>
+        </field>
+    </record>
+</odoo>

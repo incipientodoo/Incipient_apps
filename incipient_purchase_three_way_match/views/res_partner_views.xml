@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_partner_form_inherit_three_way_match" model="ir.ui.view">
+        <field name="name">res.partner.form.inherit.three.way.match</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//group[@name='purchase']" position="after">
+                <group name="three_way_match" string="Three-Way Match" invisible="parent_id"
+                       groups="purchase.group_purchase_manager,account.group_account_manager">
+                    <field name="match_tolerance_override"/>
+                    <label for="match_price_tolerance_type" string="Price Tolerance" invisible="not match_tolerance_override"/>
+                    <div class="o_row" invisible="not match_tolerance_override">
+                        <field name="match_price_tolerance_type" required="match_tolerance_override"/>
+                        <field name="match_price_tolerance_pct" class="oe_inline" invisible="match_price_tolerance_type == 'amount'"/>
+                        <span invisible="match_price_tolerance_type == 'amount'">%</span>
+                        <field name="match_price_tolerance_amount" class="oe_inline" invisible="match_price_tolerance_type == 'percent'"/>
+                        <span invisible="match_price_tolerance_type == 'percent'">/ unit</span>
+                    </div>
+                    <label for="match_qty_tolerance_type" string="Quantity Tolerance" invisible="not match_tolerance_override"/>
+                    <div class="o_row" invisible="not match_tolerance_override">
+                        <field name="match_qty_tolerance_type" required="match_tolerance_override"/>
+                        <field name="match_qty_tolerance_pct" class="oe_inline" invisible="match_qty_tolerance_type == 'amount'"/>
+                        <span invisible="match_qty_tolerance_type == 'amount'">%</span>
+                        <field name="match_qty_tolerance_qty" class="oe_inline" invisible="match_qty_tolerance_type == 'percent'"/>
+                        <span invisible="match_qty_tolerance_type == 'percent'">units</span>
+                    </div>
+                </group>
+            </xpath>
+        </field>
+    </record>
+</odoo>

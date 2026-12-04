@@ -1,0 +1,7 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_sale_order_version_salesman,sale.order.version salesman,model_sale_order_version,sales_team.group_sale_salesman,1,0,0,0
+access_sale_order_version_line_salesman,sale.order.version.line salesman,model_sale_order_version_line,sales_team.group_sale_salesman,1,0,0,0
+access_sale_order_version_reason_salesman,sale.order.version.reason salesman,model_sale_order_version_reason,sales_team.group_sale_salesman,1,0,0,0
+access_sale_order_version_reason_manager,sale.order.version.reason manager,model_sale_order_version_reason,sales_team.group_sale_manager,1,1,1,1
+access_sale_order_version_wizard_salesman,sale.order.version.wizard salesman,model_sale_order_version_wizard,sales_team.group_sale_salesman,1,1,1,0
+access_sale_order_version_compare_salesman,sale.order.version.compare salesman,model_sale_order_version_compare,sales_team.group_sale_salesman,1,1,1,0

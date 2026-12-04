@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="res_config_settings_view_form_inherit_shrinkage" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.inherit.stock.shrinkage</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="stock.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <block name="operations_setting_container" position="after">
+                <block title="Inventory Adjustments" name="stock_adjustment_setting_container">
+                    <setting id="stock_adjustment_reasons" string="Adjustment Reasons"
+                             help="Every count difference must be applied with a reason; each reason can post to its own loss location">
+                        <button name="%(incipient_stock_shrinkage.action_stock_adjustment_reason)d"
+                                icon="oi-arrow-right" type="action" string="Adjustment Reasons" class="btn-link"/>
+                    </setting>
+                    <setting id="stock_adjustment_approval" company_dependent="1"
+                             help="Hold adjustment lines whose value at product cost is above the threshold until an inventory manager approves them">
+                        <field name="stock_adjustment_approval"/>
+                        <div class="content-group mt8" invisible="not stock_adjustment_approval">
+                            <div class="row">
+                                <label for="stock_adjustment_threshold" string="Above" class="col-lg-4 o_light_label"/>
+                                <field name="stock_adjustment_threshold" class="col-lg-4"/>
+                            </div>
+                            <div class="row mt8">
+                                <field name="stock_adjustment_manager_bypass" class="col-lg-1 ms-3"/>
+                                <label for="stock_adjustment_manager_bypass" class="col o_light_label"/>
+                            </div>
+                        </div>
+                    </setting>
+                </block>
+            </block>
+        </field>
+    </record>
+</odoo>

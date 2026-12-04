@@ -1,0 +1,194 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="mrp_reschedule_proposal_view_list" model="ir.ui.view">
+        <field name="name">mrp.reschedule.proposal.list</field>
+        <field name="model">mrp.reschedule.proposal</field>
+        <field name="arch" type="xml">
+            <list string="Reschedule Proposals" create="0" delete="0"
+                  decoration-muted="state in ('rejected', 'superseded')" decoration-bf="state == 'open'">
+                <field name="name"/>
+                <field name="create_date" string="Created" optional="show"/>
+                <field name="event_type" widget="badge"
+                       decoration-danger="event_type == 'late_po'" decoration-warning="event_type == 'maintenance'"
+                       decoration-info="event_type == 'scrap'" decoration-primary="event_type == 'short_receipt'"/>
+                <field name="description" optional="show"/>
+                <field name="production_count" string="MOs"/>
+                <field name="sale_count" string="SOs at Risk" decoration-danger="sale_count &gt; 0"/>
+                <field name="max_delay_display" string="Largest Delay"/>
+                <field name="company_id" groups="base.group_multi_company" optional="show"/>
+                <field name="state" widget="badge"
+                       decoration-info="state == 'open'" decoration-success="state == 'accepted'"
+                       decoration-danger="state == 'rejected'" decoration-muted="state == 'superseded'"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="mrp_reschedule_proposal_view_form" model="ir.ui.view">
+        <field name="name">mrp.reschedule.proposal.form</field>
+        <field name="model">mrp.reschedule.proposal</field>
+        <field name="arch" type="xml">
+            <form string="Reschedule Proposal" create="0" delete="0" edit="0">
+                <header>
+                    <button name="action_accept" type="object" string="Accept" class="btn-primary"
+                            invisible="state != 'open'" data-hotkey="v"
+                            confirm="Apply the new dates to the manufacturing orders and notify the salespeople of the orders at risk?"/>
+                    <button name="action_open_reject_wizard" type="object" string="Reject"
+                            invisible="state != 'open'" data-hotkey="x"/>
+                    <field name="state" widget="statusbar" statusbar_visible="open,accepted"/>
+                </header>
+                <sheet>
+                    <widget name="web_ribbon" title="Superseded" bg_color="text-bg-secondary"
+                            invisible="state != 'superseded'"/>
+                    <widget name="web_ribbon" title="Rejected" bg_color="text-bg-danger"
+                            invisible="state != 'rejected'"/>
+                    <widget name="web_ribbon" title="Accepted" bg_color="text-bg-success"
+                            invisible="state != 'accepted'"/>
+                    <div class="oe_title mb-3">
+                        <h1><field name="name"/></h1>
+                        <h4><field name="description" class="text-danger"/></h4>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="event_type"/>
+                            <field name="event_id"/>
+                            <field name="production_count" string="Manufacturing Orders"/>
+                            <field name="sale_count" string="Sales Orders at Risk"/>
+                            <field name="max_delay_display" string="Largest Delay"/>
+                        </group>
+                        <group>
+                            <field name="create_date" string="Proposed On"/>
+                            <field name="decided_by_id" invisible="not decided_by_id"/>
+                            <field name="decided_date" invisible="not decided_date"/>
+                            <field name="rejection_reason" invisible="state != 'rejected' or not rejection_reason"/>
+                            <field name="superseded_by_id" invisible="not superseded_by_id"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Manufacturing Orders" name="productions">
+                            <field name="production_line_ids">
+                                <list>
+                                    <field name="production_id"/>
+                                    <field name="product_id"/>
+                                    <field name="date_start_current"/>
+                                    <field name="date_finished_current"/>
+                                    <field name="date_start_new" decoration-warning="1"/>
+                                    <field name="date_finished_new" decoration-danger="1"/>
+                                    <field name="delay_display" decoration-danger="1" decoration-bf="1"/>
+                                    <field name="reason" optional="show"/>
+                                </list>
+                                <form>
+                                    <group>
+                                        <group>
+                                            <field name="production_id"/>
+                                            <field name="product_id"/>
+                                            <field name="delay_display"/>
+                                        </group>
+                                        <group>
+                                            <field name="date_start_current"/>
+                                            <field name="date_finished_current"/>
+                                            <field name="date_start_new"/>
+                                            <field name="date_finished_new"/>
+                                        </group>
+                                    </group>
+                                    <field name="reason"/>
+                                    <field name="workorder_line_ids">
+                                        <list>
+                                            <field name="workorder_id"/>
+                                            <field name="workcenter_id"/>
+                                            <field name="date_start_current"/>
+                                            <field name="date_finished_current"/>
+                                            <field name="moved" column_invisible="1"/>
+                                            <field name="date_start_new" decoration-danger="moved"/>
+                                            <field name="date_finished_new" decoration-danger="moved"/>
+                                        </list>
+                                    </field>
+                                </form>
+                            </field>
+                        </page>
+                        <page string="Sales Orders at Risk" name="sales">
+                            <field name="sale_line_ids">
+                                <list>
+                                    <field name="order_id"/>
+                                    <field name="partner_id"/>
+                                    <field name="commitment_date" string="Committed Date"/>
+                                    <field name="expected_date_new" decoration-danger="1"/>
+                                    <field name="days_late" decoration-danger="1" decoration-bf="1"/>
+                                    <field name="user_id" widget="many2one_avatar_user"/>
+                                    <field name="production_ids" widget="many2many_tags" optional="hide"/>
+                                    <field name="notified" optional="hide"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Work Orders" name="workorders" invisible="not workorder_line_ids">
+                            <field name="workorder_line_ids">
+                                <list>
+                                    <field name="production_id"/>
+                                    <field name="workorder_id"/>
+                                    <field name="workcenter_id"/>
+                                    <field name="date_start_current"/>
+                                    <field name="date_finished_current"/>
+                                    <field name="moved" column_invisible="1"/>
+                                    <field name="date_start_new" decoration-danger="moved"/>
+                                    <field name="date_finished_new" decoration-danger="moved"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Disruptions" name="events">
+                            <field name="event_ids">
+                                <list>
+                                    <field name="detected_date"/>
+                                    <field name="name"/>
+                                    <field name="event_type"/>
+                                    <field name="description"/>
+                                    <field name="state" widget="badge"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="mrp_reschedule_proposal_view_search" model="ir.ui.view">
+        <field name="name">mrp.reschedule.proposal.search</field>
+        <field name="model">mrp.reschedule.proposal</field>
+        <field name="arch" type="xml">
+            <search string="Reschedule Proposals">
+                <field name="name"/>
+                <field name="description"/>
+                <field name="production_line_ids" string="Manufacturing Order"
+                       filter_domain="[('production_line_ids.production_id', 'ilike', self)]"/>
+                <field name="sale_line_ids" string="Sales Order"
+                       filter_domain="[('sale_line_ids.order_id', 'ilike', self)]"/>
+                <filter name="filter_open" string="Open" domain="[('state', '=', 'open')]"/>
+                <filter name="filter_accepted" string="Accepted" domain="[('state', '=', 'accepted')]"/>
+                <filter name="filter_rejected" string="Rejected" domain="[('state', '=', 'rejected')]"/>
+                <filter name="filter_superseded" string="Superseded" domain="[('state', '=', 'superseded')]"/>
+                <separator/>
+                <filter name="filter_sales_risk" string="With Sales Orders at Risk" domain="[('sale_count', '&gt;', 0)]"/>
+                <group>
+                    <filter name="group_type" string="Event Type" context="{'group_by': 'event_type'}"/>
+                    <filter name="group_state" string="State" context="{'group_by': 'state'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_mrp_reschedule_proposal" model="ir.actions.act_window">
+        <field name="name">Reschedule Proposals</field>
+        <field name="res_model">mrp.reschedule.proposal</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="mrp_reschedule_proposal_view_search"/>
+        <field name="context">{'search_default_filter_open': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No reschedule proposal to review</p>
+            <p>
+                When a disruption delays confirmed manufacturing orders, a proposal with their new dates
+                and the sales orders at risk appears here for you to accept or reject.
+            </p>
+        </field>
+    </record>
+</odoo>

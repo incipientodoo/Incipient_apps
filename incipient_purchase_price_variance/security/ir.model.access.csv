@@ -1,0 +1,10 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_purchase_target_price_user,purchase.target.price.user,model_purchase_target_price,purchase.group_purchase_user,1,0,0,0
+access_purchase_target_price_manager,purchase.target.price.manager,model_purchase_target_price,purchase.group_purchase_manager,1,1,1,1
+access_purchase_target_price_account_invoice,purchase.target.price.account.invoice,model_purchase_target_price,account.group_account_invoice,1,0,0,0
+access_purchase_target_price_account_manager,purchase.target.price.account.manager,model_purchase_target_price,account.group_account_manager,1,1,1,1
+access_purchase_ppv_report_user,purchase.ppv.report.user,model_purchase_ppv_report,purchase.group_purchase_user,1,0,0,0
+access_purchase_ppv_report_account_invoice,purchase.ppv.report.account.invoice,model_purchase_ppv_report,account.group_account_invoice,1,0,0,0
+access_purchase_price_history_user,purchase.price.history.user,model_purchase_price_history,purchase.group_purchase_user,1,0,0,0
+access_purchase_price_history_account_invoice,purchase.price.history.account.invoice,model_purchase_price_history,account.group_account_invoice,1,0,0,0
+access_purchase_ppv_approval_wizard_manager,purchase.ppv.approval.wizard.manager,model_purchase_ppv_approval_wizard,purchase.group_purchase_manager,1,1,1,0

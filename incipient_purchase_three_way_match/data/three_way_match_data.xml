@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="seq_purchase_match_exception" model="ir.sequence">
+        <field name="name">Three-Way Match Exception</field>
+        <field name="code">purchase.match.exception</field>
+        <field name="prefix">MEX/%(year)s/</field>
+        <field name="padding">4</field>
+        <field name="company_id" eval="False"/>
+    </record>
+
+    <record id="mail_activity_type_match_exception" model="mail.activity.type">
+        <field name="name">Bill Match Exception</field>
+        <field name="summary">Resolve three-way match exception</field>
+        <field name="category">default</field>
+        <field name="res_model">account.move</field>
+        <field name="icon">fa-balance-scale</field>
+        <field name="delay_count">2</field>
+    </record>
+
+    <record id="mail_activity_type_match_approval" model="mail.activity.type">
+        <field name="name">Approve Match Variance</field>
+        <field name="summary">Approve accepting a three-way match variance</field>
+        <field name="category">default</field>
+        <field name="res_model">account.move</field>
+        <field name="icon">fa-check-square-o</field>
+        <field name="delay_count">1</field>
+    </record>
+
+    <record id="ir_cron_match_recheck" model="ir.cron">
+        <field name="name">Three-Way Match: re-check open vendor bills</field>
+        <field name="model_id" ref="account.model_account_move"/>
+        <field name="state">code</field>
+        <field name="code">model._cron_match_recheck()</field>
+        <field name="interval_number">1</field>
+        <field name="interval_type">days</field>
+        <field name="active" eval="True"/>
+    </record>
+</odoo>

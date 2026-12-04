@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="crm_lead_view_form_inherit_win_loss" model="ir.ui.view">
+        <field name="name">crm.lead.form.inherit.win.loss</field>
+        <field name="model">crm.lead</field>
+        <field name="inherit_id" ref="crm.crm_lead_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='lost_reason_id']" position="attributes">
+                <attribute name="required">won_status == 'lost' and type == 'opportunity'</attribute>
+            </xpath>
+            <xpath expr="//field[@name='lost_reason_id']" position="after">
+                <field name="lost_competitor_id" invisible="won_status != 'lost' or type == 'lead'"
+                       placeholder="Unknown" options="{'no_create': True}"/>
+                <field name="win_reason_id" invisible="won_status != 'won' or type == 'lead'"
+                       required="won_status == 'won' and type == 'opportunity'" options="{'no_create': True}"/>
+            </xpath>
+            <xpath expr="//group[@invisible=&quot;type == 'lead'&quot;]/field[@name='tag_ids']" position="after">
+                <field name="product_categ_id" options="{'no_create': True}"/>
+            </xpath>
+            <xpath expr="//notebook/page[@name='internal_notes']" position="after">
+                <page string="Competitors" name="competitors" invisible="type == 'lead'">
+                    <field name="win_loss_currency_id" invisible="1"/>
+                    <field name="competitor_line_ids" context="{'default_currency_id': win_loss_currency_id}">
+                        <list editable="bottom">
+                            <field name="sequence" widget="handle"/>
+                            <field name="competitor_id" options="{'no_create': True}"/>
+                            <field name="price" string="Quoted Price"/>
+                            <field name="currency_id" options="{'no_create': True}" groups="base.group_multi_currency"/>
+                            <field name="company_currency_id" column_invisible="True"/>
+                            <field name="currency_id" column_invisible="True"/>
+                            <field name="price_company" optional="hide" groups="base.group_multi_currency"/>
+                            <field name="note" optional="show"/>
+                            <field name="is_winner" readonly="1" optional="show"/>
+                        </list>
+                    </field>
+                    <group name="price_gap" string="Price Gap" invisible="won_status != 'lost'">
+                        <group>
+                            <field name="win_loss_amount"/>
+                            <field name="win_loss_amount_source"/>
+                            <field name="win_loss_order_id" invisible="not win_loss_order_id"/>
+                            <field name="winning_competitor_price" invisible="not has_price_gap"/>
+                        </group>
+                        <group invisible="not has_price_gap">
+                            <field name="has_price_gap" invisible="1"/>
+                            <field name="price_gap"/>
+                            <label for="price_gap_percent"/>
+                            <div><field name="price_gap_percent" class="oe_inline"/> %</div>
+                        </group>
+                    </group>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="crm_case_tree_view_oppor_inherit_win_loss" model="ir.ui.view">
+        <field name="name">crm.lead.list.opportunity.inherit.win.loss</field>
+        <field name="model">crm.lead</field>
+        <field name="inherit_id" ref="crm.crm_case_tree_view_oppor"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='lost_reason_id']" position="after">
+                <field name="win_reason_id" optional="hide"/>
+                <field name="lost_competitor_id" optional="hide"/>
+                <field name="product_categ_id" optional="hide"/>
+                <field name="competitor_count" optional="hide"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_crm_case_opportunities_filter_inherit_win_loss" model="ir.ui.view">
+        <field name="name">crm.lead.search.opportunity.inherit.win.loss</field>
+        <field name="model">crm.lead</field>
+        <field name="inherit_id" ref="crm.view_crm_case_opportunities_filter"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='tag_ids']" position="after">
+                <field name="competitor_line_ids" string="Competitor"
+                       filter_domain="[('competitor_line_ids.competitor_id', 'ilike', self)]"/>
+                <field name="lost_competitor_id"/>
+                <field name="product_categ_id" operator="child_of"/>
+            </xpath>
+            <xpath expr="//filter[@name='filter_won_status_lost']" position="after">
+                <filter string="With Competitors" name="filter_with_competitors"
+                        domain="[('competitor_line_ids', '!=', False)]"/>
+            </xpath>
+            <xpath expr="//filter[@name='lostreason']" position="after">
+                <filter string="Win Reason" name="group_by_win_reason" context="{'group_by': 'win_reason_id'}"/>
+                <filter string="Lost To" name="group_by_lost_competitor" context="{'group_by': 'lost_competitor_id'}"/>
+                <filter string="Product Category" name="group_by_product_categ" context="{'group_by': 'product_categ_id'}"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,721 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1" name="viewport" />
+    <title>CRM Account Health &amp; Churn Risk | Incipient Corp</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com" rel="preconnect" />
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+    <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;family=Instrument+Serif:ital@0;1&amp;display=swap" rel="stylesheet" />
+    <!-- Bootstrap 5 CSS -->
+    <link href="index_file.css" rel="stylesheet"/>
+</head>
+
+<body style="font-family: 'Geist', system-ui, sans-serif; background-color: #F5F1E9; color: #0E0E0E;" class="py-4 py-md-5">
+    <div class="container p-0 overflow-hidden shadow-lg" style="border-radius: 24px; border: 1px solid #E6E0D4; font-family: 'Geist', system-ui, sans-serif; scroll-behavior: smooth; background-color: #ffffff;">
+
+        <!-- BRAND HEADER -->
+        <header id="top" class="d-flex flex-column flex-md-row align-items-center justify-content-between p-4 px-md-5 border-bottom gap-3" style="background-color: #ffffff; border-bottom: 1px solid #E6E0D4; border-color: #E6E0D4;">
+            <div class="d-flex align-items-center gap-3">
+                <img src="incipient-corp.png" alt="Incipient Corp" style="height: 50px; object-fit: contain;">
+                <div class="border-start ps-3" style="border-color: #E6E0D4;">
+                    <h1 class="h5 mb-1" style="font-family: 'Geist', system-ui, sans-serif; letter-spacing: -0.3px; color: #0E0E0E; font-size: 18px; font-weight: 600;">CRM Account Health &amp; Churn Risk</h1>
+                    <span class="badge px-3 py-1 rounded-pill small" style="font-size: 11px; background-color: #0E0E0E; color: #ffffff; display: inline-block; padding: 5px 14px; font-weight: 600; line-height: 1.4; letter-spacing: 0.3px; border-radius: 50px;">Incipient Enterprise Suite</span>
+                </div>
+            </div>
+            <div class="d-flex align-items-center gap-2">
+                <span style="background-color: #E64A19; color: #0E0E0E; padding: 6px 18px; border-radius: 100px; font-weight: 500; font-size: 12px; display: inline-block; font-family: 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: 0.08em;">Odoo 19.0 Ready</span>
+                <span style="background-color: transparent; color: #0E0E0E; border: 1px solid #0E0E0E; padding: 6px 18px; border-radius: 100px; font-weight: 500; font-size: 12px; display: inline-block; font-family: 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: 0.08em;">Enterprise Certified</span>
+            </div>
+        </header>
+
+        <!-- QUICK-NAV BAR -->
+        <nav class="d-flex align-items-center justify-content-center gap-2 py-2 px-3 border-bottom flex-wrap" style="background-color: #F5F1E9; border-bottom: 1px solid #E6E0D4; border-color: #E6E0D4;">
+            <a href="#overview" class="px-3 py-1.5 rounded-pill text-decoration-none small border shadow-sm" style="border-radius: 50px; color: #0E0E0E; font-weight: 600; font-size: 14px; background-color: #ffffff; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">Overview</a>
+            <a href="#impact" class="px-3 py-1.5 rounded-pill text-decoration-none small border shadow-sm" style="border-radius: 50px; color: #0E0E0E; font-weight: 600; font-size: 14px; background-color: #ffffff; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">Business Impact</a>
+            <a href="#features" class="px-3 py-1.5 rounded-pill text-decoration-none small border shadow-sm" style="border-radius: 50px; color: #0E0E0E; font-weight: 600; font-size: 14px; background-color: #ffffff; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">Feature Suite</a>
+            <a href="#setup" class="px-3 py-1.5 rounded-pill text-decoration-none small border shadow-sm" style="border-radius: 50px; color: #0E0E0E; font-weight: 600; font-size: 14px; background-color: #ffffff; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">Setup</a>
+            <a href="#walkthrough" class="px-3 py-1.5 rounded-pill text-decoration-none small border shadow-sm" style="border-radius: 50px; color: #0E0E0E; font-weight: 600; font-size: 14px; background-color: #ffffff; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">Walkthrough</a>
+            <a href="#recordings" class="px-3 py-1.5 rounded-pill text-decoration-none small border shadow-sm" style="border-radius: 50px; color: #0E0E0E; font-weight: 600; font-size: 14px; background-color: #ffffff; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">Recordings</a>
+            <a href="#faq" class="px-3 py-1.5 rounded-pill text-decoration-none small border shadow-sm" style="border-radius: 50px; color: #0E0E0E; font-weight: 600; font-size: 14px; background-color: #ffffff; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">FAQ</a>
+            <a href="#support" class="px-3 py-1.5 rounded-pill text-decoration-none small border shadow-sm" style="border-radius: 50px; color: #0E0E0E; font-weight: 600; font-size: 14px; background-color: #ffffff; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">Support</a>
+        </nav>
+
+
+                        <!-- EXECUTIVE HERO BANNER SECTION -->
+        <section id="overview" style="background-color: #0E0E0E; color: #ffffff; padding: 40px 30px; border-radius: 0 0 20px 20px; margin: 0 0 30px 0; box-shadow: 0 10px 30px rgba(0,0,0,0.15);">
+            <div class="row align-items-center g-4">
+                <div class="col-lg-8">
+                    <h1 style="color: #ffffff; font-family: 'Geist', system-ui, sans-serif; font-size: 34px; font-weight: 600; letter-spacing: -0.5px; margin-bottom: 16px; line-height: 1.2;">
+                        Spot Declining Customers<br><span style="font-family: 'Instrument Serif', serif; font-style: italic; font-weight: 400; color: #E64A19; font-size: 42px;">Before You Lose Them</span>
+                    </h1>
+                    <p style="color: #c9c2b5; font-size: 16px; line-height: 1.6; max-width: 680px; margin-bottom: 24px;">
+                        Every customer gets a single, explainable health score from 0 to 100, built from their own order rhythm, spend trend, overdue invoices and, with Helpdesk, open tickets and complaints. When an account drops a band or falls sharply, the account manager gets an activity listing the reasons, and sales managers see the revenue at risk.
+                    </p>
+                    <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+                        <span style="background-color: #1c1c1c; color: #ffffff; border: 1px solid #333333; padding: 8px 16px; border-radius: 8px; font-size: 13px; font-weight: 600; display: inline-block;">✓ Community Edition</span>
+                        <span style="background-color: #1c1c1c; color: #ffffff; border: 1px solid #333333; padding: 8px 16px; border-radius: 8px; font-size: 13px; font-weight: 600; display: inline-block;">✓ Enterprise Edition</span>
+                        <span style="background-color: #1c1c1c; color: #ffffff; border: 1px solid #333333; padding: 8px 16px; border-radius: 8px; font-size: 13px; font-weight: 600; display: inline-block;">✓ Odoo.sh Cloud</span>
+                    </div>
+                </div>
+                <div class="col-lg-4">
+                    <div style="background-color: #161616; border: 1px solid #333333; padding: 24px; border-radius: 16px; text-align: center; box-shadow: 0 10px 25px rgba(0,0,0,0.5);">
+                        <h4 style="color: #ffffff; font-family: 'Geist', system-ui, sans-serif; font-size: 18px; font-weight: 600; margin-bottom: 8px;">Need Setup Assistance?</h4>
+                        <p style="color: #c9c2b5; font-size: 13px; margin-bottom: 16px; line-height: 1.5;">Free pre-sales consultation and lifetime support for every installation.</p>
+                        <a href="mailto:support@incipientcorp.com" style="background-color: #E64A19; color: #0E0E0E; font-family: 'JetBrains Mono', monospace; font-weight: 500; padding: 12px 20px; border-radius: 8px; display: block; text-decoration: none; box-shadow: 0 4px 6px rgba(0,0,0,0.1); text-transform: uppercase; letter-spacing: 0.08em;">Contact Technical Support</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- EXECUTIVE HIGHLIGHTS & KEY CAPABILITIES CARDS -->
+        <section class="p-4 p-md-5 border-bottom" style="background-color: #F5F1E9; border-bottom: 1px solid #E6E0D4; border-color: #E6E0D4;">
+            <div class="text-center mb-5">
+                <span class="badge px-3 py-1.5 rounded-pill mb-2" style="display: inline-block; padding: 5px 14px; font-size: 12px; font-weight: 500; line-height: 1.4; letter-spacing: 0.08em; background-color: #E64A19; color: #0E0E0E; border-radius: 100px; font-family: 'JetBrains Mono', monospace; text-transform: uppercase;">KEY ADVANTAGES</span>
+                <h3 class="h2" style="font-family: 'Geist', system-ui, sans-serif; font-size: 30px; font-weight: 600; color: #0E0E0E;">Built for Account Managers and Sales <span style="font-family: 'Instrument Serif', serif; font-style: italic; font-weight: 400; color: #E64A19;">Managers</span></h3>
+                <p class="" style="color: #7a766e;">A shared, objective view of account health across sales, finance and service</p>
+            </div>
+
+            <div class="row g-4 justify-content-center">
+                <div class="col-lg-4 col-md-6">
+                    <div class="p-4 rounded-4 border shadow-sm h-100 position-relative overflow-hidden" style="background-color: #ffffff; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                        <div class="d-flex align-items-center gap-3 mb-3">
+                            <div class="d-flex align-items-center justify-content-center rounded-3 shadow-sm" style="width: 48px; height: 48px; background: #E64A19; font-size: 20px; border-radius: 12px; color: #ffffff; font-weight: 600; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                                ❤️
+                            </div>
+                            <div>
+                                <h4 class="h5 mb-0" style="font-family: 'Geist', system-ui, sans-serif; font-size: 18px; font-weight: 600; color: #0E0E0E;">One Explainable Score</h4>
+                                <span class="badge border rounded-pill" style="display: inline-block; padding: 5px 14px; font-size: 12px; font-weight: 500; line-height: 1.4; letter-spacing: 0.08em; background-color: #E64A19; color: #0E0E0E; border-radius: 100px; font-family: 'JetBrains Mono', monospace; text-transform: uppercase;">Score + Breakdown</span>
+                            </div>
+                        </div>
+                        <p class="small mb-0" style="line-height: 1.6; color: #55524c; font-size: 14px;">A health score from 0 to 100 for every customer with sales in the last 12 months, with the contribution of each factor and the points it cost, so everyone can see why.</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="p-4 rounded-4 border shadow-sm h-100 position-relative overflow-hidden" style="background-color: #ffffff; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                        <div class="d-flex align-items-center gap-3 mb-3">
+                            <div class="d-flex align-items-center justify-content-center rounded-3 shadow-sm" style="width: 48px; height: 48px; background: #E64A19; font-size: 20px; border-radius: 12px; color: #ffffff; font-weight: 600; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                                🔔
+                            </div>
+                            <div>
+                                <h4 class="h5 mb-0" style="font-family: 'Geist', system-ui, sans-serif; font-size: 18px; font-weight: 600; color: #0E0E0E;">Alerts with Reasons</h4>
+                                <span class="badge border rounded-pill" style="display: inline-block; padding: 5px 14px; font-size: 12px; font-weight: 500; line-height: 1.4; letter-spacing: 0.08em; background-color: #E64A19; color: #0E0E0E; border-radius: 100px; font-family: 'JetBrains Mono', monospace; text-transform: uppercase;">Band Drop + Sharp Fall</span>
+                            </div>
+                        </div>
+                        <p class="small mb-0" style="line-height: 1.6; color: #55524c; font-size: 14px;">When a customer drops a band or falls 15 points or more, the account manager gets an Account Health Review activity listing the main reasons.</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="p-4 rounded-4 border shadow-sm h-100 position-relative overflow-hidden" style="background-color: #ffffff; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                        <div class="d-flex align-items-center gap-3 mb-3">
+                            <div class="d-flex align-items-center justify-content-center rounded-3 shadow-sm" style="width: 48px; height: 48px; background: #E64A19; font-size: 20px; border-radius: 12px; color: #ffffff; font-weight: 600; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                                📉
+                            </div>
+                            <div>
+                                <h4 class="h5 mb-0" style="font-family: 'Geist', system-ui, sans-serif; font-size: 18px; font-weight: 600; color: #0E0E0E;">Revenue at Risk</h4>
+                                <span class="badge border rounded-pill" style="display: inline-block; padding: 5px 14px; font-size: 12px; font-weight: 500; line-height: 1.4; letter-spacing: 0.08em; background-color: #E64A19; color: #0E0E0E; border-radius: 100px; font-family: 'JetBrains Mono', monospace; text-transform: uppercase;">Dashboard + History</span>
+                            </div>
+                        </div>
+                        <p class="small mb-0" style="line-height: 1.6; color: #55524c; font-size: 14px;">A dashboard sorted by score and revenue at risk, a kanban by band and a weekly history of every customer, for the weekly sales review.</p>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- PROBLEM VS SOLUTION COMPARISON -->
+        <section id="impact" class="p-4 p-md-5">
+            <div class="text-center mb-5">
+                <span class="badge px-3 py-1.5 rounded-pill mb-2" style="display: inline-block; padding: 5px 14px; font-size: 12px; font-weight: 500; line-height: 1.4; letter-spacing: 0.08em; background-color: #E64A19; color: #0E0E0E; border-radius: 100px; font-family: 'JetBrains Mono', monospace; text-transform: uppercase;">OPERATIONAL IMPACT</span>
+                <h3 class="h2" style="font-family: 'Geist', system-ui, sans-serif; font-size: 30px; font-weight: 600; color: #0E0E0E;">The Business <span style="font-family: 'Instrument Serif', serif; font-style: italic; font-weight: 400; color: #E64A19;">Transformation</span></h3>
+                <p class="" style="color: #7a766e;">From silent losses to early, informed action on declining accounts</p>
+            </div>
+
+            <div class="row g-4">
+                <div class="col-md-6">
+                    <div class="p-4 p-md-5 rounded-4 border h-100 shadow-sm" style="border-radius: 16px; border: 1px solid #7a766e; background-color: #F5F1E9; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                        <div class="d-flex align-items-center gap-2 mb-3">
+                            <span class="badge rounded-pill px-3 py-1" style="display: inline-block; padding: 5px 14px; font-size: 12px; font-weight: 500; line-height: 1.4; letter-spacing: 0.08em; background-color: #E64A19; color: #0E0E0E; border-radius: 100px; font-family: 'JetBrains Mono', monospace; text-transform: uppercase;">WITHOUT APP</span>
+                            <h4 class="h5 mb-0" style="font-family: 'Geist', system-ui, sans-serif; font-size: 18px; font-weight: 600; color: #0E0E0E;">Default Odoo Limitation</h4>
+                        </div>
+                        <ul class="list-unstyled small mb-0 d-flex flex-column gap-2" style="line-height: 1.6; color: #55524c; font-size: 14px;">
+                            <li class="d-flex align-items-start gap-2">
+                                <span style="color: #0E0E0E; font-weight: 600;">✕</span>
+                                <span>Odoo scores new leads, but nothing scores the customers you already have.</span>
+                            </li>
+                            <li class="d-flex align-items-start gap-2">
+                                <span style="color: #0E0E0E; font-weight: 600;">✕</span>
+                                <span>The warning signs sit in different apps (sales orders, invoices, helpdesk tickets) and nobody combines them.</span>
+                            </li>
+                            <li class="d-flex align-items-start gap-2">
+                                <span style="color: #0E0E0E; font-weight: 600;">✕</span>
+                                <span>Account managers notice a lost customer months later, when recovery is hardest.</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="p-4 p-md-5 rounded-4 border h-100 shadow-sm" style="border-radius: 16px; border: 1px solid #0E0E0E; background-color: #0E0E0E; color: #ffffff; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                        <div class="d-flex align-items-center gap-2 mb-3">
+                            <span class="badge rounded-pill px-3 py-1" style="display: inline-block; padding: 5px 14px; font-size: 12px; font-weight: 500; line-height: 1.4; letter-spacing: 0.08em; background-color: #E64A19; color: #0E0E0E; border-radius: 100px; font-family: 'JetBrains Mono', monospace; text-transform: uppercase;">WITH INCIPIENT APP</span>
+                            <h4 class="h5 mb-0" style="font-family: 'Geist', system-ui, sans-serif; font-size: 18px; font-weight: 600; color: #ffffff;">Account Health &amp; Churn Risk</h4>
+                        </div>
+                        <ul class="list-unstyled small mb-0 d-flex flex-column gap-2" style="line-height: 1.6; color: #d6d0c4; font-size: 14px;">
+                            <li class="d-flex align-items-start gap-2">
+                                <span style="color: #E64A19; font-weight: 600;">✓</span>
+                                <span>One score per customer that combines buying behaviour, payments and service issues, recalculated every week.</span>
+                            </li>
+                            <li class="d-flex align-items-start gap-2">
+                                <span style="color: #E64A19; font-weight: 600;">✓</span>
+                                <span>Each customer is compared with its own normal rhythm, so a slowdown shows up before the orders stop.</span>
+                            </li>
+                            <li class="d-flex align-items-start gap-2">
+                                <span style="color: #E64A19; font-weight: 600;">✓</span>
+                                <span>The account manager is alerted with the reasons, and the outcome of the review is logged on the customer.</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ENHANCED FEATURE SUITE -->
+        <section id="features" class="p-4 p-md-5 border-top border-bottom" style="background-color: #F5F1E9; border-top: 1px solid #E6E0D4; border-bottom: 1px solid #E6E0D4; border-color: #E6E0D4;">
+            <div class="text-center mb-5">
+                <span class="badge px-3 py-1.5 rounded-pill mb-2" style="display: inline-block; padding: 5px 14px; font-size: 12px; font-weight: 500; line-height: 1.4; letter-spacing: 0.08em; background-color: #E64A19; color: #0E0E0E; border-radius: 100px; font-family: 'JetBrains Mono', monospace; text-transform: uppercase;">EXTENSIVE CAPABILITIES</span>
+                <h3 class="h2" style="font-family: 'Geist', system-ui, sans-serif; font-size: 30px; font-weight: 600; color: #0E0E0E;">Comprehensive Feature <span style="font-family: 'Instrument Serif', serif; font-style: italic; font-weight: 400; color: #E64A19;">Suite</span></h3>
+                <p class="" style="color: #7a766e;">9 core capabilities for customer health and churn prevention</p>
+            </div>
+
+            <div class="row g-4">
+                <div class="col-lg-4 col-md-6">
+                    <div class="p-4 rounded-4 border shadow-sm h-100" style="background-color: #ffffff; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                        <div class="d-flex align-items-center gap-2.5 mb-3">
+                            <span class="rounded-circle" style="display: inline-block; width: 12px; height: 12px; min-width: 12px; padding: 0; margin-right: 10px; border-radius: 50%; background-color: #E64A19;"></span>
+                            <h5 class="mb-0" style="font-family: 'Geist', system-ui, sans-serif; font-weight: 600; color: #0E0E0E;">Order Rhythm</h5>
+                        </div>
+                        <p class="small mb-0" style="line-height: 1.6; color: #55524c; font-size: 14px;">Days since the last order compared with the customer's own average order interval: full score on rhythm, zero at three times the usual gap (configurable).</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="p-4 rounded-4 border shadow-sm h-100" style="background-color: #ffffff; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                        <div class="d-flex align-items-center gap-2.5 mb-3">
+                            <span class="rounded-circle" style="display: inline-block; width: 12px; height: 12px; min-width: 12px; padding: 0; margin-right: 10px; border-radius: 50%; background-color: #E64A19;"></span>
+                            <h5 class="mb-0" style="font-family: 'Geist', system-ui, sans-serif; font-weight: 600; color: #0E0E0E;">Spend Trend</h5>
+                        </div>
+                        <p class="small mb-0" style="line-height: 1.6; color: #55524c; font-size: 14px;">Untaxed confirmed sales of the last 90 days compared with the previous 90 days, in the company currency. A drop lowers the score; growth keeps it full.</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="p-4 rounded-4 border shadow-sm h-100" style="background-color: #ffffff; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                        <div class="d-flex align-items-center gap-2.5 mb-3">
+                            <span class="rounded-circle" style="display: inline-block; width: 12px; height: 12px; min-width: 12px; padding: 0; margin-right: 10px; border-radius: 50%; background-color: #E64A19;"></span>
+                            <h5 class="mb-0" style="font-family: 'Geist', system-ui, sans-serif; font-weight: 600; color: #0E0E0E;">Seasonal Customers</h5>
+                        </div>
+                        <p class="small mb-0" style="line-height: 1.6; color: #55524c; font-size: 14px;">Tick Seasonal Customer on the contact to compare recent spend with the same period last year instead of the previous period.</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="p-4 rounded-4 border shadow-sm h-100" style="background-color: #ffffff; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                        <div class="d-flex align-items-center gap-2.5 mb-3">
+                            <span class="rounded-circle" style="display: inline-block; width: 12px; height: 12px; min-width: 12px; padding: 0; margin-right: 10px; border-radius: 50%; background-color: #E64A19;"></span>
+                            <h5 class="mb-0" style="font-family: 'Geist', system-ui, sans-serif; font-weight: 600; color: #0E0E0E;">Overdue Invoices</h5>
+                        </div>
+                        <p class="small mb-0" style="line-height: 1.6; color: #55524c; font-size: 14px;">Unpaid posted customer invoices past their due date: the overdue amount as a share of revenue and the days the oldest one is late.</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="p-4 rounded-4 border shadow-sm h-100" style="background-color: #ffffff; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                        <div class="d-flex align-items-center gap-2.5 mb-3">
+                            <span class="rounded-circle" style="display: inline-block; width: 12px; height: 12px; min-width: 12px; padding: 0; margin-right: 10px; border-radius: 50%; background-color: #E64A19;"></span>
+                            <h5 class="mb-0" style="font-family: 'Geist', system-ui, sans-serif; font-weight: 600; color: #0E0E0E;">Helpdesk Tickets (optional)</h5>
+                        </div>
+                        <p class="small mb-0" style="line-height: 1.6; color: #55524c; font-size: 14px;">When Helpdesk is installed, open tickets and complaints (tickets with a complaint tag count twice) lower the score. Without Helpdesk the factor is skipped and weights are rebalanced.</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="p-4 rounded-4 border shadow-sm h-100" style="background-color: #ffffff; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                        <div class="d-flex align-items-center gap-2.5 mb-3">
+                            <span class="rounded-circle" style="display: inline-block; width: 12px; height: 12px; min-width: 12px; padding: 0; margin-right: 10px; border-radius: 50%; background-color: #E64A19;"></span>
+                            <h5 class="mb-0" style="font-family: 'Geist', system-ui, sans-serif; font-weight: 600; color: #0E0E0E;">Configurable Weights &amp; Bands</h5>
+                        </div>
+                        <p class="small mb-0" style="line-height: 1.6; color: #55524c; font-size: 14px;">Turn factors on or off, set their weights, the Healthy and Watch limits (70 / 40), the alert drop (15 points), the look-back and the minimum number of orders.</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="p-4 rounded-4 border shadow-sm h-100" style="background-color: #ffffff; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                        <div class="d-flex align-items-center gap-2.5 mb-3">
+                            <span class="rounded-circle" style="display: inline-block; width: 12px; height: 12px; min-width: 12px; padding: 0; margin-right: 10px; border-radius: 50%; background-color: #E64A19;"></span>
+                            <h5 class="mb-0" style="font-family: 'Geist', system-ui, sans-serif; font-weight: 600; color: #0E0E0E;">Score History</h5>
+                        </div>
+                        <p class="small mb-0" style="line-height: 1.6; color: #55524c; font-size: 14px;">Every calculation is stored with its band, change and factor breakdown. Pivot and graph views show each customer week by week.</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="p-4 rounded-4 border shadow-sm h-100" style="background-color: #ffffff; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                        <div class="d-flex align-items-center gap-2.5 mb-3">
+                            <span class="rounded-circle" style="display: inline-block; width: 12px; height: 12px; min-width: 12px; padding: 0; margin-right: 10px; border-radius: 50%; background-color: #E64A19;"></span>
+                            <h5 class="mb-0" style="font-family: 'Geist', system-ui, sans-serif; font-weight: 600; color: #0E0E0E;">Account Manager Alerts</h5>
+                        </div>
+                        <p class="small mb-0" style="line-height: 1.6; color: #55524c; font-size: 14px;">An Account Health Review activity for the salesperson of the customer (or of its latest order) when it drops a band or falls sharply. An open review is updated, never duplicated.</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="p-4 rounded-4 border shadow-sm h-100" style="background-color: #ffffff; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                        <div class="d-flex align-items-center gap-2.5 mb-3">
+                            <span class="rounded-circle" style="display: inline-block; width: 12px; height: 12px; min-width: 12px; padding: 0; margin-right: 10px; border-radius: 50%; background-color: #E64A19;"></span>
+                            <h5 class="mb-0" style="font-family: 'Geist', system-ui, sans-serif; font-weight: 600; color: #0E0E0E;">Dashboard &amp; Security</h5>
+                        </div>
+                        <p class="small mb-0" style="line-height: 1.6; color: #55524c; font-size: 14px;">List, kanban, pivot and graph by score, band, trend and revenue at risk. Salespeople see their own customers; managers see all and recalculate on demand.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SETUP STEPS -->
+        <section id="setup" class="p-4 p-md-5 border-bottom" style="background-color: #ffffff; border-bottom: 1px solid #E6E0D4; border-color: #E6E0D4;">
+            <div class="text-center mb-5">
+                <span class="badge px-3 py-1.5 rounded-pill mb-2" style="display: inline-block; padding: 5px 14px; font-size: 12px; font-weight: 500; line-height: 1.4; letter-spacing: 0.08em; background-color: #E64A19; color: #0E0E0E; border-radius: 100px; font-family: 'JetBrains Mono', monospace; text-transform: uppercase;">GET STARTED</span>
+                <h3 class="h2" style="font-family: 'Geist', system-ui, sans-serif; font-size: 30px; font-weight: 600; color: #0E0E0E;">Setup in Six <span style="font-family: 'Instrument Serif', serif; font-style: italic; font-weight: 400; color: #E64A19;">Steps</span></h3>
+                <p class="" style="color: #7a766e;">From installation to the first scores</p>
+            </div>
+
+            <div class="row justify-content-center">
+                <div class="col-lg-10">
+                    <ol class="d-flex flex-column gap-3 mb-0" style="line-height: 1.6; color: #55524c; padding-left: 22px;">
+                        <li><strong style="color: #0E0E0E;">Install:</strong> Install <strong>CRM Account Health &amp; Churn Risk</strong> from <strong>Apps</strong>. CRM, Sales and Invoicing are installed as dependencies; Helpdesk is used automatically when it is installed. The app adds no sample data.</li>
+                        <li><strong style="color: #0E0E0E;">Set the account managers:</strong> Set the <strong>Salesperson</strong> on your customers (<strong>Sales &amp; Purchase</strong> tab). When it is empty, the salesperson of the latest order receives the alerts.</li>
+                        <li><strong style="color: #0E0E0E;">Review the settings:</strong> Open <strong>CRM &gt; Configuration &gt; Settings &gt; Account Health</strong> to choose the factors and their weights, the band limits, the alert drop and the scoring limits. The defaults work out of the box.</li>
+                        <li><strong style="color: #0E0E0E;">Mark seasonal customers:</strong> Tick <strong>Seasonal Customer</strong> on customers whose orders follow the seasons, so their spend is compared with the same period last year.</li>
+                        <li><strong style="color: #0E0E0E;">Calculate the scores:</strong> Go to <strong>CRM &gt; Sales &gt; Account Health</strong> and click <strong>Recalculate All</strong>, or wait for the weekly scheduled action <strong>CRM: Recalculate Account Health</strong>.</li>
+                        <li><strong style="color: #0E0E0E;">Grant access:</strong> Salespeople (<strong>Sales: User</strong>) see the health of their own customers (or all with <strong>All Documents</strong>) and receive alerts. <strong>Sales: Administrator</strong> sees everything, recalculates all customers and changes the settings.</li>
+                    </ol>
+                </div>
+            </div>
+        </section>
+
+        <!-- VISUAL WALKTHROUGH -->
+        <section id="walkthrough" class="p-4 p-md-5">
+            <div class="text-center mb-5">
+                <span class="badge px-3 py-1.5 rounded-pill mb-2" style="display: inline-block; padding: 5px 14px; font-size: 12px; font-weight: 500; line-height: 1.4; letter-spacing: 0.08em; background-color: #E64A19; color: #0E0E0E; border-radius: 100px; font-family: 'JetBrains Mono', monospace; text-transform: uppercase;">INTERFACE SHOWCASE</span>
+                <h3 class="h2" style="font-family: 'Geist', system-ui, sans-serif; font-size: 30px; font-weight: 600; color: #0E0E0E;">Step-by-Step Visual <span style="font-family: 'Instrument Serif', serif; font-style: italic; font-weight: 400; color: #E64A19;">Walkthrough</span></h3>
+                <p class="" style="color: #7a766e;">From the dashboard to the logged outcome</p>
+            </div>
+
+            <!-- Step 1 -->
+            <div class="row align-items-center g-4 mb-5 pb-5 border-bottom" style="border-bottom: 1px solid #E6E0D4; border-color: #E6E0D4;">
+                <div class="col-lg-5">
+                    <span class="px-3 py-1 rounded-pill small mb-2 d-inline-block" style="border-radius: 50px; background-color: #E64A19; color: #0E0E0E; font-weight: 500; font-size: 13px; font-family: 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: 0.08em;">Step 01</span>
+                    <h4 class="h3 mb-3" style="font-family: 'Geist', system-ui, sans-serif; font-size: 24px; font-weight: 600; color: #0E0E0E;">Account Health Dashboard</h4>
+                    <p class="mb-3" style="line-height: 1.6; color: #55524c;">Open <strong>CRM &gt; Sales &gt; Account Health</strong>. Customers are sorted by score, with their band, change, trend and revenue at risk.</p>
+                    <p class="small mb-0" style="line-height: 1.6; color: #55524c; font-size: 14px;">Totals show the revenue of all customers and the share at risk.</p>
+                </div>
+                <div class="col-lg-7">
+                    <div class="p-2 rounded-4 border shadow-sm" style="background-color: #ffffff; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                        <img src="./assets/screenshots/step_1.png" alt="Account Health dashboard" class="img-fluid rounded-3 w-100" style="border-radius: 12px;">
+                    </div>
+                    <p class="small text-center mt-2 mb-0" style="color: #7a766e; font-size: 13px;">Account Health dashboard</p>
+                </div>
+            </div>
+            <!-- Step 2 -->
+            <div class="row align-items-center g-4 mb-5 pb-5 border-bottom flex-lg-row-reverse" style="border-bottom: 1px solid #E6E0D4; border-color: #E6E0D4;">
+                <div class="col-lg-5">
+                    <span class="px-3 py-1 rounded-pill small mb-2 d-inline-block" style="border-radius: 50px; background-color: #E64A19; color: #0E0E0E; font-weight: 500; font-size: 13px; font-family: 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: 0.08em;">Step 02</span>
+                    <h4 class="h3 mb-3" style="font-family: 'Geist', system-ui, sans-serif; font-size: 24px; font-weight: 600; color: #0E0E0E;">Customers by Band</h4>
+                    <p class="mb-3" style="line-height: 1.6; color: #55524c;">Switch to the kanban view to see At risk, Watch and Healthy customers side by side, with the main reasons on every card.</p>
+                    <p class="small mb-0" style="line-height: 1.6; color: #55524c; font-size: 14px;">Each card shows the account manager and the revenue at risk.</p>
+                </div>
+                <div class="col-lg-7">
+                    <div class="p-2 rounded-4 border shadow-sm" style="background-color: #ffffff; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                        <img src="./assets/screenshots/step_2.png" alt="Kanban by band" class="img-fluid rounded-3 w-100" style="border-radius: 12px;">
+                    </div>
+                    <p class="small text-center mt-2 mb-0" style="color: #7a766e; font-size: 13px;">Kanban by band</p>
+                </div>
+            </div>
+            <!-- Step 3 -->
+            <div class="row align-items-center g-4 mb-5 pb-5 border-bottom" style="border-bottom: 1px solid #E6E0D4; border-color: #E6E0D4;">
+                <div class="col-lg-5">
+                    <span class="px-3 py-1 rounded-pill small mb-2 d-inline-block" style="border-radius: 50px; background-color: #E64A19; color: #0E0E0E; font-weight: 500; font-size: 13px; font-family: 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: 0.08em;">Step 03</span>
+                    <h4 class="h3 mb-3" style="font-family: 'Geist', system-ui, sans-serif; font-size: 24px; font-weight: 600; color: #0E0E0E;">Why the Score Changed</h4>
+                    <p class="mb-3" style="line-height: 1.6; color: #55524c;">Open a customer: the score, the change since the last calculation, the previous band and the main reasons, ordered by the points they cost.</p>
+                    <p class="small mb-0" style="line-height: 1.6; color: #55524c; font-size: 14px;">Lakeside Paper Mill fell from 72 (Healthy) to 56 (Watch).</p>
+                </div>
+                <div class="col-lg-7">
+                    <div class="p-2 rounded-4 border shadow-sm" style="background-color: #ffffff; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                        <img src="./assets/screenshots/step_3.png" alt="Health score and main reasons" class="img-fluid rounded-3 w-100" style="border-radius: 12px;">
+                    </div>
+                    <p class="small text-center mt-2 mb-0" style="color: #7a766e; font-size: 13px;">Health score and main reasons</p>
+                </div>
+            </div>
+            <!-- Step 4 -->
+            <div class="row align-items-center g-4 mb-5 pb-5 border-bottom flex-lg-row-reverse" style="border-bottom: 1px solid #E6E0D4; border-color: #E6E0D4;">
+                <div class="col-lg-5">
+                    <span class="px-3 py-1 rounded-pill small mb-2 d-inline-block" style="border-radius: 50px; background-color: #E64A19; color: #0E0E0E; font-weight: 500; font-size: 13px; font-family: 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: 0.08em;">Step 04</span>
+                    <h4 class="h3 mb-3" style="font-family: 'Geist', system-ui, sans-serif; font-size: 24px; font-weight: 600; color: #0E0E0E;">Factor Breakdown</h4>
+                    <p class="mb-3" style="line-height: 1.6; color: #55524c;">Each factor shows what was measured, its own score, its effective weight and its contribution to the total.</p>
+                    <p class="small mb-0" style="line-height: 1.6; color: #55524c; font-size: 14px;">Weights are rebalanced over the factors that apply to the customer.</p>
+                </div>
+                <div class="col-lg-7">
+                    <div class="p-2 rounded-4 border shadow-sm" style="background-color: #ffffff; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                        <img src="./assets/screenshots/step_4.png" alt="Factor breakdown" class="img-fluid rounded-3 w-100" style="border-radius: 12px;">
+                    </div>
+                    <p class="small text-center mt-2 mb-0" style="color: #7a766e; font-size: 13px;">Factor breakdown</p>
+                </div>
+            </div>
+            <!-- Step 5 -->
+            <div class="row align-items-center g-4 mb-5 pb-5 border-bottom" style="border-bottom: 1px solid #E6E0D4; border-color: #E6E0D4;">
+                <div class="col-lg-5">
+                    <span class="px-3 py-1 rounded-pill small mb-2 d-inline-block" style="border-radius: 50px; background-color: #E64A19; color: #0E0E0E; font-weight: 500; font-size: 13px; font-family: 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: 0.08em;">Step 05</span>
+                    <h4 class="h3 mb-3" style="font-family: 'Geist', system-ui, sans-serif; font-size: 24px; font-weight: 600; color: #0E0E0E;">Score History</h4>
+                    <p class="mb-3" style="line-height: 1.6; color: #55524c;">Every weekly calculation is kept with its score, band, change, main reasons and whether an alert was sent.</p>
+                    <p class="small mb-0" style="line-height: 1.6; color: #55524c; font-size: 14px;">Use it to see how long a customer has been declining.</p>
+                </div>
+                <div class="col-lg-7">
+                    <div class="p-2 rounded-4 border shadow-sm" style="background-color: #ffffff; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                        <img src="./assets/screenshots/step_5.png" alt="Score history" class="img-fluid rounded-3 w-100" style="border-radius: 12px;">
+                    </div>
+                    <p class="small text-center mt-2 mb-0" style="color: #7a766e; font-size: 13px;">Score history</p>
+                </div>
+            </div>
+            <!-- Step 6 -->
+            <div class="row align-items-center g-4 mb-5 pb-5 border-bottom flex-lg-row-reverse" style="border-bottom: 1px solid #E6E0D4; border-color: #E6E0D4;">
+                <div class="col-lg-5">
+                    <span class="px-3 py-1 rounded-pill small mb-2 d-inline-block" style="border-radius: 50px; background-color: #E64A19; color: #0E0E0E; font-weight: 500; font-size: 13px; font-family: 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: 0.08em;">Step 06</span>
+                    <h4 class="h3 mb-3" style="font-family: 'Geist', system-ui, sans-serif; font-size: 24px; font-weight: 600; color: #0E0E0E;">Health on the Customer</h4>
+                    <p class="mb-3" style="line-height: 1.6; color: #55524c;">A <strong>Health</strong> smart button on the customer shows the current score and opens the health record.</p>
+                    <p class="small mb-0" style="line-height: 1.6; color: #55524c; font-size: 14px;">Visible to salespeople and sales managers.</p>
+                </div>
+                <div class="col-lg-7">
+                    <div class="p-2 rounded-4 border shadow-sm" style="background-color: #ffffff; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                        <img src="./assets/screenshots/step_6.png" alt="Health smart button" class="img-fluid rounded-3 w-100" style="border-radius: 12px;">
+                    </div>
+                    <p class="small text-center mt-2 mb-0" style="color: #7a766e; font-size: 13px;">Health smart button</p>
+                </div>
+            </div>
+            <!-- Step 7 -->
+            <div class="row align-items-center g-4 mb-5 pb-5 border-bottom" style="border-bottom: 1px solid #E6E0D4; border-color: #E6E0D4;">
+                <div class="col-lg-5">
+                    <span class="px-3 py-1 rounded-pill small mb-2 d-inline-block" style="border-radius: 50px; background-color: #E64A19; color: #0E0E0E; font-weight: 500; font-size: 13px; font-family: 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: 0.08em;">Step 07</span>
+                    <h4 class="h3 mb-3" style="font-family: 'Geist', system-ui, sans-serif; font-size: 24px; font-weight: 600; color: #0E0E0E;">Account Health on the Contact</h4>
+                    <p class="mb-3" style="line-height: 1.6; color: #55524c;">The <strong>Sales &amp; Purchase</strong> tab shows the status, score, band and trend, the <strong>Seasonal Customer</strong> option and a <strong>Recalculate Health</strong> button.</p>
+                    <p class="small mb-0" style="line-height: 1.6; color: #55524c; font-size: 14px;">Scores are per commercial company, not per contact person.</p>
+                </div>
+                <div class="col-lg-7">
+                    <div class="p-2 rounded-4 border shadow-sm" style="background-color: #ffffff; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                        <img src="./assets/screenshots/step_7.png" alt="Account Health on the contact" class="img-fluid rounded-3 w-100" style="border-radius: 12px;">
+                    </div>
+                    <p class="small text-center mt-2 mb-0" style="color: #7a766e; font-size: 13px;">Account Health on the contact</p>
+                </div>
+            </div>
+            <!-- Step 8 -->
+            <div class="row align-items-center g-4 mb-5 pb-5 border-bottom flex-lg-row-reverse" style="border-bottom: 1px solid #E6E0D4; border-color: #E6E0D4;">
+                <div class="col-lg-5">
+                    <span class="px-3 py-1 rounded-pill small mb-2 d-inline-block" style="border-radius: 50px; background-color: #E64A19; color: #0E0E0E; font-weight: 500; font-size: 13px; font-family: 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: 0.08em;">Step 08</span>
+                    <h4 class="h3 mb-3" style="font-family: 'Geist', system-ui, sans-serif; font-size: 24px; font-weight: 600; color: #0E0E0E;">Alert for the Account Manager</h4>
+                    <p class="mb-3" style="line-height: 1.6; color: #55524c;">When the customer drops a band or falls by the alert threshold, the account manager gets an <strong>Account Health Review</strong> activity with the main reasons.</p>
+                    <p class="small mb-0" style="line-height: 1.6; color: #55524c; font-size: 14px;">An open review is refreshed instead of duplicated.</p>
+                </div>
+                <div class="col-lg-7">
+                    <div class="p-2 rounded-4 border shadow-sm" style="background-color: #ffffff; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                        <img src="./assets/screenshots/step_8.png" alt="Account Health Review activity" class="img-fluid rounded-3 w-100" style="border-radius: 12px;">
+                    </div>
+                    <p class="small text-center mt-2 mb-0" style="color: #7a766e; font-size: 13px;">Account Health Review activity</p>
+                </div>
+            </div>
+            <!-- Step 9 -->
+            <div class="row align-items-center g-4 mb-5 pb-5 border-bottom" style="border-bottom: 1px solid #E6E0D4; border-color: #E6E0D4;">
+                <div class="col-lg-5">
+                    <span class="px-3 py-1 rounded-pill small mb-2 d-inline-block" style="border-radius: 50px; background-color: #E64A19; color: #0E0E0E; font-weight: 500; font-size: 13px; font-family: 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: 0.08em;">Step 09</span>
+                    <h4 class="h3 mb-3" style="font-family: 'Geist', system-ui, sans-serif; font-size: 24px; font-weight: 600; color: #0E0E0E;">Log the Outcome</h4>
+                    <p class="mb-3" style="line-height: 1.6; color: #55524c;">After contacting the customer, the account manager marks the activity done with feedback. The outcome stays in the chatter with the original reasons.</p>
+                    <p class="small mb-0" style="line-height: 1.6; color: #55524c; font-size: 14px;">Coastal Refinery: budget freeze until Q1, follow-up visit agreed.</p>
+                </div>
+                <div class="col-lg-7">
+                    <div class="p-2 rounded-4 border shadow-sm" style="background-color: #ffffff; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                        <img src="./assets/screenshots/step_9.png" alt="Logged outcome" class="img-fluid rounded-3 w-100" style="border-radius: 12px;">
+                    </div>
+                    <p class="small text-center mt-2 mb-0" style="color: #7a766e; font-size: 13px;">Logged outcome</p>
+                </div>
+            </div>
+            <!-- Step 10 -->
+            <div class="row align-items-center g-4 mb-5 pb-5 border-bottom flex-lg-row-reverse" style="border-bottom: 1px solid #E6E0D4; border-color: #E6E0D4;">
+                <div class="col-lg-5">
+                    <span class="px-3 py-1 rounded-pill small mb-2 d-inline-block" style="border-radius: 50px; background-color: #E64A19; color: #0E0E0E; font-weight: 500; font-size: 13px; font-family: 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: 0.08em;">Step 10</span>
+                    <h4 class="h3 mb-3" style="font-family: 'Geist', system-ui, sans-serif; font-size: 24px; font-weight: 600; color: #0E0E0E;">Seasonal Customers</h4>
+                    <p class="mb-3" style="line-height: 1.6; color: #55524c;">For a seasonal customer, recent spend is compared with the same period last year instead of the previous 90 days.</p>
+                    <p class="small mb-0" style="line-height: 1.6; color: #55524c; font-size: 14px;">A garden centre buying in spring stays Healthy in the autumn.</p>
+                </div>
+                <div class="col-lg-7">
+                    <div class="p-2 rounded-4 border shadow-sm" style="background-color: #ffffff; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                        <img src="./assets/screenshots/step_10.png" alt="Seasonal spend comparison" class="img-fluid rounded-3 w-100" style="border-radius: 12px;">
+                    </div>
+                    <p class="small text-center mt-2 mb-0" style="color: #7a766e; font-size: 13px;">Seasonal spend comparison</p>
+                </div>
+            </div>
+            <!-- Step 11 -->
+            <div class="row align-items-center g-4 mb-5 pb-5 border-bottom" style="border-bottom: 1px solid #E6E0D4; border-color: #E6E0D4;">
+                <div class="col-lg-5">
+                    <span class="px-3 py-1 rounded-pill small mb-2 d-inline-block" style="border-radius: 50px; background-color: #E64A19; color: #0E0E0E; font-weight: 500; font-size: 13px; font-family: 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: 0.08em;">Step 11</span>
+                    <h4 class="h3 mb-3" style="font-family: 'Geist', system-ui, sans-serif; font-size: 24px; font-weight: 600; color: #0E0E0E;">Helpdesk Tickets</h4>
+                    <p class="mb-3" style="line-height: 1.6; color: #55524c;">With Helpdesk installed, open tickets and complaints lower the score and appear in the reasons. Complaints are tickets with a complaint tag.</p>
+                    <p class="small mb-0" style="line-height: 1.6; color: #55524c; font-size: 14px;">Without Helpdesk this factor is skipped and the others are rebalanced.</p>
+                </div>
+                <div class="col-lg-7">
+                    <div class="p-2 rounded-4 border shadow-sm" style="background-color: #ffffff; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                        <img src="./assets/screenshots/step_11.png" alt="Support tickets factor" class="img-fluid rounded-3 w-100" style="border-radius: 12px;">
+                    </div>
+                    <p class="small text-center mt-2 mb-0" style="color: #7a766e; font-size: 13px;">Support tickets factor</p>
+                </div>
+            </div>
+            <!-- Step 12 -->
+            <div class="row align-items-center g-4 mb-5 pb-5 border-bottom flex-lg-row-reverse" style="border-bottom: 1px solid #E6E0D4; border-color: #E6E0D4;">
+                <div class="col-lg-5">
+                    <span class="px-3 py-1 rounded-pill small mb-2 d-inline-block" style="border-radius: 50px; background-color: #E64A19; color: #0E0E0E; font-weight: 500; font-size: 13px; font-family: 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: 0.08em;">Step 12</span>
+                    <h4 class="h3 mb-3" style="font-family: 'Geist', system-ui, sans-serif; font-size: 24px; font-weight: 600; color: #0E0E0E;">Not Enough History</h4>
+                    <p class="mb-3" style="line-height: 1.6; color: #55524c;">Customers with fewer than three confirmed orders in the last 12 months are marked <strong>Not enough history</strong> instead of scored.</p>
+                    <p class="small mb-0" style="line-height: 1.6; color: #55524c; font-size: 14px;">Use the filter to review new customers.</p>
+                </div>
+                <div class="col-lg-7">
+                    <div class="p-2 rounded-4 border shadow-sm" style="background-color: #ffffff; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                        <img src="./assets/screenshots/step_12.png" alt="Not enough history" class="img-fluid rounded-3 w-100" style="border-radius: 12px;">
+                    </div>
+                    <p class="small text-center mt-2 mb-0" style="color: #7a766e; font-size: 13px;">Not enough history</p>
+                </div>
+            </div>
+            <!-- Step 13 -->
+            <div class="row align-items-center g-4 mb-5 pb-5 border-bottom" style="border-bottom: 1px solid #E6E0D4; border-color: #E6E0D4;">
+                <div class="col-lg-5">
+                    <span class="px-3 py-1 rounded-pill small mb-2 d-inline-block" style="border-radius: 50px; background-color: #E64A19; color: #0E0E0E; font-weight: 500; font-size: 13px; font-family: 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: 0.08em;">Step 13</span>
+                    <h4 class="h3 mb-3" style="font-family: 'Geist', system-ui, sans-serif; font-size: 24px; font-weight: 600; color: #0E0E0E;">Revenue at Risk by Manager</h4>
+                    <p class="mb-3" style="line-height: 1.6; color: #55524c;"><strong>CRM &gt; Reporting &gt; Revenue at Risk</strong> shows the revenue of Watch and At risk customers by account manager and band.</p>
+                    <p class="small mb-0" style="line-height: 1.6; color: #55524c; font-size: 14px;">Revenue at risk is the last 12 months of sales of customers in the Watch or At risk band.</p>
+                </div>
+                <div class="col-lg-7">
+                    <div class="p-2 rounded-4 border shadow-sm" style="background-color: #ffffff; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                        <img src="./assets/screenshots/step_13.png" alt="Revenue at risk pivot" class="img-fluid rounded-3 w-100" style="border-radius: 12px;">
+                    </div>
+                    <p class="small text-center mt-2 mb-0" style="color: #7a766e; font-size: 13px;">Revenue at risk pivot</p>
+                </div>
+            </div>
+            <!-- Step 14 -->
+            <div class="row align-items-center g-4 mb-5 pb-5 border-bottom flex-lg-row-reverse" style="border-bottom: 1px solid #E6E0D4; border-color: #E6E0D4;">
+                <div class="col-lg-5">
+                    <span class="px-3 py-1 rounded-pill small mb-2 d-inline-block" style="border-radius: 50px; background-color: #E64A19; color: #0E0E0E; font-weight: 500; font-size: 13px; font-family: 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: 0.08em;">Step 14</span>
+                    <h4 class="h3 mb-3" style="font-family: 'Geist', system-ui, sans-serif; font-size: 24px; font-weight: 600; color: #0E0E0E;">Revenue at Risk Graph</h4>
+                    <p class="mb-3" style="line-height: 1.6; color: #55524c;">The graph view compares the revenue at risk of each account manager for the weekly review.</p>
+                    <p class="small mb-0" style="line-height: 1.6; color: #55524c; font-size: 14px;">Filter by band, trend or company.</p>
+                </div>
+                <div class="col-lg-7">
+                    <div class="p-2 rounded-4 border shadow-sm" style="background-color: #ffffff; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                        <img src="./assets/screenshots/step_14.png" alt="Revenue at risk graph" class="img-fluid rounded-3 w-100" style="border-radius: 12px;">
+                    </div>
+                    <p class="small text-center mt-2 mb-0" style="color: #7a766e; font-size: 13px;">Revenue at risk graph</p>
+                </div>
+            </div>
+            <!-- Step 15 -->
+            <div class="row align-items-center g-4 mb-5 pb-5 border-bottom" style="border-bottom: 1px solid #E6E0D4; border-color: #E6E0D4;">
+                <div class="col-lg-5">
+                    <span class="px-3 py-1 rounded-pill small mb-2 d-inline-block" style="border-radius: 50px; background-color: #E64A19; color: #0E0E0E; font-weight: 500; font-size: 13px; font-family: 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: 0.08em;">Step 15</span>
+                    <h4 class="h3 mb-3" style="font-family: 'Geist', system-ui, sans-serif; font-size: 24px; font-weight: 600; color: #0E0E0E;">Health History Report</h4>
+                    <p class="mb-3" style="line-height: 1.6; color: #55524c;"><strong>CRM &gt; Reporting &gt; Health History</strong> shows every customer's score week by week.</p>
+                    <p class="small mb-0" style="line-height: 1.6; color: #55524c; font-size: 14px;">Declining customers stand out at a glance.</p>
+                </div>
+                <div class="col-lg-7">
+                    <div class="p-2 rounded-4 border shadow-sm" style="background-color: #ffffff; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                        <img src="./assets/screenshots/step_15.png" alt="Health history by week" class="img-fluid rounded-3 w-100" style="border-radius: 12px;">
+                    </div>
+                    <p class="small text-center mt-2 mb-0" style="color: #7a766e; font-size: 13px;">Health history by week</p>
+                </div>
+            </div>
+            <!-- Step 16 -->
+            <div class="row align-items-center g-4 mb-5 pb-5 border-bottom flex-lg-row-reverse" style="border-bottom: 1px solid #E6E0D4; border-color: #E6E0D4;">
+                <div class="col-lg-5">
+                    <span class="px-3 py-1 rounded-pill small mb-2 d-inline-block" style="border-radius: 50px; background-color: #E64A19; color: #0E0E0E; font-weight: 500; font-size: 13px; font-family: 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: 0.08em;">Step 16</span>
+                    <h4 class="h3 mb-3" style="font-family: 'Geist', system-ui, sans-serif; font-size: 24px; font-weight: 600; color: #0E0E0E;">Settings</h4>
+                    <p class="mb-3" style="line-height: 1.6; color: #55524c;"><strong>CRM &gt; Configuration &gt; Settings &gt; Account Health</strong>: factors and weights, band limits, alert drop, look-back, minimum orders and scoring limits.</p>
+                    <p class="small mb-0" style="line-height: 1.6; color: #55524c; font-size: 14px;">The support tickets settings appear only when Helpdesk is installed.</p>
+                </div>
+                <div class="col-lg-7">
+                    <div class="p-2 rounded-4 border shadow-sm" style="background-color: #ffffff; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                        <img src="./assets/screenshots/step_16.png" alt="Account Health settings" class="img-fluid rounded-3 w-100" style="border-radius: 12px;">
+                    </div>
+                    <p class="small text-center mt-2 mb-0" style="color: #7a766e; font-size: 13px;">Account Health settings</p>
+                </div>
+            </div>
+            <!-- Step 17 -->
+            <div class="row align-items-center g-4 mb-5 pb-5 border-bottom" style="border-bottom: 1px solid #E6E0D4; border-color: #E6E0D4;">
+                <div class="col-lg-5">
+                    <span class="px-3 py-1 rounded-pill small mb-2 d-inline-block" style="border-radius: 50px; background-color: #E64A19; color: #0E0E0E; font-weight: 500; font-size: 13px; font-family: 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: 0.08em;">Step 17</span>
+                    <h4 class="h3 mb-3" style="font-family: 'Geist', system-ui, sans-serif; font-size: 24px; font-weight: 600; color: #0E0E0E;">Salesperson View</h4>
+                    <p class="mb-3" style="line-height: 1.6; color: #55524c;">A salesperson with <strong>Own Documents Only</strong> access sees only the customers they manage.</p>
+                    <p class="small mb-0" style="line-height: 1.6; color: #55524c; font-size: 14px;">Sales managers see all customers and can recalculate everything.</p>
+                </div>
+                <div class="col-lg-7">
+                    <div class="p-2 rounded-4 border shadow-sm" style="background-color: #ffffff; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                        <img src="./assets/screenshots/step_17.png" alt="Salesperson sees own customers" class="img-fluid rounded-3 w-100" style="border-radius: 12px;">
+                    </div>
+                    <p class="small text-center mt-2 mb-0" style="color: #7a766e; font-size: 13px;">Salesperson sees own customers</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- WORKFLOW RECORDINGS -->
+        <section id="recordings" class="p-4 p-md-5 border-top" style="background-color: #F5F1E9; border-top: 1px solid #E6E0D4; border-color: #E6E0D4;">
+            <div class="text-center mb-5">
+                <span class="badge px-3 py-1.5 rounded-pill mb-2" style="display: inline-block; padding: 5px 14px; font-size: 12px; font-weight: 500; line-height: 1.4; letter-spacing: 0.08em; background-color: #E64A19; color: #0E0E0E; border-radius: 100px; font-family: 'JetBrains Mono', monospace; text-transform: uppercase;">SEE IT IN ACTION</span>
+                <h3 class="h2" style="font-family: 'Geist', system-ui, sans-serif; font-size: 30px; font-weight: 600; color: #0E0E0E;">Workflow <span style="font-family: 'Instrument Serif', serif; font-style: italic; font-weight: 400; color: #E64A19;">Recordings</span></h3>
+                <p class="" style="color: #7a766e;">The main workflows, recorded in Odoo 19</p>
+            </div>
+
+            <div class="row g-4">
+                <div class="col-lg-6">
+                    <div class="p-3 rounded-4 border shadow-sm h-100" style="background-color: #ffffff; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                        <h4 class="h5 mb-2" style="font-family: 'Geist', system-ui, sans-serif; font-size: 18px; font-weight: 600; color: #0E0E0E;">From Dashboard to Reasons</h4>
+                        <p class="small mb-3" style="line-height: 1.6; color: #55524c; font-size: 14px;">Open the dashboard, switch to the kanban by band, open a declining customer, read the factor breakdown and history, and jump to the customer.</p>
+                        <img src="./assets/gifs/health_dashboard.gif" alt="From Dashboard to Reasons" class="img-fluid rounded-3 w-100" style="border-radius: 12px; border: 1px solid #E6E0D4;">
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="p-3 rounded-4 border shadow-sm h-100" style="background-color: #ffffff; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                        <h4 class="h5 mb-2" style="font-family: 'Geist', system-ui, sans-serif; font-size: 18px; font-weight: 600; color: #0E0E0E;">Review an Alert and Log the Outcome</h4>
+                        <p class="small mb-3" style="line-height: 1.6; color: #55524c; font-size: 14px;">The account manager opens the customer, reads the reasons in the Account Health Review activity and marks it done with the outcome of the call.</p>
+                        <img src="./assets/gifs/alert_review.gif" alt="Review an Alert and Log the Outcome" class="img-fluid rounded-3 w-100" style="border-radius: 12px; border: 1px solid #E6E0D4;">
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="p-3 rounded-4 border shadow-sm h-100" style="background-color: #ffffff; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                        <h4 class="h5 mb-2" style="font-family: 'Geist', system-ui, sans-serif; font-size: 18px; font-weight: 600; color: #0E0E0E;">Settings and Recalculation</h4>
+                        <p class="small mb-3" style="line-height: 1.6; color: #55524c; font-size: 14px;">Review the factors, weights and band limits, then recalculate every customer on demand from the dashboard.</p>
+                        <img src="./assets/gifs/settings_recalculate.gif" alt="Settings and Recalculation" class="img-fluid rounded-3 w-100" style="border-radius: 12px; border: 1px solid #E6E0D4;">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FAQ SECTION -->
+        <section id="faq" class="p-4 p-md-5 border-top" style="background-color: #F5F1E9; border-top: 1px solid #E6E0D4; border-color: #E6E0D4;">
+            <div class="text-center mb-5">
+                <h3 class="h2" style="font-family: 'Geist', system-ui, sans-serif; font-size: 30px; font-weight: 600; color: #0E0E0E;">Frequently Asked <span style="font-family: 'Instrument Serif', serif; font-style: italic; font-weight: 400; color: #E64A19;">Questions</span></h3>
+                <p style="color: #7a766e;">Click any question below to expand or collapse details</p>
+            </div>
+            <div class="row justify-content-center">
+                <div class="col-lg-10">
+            <details open style="margin-bottom: 16px; border: 1px solid #E6E0D4; border-radius: 12px; overflow: hidden; box-shadow: 0 2px 4px rgba(0,0,0,0.02); background-color: #ffffff;">
+                <summary style="background-color: #0E0E0E; color: #F5F1E9; font-family: 'Geist', system-ui, sans-serif; font-weight: 600; padding: 14px 20px; font-size: 15px; cursor: pointer; list-style-position: inside; border-left: 4px solid #E64A19;">
+                    1. Is the app compatible with Odoo Community and Enterprise?
+                </summary>
+                <div style="color: #3b3934; font-size: 14px; line-height: 1.6; padding: 16px 20px; border-top: 1px solid #E6E0D4; background-color: #ffffff;">
+                    Yes. It needs CRM, Sales and Invoicing (all part of Community) and works on Odoo 19 Community and Enterprise. Helpdesk (Enterprise) is optional.
+                </div>
+            </details>
+            <details style="margin-bottom: 16px; border: 1px solid #E6E0D4; border-radius: 12px; overflow: hidden; box-shadow: 0 2px 4px rgba(0,0,0,0.02); background-color: #ffffff;">
+                <summary style="background-color: #0E0E0E; color: #F5F1E9; font-family: 'Geist', system-ui, sans-serif; font-weight: 600; padding: 14px 20px; font-size: 15px; cursor: pointer; list-style-position: inside; border-left: 4px solid #E64A19;">
+                    2. Do I need Helpdesk?
+                </summary>
+                <div style="color: #3b3934; font-size: 14px; line-height: 1.6; padding: 16px 20px; border-top: 1px solid #E6E0D4; background-color: #ffffff;">
+                    No. When Helpdesk is installed, open tickets and complaints are included in the score. When it is not, the factor is skipped and the weights of the other factors are rebalanced automatically.
+                </div>
+            </details>
+            <details style="margin-bottom: 16px; border: 1px solid #E6E0D4; border-radius: 12px; overflow: hidden; box-shadow: 0 2px 4px rgba(0,0,0,0.02); background-color: #ffffff;">
+                <summary style="background-color: #0E0E0E; color: #F5F1E9; font-family: 'Geist', system-ui, sans-serif; font-weight: 600; padding: 14px 20px; font-size: 15px; cursor: pointer; list-style-position: inside; border-left: 4px solid #E64A19;">
+                    3. Which customers are scored?
+                </summary>
+                <div style="color: #3b3934; font-size: 14px; line-height: 1.6; padding: 16px 20px; border-top: 1px solid #E6E0D4; background-color: #ffffff;">
+                    Every commercial company with confirmed sales orders in the last 12 months. Customers with fewer than three orders in that window are marked "Not enough history"; customers with no sales in the window are marked "No recent sales".
+                </div>
+            </details>
+            <details style="margin-bottom: 16px; border: 1px solid #E6E0D4; border-radius: 12px; overflow: hidden; box-shadow: 0 2px 4px rgba(0,0,0,0.02); background-color: #ffffff;">
+                <summary style="background-color: #0E0E0E; color: #F5F1E9; font-family: 'Geist', system-ui, sans-serif; font-weight: 600; padding: 14px 20px; font-size: 15px; cursor: pointer; list-style-position: inside; border-left: 4px solid #E64A19;">
+                    4. How is the score calculated?
+                </summary>
+                <div style="color: #3b3934; font-size: 14px; line-height: 1.6; padding: 16px 20px; border-top: 1px solid #E6E0D4; background-color: #ffffff;">
+                    Each factor gets its own score from 0 to 100 (order rhythm, spend trend, overdue invoices and, with Helpdesk, tickets). The health score is the weighted average of the factors that apply, rounded to a whole number. Every contribution is visible in the factor breakdown.
+                </div>
+            </details>
+            <details style="margin-bottom: 16px; border: 1px solid #E6E0D4; border-radius: 12px; overflow: hidden; box-shadow: 0 2px 4px rgba(0,0,0,0.02); background-color: #ffffff;">
+                <summary style="background-color: #0E0E0E; color: #F5F1E9; font-family: 'Geist', system-ui, sans-serif; font-weight: 600; padding: 14px 20px; font-size: 15px; cursor: pointer; list-style-position: inside; border-left: 4px solid #E64A19;">
+                    5. When is the account manager alerted?
+                </summary>
+                <div style="color: #3b3934; font-size: 14px; line-height: 1.6; padding: 16px 20px; border-top: 1px solid #E6E0D4; background-color: #ffffff;">
+                    When the customer drops a band (for example from Healthy to Watch) or falls by the alert threshold (15 points by default) since the last calculation, and on the first calculation of a customer that is already At risk.
+                </div>
+            </details>
+            <details style="margin-bottom: 16px; border: 1px solid #E6E0D4; border-radius: 12px; overflow: hidden; box-shadow: 0 2px 4px rgba(0,0,0,0.02); background-color: #ffffff;">
+                <summary style="background-color: #0E0E0E; color: #F5F1E9; font-family: 'Geist', system-ui, sans-serif; font-weight: 600; padding: 14px 20px; font-size: 15px; cursor: pointer; list-style-position: inside; border-left: 4px solid #E64A19;">
+                    6. Who is the account manager?
+                </summary>
+                <div style="color: #3b3934; font-size: 14px; line-height: 1.6; padding: 16px 20px; border-top: 1px solid #E6E0D4; background-color: #ffffff;">
+                    The Salesperson set on the customer. When it is empty, the salesperson of the latest confirmed order, then the leader of its sales team.
+                </div>
+            </details>
+            <details style="margin-bottom: 16px; border: 1px solid #E6E0D4; border-radius: 12px; overflow: hidden; box-shadow: 0 2px 4px rgba(0,0,0,0.02); background-color: #ffffff;">
+                <summary style="background-color: #0E0E0E; color: #F5F1E9; font-family: 'Geist', system-ui, sans-serif; font-weight: 600; padding: 14px 20px; font-size: 15px; cursor: pointer; list-style-position: inside; border-left: 4px solid #E64A19;">
+                    7. How often are scores recalculated?
+                </summary>
+                <div style="color: #3b3934; font-size: 14px; line-height: 1.6; padding: 16px 20px; border-top: 1px solid #E6E0D4; background-color: #ffffff;">
+                    Weekly by the scheduled action "CRM: Recalculate Account Health", whose frequency you can change. Sales managers can recalculate everything at any time, and salespeople can recalculate one customer from its form.
+                </div>
+            </details>
+            <details style="margin-bottom: 16px; border: 1px solid #E6E0D4; border-radius: 12px; overflow: hidden; box-shadow: 0 2px 4px rgba(0,0,0,0.02); background-color: #ffffff;">
+                <summary style="background-color: #0E0E0E; color: #F5F1E9; font-family: 'Geist', system-ui, sans-serif; font-weight: 600; padding: 14px 20px; font-size: 15px; cursor: pointer; list-style-position: inside; border-left: 4px solid #E64A19;">
+                    8. How do I get technical support?
+                </summary>
+                <div style="color: #3b3934; font-size: 14px; line-height: 1.6; padding: 16px 20px; border-top: 1px solid #E6E0D4; background-color: #ffffff;">
+                    Email our engineering team at <a href="mailto:support@incipientcorp.com" style="color: #E64A19; font-weight: 600;">support@incipientcorp.com</a>. We respond within 24 hours.
+                </div>
+            </details>
+                </div>
+            </div>
+        </section>
+
+        <!-- SERVICE TRUST & CONTACT CARDS -->
+        <section id="support" class="p-4 p-md-5 border-top" style="background-color: #ffffff; border-top: 1px solid #E6E0D4; border-color: #E6E0D4;">
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="p-4 rounded-4 border text-center h-100 shadow-sm" style="background-color: #F5F1E9; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                        <div class="h3 mb-2" style="font-size: 24px;">🌐</div>
+                        <h5 class="mb-1" style="font-family: 'Geist', system-ui, sans-serif; font-weight: 600; color: #0E0E0E;">Pre-Sales Enquiry</h5>
+                        <p class="small mb-2" style="color: #55524c; font-size: 14px;">Schedule a live walkthrough with our technical team.</p>
+                        <a href="mailto:support@incipientcorp.com" class="text-decoration-underline small" style="font-weight: 600; color: #E64A19; font-size: 14px;">support@incipientcorp.com</a>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="p-4 rounded-4 border text-center h-100 shadow-sm" style="background-color: #F5F1E9; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                        <div class="h3 mb-2" style="font-size: 24px;">🛠️</div>
+                        <h5 class="mb-1" style="font-family: 'Geist', system-ui, sans-serif; font-weight: 600; color: #0E0E0E;">Custom Development</h5>
+                        <p class="small mb-2" style="color: #55524c; font-size: 14px;">Request custom Odoo features or workflow tweaks.</p>
+                        <a href="mailto:support@incipientcorp.com" class="text-decoration-underline small" style="font-weight: 600; color: #E64A19; font-size: 14px;">support@incipientcorp.com</a>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="p-4 rounded-4 border text-center h-100 shadow-sm" style="background-color: #F5F1E9; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                        <div class="h3 mb-2" style="font-size: 24px;">🎧</div>
+                        <h5 class="mb-1" style="font-family: 'Geist', system-ui, sans-serif; font-weight: 600; color: #0E0E0E;">Lifetime Support</h5>
+                        <p class="small mb-2" style="color: #55524c; font-size: 14px;">Direct assistance for configuration & upgrades.</p>
+                        <a href="mailto:support@incipientcorp.com" class="text-decoration-underline small" style="font-weight: 600; color: #E64A19; font-size: 14px;">support@incipientcorp.com</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FOOTER BANNER -->
+        <footer style="background-color: #0E0E0E; color: #ffffff; text-align: center; padding: 40px 20px; border-radius: 0 0 24px 24px; border-top: 1px solid #1c1c1c;">
+            <div style="text-align: center;">
+                <img src="incipient-corp.png" alt="Incipient Corp" style="height: 48px; filter: brightness(0) invert(1); margin-bottom: 16px; display: inline-block;">
+            </div>
+            <h3 style="color: #ffffff; font-family: 'Geist', system-ui, sans-serif; font-size: 22px; font-weight: 600; margin-bottom: 8px; text-align: center;">Incipient Corp — Enterprise Odoo Solutions</h3>
+            <p style="color: #c9c2b5; font-size: 14px; max-width: 600px; margin: 0 auto 24px auto; line-height: 1.6; text-align: center;">High-performance, business-tested Odoo apps designed for accounting, sales, and supply chain excellence.</p>
+            <div style="text-align: center; width: 100%; margin-top: 20px;">
+                <a href="mailto:support@incipientcorp.com" style="background-color: #E64A19; color: #0E0E0E; font-family: 'JetBrains Mono', monospace; font-weight: 500; padding: 12px 28px; border-radius: 50px; text-decoration: none; display: inline-block; margin: 6px; box-shadow: 0 4px 10px rgba(0,0,0,0.3); text-transform: uppercase; letter-spacing: 0.08em;">Pre-Sales Enquiries</a>
+                <a href="mailto:support@incipientcorp.com" style="background-color: #E64A19; color: #0E0E0E; font-family: 'JetBrains Mono', monospace; font-weight: 500; padding: 12px 28px; border-radius: 50px; text-decoration: none; display: inline-block; margin: 6px; box-shadow: 0 4px 10px rgba(0,0,0,0.3); text-transform: uppercase; letter-spacing: 0.08em;">Technical Support</a>
+            </div>
+        </footer>
+
+    </div>
+    <!-- Bootstrap 5 JavaScript Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>

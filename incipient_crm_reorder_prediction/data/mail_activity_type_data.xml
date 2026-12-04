@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="mail_activity_type_reorder" model="mail.activity.type">
+        <field name="name">Reorder Follow-up</field>
+        <field name="summary">Contact the customer before the expected reorder</field>
+        <field name="icon">fa-refresh</field>
+        <field name="delay_count">0</field>
+        <field name="sequence">40</field>
+    </record>
+</odoo>

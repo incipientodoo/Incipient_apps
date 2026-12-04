@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_stock_adjustment_approval" name="Adjustment Approvals" parent="stock.menu_stock_adjustments"
+              action="action_stock_adjustment_approval" sequence="20" groups="stock.group_stock_user"/>
+
+    <menuitem id="menu_stock_shrinkage_dashboard" name="Shrinkage Dashboard" parent="stock.menu_warehouse_report"
+              action="action_stock_shrinkage_dashboard" sequence="160" groups="stock.group_stock_manager"/>
+    <menuitem id="menu_stock_shrinkage_report" name="Shrinkage Analysis" parent="stock.menu_warehouse_report"
+              action="action_stock_shrinkage_report" sequence="161" groups="stock.group_stock_manager"/>
+
+    <menuitem id="menu_stock_adjustment_reason" name="Adjustment Reasons" parent="stock.menu_warehouse_config"
+              action="action_stock_adjustment_reason" sequence="60" groups="stock.group_stock_manager"/>
+</odoo>

@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="purchase_otif_reschedule_wizard_view_form" model="ir.ui.view">
+        <field name="name">purchase.otif.reschedule.wizard.form</field>
+        <field name="model">purchase.otif.reschedule.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Reschedule Expected Date">
+                <div class="alert alert-info mb-3" role="alert">
+                    The confirmed date stays unchanged: OTIF keeps measuring receipts against what the vendor
+                    first promised. Every change is logged with the reason below.
+                </div>
+                <group>
+                    <group>
+                        <field name="reason_id" options="{'no_create': True}"/>
+                        <field name="new_date"/>
+                    </group>
+                    <group>
+                        <field name="note" placeholder="e.g. Vendor e-mail of 12 March: furnace breakdown, shipment moved one week"/>
+                    </group>
+                </group>
+                <field name="line_ids">
+                    <list editable="bottom" create="false" delete="true">
+                        <field name="purchase_line_id" column_invisible="True"/>
+                        <field name="order_id"/>
+                        <field name="product_id"/>
+                        <field name="otif_confirmed_date" string="Confirmed"/>
+                        <field name="date_planned" string="Current Expected"/>
+                        <field name="new_date_planned" required="1"/>
+                    </list>
+                </field>
+                <footer>
+                    <button name="action_apply" string="Reschedule" type="object" class="btn-primary" data-hotkey="q"/>
+                    <button string="Discard" special="cancel" data-hotkey="x"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>
