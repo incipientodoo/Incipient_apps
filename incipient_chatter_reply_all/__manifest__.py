@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 {
     'name': 'Chatter Reply All',
     'version': '19.0.1.0.0',

@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 {
     'name': 'My Attendances (Self-Service)',
     'version': '19.0.1.0.0',
@@ -24,7 +23,7 @@ status and perform Check-In/Check-Out operations.
             'incipient_my_attendances/static/src/my_attendances.scss',
         ],
     },
-     'installable': True,
+    'installable': True,
     'application': False,
     'auto_install': False,
     'images': ['static/description/banner.gif'],

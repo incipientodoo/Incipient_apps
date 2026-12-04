@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 {
     'name': 'Sale BOM & MRP Checks',
     'version': '19.0.1.0.0',

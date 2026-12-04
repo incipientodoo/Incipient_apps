@@ -1,11 +1,11 @@
-# -*- coding: utf-8 -*-
 {
     'name': 'Incipient Sales Delivery Delay Reason Tracker',
     'version': '19.0.1.0.0',
     'category': 'Sales',
     'summary': 'Prompts users with a wizard to log delay reasons if confirming a Sales Order past commitment date',
     'author': 'Incipient Corp',
-    'license': 'LGPL-3',
+    'website': 'www.incipientcorp.com',
+    'license': 'OPL-1',
     'depends': ['sale'],
     'data': [
         'security/ir.model.access.csv',

@@ -1,11 +1,11 @@
-# -*- coding: utf-8 -*-
 {
     'name': 'Incipient CRM Lead Analytics',
     'version': '19.0.1.0.0',
     'category': 'Sales/CRM',
     'summary': 'CRM pipeline analytics buckets, cycle times, and neglected lead tracker',
     'author': 'Incipient Corp',
-    'license': 'LGPL-3',
+    'website': 'www.incipientcorp.com',
+    'license': 'OPL-1',
     'depends': ['crm', 'mail'],
     'data': [
         'data/cron_jobs.xml',

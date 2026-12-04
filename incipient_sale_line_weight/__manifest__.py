@@ -1,10 +1,9 @@
-# -*- coding: utf-8 -*-
 {
     'name': 'Line & Section Weight Calculations',
     'version': '19.0.1.0.0',
     'category': 'Sales',
     'summary': 'Calculates unit weight and extended weight on sales and invoice lines based on quantities.',
-     'author': 'Incipient Corp',
+    'author': 'Incipient Corp',
     'website': 'www.incipientcorp.com',
     'license': 'OPL-1',
     'depends': ['sale_management', 'account'],

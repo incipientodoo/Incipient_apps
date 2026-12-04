@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 {
     'name': 'Multi-Image Portal Upload for Vendors',
     'version': '19.0.1.0.0',
@@ -43,6 +42,6 @@ A portal controller and JS modal letting vendors upload and view multiple images
     'application': False,
     'auto_install': False,
     'images': ['static/description/banner.gif'],
-    'price':50,
+    'price': 50,
     'currency': 'USD',
 }

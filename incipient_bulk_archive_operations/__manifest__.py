@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 {
     'name': 'Bulk Archive Routing Operations & Orphan Cleanup',
     'version': '19.0.1.0.0',

@@ -35,23 +35,20 @@ class PurchaseOrderLine(models.Model):
                         )) % (line.order_id.name, line.product_id.display_name, Markup("<br/>").join(changes))
 
                         email_to = ','.join(filter(None, recipients.mapped('email')))
-                        if email_to:
-                            line.env['mail.mail'].sudo().create({
-                                'subject': f"PO Modified: {line.order_id.name}",
-                                'body_html': body,
-                                'email_to': email_to,
-                                'model': 'purchase.order',
-                                'res_id': line.order_id.id,
-                                'message_type': 'notification',
-                                'author_id': line.env.user.partner_id.id,
-                            })
-                            
                         # Log note in chatter
-                        line.order_id.message_post(
+                        message = line.order_id.message_post(
                             body=body,
                             subject=f"PO Modified: {line.order_id.name}",
                             message_type='notification',
                             subtype_xmlid='mail.mt_note'
                         )
+                        # Email the alert as a notification of that note: a mail.mail with its own model/res_id
+                        # creates a second chatter message on the order.
+                        if email_to:
+                            line.env['mail.mail'].sudo().create({
+                                'mail_message_id': message.id,
+                                'body_html': body,
+                                'email_to': email_to,
+                            })
 
         return res
