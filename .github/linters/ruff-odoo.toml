@@ -1,0 +1,8 @@
+line-length = 120
+
+[lint]
+select = ["E", "F", "T20", "S608"]
+
+[lint.per-file-ignores]
+"**/__init__.py" = ["F401", "F403"]
+"**/__manifest__.py" = ["E501"]
