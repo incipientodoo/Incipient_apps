@@ -40,7 +40,7 @@ class TestYieldOverage(TransactionCase):
                 Command.create({'product_id': cls.salt.id, 'product_qty': 1.0, 'product_uom_id': cls.kg.id}),
             ],
         })
-        cls.tomato_line = cls.bom.bom_line_ids.filtered(lambda l: l.product_id == cls.tomato)
+        cls.tomato_line = cls.bom.bom_line_ids.filtered(lambda line: line.product_id == cls.tomato)
         cls.reason = cls.env.ref('incipient_mrp_yield_overage.reason_spillage')
         cls.operator = new_test_user(cls.env, 'yo_operator', groups='mrp.group_mrp_user,stock.group_stock_user')
         cls.supervisor = new_test_user(
@@ -105,7 +105,7 @@ class TestYieldOverage(TransactionCase):
 
     def test_update_bom_adds_overage_to_line_without_overage(self):
         production = self._create_mo(qty=10)
-        salt_line = self.bom.bom_line_ids.filtered(lambda l: l.product_id == self.salt)
+        salt_line = self.bom.bom_line_ids.filtered(lambda line: line.product_id == self.salt)
         salt_line.overage_percent = 3.0
         production.action_update_bom()
         move = self._move(production, self.salt)
@@ -196,7 +196,7 @@ class TestYieldOverage(TransactionCase):
         self._record(production, {self.tomato: 111.3})
         res = production.with_user(self.operator).button_mark_done()
         wizard = self.env['mrp.consumption.approval.wizard'].with_user(self.operator).with_context(
-            res['context']).create({})
+            **res['context']).create({})
         self.assertFalse(wizard.is_supervisor)
         wizard.line_ids.reason_id = self.reason
         with self.assertRaises(AccessError):
@@ -213,7 +213,7 @@ class TestYieldOverage(TransactionCase):
         self._record(production, {self.tomato: 111.3})
         res = production.with_user(self.operator).button_mark_done()
         wizard = self.env['mrp.consumption.approval.wizard'].with_user(self.operator).with_context(
-            res['context']).create({})
+            **res['context']).create({})
         wizard.action_request_approval()
         activity_type = self.env.ref('incipient_mrp_yield_overage.mail_activity_consumption_approval')
         activities = production.activity_ids.filtered(lambda a: a.activity_type_id == activity_type)
@@ -225,7 +225,7 @@ class TestYieldOverage(TransactionCase):
                          len(activities))
         # approval closes them
         wizard_sup = self.env['mrp.consumption.approval.wizard'].with_user(self.supervisor).with_context(
-            res['context']).create({'default_reason_id': self.reason.id})
+            **res['context']).create({'default_reason_id': self.reason.id})
         wizard_sup.line_ids.reason_id = self.reason
         wizard_sup.action_approve()
         self.assertFalse(production.activity_ids.filtered(lambda a: a.activity_type_id == activity_type))
@@ -235,7 +235,7 @@ class TestYieldOverage(TransactionCase):
         self._record(production, {self.tomato: 111.3})
         res = production.with_user(self.operator).button_mark_done()
         wizard = self.env['mrp.consumption.approval.wizard'].with_user(self.supervisor).with_context(
-            res['context']).create({})
+            **res['context']).create({})
         self.assertTrue(wizard.is_supervisor)
         with self.assertRaises(UserError):
             wizard.action_approve()  # reason code required

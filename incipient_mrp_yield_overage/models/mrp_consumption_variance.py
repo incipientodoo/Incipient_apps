@@ -31,8 +31,8 @@ class MrpConsumptionVariance(models.Model):
                                       help='Difference in percent of the planned consumption. A component '
                                            'consumed without any planned quantity counts as 100%.')
     tolerance_percent = fields.Float(string='Tolerance (%)', digits=(16, 2), readonly=True)
-    currency_id = fields.Many2one(related='company_id.currency_id', string='Currency')
-    unit_cost = fields.Monetary(string='Unit Cost', readonly=True, currency_field='currency_id')
+    currency_id = fields.Many2one(related='company_id.currency_id')
+    unit_cost = fields.Monetary(readonly=True, currency_field='currency_id')
     difference_cost = fields.Monetary(string='Cost Impact', readonly=True, currency_field='currency_id',
                                       help='Difference x component cost at the time of the check.')
     state = fields.Selection([
@@ -77,7 +77,7 @@ class MrpConsumptionVariance(models.Model):
             if not reason:
                 raise UserError(_('A reason code is required to approve the over-consumption of %s.',
                                   variance.product_id.display_name))
-            variance.sudo().write({
+            variance.sudo().write({  # supervisor lacks log write access
                 'state': 'approved',
                 'reason_id': reason.id,
                 'note': note_by_variance.get(variance) or False,
@@ -97,6 +97,6 @@ class MrpConsumptionVariance(models.Model):
             production.message_post(body=Markup('<b>%s</b><ul>%s</ul>') % (
                 _('Consumption above tolerance approved'), rows))
             if production.yield_approval_state != 'pending':
-                production.sudo().activity_feedback(
+                production.sudo().activity_feedback(  # supervisor lacks production write
                     [APPROVAL_ACTIVITY], feedback=_('Approved by %s', self.env.user.name))
         return True

@@ -13,7 +13,7 @@ class MrpConsumptionReason(models.Model):
     name = fields.Char(string='Reason', required=True, translate=True)
     description = fields.Text(translate=True)
     active = fields.Boolean(default=True)
-    company_id = fields.Many2one('res.company', string='Company', index=True,
+    company_id = fields.Many2one('res.company', index=True,
                                  help='Leave empty to share the reason code with all companies.')
     variance_count = fields.Integer(compute='_compute_variance_count', string='Approved Differences')
 

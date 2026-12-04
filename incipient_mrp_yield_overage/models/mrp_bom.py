@@ -20,7 +20,7 @@ class MrpBom(models.Model):
         default=lambda self: self.env.company.yield_consumption_tolerance,
         help='Allowed over-consumption, in percent of the planned consumption (overage included). A difference '
              'equal to the tolerance passes; only a difference above it needs approval.')
-    yield_currency_id = fields.Many2one('res.currency', compute='_compute_yield_costs', string='Yield Currency')
+    yield_currency_id = fields.Many2one('res.currency', compute='_compute_yield_costs')
     yield_zero_loss_cost = fields.Monetary(
         compute='_compute_yield_costs', currency_field='yield_currency_id', string='Component Cost at Zero Loss',
         help='Cost of the BoM components at their BoM quantities, without overage.')

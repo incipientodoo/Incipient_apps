@@ -34,7 +34,7 @@ class MrpConsumptionApprovalWizard(models.TransientModel):
                 line.reason_id = self.default_reason_id
 
     def _get_pending_lines(self):
-        lines = self.line_ids.filtered(lambda l: l.variance_id.state == 'pending')
+        lines = self.line_ids.filtered(lambda line: line.variance_id.state == 'pending')
         if not lines:
             raise UserError(_('No consumption difference of %s is waiting for approval anymore.',
                               self.production_id.display_name))
