@@ -77,7 +77,7 @@ class MrpConsumptionVariance(models.Model):
             if not reason:
                 raise UserError(_('A reason code is required to approve the over-consumption of %s.',
                                   variance.product_id.display_name))
-            variance.sudo().write({
+            variance.sudo().write({  # supervisor lacks log write access
                 'state': 'approved',
                 'reason_id': reason.id,
                 'note': note_by_variance.get(variance) or False,
@@ -97,6 +97,6 @@ class MrpConsumptionVariance(models.Model):
             production.message_post(body=Markup('<b>%s</b><ul>%s</ul>') % (
                 _('Consumption above tolerance approved'), rows))
             if production.yield_approval_state != 'pending':
-                production.sudo().activity_feedback(
+                production.sudo().activity_feedback(  # supervisor lacks production write
                     [APPROVAL_ACTIVITY], feedback=_('Approved by %s', self.env.user.name))
         return True

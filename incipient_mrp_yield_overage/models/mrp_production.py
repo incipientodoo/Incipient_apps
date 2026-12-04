@@ -135,13 +135,13 @@ class MrpProduction(models.Model):
         planned and actual quantities) was already approved. The check is idempotent: it runs each time the
         order is completed and refreshes the open (not approved) log lines.
         """
-        Variance = self.env['mrp.consumption.variance'].sudo()
+        Variance = self.env['mrp.consumption.variance'].sudo()  # log by any user
         now = fields.Datetime.now()
         for production in self:
             if production.state in ('done', 'cancel') or not production.bom_id.yield_tolerance_control:
                 continue
             tolerance = production.bom_id.consumption_tolerance
-            logs = production.yield_variance_ids.sudo()
+            logs = production.yield_variance_ids.sudo()  # log by any user
             open_logs = logs.filtered(lambda v: v.state != 'approved')
             approved = logs - open_logs
             kept = Variance
@@ -216,8 +216,8 @@ class MrpProduction(models.Model):
     def action_cancel(self):
         res = super().action_cancel()
         cancelled = self.filtered(lambda p: p.state == 'cancel')
-        cancelled.yield_variance_ids.filtered(lambda v: v.state == 'pending').sudo().unlink()
-        cancelled.sudo().activity_unlink([APPROVAL_ACTIVITY])
+        cancelled.yield_variance_ids.filtered(lambda v: v.state == 'pending').sudo().unlink()  # no unlink right
+        cancelled.sudo().activity_unlink([APPROVAL_ACTIVITY])  # users cannot unlink activities
         return res
 
     # ------------------------------------------------------------------ actions
@@ -254,7 +254,7 @@ class MrpProduction(models.Model):
 
     def _yield_request_approval(self):
         """Notify the Manufacturing Supervisors of the company with a to-do activity on the order."""
-        supervisors = self.env.ref(SUPERVISOR_GROUP).sudo().all_user_ids.filtered(
+        supervisors = self.env.ref(SUPERVISOR_GROUP).sudo().all_user_ids.filtered(  # read group users
             lambda u: u.active and not u.share and u._is_internal() and u.id != self.env.ref('base.user_root').id)
         for production in self:
             pending = production.yield_variance_ids.filtered(lambda v: v.state == 'pending')
@@ -270,7 +270,8 @@ class MrpProduction(models.Model):
                                           tol=v.tolerance_percent)
                 for v in pending)
             for user in users - existing:
-                production.sudo().activity_schedule(APPROVAL_ACTIVITY, user_id=user.id, summary=summary, note=note)
+                production.sudo().activity_schedule(  # users lack write right
+                    APPROVAL_ACTIVITY, user_id=user.id, summary=summary, note=note)
             production.message_post(body=Markup('<b>%s</b>%s') % (
                 _('Approval requested for consumption above tolerance'), note))
         return True
