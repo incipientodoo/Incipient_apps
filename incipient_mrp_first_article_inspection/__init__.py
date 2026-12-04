@@ -16,7 +16,7 @@ def post_init_hook(env):
 def uninstall_hook(env):
     """FAI characteristics are quality control points: once the app is gone nothing would keep them out of
     the standard check generation, so they are removed with their inspection checks."""
-    checks = env['quality.check'].sudo().search([('fai_id', '!=', False)])
+    checks = env['quality.check'].sudo().search([('fai_id', '!=', False)])  # uninstall cleanup, all records
     checks.with_context(fai_force_write=True).unlink()
-    env['quality.point'].sudo().with_context(active_test=False).search(
+    env['quality.point'].sudo().with_context(active_test=False).search(  # uninstall cleanup, all records
         [('fai_product_tmpl_id', '!=', False)]).unlink()

@@ -287,7 +287,7 @@ class TestFirstArticleInspection(TransactionCase):
             self.env['mrp.fai'].with_user(self.inspector).create(
                 {'product_tmpl_id': self.part.product_tmpl_id.id, 'revision': 'Z'})
         with self.assertRaises(UserError):
-            fai.sudo().unlink()
+            fai.sudo().unlink()  # bypass unlink restriction
 
     def test_14_cancel_and_check_again(self):
         """A cancelled FAI frees the revision; Check FAI on the order creates a new one."""

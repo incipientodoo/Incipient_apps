@@ -1,5 +1,5 @@
 from odoo import api, fields, models
-from odoo.exceptions import UserError, ValidationError
+from odoo.exceptions import ValidationError
 from odoo.fields import Domain
 
 # Check fields that make up the inspection evidence: frozen once the FAI has an outcome.
@@ -38,7 +38,7 @@ class QualityPoint(models.Model):
                     # Required on control points; FAI points are excluded from the automatic check
                     # generation, so the manufacturing operation types only document where they apply.
                     company_id = vals.get('company_id') or self.env.company.id
-                    picking_types = self.env['stock.picking.type'].sudo().search(
+                    picking_types = self.env['stock.picking.type'].sudo().search(  # operation types need no read access
                         [('code', '=', 'mrp_operation'), ('company_id', '=', company_id)])
                     vals['picking_type_ids'] = [fields.Command.set(picking_types.ids)]
         return super().create(vals_list)

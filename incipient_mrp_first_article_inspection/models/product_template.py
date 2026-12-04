@@ -36,7 +36,7 @@ class ProductTemplate(models.Model):
 
     @api.depends('fai_required', 'drawing_revision', 'fai_ids.state', 'fai_ids.revision')
     def _compute_fai_status(self):
-        Fai = self.env['mrp.fai'].sudo()
+        Fai = self.env['mrp.fai'].sudo()  # any user sees the FAI status
         for product in self:
             fais = Fai.search([('product_tmpl_id', '=', product.id)]) if product.id else Fai
             product.fai_count = len(fais)
@@ -76,7 +76,7 @@ class ProductTemplate(models.Model):
         new_products = super().copy(default)
         for product, new_product in zip(self, new_products):
             # Characteristics are control points: duplicate them whatever the user's Quality rights.
-            for point in product.sudo().fai_point_ids:
+            for point in product.sudo().fai_point_ids:  # any user reads the FAI points
                 point.copy({'fai_product_tmpl_id': new_product.id})
         return new_products
 
