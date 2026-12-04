@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="mrp_bom_form_view_alternates" model="ir.ui.view">
+        <field name="name">mrp.bom.form.alternates</field>
+        <field name="model">mrp.bom</field>
+        <field name="inherit_id" ref="mrp.mrp_bom_form_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='bom_line_ids']/list/field[@name='product_qty']" position="before">
+                <button name="action_open_alternates" type="object" icon="fa-exchange" title="Approved Alternates"
+                        aria-label="Approved Alternates" class="float-end"
+                        column_invisible="context.get('parent_production_id')" invisible="not id"/>
+                <field name="alternate_count" string="Alternates" class="text-start"
+                       column_invisible="context.get('parent_production_id')" optional="show"
+                       decoration-muted="alternate_count == 0" decoration-bf="alternate_count &gt; 0"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

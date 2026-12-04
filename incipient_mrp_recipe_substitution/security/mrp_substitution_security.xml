@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="mrp_bom_line_alternate_company_rule" model="ir.rule">
+        <field name="name">Approved Alternate: multi-company</field>
+        <field name="model_id" ref="model_mrp_bom_line_alternate"/>
+        <field name="domain_force">['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="mrp_substitution_company_rule" model="ir.rule">
+        <field name="name">Component Substitution: multi-company</field>
+        <field name="model_id" ref="model_mrp_substitution"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+</odoo>

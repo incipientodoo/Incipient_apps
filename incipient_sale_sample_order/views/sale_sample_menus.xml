@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_sale_sample_orders" name="Samples" parent="sale.sale_order_menu"
+              action="action_sale_sample_orders" sequence="30" groups="sales_team.group_sale_salesman"/>
+
+    <menuitem id="menu_crm_sample_orders" name="Samples" parent="crm.crm_menu_sales"
+              action="action_sale_sample_orders" sequence="4" groups="sales_team.group_sale_salesman"/>
+
+    <menuitem id="menu_sale_sample_report" name="Sample Analysis" parent="sale.menu_sale_report"
+              action="action_sale_sample_report" sequence="40" groups="sales_team.group_sale_salesman"/>
+
+    <menuitem id="menu_crm_sample_report" name="Sample Analysis" parent="crm.crm_menu_report"
+              action="action_sale_sample_report" sequence="40" groups="sales_team.group_sale_salesman"/>
+
+    <menuitem id="menu_sale_sample_outcome_reason" name="Sample Outcome Reasons" parent="sale.menu_sale_config"
+              action="action_sale_sample_outcome_reason" sequence="40" groups="sales_team.group_sale_manager"/>
+</odoo>

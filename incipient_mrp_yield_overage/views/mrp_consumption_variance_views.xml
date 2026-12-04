@@ -1,0 +1,154 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="mrp_consumption_variance_view_list" model="ir.ui.view">
+        <field name="name">mrp.consumption.variance.list</field>
+        <field name="model">mrp.consumption.variance</field>
+        <field name="arch" type="xml">
+            <list string="Consumption Log" create="false" edit="false" delete="false"
+                  decoration-warning="state == 'pending'" decoration-success="state == 'approved'"
+                  decoration-muted="state in ('within', 'under')">
+                <field name="date"/>
+                <field name="production_id"/>
+                <field name="finished_product_id" optional="hide"/>
+                <field name="product_id"/>
+                <field name="planned_qty" sum="Planned"/>
+                <field name="actual_qty" sum="Actual"/>
+                <field name="difference_qty" sum="Difference"/>
+                <field name="product_uom_id" groups="uom.group_uom" string="Unit"/>
+                <field name="difference_percent" string="Diff. %"/>
+                <field name="tolerance_percent" string="Tol. %" optional="show"/>
+                <field name="difference_cost" sum="Cost Impact" optional="show"/>
+                <field name="currency_id" column_invisible="True"/>
+                <field name="state" widget="badge" decoration-warning="state == 'pending'"
+                       decoration-success="state == 'approved'" decoration-info="state == 'within'"/>
+                <field name="reason_id" optional="show"/>
+                <field name="approver_id" widget="many2one_avatar_user" optional="show"/>
+                <field name="approval_date" optional="show"/>
+                <field name="user_id" widget="many2one_avatar_user" optional="hide"/>
+                <field name="company_id" groups="base.group_multi_company" optional="hide"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="mrp_consumption_variance_view_form" model="ir.ui.view">
+        <field name="name">mrp.consumption.variance.form</field>
+        <field name="model">mrp.consumption.variance</field>
+        <field name="arch" type="xml">
+            <form string="Consumption Difference" create="false" edit="false" delete="false">
+                <header>
+                    <field name="state" widget="statusbar" statusbar_visible="pending,approved"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1><field name="product_id"/></h1>
+                    </div>
+                    <group>
+                        <group string="Consumption">
+                            <field name="production_id"/>
+                            <field name="bom_id"/>
+                            <field name="planned_qty"/>
+                            <field name="actual_qty"/>
+                            <field name="difference_qty"/>
+                            <field name="product_uom_id" groups="uom.group_uom"/>
+                            <field name="difference_percent"/>
+                            <field name="tolerance_percent"/>
+                        </group>
+                        <group string="Approval">
+                            <field name="reason_id"/>
+                            <field name="note"/>
+                            <field name="approver_id" widget="many2one_avatar_user"/>
+                            <field name="approval_date"/>
+                            <field name="date"/>
+                            <field name="user_id" widget="many2one_avatar_user"/>
+                            <field name="unit_cost"/>
+                            <field name="difference_cost"/>
+                            <field name="currency_id" invisible="1"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="mrp_consumption_variance_view_pivot" model="ir.ui.view">
+        <field name="name">mrp.consumption.variance.pivot</field>
+        <field name="model">mrp.consumption.variance</field>
+        <field name="arch" type="xml">
+            <pivot string="Consumption Log" sample="1">
+                <field name="product_id" type="row"/>
+                <field name="reason_id" type="col"/>
+                <field name="difference_qty" type="measure"/>
+                <field name="difference_cost" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+
+    <record id="mrp_consumption_variance_view_graph" model="ir.ui.view">
+        <field name="name">mrp.consumption.variance.graph</field>
+        <field name="model">mrp.consumption.variance</field>
+        <field name="arch" type="xml">
+            <graph string="Consumption Log" type="bar" sample="1">
+                <field name="reason_id"/>
+                <field name="difference_cost" type="measure"/>
+            </graph>
+        </field>
+    </record>
+
+    <record id="mrp_consumption_variance_view_search" model="ir.ui.view">
+        <field name="name">mrp.consumption.variance.search</field>
+        <field name="model">mrp.consumption.variance</field>
+        <field name="arch" type="xml">
+            <search string="Consumption Log">
+                <field name="production_id"/>
+                <field name="product_id"/>
+                <field name="finished_product_id"/>
+                <field name="reason_id"/>
+                <field name="approver_id"/>
+                <filter string="Waiting Approval" name="filter_pending" domain="[('state', '=', 'pending')]"/>
+                <filter string="Approved" name="filter_approved" domain="[('state', '=', 'approved')]"/>
+                <filter string="Within Tolerance" name="filter_within" domain="[('state', '=', 'within')]"/>
+                <filter string="Under-consumption" name="filter_under" domain="[('state', '=', 'under')]"/>
+                <separator/>
+                <filter string="Over-consumption" name="filter_over" domain="[('difference_qty', '&gt;', 0)]"/>
+                <separator/>
+                <filter string="Recorded On" name="filter_date" date="date"/>
+                <group>
+                    <filter string="Component" name="group_product" context="{'group_by': 'product_id'}"/>
+                    <filter string="Manufacturing Order" name="group_production" context="{'group_by': 'production_id'}"/>
+                    <filter string="Finished Product" name="group_finished" context="{'group_by': 'finished_product_id'}"/>
+                    <filter string="Reason Code" name="group_reason" context="{'group_by': 'reason_id'}"/>
+                    <filter string="Status" name="group_state" context="{'group_by': 'state'}"/>
+                    <filter string="Approver" name="group_approver" context="{'group_by': 'approver_id'}"/>
+                    <filter string="Recorded On" name="group_date" context="{'group_by': 'date:month'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_mrp_consumption_variance" model="ir.actions.act_window">
+        <field name="name">Consumption Log</field>
+        <field name="res_model">mrp.consumption.variance</field>
+        <field name="view_mode">list,pivot,graph,form</field>
+        <field name="context">{'create': False}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No consumption difference recorded yet</p>
+            <p>Each time a manufacturing order is completed, the actual consumption of every component is compared
+                with the planned consumption (overage included). Differences, approvals, approvers and reason codes
+                are logged here.</p>
+        </field>
+    </record>
+
+    <record id="action_mrp_consumption_approval" model="ir.actions.act_window">
+        <field name="name">Consumption Approvals</field>
+        <field name="res_model">mrp.production</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('yield_approval_state', '=', 'pending')]</field>
+        <field name="context">{'create': False}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No consumption is waiting for approval</p>
+            <p>Manufacturing orders whose components were consumed above the BoM tolerance appear here until a
+                supervisor approves them with a reason code.</p>
+        </field>
+    </record>
+</odoo>

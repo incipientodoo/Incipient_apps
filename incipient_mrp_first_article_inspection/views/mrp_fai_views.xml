@@ -1,0 +1,219 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="mrp_fai_view_search" model="ir.ui.view">
+        <field name="name">mrp.fai.search</field>
+        <field name="model">mrp.fai</field>
+        <field name="arch" type="xml">
+            <search string="First-Article Inspections">
+                <field name="name"/>
+                <field name="product_tmpl_id"/>
+                <field name="revision"/>
+                <field name="production_id"/>
+                <field name="user_id"/>
+                <filter string="My Inspections" name="my" domain="[('user_id', '=', uid)]"/>
+                <separator/>
+                <filter string="To Inspect" name="open" domain="[('state', '=', 'open')]"/>
+                <filter string="Passed" name="passed" domain="[('state', '=', 'passed')]"/>
+                <filter string="Failed" name="failed" domain="[('state', '=', 'failed')]"/>
+                <filter string="Cancelled" name="cancel" domain="[('state', '=', 'cancel')]"/>
+                <separator/>
+                <filter string="Inspection Date" name="date_inspected" date="date_inspected"/>
+                <filter string="Created On" name="create_date" date="create_date"/>
+                <group>
+                    <filter string="Product" name="groupby_product" context="{'group_by': 'product_tmpl_id'}"/>
+                    <filter string="Drawing Revision" name="groupby_revision" context="{'group_by': 'revision'}"/>
+                    <filter string="Status" name="groupby_state" context="{'group_by': 'state'}"/>
+                    <filter string="Assigned Inspector" name="groupby_user" context="{'group_by': 'user_id'}"/>
+                    <filter string="Inspection Date" name="groupby_date" context="{'group_by': 'date_inspected:month'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="mrp_fai_view_list" model="ir.ui.view">
+        <field name="name">mrp.fai.list</field>
+        <field name="model">mrp.fai</field>
+        <field name="arch" type="xml">
+            <list string="First-Article Inspections" create="false" sample="1"
+                  decoration-muted="state == 'cancel'" decoration-danger="state == 'failed'">
+                <field name="name" decoration-bf="1"/>
+                <field name="product_tmpl_id"/>
+                <field name="revision"/>
+                <field name="production_id"/>
+                <field name="attempt" optional="hide"/>
+                <field name="user_id" widget="many2one_avatar_user" optional="show"/>
+                <field name="progress" widget="progressbar" optional="show"/>
+                <field name="inspector_id" widget="many2one_avatar_user" optional="show"/>
+                <field name="date_inspected" optional="show"/>
+                <field name="activity_ids" widget="list_activity" optional="hide"/>
+                <field name="company_id" groups="base.group_multi_company" optional="hide"/>
+                <field name="state" widget="badge" decoration-info="state == 'open'"
+                       decoration-success="state == 'passed'" decoration-danger="state == 'failed'"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="mrp_fai_view_kanban" model="ir.ui.view">
+        <field name="name">mrp.fai.kanban</field>
+        <field name="model">mrp.fai</field>
+        <field name="arch" type="xml">
+            <kanban default_group_by="state" create="false" sample="1" class="o_kanban_small_column">
+                <field name="state"/>
+                <progressbar field="state" colors='{"open": "info", "passed": "success", "failed": "danger", "cancel": "muted"}'/>
+                <templates>
+                    <t t-name="card">
+                        <div class="d-flex justify-content-between">
+                            <field name="name" class="fw-bold"/>
+                            <field name="state" widget="label_selection"
+                                   options="{'classes': {'open': 'info', 'passed': 'success', 'failed': 'danger', 'cancel': 'default'}}"/>
+                        </div>
+                        <field name="product_tmpl_id" class="fw-bold"/>
+                        <div>Rev <field name="revision"/> · <field name="production_id"/></div>
+                        <field name="progress" widget="progressbar"/>
+                        <footer>
+                            <field name="activity_ids" widget="kanban_activity"/>
+                            <field name="user_id" widget="many2one_avatar_user" class="ms-auto"/>
+                        </footer>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <record id="mrp_fai_view_pivot" model="ir.ui.view">
+        <field name="name">mrp.fai.pivot</field>
+        <field name="model">mrp.fai</field>
+        <field name="arch" type="xml">
+            <pivot string="First-Article Inspections" sample="1">
+                <field name="product_tmpl_id" type="row"/>
+                <field name="state" type="col"/>
+            </pivot>
+        </field>
+    </record>
+
+    <record id="mrp_fai_view_form" model="ir.ui.view">
+        <field name="name">mrp.fai.form</field>
+        <field name="model">mrp.fai</field>
+        <field name="arch" type="xml">
+            <form string="First-Article Inspection">
+                <header>
+                    <button name="action_pass" string="Pass" type="object" class="oe_highlight"
+                            invisible="state != 'open'" groups="incipient_mrp_first_article_inspection.group_fai_inspector"
+                            confirm="Record a PASS outcome for this first article?" data-hotkey="p"/>
+                    <button name="action_open_fail_wizard" string="Fail" type="object" class="btn-danger"
+                            invisible="state != 'open'" groups="incipient_mrp_first_article_inspection.group_fai_inspector"
+                            data-hotkey="f"/>
+                    <button name="action_new_attempt" string="Re-inspect" type="object" class="oe_highlight"
+                            invisible="state != 'failed'" groups="incipient_mrp_first_article_inspection.group_fai_inspector"/>
+                    <button name="action_reset" string="Reset to To Inspect" type="object"
+                            invisible="state == 'open'" groups="incipient_mrp_first_article_inspection.group_fai_manager"
+                            confirm="Reopen this inspection? Its outcome, inspector and date are cleared."/>
+                    <button name="action_cancel" string="Cancel" type="object"
+                            invisible="state != 'open' or not id" groups="incipient_mrp_first_article_inspection.group_fai_manager"
+                            confirm="Cancel this inspection? The next confirmed manufacturing order of this revision creates a new one."/>
+                    <field name="state" widget="statusbar" statusbar_visible="open,passed"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_productions" type="object" class="oe_stat_button" icon="fa-wrench"
+                                invisible="production_count == 0">
+                            <field name="production_count" widget="statinfo" string="Manufacturing"/>
+                        </button>
+                        <button name="action_view_alerts" type="object" class="oe_stat_button" icon="fa-bell"
+                                invisible="alert_count == 0">
+                            <field name="alert_count" widget="statinfo" string="Quality Alerts"/>
+                        </button>
+                    </div>
+                    <widget name="web_ribbon" title="Passed" bg_color="text-bg-success" invisible="state != 'passed'"/>
+                    <widget name="web_ribbon" title="Failed" bg_color="text-bg-danger" invisible="state != 'failed'"/>
+                    <widget name="web_ribbon" title="Cancelled" bg_color="text-bg-secondary" invisible="state != 'cancel'"/>
+                    <div class="alert alert-warning" role="alert" invisible="is_current_revision or state == 'cancel'">
+                        The product drawing revision has changed since this inspection: it is evidence for revision
+                        <field name="revision" readonly="1" class="fw-bold"/> only.
+                    </div>
+                    <div class="oe_title">
+                        <h1><field name="name"/></h1>
+                    </div>
+                    <group>
+                        <group name="part" string="Part">
+                            <field name="product_tmpl_id" readonly="id" options="{'no_create': True}"/>
+                            <field name="product_id" readonly="state != 'open'" options="{'no_create': True}"
+                                   groups="product.group_product_variant"/>
+                            <field name="revision" readonly="id"/>
+                            <field name="production_id" readonly="state != 'open'" options="{'no_create': True}"
+                                   domain="[('product_id.product_tmpl_id', '=', product_tmpl_id), ('state', 'not in', ('draft', 'cancel'))]"/>
+                            <field name="attempt" invisible="attempt &lt; 2"/>
+                            <field name="company_id" groups="base.group_multi_company" readonly="id"/>
+                        </group>
+                        <group name="outcome" string="Inspection">
+                            <field name="user_id" widget="many2one_avatar_user" readonly="state != 'open'"/>
+                            <field name="team_id" readonly="state != 'open'" options="{'no_create': True}"/>
+                            <field name="progress" widget="progressbar" invisible="line_count == 0"/>
+                            <field name="inspector_id" widget="many2one_avatar_user" invisible="not inspector_id"/>
+                            <field name="date_inspected" invisible="not date_inspected"/>
+                            <field name="failure_reason" invisible="not failure_reason" class="text-danger"/>
+                            <field name="is_current_revision" invisible="1"/>
+                            <field name="line_count" invisible="1"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Inspection Results" name="results">
+                            <field name="check_ids" readonly="state != 'open'" context="{'default_team_id': team_id, 'default_product_id': product_id, 'default_measure_on': 'product'}">
+                                <list editable="bottom" delete="0" decoration-danger="quality_state == 'fail'"
+                                      decoration-success="quality_state == 'pass'">
+                                    <field name="title" string="Characteristic" required="1" readonly="point_id"/>
+                                    <field name="test_type_id" string="Check Type" readonly="point_id"
+                                           options="{'no_create': True, 'no_open': True}"
+                                           domain="[('technical_name', 'in', ('measure', 'passfail'))]"/>
+                                    <field name="test_type" column_invisible="1"/>
+                                    <field name="point_id" column_invisible="1"/>
+                                    <field name="product_id" column_invisible="1"/>
+                                    <field name="team_id" column_invisible="1"/>
+                                    <field name="measure_on" column_invisible="1"/>
+                                    <field name="fai_id" column_invisible="1"/>
+                                    <field name="fai_norm" invisible="test_type != 'measure'" readonly="point_id"/>
+                                    <field name="fai_tolerance_min" invisible="test_type != 'measure'" readonly="point_id"/>
+                                    <field name="fai_tolerance_max" invisible="test_type != 'measure'" readonly="point_id"/>
+                                    <field name="fai_unit" string="Unit" optional="show" readonly="point_id" invisible="test_type != 'measure'"/>
+                                    <field name="fai_instrument" optional="hide" readonly="point_id"/>
+                                    <field name="measure" string="Measured" invisible="test_type != 'measure'"
+                                           decoration-bf="quality_state != 'none'"
+                                           decoration-muted="quality_state == 'none'"/>
+                                    <field name="quality_state" string="Result" readonly="test_type == 'measure'"
+                                           decoration-success="quality_state == 'pass'"
+                                           decoration-danger="quality_state == 'fail'"/>
+                                    <field name="additional_note" string="Remarks" optional="show"/>
+                                    <field name="name" string="Quality Check" optional="hide" readonly="1"/>
+                                    <field name="user_id" string="Checked By" optional="hide" readonly="1"
+                                           widget="many2one_avatar_user"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Evidence" name="evidence">
+                            <group>
+                                <field name="attachment_ids" widget="many2many_binary" readonly="state != 'open'"
+                                       string="Evidence Files"/>
+                            </group>
+                            <field name="notes" readonly="state != 'open'"
+                                   placeholder="Inspection conditions, deviations, measuring equipment, remarks..."/>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_mrp_fai" model="ir.actions.act_window">
+        <field name="name">First-Article Inspections</field>
+        <field name="res_model">mrp.fai</field>
+        <field name="view_mode">list,kanban,form,pivot</field>
+        <field name="search_view_id" ref="mrp_fai_view_search"/>
+        <field name="context">{'search_default_open': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No first-article inspection yet</p>
+            <p>Flag a product as <b>Requires First-Article Inspection</b> and give it a drawing revision: the first
+               manufacturing order confirmed at each revision creates its inspection here.</p>
+        </field>
+    </record>
+</odoo>

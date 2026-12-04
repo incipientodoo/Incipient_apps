@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="incipient_powerbi_token_show_view_form" model="ir.ui.view">
+        <field name="name">incipient.powerbi.token.show.form</field>
+        <field name="model">incipient.powerbi.token.show</field>
+        <field name="arch" type="xml">
+            <form string="Your Power BI API Token">
+                <div class="alert alert-warning" role="alert">
+                    Copy this token now. It is stored only as a hash and will not be shown again.
+                    In Power BI choose <b>Get data &gt; OData</b>, paste the OData URL, choose <b>Basic</b>
+                    authentication, type any user name and paste this token as the <b>password</b>.
+                </div>
+                <group>
+                    <field name="token_id" readonly="1"/>
+                    <field name="token" widget="CopyClipboardChar" readonly="1"/>
+                    <field name="odata_url" widget="CopyClipboardChar"/>
+                </group>
+                <footer>
+                    <button name="action_close" type="object" string="I have copied it" class="btn-primary"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>

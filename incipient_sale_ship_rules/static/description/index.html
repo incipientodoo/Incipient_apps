@@ -1,0 +1,915 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1" name="viewport"/>
+    <title>Ship-Complete &amp; Partial-Ship Rules per Customer | Incipient Corp</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com" rel="preconnect"/>
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+    <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap"
+          rel="stylesheet"/>
+    <!-- Bootstrap 5 CSS -->
+    <link href="index_file.css" rel="stylesheet"/>
+</head>
+
+<body style="font-family: 'Geist', system-ui, sans-serif; background-color: #F5F1E9; color: #0E0E0E;"
+      class="py-4 py-md-5">
+<div class="container p-0 overflow-hidden shadow-lg"
+     style="border-radius: 24px; border: 1px solid #E6E0D4; font-family: 'Geist', system-ui, sans-serif; scroll-behavior: smooth; background-color: #ffffff;">
+
+    <!-- BRAND HEADER -->
+    <header id="top"
+            class="d-flex flex-column flex-md-row align-items-center justify-content-between p-4 px-md-5 border-bottom gap-3"
+            style="background-color: #ffffff; border-bottom: 1px solid #E6E0D4;">
+        <div class="d-flex align-items-center gap-3">
+            <img src="incipient-corp.png" alt="Incipient Corp" style="height: 50px; object-fit: contain;">
+            <div class="border-start ps-3">
+                <h1 class="h5 mb-1"
+                    style="font-family: 'Geist', system-ui, sans-serif; letter-spacing: -0.3px; color: #0E0E0E; font-size: 18px; font-weight: 600;">
+                    Ship-Complete &amp; Partial-Ship Rules per Customer</h1>
+                <span class="badge px-3 py-1 rounded-pill small"
+                      style="font-size: 11px; background-color: #0E0E0E; color: #ffffff; display: inline-block; padding: 5px 14px; font-weight: 600; line-height: 1.4; letter-spacing: 0.3px; border-radius: 50px;">Incipient Enterprise Suite</span>
+            </div>
+        </div>
+        <div class="d-flex align-items-center gap-2">
+            <span style="background-color: #E64A19; color: #0E0E0E; padding: 6px 18px; border-radius: 100px; font-family: 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: 0.08em; font-weight: 500; font-size: 12px; display: inline-block;">Odoo 19.0 Ready</span>
+            <span style="background-color: transparent; color: #0E0E0E; border: 1px solid #0E0E0E; padding: 6px 18px; border-radius: 100px; font-family: 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: 0.08em; font-weight: 500; font-size: 12px; display: inline-block;">Enterprise Certified</span>
+        </div>
+    </header>
+
+    <!-- QUICK-NAV BAR -->
+    <nav class="d-flex align-items-center justify-content-center gap-2 py-2 px-3 border-bottom flex-wrap"
+         style="background-color: #F5F1E9; border-bottom: 1px solid #E6E0D4;">
+        <a href="#overview" class="px-3 py-1.5 rounded-pill text-decoration-none small border shadow-sm" style="border-radius: 50px; color: #0E0E0E; font-weight: 600; font-size: 14px; background-color: #ffffff; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">Overview</a>
+        <a href="#impact" class="px-3 py-1.5 rounded-pill text-decoration-none small border shadow-sm" style="border-radius: 50px; color: #0E0E0E; font-weight: 600; font-size: 14px; background-color: #ffffff; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">Business Impact</a>
+        <a href="#features" class="px-3 py-1.5 rounded-pill text-decoration-none small border shadow-sm" style="border-radius: 50px; color: #0E0E0E; font-weight: 600; font-size: 14px; background-color: #ffffff; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">Feature Suite</a>
+        <a href="#setup" class="px-3 py-1.5 rounded-pill text-decoration-none small border shadow-sm" style="border-radius: 50px; color: #0E0E0E; font-weight: 600; font-size: 14px; background-color: #ffffff; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">Setup</a>
+        <a href="#walkthrough" class="px-3 py-1.5 rounded-pill text-decoration-none small border shadow-sm" style="border-radius: 50px; color: #0E0E0E; font-weight: 600; font-size: 14px; background-color: #ffffff; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">Walkthrough</a>
+        <a href="#recordings" class="px-3 py-1.5 rounded-pill text-decoration-none small border shadow-sm" style="border-radius: 50px; color: #0E0E0E; font-weight: 600; font-size: 14px; background-color: #ffffff; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">Recordings</a>
+        <a href="#faq" class="px-3 py-1.5 rounded-pill text-decoration-none small border shadow-sm" style="border-radius: 50px; color: #0E0E0E; font-weight: 600; font-size: 14px; background-color: #ffffff; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">FAQ</a>
+        <a href="#support" class="px-3 py-1.5 rounded-pill text-decoration-none small border shadow-sm" style="border-radius: 50px; color: #0E0E0E; font-weight: 600; font-size: 14px; background-color: #ffffff; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">Support</a>
+    </nav>
+
+    <!-- EXECUTIVE HERO BANNER SECTION -->
+    <section id="overview"
+             style="background-color: #0E0E0E; color: #ffffff; padding: 40px 30px; border-radius: 0 0 20px 20px; margin: 0 0 30px 0; box-shadow: 0 10px 30px rgba(0,0,0,0.15);">
+        <div class="row align-items-center g-4">
+            <div class="col-lg-8">
+                <h1 style="color: #ffffff; font-family: 'Geist', system-ui, sans-serif; font-size: 34px; font-weight: 600; letter-spacing: -0.5px; margin-bottom: 16px; line-height: 1.2;">
+                    Ship Only What Each<br><span
+                        style="font-family: 'Instrument Serif', serif; font-style: italic; font-weight: 400; color: #E64A19; font-size: 42px;">Customer Accepts.</span>
+                </h1>
+                <p style="color: #c9c2b5; font-size: 16px; line-height: 1.6; max-width: 680px; margin-bottom: 24px;">
+                    Store each customer's shipping rule once: Ship complete, Line complete, Partial above a minimum value, or Partial allowed. Sales orders take the rule automatically, deliveries only become Ready when the rule is met, and validating a shipment that breaks it is blocked unless a warehouse manager overrides it with a reason. Backorders follow the same rule and every override is logged.
+                </p>
+                <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+                    <span style="background-color: #1c1c1c; color: #ffffff; border: 1px solid #333333; padding: 8px 16px; border-radius: 8px; font-size: 13px; font-weight: 600; display: inline-block;">✓ Community Edition</span>
+                    <span style="background-color: #1c1c1c; color: #ffffff; border: 1px solid #333333; padding: 8px 16px; border-radius: 8px; font-size: 13px; font-weight: 600; display: inline-block;">✓ Enterprise Edition</span>
+                    <span style="background-color: #1c1c1c; color: #ffffff; border: 1px solid #333333; padding: 8px 16px; border-radius: 8px; font-size: 13px; font-weight: 600; display: inline-block;">✓ Odoo.sh Cloud</span>
+                </div>
+            </div>
+            <div class="col-lg-4">
+                <div style="background-color: #161616; border: 1px solid #2a2a2a; padding: 24px; border-radius: 16px; text-align: center; box-shadow: 0 10px 25px rgba(0,0,0,0.5);">
+                    <h4 style="color: #ffffff; font-family: 'Geist', system-ui, sans-serif; font-size: 18px; font-weight: 600; margin-bottom: 8px;">
+                        Need Setup Assistance?</h4>
+                    <p style="color: #c9c2b5; font-size: 13px; margin-bottom: 16px; line-height: 1.5;">Free pre-sales
+                        consultation and lifetime support for every installation.</p>
+                    <a href="mailto:support@incipientcorp.com"
+                       style="background-color: #E64A19; color: #0E0E0E; font-family: 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: 0.08em; font-weight: 500; padding: 12px 20px; border-radius: 8px; display: block; text-decoration: none; box-shadow: 0 4px 6px rgba(0,0,0,0.1);">Contact
+                        Technical Support</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- EXECUTIVE HIGHLIGHTS & KEY CAPABILITIES CARDS -->
+    <section class="p-4 p-md-5 border-bottom" style="background-color: #F5F1E9; border-bottom: 1px solid #E6E0D4;">
+        <div class="text-center mb-5">
+            <span class="badge px-3 py-1.5 rounded-pill mb-2" style="display: inline-block; padding: 5px 14px; font-size: 12px; font-weight: 600; line-height: 1.4; letter-spacing: 0.3px; background-color: #E64A19; color: #0E0E0E; border-radius: 100px; font-family: 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: 0.08em; font-weight: 500;">KEY ADVANTAGES</span>
+            <h3 class="h2" style="font-family: 'Geist', system-ui, sans-serif; font-size: 30px; font-weight: 600; color: #0E0E0E;">
+                Built for Sales and <span style="font-family: 'Instrument Serif', serif; font-style: italic; font-weight: 400; color: #E64A19;">Warehouse Teams</span>
+            </h3>
+            <p style="color: #7a766e;">Customer receiving rules applied from order to delivery</p>
+        </div>
+
+        <div class="row g-4 justify-content-center">
+            <div class="col-lg-4 col-md-6">
+                <div class="p-4 rounded-4 border shadow-sm h-100 position-relative overflow-hidden" style="background-color: #ffffff; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                    <div class="d-flex align-items-center gap-3 mb-3">
+                        <div class="d-flex align-items-center justify-content-center rounded-3 shadow-sm"
+                             style="width: 48px; height: 48px; background: #E64A19; font-size: 20px; border-radius: 12px; color: #ffffff; font-weight: 600; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                            ◆
+                        </div>
+                        <div>
+                            <h4 class="h5 mb-0" style="font-family: 'Geist', system-ui, sans-serif; font-size: 18px; font-weight: 600; color: #0E0E0E;">
+                                One Rule per Customer</h4>
+                            <span class="badge border rounded-pill" style="display: inline-block; padding: 5px 14px; font-size: 12px; font-weight: 600; line-height: 1.4; letter-spacing: 0.3px; background-color: #E64A19; color: #0E0E0E; border-radius: 100px; font-family: 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: 0.08em; font-weight: 500; border: 1px solid #0E0E0E;">Set Once, Applied Everywhere</span>
+                        </div>
+                    </div>
+                    <p class="small mb-0" style="line-height: 1.6; color: #55524c; font-size: 14px;">Ship complete, line complete, partial above a minimum value or partial allowed, copied to every new sales order and its deliveries.</p>
+                </div>
+            </div>
+            <div class="col-lg-4 col-md-6">
+                <div class="p-4 rounded-4 border shadow-sm h-100 position-relative overflow-hidden" style="background-color: #ffffff; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                    <div class="d-flex align-items-center gap-3 mb-3">
+                        <div class="d-flex align-items-center justify-content-center rounded-3 shadow-sm"
+                             style="width: 48px; height: 48px; background: #E64A19; font-size: 20px; border-radius: 12px; color: #ffffff; font-weight: 600; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                            ✓
+                        </div>
+                        <div>
+                            <h4 class="h5 mb-0" style="font-family: 'Geist', system-ui, sans-serif; font-size: 18px; font-weight: 600; color: #0E0E0E;">
+                                Ready Means Shippable</h4>
+                            <span class="badge border rounded-pill" style="display: inline-block; padding: 5px 14px; font-size: 12px; font-weight: 600; line-height: 1.4; letter-spacing: 0.3px; background-color: #E64A19; color: #0E0E0E; border-radius: 100px; font-family: 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: 0.08em; font-weight: 500; border: 1px solid #0E0E0E;">Readiness + Validation</span>
+                        </div>
+                    </div>
+                    <p class="small mb-0" style="line-height: 1.6; color: #55524c; font-size: 14px;">A delivery is Ready only when the reserved goods make a shipment the customer accepts; validating one that breaks the rule is blocked.</p>
+                </div>
+            </div>
+            <div class="col-lg-4 col-md-6">
+                <div class="p-4 rounded-4 border shadow-sm h-100 position-relative overflow-hidden" style="background-color: #ffffff; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                    <div class="d-flex align-items-center gap-3 mb-3">
+                        <div class="d-flex align-items-center justify-content-center rounded-3 shadow-sm"
+                             style="width: 48px; height: 48px; background: #E64A19; font-size: 20px; border-radius: 12px; color: #ffffff; font-weight: 600; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                            ⚑
+                        </div>
+                        <div>
+                            <h4 class="h5 mb-0" style="font-family: 'Geist', system-ui, sans-serif; font-size: 18px; font-weight: 600; color: #0E0E0E;">
+                                Controlled Exceptions</h4>
+                            <span class="badge border rounded-pill" style="display: inline-block; padding: 5px 14px; font-size: 12px; font-weight: 600; line-height: 1.4; letter-spacing: 0.3px; background-color: #E64A19; color: #0E0E0E; border-radius: 100px; font-family: 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: 0.08em; font-weight: 500; border: 1px solid #0E0E0E;">Manager Override + Log</span>
+                        </div>
+                    </div>
+                    <p class="small mb-0" style="line-height: 1.6; color: #55524c; font-size: 14px;">Only a warehouse manager can override, with a reason. Every override is logged and reported by customer, user and reason.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PROBLEM VS SOLUTION COMPARISON -->
+    <section id="impact" class="p-4 p-md-5">
+        <div class="text-center mb-5">
+            <span class="badge px-3 py-1.5 rounded-pill mb-2" style="display: inline-block; padding: 5px 14px; font-size: 12px; font-weight: 600; line-height: 1.4; letter-spacing: 0.3px; background-color: #E64A19; color: #0E0E0E; border-radius: 100px; font-family: 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: 0.08em; font-weight: 500;">OPERATIONAL IMPACT</span>
+            <h3 class="h2" style="font-family: 'Geist', system-ui, sans-serif; font-size: 30px; font-weight: 600; color: #0E0E0E;">
+                The Business <span style="font-family: 'Instrument Serif', serif; font-style: italic; font-weight: 400; color: #E64A19;">Transformation</span>
+            </h3>
+            <p style="color: #7a766e;">From remembering customer rules to enforcing them</p>
+        </div>
+
+        <div class="row g-4">
+            <div class="col-md-6">
+                <div class="p-4 p-md-5 rounded-4 border h-100 shadow-sm"
+                     style="border-radius: 16px; border: 1px solid #7a766e; background-color: #F5F1E9; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                    <div class="d-flex align-items-center gap-2 mb-3">
+                        <span class="badge rounded-pill px-3 py-1" style="display: inline-block; padding: 5px 14px; font-size: 12px; font-weight: 600; line-height: 1.4; letter-spacing: 0.3px; background-color: #E64A19; color: #0E0E0E; border-radius: 100px; font-family: 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: 0.08em; font-weight: 500; background-color: #E6E0D4;">WITHOUT APP</span>
+                        <h4 class="h5 mb-0" style="font-family: 'Geist', system-ui, sans-serif; font-size: 18px; font-weight: 600; color: #0E0E0E;">
+                            Default Odoo Limitation</h4>
+                    </div>
+                    <ul class="list-unstyled small mb-0 d-flex flex-column gap-2" style="line-height: 1.6; color: #55524c; font-size: 14px;">
+                        <li class="d-flex align-items-start gap-2">
+                            <span style="color: #0E0E0E; font-weight: 600;">✕</span>
+                            <span>One shipping policy per order and no default per customer: warehouse staff have to remember who accepts partial shipments.</span>
+                        </li>
+                        <li class="d-flex align-items-start gap-2">
+                            <span style="color: #0E0E0E; font-weight: 600;">✕</span>
+                            <span>No "line complete" option and no minimum value for partial shipments, so uneconomic or split shipments still go out.</span>
+                        </li>
+                        <li class="d-flex align-items-start gap-2">
+                            <span style="color: #0E0E0E; font-weight: 600;">✕</span>
+                            <span>Nothing stops a partial delivery that the customer will refuse, and nobody knows who shipped it or why.</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="p-4 p-md-5 rounded-4 border h-100 shadow-sm"
+                     style="border-radius: 16px; border: 1px solid #0E0E0E; background-color: #0E0E0E; color: #ffffff; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                    <div class="d-flex align-items-center gap-2 mb-3">
+                        <span class="badge rounded-pill px-3 py-1" style="display: inline-block; padding: 5px 14px; font-size: 12px; font-weight: 600; line-height: 1.4; letter-spacing: 0.3px; background-color: #E64A19; color: #0E0E0E; border-radius: 100px; font-family: 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: 0.08em; font-weight: 500;">WITH INCIPIENT APP</span>
+                        <h4 class="h5 mb-0" style="font-family: 'Geist', system-ui, sans-serif; font-size: 18px; font-weight: 600; color: #ffffff;">
+                            Customer Shipping Rules</h4>
+                    </div>
+                    <ul class="list-unstyled small mb-0 d-flex flex-column gap-2" style="line-height: 1.6; color: #d6d0c4; font-size: 14px;">
+                        <li class="d-flex align-items-start gap-2">
+                            <span style="color: #E64A19; font-weight: 600;">✓</span>
+                            <span>The rule is stored on the customer and copied to each sales order; the salesperson can change it for one order with a reason.</span>
+                        </li>
+                        <li class="d-flex align-items-start gap-2">
+                            <span style="color: #E64A19; font-weight: 600;">✓</span>
+                            <span>Deliveries wait until the rule is met: all lines, complete lines only, or available goods worth at least the minimum value.</span>
+                        </li>
+                        <li class="d-flex align-items-start gap-2">
+                            <span style="color: #E64A19; font-weight: 600;">✓</span>
+                            <span>A shipment that breaks the rule is blocked; a warehouse manager can override it with a reason, which is logged and reported.</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ENHANCED FEATURE SUITE -->
+    <section id="features" class="p-4 p-md-5 border-top border-bottom"
+             style="background-color: #F5F1E9; border-top: 1px solid #E6E0D4; border-bottom: 1px solid #E6E0D4;">
+        <div class="text-center mb-5">
+            <span class="badge px-3 py-1.5 rounded-pill mb-2" style="display: inline-block; padding: 5px 14px; font-size: 12px; font-weight: 600; line-height: 1.4; letter-spacing: 0.3px; background-color: #E64A19; color: #0E0E0E; border-radius: 100px; font-family: 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: 0.08em; font-weight: 500;">EXTENSIVE CAPABILITIES</span>
+            <h3 class="h2" style="font-family: 'Geist', system-ui, sans-serif; font-size: 30px; font-weight: 600; color: #0E0E0E;">
+                Comprehensive Feature <span style="font-family: 'Instrument Serif', serif; font-style: italic; font-weight: 400; color: #E64A19;">Suite</span>
+            </h3>
+            <p style="color: #7a766e;">12 capabilities to apply customer receiving rules to deliveries</p>
+        </div>
+
+        <div class="row g-4">
+            <div class="col-lg-4 col-md-6">
+                <div class="p-4 rounded-4 border shadow-sm h-100" style="background-color: #ffffff; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                    <div class="d-flex align-items-center gap-2.5 mb-3">
+                        <span class="rounded-circle" style="display: inline-block; width: 12px; height: 12px; min-width: 12px; padding: 0; margin-right: 10px; border-radius: 50%; background-color: #E64A19;"></span>
+                        <h5 class="mb-0" style="font-family: 'Geist', system-ui, sans-serif; font-weight: 600; color: #0E0E0E;">
+                            Four Shipping Rules</h5>
+                    </div>
+                    <p class="small mb-0" style="line-height: 1.6; color: #55524c; font-size: 14px;">Ship complete, Line complete, Partial above minimum value and Partial allowed (standard Odoo behaviour, the default).</p>
+                </div>
+            </div>
+            <div class="col-lg-4 col-md-6">
+                <div class="p-4 rounded-4 border shadow-sm h-100" style="background-color: #ffffff; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                    <div class="d-flex align-items-center gap-2.5 mb-3">
+                        <span class="rounded-circle" style="display: inline-block; width: 12px; height: 12px; min-width: 12px; padding: 0; margin-right: 10px; border-radius: 50%; background-color: #E64A19;"></span>
+                        <h5 class="mb-0" style="font-family: 'Geist', system-ui, sans-serif; font-weight: 600; color: #0E0E0E;">
+                            Minimum Partial Value</h5>
+                    </div>
+                    <p class="small mb-0" style="line-height: 1.6; color: #55524c; font-size: 14px;">Per customer, at sales price untaxed and after discount. Converted to the order currency on each sales order.</p>
+                </div>
+            </div>
+            <div class="col-lg-4 col-md-6">
+                <div class="p-4 rounded-4 border shadow-sm h-100" style="background-color: #ffffff; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                    <div class="d-flex align-items-center gap-2.5 mb-3">
+                        <span class="rounded-circle" style="display: inline-block; width: 12px; height: 12px; min-width: 12px; padding: 0; margin-right: 10px; border-radius: 50%; background-color: #E64A19;"></span>
+                        <h5 class="mb-0" style="font-family: 'Geist', system-ui, sans-serif; font-weight: 600; color: #0E0E0E;">
+                            Rules Shared with Contacts</h5>
+                    </div>
+                    <p class="small mb-0" style="line-height: 1.6; color: #55524c; font-size: 14px;">The rule belongs to the customer company; its contacts and delivery addresses follow it automatically.</p>
+                </div>
+            </div>
+            <div class="col-lg-4 col-md-6">
+                <div class="p-4 rounded-4 border shadow-sm h-100" style="background-color: #ffffff; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                    <div class="d-flex align-items-center gap-2.5 mb-3">
+                        <span class="rounded-circle" style="display: inline-block; width: 12px; height: 12px; min-width: 12px; padding: 0; margin-right: 10px; border-radius: 50%; background-color: #E64A19;"></span>
+                        <h5 class="mb-0" style="font-family: 'Geist', system-ui, sans-serif; font-weight: 600; color: #0E0E0E;">
+                            Copied to Sales Orders</h5>
+                    </div>
+                    <p class="small mb-0" style="line-height: 1.6; color: #55524c; font-size: 14px;">New quotations take the customer's rule and minimum value; the Customer Shipping Rules list edits them in bulk.</p>
+                </div>
+            </div>
+            <div class="col-lg-4 col-md-6">
+                <div class="p-4 rounded-4 border shadow-sm h-100" style="background-color: #ffffff; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                    <div class="d-flex align-items-center gap-2.5 mb-3">
+                        <span class="rounded-circle" style="display: inline-block; width: 12px; height: 12px; min-width: 12px; padding: 0; margin-right: 10px; border-radius: 50%; background-color: #E64A19;"></span>
+                        <h5 class="mb-0" style="font-family: 'Geist', system-ui, sans-serif; font-weight: 600; color: #0E0E0E;">
+                            Per-Order Change with Reason</h5>
+                    </div>
+                    <p class="small mb-0" style="line-height: 1.6; color: #55524c; font-size: 14px;">Change the rule or minimum for one order; a reason is required and the change is tracked in the chatter.</p>
+                </div>
+            </div>
+            <div class="col-lg-4 col-md-6">
+                <div class="p-4 rounded-4 border shadow-sm h-100" style="background-color: #ffffff; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                    <div class="d-flex align-items-center gap-2.5 mb-3">
+                        <span class="rounded-circle" style="display: inline-block; width: 12px; height: 12px; min-width: 12px; padding: 0; margin-right: 10px; border-radius: 50%; background-color: #E64A19;"></span>
+                        <h5 class="mb-0" style="font-family: 'Geist', system-ui, sans-serif; font-weight: 600; color: #0E0E0E;">
+                            Standard Shipping Policy Kept in Sync</h5>
+                    </div>
+                    <p class="small mb-0" style="line-height: 1.6; color: #55524c; font-size: 14px;">Ship complete sets "When all products are ready"; Line complete and Partial above minimum set "As soon as possible".</p>
+                </div>
+            </div>
+            <div class="col-lg-4 col-md-6">
+                <div class="p-4 rounded-4 border shadow-sm h-100" style="background-color: #ffffff; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                    <div class="d-flex align-items-center gap-2.5 mb-3">
+                        <span class="rounded-circle" style="display: inline-block; width: 12px; height: 12px; min-width: 12px; padding: 0; margin-right: 10px; border-radius: 50%; background-color: #E64A19;"></span>
+                        <h5 class="mb-0" style="font-family: 'Geist', system-ui, sans-serif; font-weight: 600; color: #0E0E0E;">
+                            Readiness by Rule</h5>
+                    </div>
+                    <p class="small mb-0" style="line-height: 1.6; color: #55524c; font-size: 14px;">A delivery is Ready only when the reserved goods make an acceptable shipment; a banner explains what is missing.</p>
+                </div>
+            </div>
+            <div class="col-lg-4 col-md-6">
+                <div class="p-4 rounded-4 border shadow-sm h-100" style="background-color: #ffffff; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                    <div class="d-flex align-items-center gap-2.5 mb-3">
+                        <span class="rounded-circle" style="display: inline-block; width: 12px; height: 12px; min-width: 12px; padding: 0; margin-right: 10px; border-radius: 50%; background-color: #E64A19;"></span>
+                        <h5 class="mb-0" style="font-family: 'Geist', system-ui, sans-serif; font-weight: 600; color: #0E0E0E;">
+                            Validation Blocking</h5>
+                    </div>
+                    <p class="small mb-0" style="line-height: 1.6; color: #55524c; font-size: 14px;">Validating a shipment that breaks the rule is refused with a clear message, also for the last step of multi-step delivery.</p>
+                </div>
+            </div>
+            <div class="col-lg-4 col-md-6">
+                <div class="p-4 rounded-4 border shadow-sm h-100" style="background-color: #ffffff; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                    <div class="d-flex align-items-center gap-2.5 mb-3">
+                        <span class="rounded-circle" style="display: inline-block; width: 12px; height: 12px; min-width: 12px; padding: 0; margin-right: 10px; border-radius: 50%; background-color: #E64A19;"></span>
+                        <h5 class="mb-0" style="font-family: 'Geist', system-ui, sans-serif; font-weight: 600; color: #0E0E0E;">
+                            Keep Complete Lines Only</h5>
+                    </div>
+                    <p class="small mb-0" style="line-height: 1.6; color: #55524c; font-size: 14px;">For Line complete customers, one click leaves partially available lines for the backorder.</p>
+                </div>
+            </div>
+            <div class="col-lg-4 col-md-6">
+                <div class="p-4 rounded-4 border shadow-sm h-100" style="background-color: #ffffff; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                    <div class="d-flex align-items-center gap-2.5 mb-3">
+                        <span class="rounded-circle" style="display: inline-block; width: 12px; height: 12px; min-width: 12px; padding: 0; margin-right: 10px; border-radius: 50%; background-color: #E64A19;"></span>
+                        <h5 class="mb-0" style="font-family: 'Geist', system-ui, sans-serif; font-weight: 600; color: #0E0E0E;">
+                            Manager Override with Reason</h5>
+                    </div>
+                    <p class="small mb-0" style="line-height: 1.6; color: #55524c; font-size: 14px;">Inventory Administrators can override a blocked shipment with a reason; it is posted on the delivery chatter.</p>
+                </div>
+            </div>
+            <div class="col-lg-4 col-md-6">
+                <div class="p-4 rounded-4 border shadow-sm h-100" style="background-color: #ffffff; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                    <div class="d-flex align-items-center gap-2.5 mb-3">
+                        <span class="rounded-circle" style="display: inline-block; width: 12px; height: 12px; min-width: 12px; padding: 0; margin-right: 10px; border-radius: 50%; background-color: #E64A19;"></span>
+                        <h5 class="mb-0" style="font-family: 'Geist', system-ui, sans-serif; font-weight: 600; color: #0E0E0E;">
+                            Backorders Follow the Rule</h5>
+                    </div>
+                    <p class="small mb-0" style="line-height: 1.6; color: #55524c; font-size: 14px;">Backorders keep the order's rule and minimum; a complete final shipment is always allowed.</p>
+                </div>
+            </div>
+            <div class="col-lg-4 col-md-6">
+                <div class="p-4 rounded-4 border shadow-sm h-100" style="background-color: #ffffff; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                    <div class="d-flex align-items-center gap-2.5 mb-3">
+                        <span class="rounded-circle" style="display: inline-block; width: 12px; height: 12px; min-width: 12px; padding: 0; margin-right: 10px; border-radius: 50%; background-color: #E64A19;"></span>
+                        <h5 class="mb-0" style="font-family: 'Geist', system-ui, sans-serif; font-weight: 600; color: #0E0E0E;">
+                            Override Report</h5>
+                    </div>
+                    <p class="small mb-0" style="line-height: 1.6; color: #55524c; font-size: 14px;">List, pivot and graph of overrides by customer, user, reason, rule and month, in Inventory and Sales reporting.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SETUP STEPS -->
+    <section id="setup" class="p-4 p-md-5 border-bottom"
+             style="background-color: #ffffff; border-bottom: 1px solid #E6E0D4;">
+        <div class="text-center mb-5">
+            <span class="badge px-3 py-1.5 rounded-pill mb-2" style="display: inline-block; padding: 5px 14px; font-size: 12px; font-weight: 600; line-height: 1.4; letter-spacing: 0.3px; background-color: #E64A19; color: #0E0E0E; border-radius: 100px; font-family: 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: 0.08em; font-weight: 500;">GET STARTED</span>
+            <h3 class="h2" style="font-family: 'Geist', system-ui, sans-serif; font-size: 30px; font-weight: 600; color: #0E0E0E;">
+                Setup in Four <span style="font-family: 'Instrument Serif', serif; font-style: italic; font-weight: 400; color: #E64A19;">Steps</span>
+            </h3>
+            <p style="color: #7a766e;">From installation to the first rule-checked delivery</p>
+        </div>
+
+        <div class="row justify-content-center">
+            <div class="col-lg-10">
+                <ol class="d-flex flex-column gap-3 mb-0" style="line-height: 1.6; color: #55524c; padding-left: 22px;">
+                    <li><strong style="color: #0E0E0E;">Install:</strong> Install <strong>Ship-Complete &amp; Partial-Ship Rules per Customer</strong> from <strong>Apps</strong>. It depends on <strong>Sales</strong> and <strong>Inventory</strong> (sale_stock); no sample data is added and every customer starts on <strong>Partial allowed</strong>.</li>
+                    <li><strong style="color: #0E0E0E;">Set customer rules:</strong> In <strong>Sales &gt; Orders &gt; Customer Shipping Rules</strong> (or the customer form, <strong>Sales &amp; Purchase</strong> tab) choose the <strong>Shipping Rule</strong> and, for Partial above minimum value, the <strong>Minimum Partial Value</strong>.</li>
+                    <li><strong style="color: #0E0E0E;">Sell:</strong> New quotations take the rule in <strong>Other Info &gt; Delivery</strong>. To change it for one order, pick another rule and enter the <strong>Rule Change Reason</strong>.</li>
+                    <li><strong style="color: #0E0E0E;">Ship and review:</strong> Deliveries show whether the rule is met. Inventory Administrators override blocked shipments with a reason; review them in <strong>Inventory &gt; Reporting &gt; Shipping Rule Overrides</strong>.</li>
+                </ol>
+            </div>
+        </div>
+    </section>
+
+    <!-- VISUAL WALKTHROUGH -->
+    <section id="walkthrough" class="p-4 p-md-5">
+        <div class="text-center mb-5">
+            <span class="badge px-3 py-1.5 rounded-pill mb-2" style="display: inline-block; padding: 5px 14px; font-size: 12px; font-weight: 600; line-height: 1.4; letter-spacing: 0.3px; background-color: #E64A19; color: #0E0E0E; border-radius: 100px; font-family: 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: 0.08em; font-weight: 500;">INTERFACE SHOWCASE</span>
+            <h3 class="h2" style="font-family: 'Geist', system-ui, sans-serif; font-size: 30px; font-weight: 600; color: #0E0E0E;">
+                Step-by-Step Visual <span style="font-family: 'Instrument Serif', serif; font-style: italic; font-weight: 400; color: #E64A19;">Walkthrough</span>
+            </h3>
+            <p style="color: #7a766e;">From the customer's rule to the delivery and the override report</p>
+        </div>
+
+        <!-- Step 1 -->
+        <div class="row align-items-center g-4 mb-5 pb-5 border-bottom" style="border-bottom: 1px solid #E6E0D4;">
+            <div class="col-lg-5">
+                <span class="px-3 py-1 rounded-pill small mb-2 d-inline-block"
+                      style="border-radius: 50px; background-color: #E64A19; color: #0E0E0E; font-size: 13px; font-family: 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: 0.08em; font-weight: 500;">Step 01</span>
+                <h4 class="h3 mb-3" style="font-family: 'Geist', system-ui, sans-serif; font-size: 24px; font-weight: 600; color: #0E0E0E;">
+                    Shipping Rule on the Customer</h4>
+                <p class="mb-3" style="line-height: 1.6; color: #55524c;">Summit Wholesale accepts partial shipments only when the goods shipped are worth at least $500.</p>
+                <p class="small mb-0" style="line-height: 1.6; color: #55524c; font-size: 14px;">The rule is on the Sales &amp; Purchase tab and is shared with the customer's contacts.</p>
+            </div>
+            <div class="col-lg-7">
+                <div class="p-2 rounded-4 border shadow-sm" style="background-color: #ffffff; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                    <img src="./assets/screenshots/step_1.png" alt="Customer form with shipping rule and minimum value" class="img-fluid rounded-3 w-100"
+                         style="border-radius: 12px;">
+                </div>
+                <p class="small text-center mt-2 mb-0" style="color: #7a766e; font-size: 13px;">Customer form with shipping rule and minimum value</p>
+            </div>
+        </div>
+        <!-- Step 2 -->
+        <div class="row align-items-center g-4 mb-5 pb-5 border-bottom flex-lg-row-reverse" style="border-bottom: 1px solid #E6E0D4;">
+            <div class="col-lg-5">
+                <span class="px-3 py-1 rounded-pill small mb-2 d-inline-block"
+                      style="border-radius: 50px; background-color: #E64A19; color: #0E0E0E; font-size: 13px; font-family: 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: 0.08em; font-weight: 500;">Step 02</span>
+                <h4 class="h3 mb-3" style="font-family: 'Geist', system-ui, sans-serif; font-size: 24px; font-weight: 600; color: #0E0E0E;">
+                    Customer Shipping Rules</h4>
+                <p class="mb-3" style="line-height: 1.6; color: #55524c;">All customers grouped by rule, editable in the list, under Sales &gt; Orders.</p>
+                <p class="small mb-0" style="line-height: 1.6; color: #55524c; font-size: 14px;">Customers without a setting use Partial allowed (standard Odoo).</p>
+            </div>
+            <div class="col-lg-7">
+                <div class="p-2 rounded-4 border shadow-sm" style="background-color: #ffffff; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                    <img src="./assets/screenshots/step_2.png" alt="Customer shipping rules list" class="img-fluid rounded-3 w-100"
+                         style="border-radius: 12px;">
+                </div>
+                <p class="small text-center mt-2 mb-0" style="color: #7a766e; font-size: 13px;">Customer shipping rules list</p>
+            </div>
+        </div>
+        <!-- Step 3 -->
+        <div class="row align-items-center g-4 mb-5 pb-5 border-bottom" style="border-bottom: 1px solid #E6E0D4;">
+            <div class="col-lg-5">
+                <span class="px-3 py-1 rounded-pill small mb-2 d-inline-block"
+                      style="border-radius: 50px; background-color: #E64A19; color: #0E0E0E; font-size: 13px; font-family: 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: 0.08em; font-weight: 500;">Step 03</span>
+                <h4 class="h3 mb-3" style="font-family: 'Geist', system-ui, sans-serif; font-size: 24px; font-weight: 600; color: #0E0E0E;">
+                    Rule Copied to the Quotation</h4>
+                <p class="mb-3" style="line-height: 1.6; color: #55524c;">A quotation for Metro Retail Group takes Ship complete, and the standard Shipping Policy becomes "When all products are ready".</p>
+                <p class="small mb-0" style="line-height: 1.6; color: #55524c; font-size: 14px;">Line complete and Partial above minimum set "As soon as possible".</p>
+            </div>
+            <div class="col-lg-7">
+                <div class="p-2 rounded-4 border shadow-sm" style="background-color: #ffffff; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                    <img src="./assets/screenshots/step_3.png" alt="Quotation with shipping rule" class="img-fluid rounded-3 w-100"
+                         style="border-radius: 12px;">
+                </div>
+                <p class="small text-center mt-2 mb-0" style="color: #7a766e; font-size: 13px;">Quotation with shipping rule</p>
+            </div>
+        </div>
+        <!-- Step 4 -->
+        <div class="row align-items-center g-4 mb-5 pb-5 border-bottom flex-lg-row-reverse" style="border-bottom: 1px solid #E6E0D4;">
+            <div class="col-lg-5">
+                <span class="px-3 py-1 rounded-pill small mb-2 d-inline-block"
+                      style="border-radius: 50px; background-color: #E64A19; color: #0E0E0E; font-size: 13px; font-family: 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: 0.08em; font-weight: 500;">Step 04</span>
+                <h4 class="h3 mb-3" style="font-family: 'Geist', system-ui, sans-serif; font-size: 24px; font-weight: 600; color: #0E0E0E;">
+                    Per-Order Change with a Reason</h4>
+                <p class="mb-3" style="line-height: 1.6; color: #55524c;">Crescent Foods is a Ship complete customer, but this order allows partials: the reason is required and tracked.</p>
+                <p class="small mb-0" style="line-height: 1.6; color: #55524c; font-size: 14px;">The change applies to the order's open deliveries too.</p>
+            </div>
+            <div class="col-lg-7">
+                <div class="p-2 rounded-4 border shadow-sm" style="background-color: #ffffff; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                    <img src="./assets/screenshots/step_4.png" alt="Sales order with changed rule and reason" class="img-fluid rounded-3 w-100"
+                         style="border-radius: 12px;">
+                </div>
+                <p class="small text-center mt-2 mb-0" style="color: #7a766e; font-size: 13px;">Sales order with changed rule and reason</p>
+            </div>
+        </div>
+        <!-- Step 5 -->
+        <div class="row align-items-center g-4 mb-5 pb-5 border-bottom" style="border-bottom: 1px solid #E6E0D4;">
+            <div class="col-lg-5">
+                <span class="px-3 py-1 rounded-pill small mb-2 d-inline-block"
+                      style="border-radius: 50px; background-color: #E64A19; color: #0E0E0E; font-size: 13px; font-family: 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: 0.08em; font-weight: 500;">Step 05</span>
+                <h4 class="h3 mb-3" style="font-family: 'Geist', system-ui, sans-serif; font-size: 24px; font-weight: 600; color: #0E0E0E;">
+                    Rules on Sales Orders</h4>
+                <p class="mb-3" style="line-height: 1.6; color: #55524c;">The Shipping Rule column on the sales orders list, with a filter for orders whose rule was changed.</p>
+                <p class="small mb-0" style="line-height: 1.6; color: #55524c; font-size: 14px;">Group orders by shipping rule from the search panel.</p>
+            </div>
+            <div class="col-lg-7">
+                <div class="p-2 rounded-4 border shadow-sm" style="background-color: #ffffff; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                    <img src="./assets/screenshots/step_5.png" alt="Sales orders list with shipping rule" class="img-fluid rounded-3 w-100"
+                         style="border-radius: 12px;">
+                </div>
+                <p class="small text-center mt-2 mb-0" style="color: #7a766e; font-size: 13px;">Sales orders list with shipping rule</p>
+            </div>
+        </div>
+        <!-- Step 6 -->
+        <div class="row align-items-center g-4 mb-5 pb-5 border-bottom flex-lg-row-reverse" style="border-bottom: 1px solid #E6E0D4;">
+            <div class="col-lg-5">
+                <span class="px-3 py-1 rounded-pill small mb-2 d-inline-block"
+                      style="border-radius: 50px; background-color: #E64A19; color: #0E0E0E; font-size: 13px; font-family: 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: 0.08em; font-weight: 500;">Step 06</span>
+                <h4 class="h3 mb-3" style="font-family: 'Geist', system-ui, sans-serif; font-size: 24px; font-weight: 600; color: #0E0E0E;">
+                    Rules on Deliveries</h4>
+                <p class="mb-3" style="line-height: 1.6; color: #55524c;">Deliveries show the customer's rule; filter on rule-controlled or overridden deliveries.</p>
+                <p class="small mb-0" style="line-height: 1.6; color: #55524c; font-size: 14px;">The rule is enforced on the step that ships to the customer.</p>
+            </div>
+            <div class="col-lg-7">
+                <div class="p-2 rounded-4 border shadow-sm" style="background-color: #ffffff; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                    <img src="./assets/screenshots/step_6.png" alt="Deliveries list with shipping rule" class="img-fluid rounded-3 w-100"
+                         style="border-radius: 12px;">
+                </div>
+                <p class="small text-center mt-2 mb-0" style="color: #7a766e; font-size: 13px;">Deliveries list with shipping rule</p>
+            </div>
+        </div>
+        <!-- Step 7 -->
+        <div class="row align-items-center g-4 mb-5 pb-5 border-bottom" style="border-bottom: 1px solid #E6E0D4;">
+            <div class="col-lg-5">
+                <span class="px-3 py-1 rounded-pill small mb-2 d-inline-block"
+                      style="border-radius: 50px; background-color: #E64A19; color: #0E0E0E; font-size: 13px; font-family: 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: 0.08em; font-weight: 500;">Step 07</span>
+                <h4 class="h3 mb-3" style="font-family: 'Geist', system-ui, sans-serif; font-size: 24px; font-weight: 600; color: #0E0E0E;">
+                    Ship Complete: Waiting</h4>
+                <p class="mb-3" style="line-height: 1.6; color: #55524c;">The shelving is available but the pallet jack is not: under Ship complete the delivery stays Waiting.</p>
+                <p class="small mb-0" style="line-height: 1.6; color: #55524c; font-size: 14px;">The banner says which order lines are missing.</p>
+            </div>
+            <div class="col-lg-7">
+                <div class="p-2 rounded-4 border shadow-sm" style="background-color: #ffffff; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                    <img src="./assets/screenshots/step_7.png" alt="Ship complete delivery waiting" class="img-fluid rounded-3 w-100"
+                         style="border-radius: 12px;">
+                </div>
+                <p class="small text-center mt-2 mb-0" style="color: #7a766e; font-size: 13px;">Ship complete delivery waiting</p>
+            </div>
+        </div>
+        <!-- Step 8 -->
+        <div class="row align-items-center g-4 mb-5 pb-5 border-bottom flex-lg-row-reverse" style="border-bottom: 1px solid #E6E0D4;">
+            <div class="col-lg-5">
+                <span class="px-3 py-1 rounded-pill small mb-2 d-inline-block"
+                      style="border-radius: 50px; background-color: #E64A19; color: #0E0E0E; font-size: 13px; font-family: 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: 0.08em; font-weight: 500;">Step 08</span>
+                <h4 class="h3 mb-3" style="font-family: 'Geist', system-ui, sans-serif; font-size: 24px; font-weight: 600; color: #0E0E0E;">
+                    Line Complete: Ready</h4>
+                <p class="mb-3" style="line-height: 1.6; color: #55524c;">Hand trucks are fully available, stretch wrap only half: the hand trucks can ship, the wrap cannot ship partially.</p>
+                <p class="small mb-0" style="line-height: 1.6; color: #55524c; font-size: 14px;"><strong>Keep Complete Lines Only</strong> leaves the half line for the backorder.</p>
+            </div>
+            <div class="col-lg-7">
+                <div class="p-2 rounded-4 border shadow-sm" style="background-color: #ffffff; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                    <img src="./assets/screenshots/step_8.png" alt="Line complete delivery ready" class="img-fluid rounded-3 w-100"
+                         style="border-radius: 12px;">
+                </div>
+                <p class="small text-center mt-2 mb-0" style="color: #7a766e; font-size: 13px;">Line complete delivery ready</p>
+            </div>
+        </div>
+        <!-- Step 9 -->
+        <div class="row align-items-center g-4 mb-5 pb-5 border-bottom" style="border-bottom: 1px solid #E6E0D4;">
+            <div class="col-lg-5">
+                <span class="px-3 py-1 rounded-pill small mb-2 d-inline-block"
+                      style="border-radius: 50px; background-color: #E64A19; color: #0E0E0E; font-size: 13px; font-family: 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: 0.08em; font-weight: 500;">Step 09</span>
+                <h4 class="h3 mb-3" style="font-family: 'Geist', system-ui, sans-serif; font-size: 24px; font-weight: 600; color: #0E0E0E;">
+                    Minimum Value Met</h4>
+                <p class="mb-3" style="line-height: 1.6; color: #55524c;">$650 of floodlights is available against a $500 minimum: the delivery is Ready for a partial shipment.</p>
+                <p class="small mb-0" style="line-height: 1.6; color: #55524c; font-size: 14px;">Value at sales price, untaxed and after discount, in the order currency.</p>
+            </div>
+            <div class="col-lg-7">
+                <div class="p-2 rounded-4 border shadow-sm" style="background-color: #ffffff; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                    <img src="./assets/screenshots/step_9.png" alt="Partial above minimum delivery ready" class="img-fluid rounded-3 w-100"
+                         style="border-radius: 12px;">
+                </div>
+                <p class="small text-center mt-2 mb-0" style="color: #7a766e; font-size: 13px;">Partial above minimum delivery ready</p>
+            </div>
+        </div>
+        <!-- Step 10 -->
+        <div class="row align-items-center g-4 mb-5 pb-5 border-bottom flex-lg-row-reverse" style="border-bottom: 1px solid #E6E0D4;">
+            <div class="col-lg-5">
+                <span class="px-3 py-1 rounded-pill small mb-2 d-inline-block"
+                      style="border-radius: 50px; background-color: #E64A19; color: #0E0E0E; font-size: 13px; font-family: 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: 0.08em; font-weight: 500;">Step 10</span>
+                <h4 class="h3 mb-3" style="font-family: 'Geist', system-ui, sans-serif; font-size: 24px; font-weight: 600; color: #0E0E0E;">
+                    Minimum Value Not Met</h4>
+                <p class="mb-3" style="line-height: 1.6; color: #55524c;">Only $300 of gloves is available against the $500 minimum: the delivery waits.</p>
+                <p class="small mb-0" style="line-height: 1.6; color: #55524c; font-size: 14px;">A complete shipment is always allowed, even below the minimum.</p>
+            </div>
+            <div class="col-lg-7">
+                <div class="p-2 rounded-4 border shadow-sm" style="background-color: #ffffff; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                    <img src="./assets/screenshots/step_10.png" alt="Partial above minimum delivery waiting" class="img-fluid rounded-3 w-100"
+                         style="border-radius: 12px;">
+                </div>
+                <p class="small text-center mt-2 mb-0" style="color: #7a766e; font-size: 13px;">Partial above minimum delivery waiting</p>
+            </div>
+        </div>
+        <!-- Step 11 -->
+        <div class="row align-items-center g-4 mb-5 pb-5 border-bottom" style="border-bottom: 1px solid #E6E0D4;">
+            <div class="col-lg-5">
+                <span class="px-3 py-1 rounded-pill small mb-2 d-inline-block"
+                      style="border-radius: 50px; background-color: #E64A19; color: #0E0E0E; font-size: 13px; font-family: 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: 0.08em; font-weight: 500;">Step 11</span>
+                <h4 class="h3 mb-3" style="font-family: 'Geist', system-ui, sans-serif; font-size: 24px; font-weight: 600; color: #0E0E0E;">
+                    Half a Line Is Blocked</h4>
+                <p class="mb-3" style="line-height: 1.6; color: #55524c;">The warehouse clerk tries to ship 10 of 20 rolls of stretch wrap for a Line complete customer: validation is refused.</p>
+                <p class="small mb-0" style="line-height: 1.6; color: #55524c; font-size: 14px;">Ship the line complete or set it to 0 for the backorder.</p>
+            </div>
+            <div class="col-lg-7">
+                <div class="p-2 rounded-4 border shadow-sm" style="background-color: #ffffff; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                    <img src="./assets/screenshots/step_11.png" alt="Line complete validation blocked" class="img-fluid rounded-3 w-100"
+                         style="border-radius: 12px;">
+                </div>
+                <p class="small text-center mt-2 mb-0" style="color: #7a766e; font-size: 13px;">Line complete validation blocked</p>
+            </div>
+        </div>
+        <!-- Step 12 -->
+        <div class="row align-items-center g-4 mb-5 pb-5 border-bottom flex-lg-row-reverse" style="border-bottom: 1px solid #E6E0D4;">
+            <div class="col-lg-5">
+                <span class="px-3 py-1 rounded-pill small mb-2 d-inline-block"
+                      style="border-radius: 50px; background-color: #E64A19; color: #0E0E0E; font-size: 13px; font-family: 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: 0.08em; font-weight: 500;">Step 12</span>
+                <h4 class="h3 mb-3" style="font-family: 'Geist', system-ui, sans-serif; font-size: 24px; font-weight: 600; color: #0E0E0E;">
+                    Below the Minimum Is Blocked</h4>
+                <p class="mb-3" style="line-height: 1.6; color: #55524c;">Validating $300 against a $500 minimum is refused for the warehouse clerk.</p>
+                <p class="small mb-0" style="line-height: 1.6; color: #55524c; font-size: 14px;">Only a warehouse manager can override.</p>
+            </div>
+            <div class="col-lg-7">
+                <div class="p-2 rounded-4 border shadow-sm" style="background-color: #ffffff; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                    <img src="./assets/screenshots/step_12.png" alt="Minimum value validation blocked" class="img-fluid rounded-3 w-100"
+                         style="border-radius: 12px;">
+                </div>
+                <p class="small text-center mt-2 mb-0" style="color: #7a766e; font-size: 13px;">Minimum value validation blocked</p>
+            </div>
+        </div>
+        <!-- Step 13 -->
+        <div class="row align-items-center g-4 mb-5 pb-5 border-bottom" style="border-bottom: 1px solid #E6E0D4;">
+            <div class="col-lg-5">
+                <span class="px-3 py-1 rounded-pill small mb-2 d-inline-block"
+                      style="border-radius: 50px; background-color: #E64A19; color: #0E0E0E; font-size: 13px; font-family: 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: 0.08em; font-weight: 500;">Step 13</span>
+                <h4 class="h3 mb-3" style="font-family: 'Geist', system-ui, sans-serif; font-size: 24px; font-weight: 600; color: #0E0E0E;">
+                    Manager Override with Reason</h4>
+                <p class="mb-3" style="line-height: 1.6; color: #55524c;">The warehouse manager validates the same delivery: a pop-up asks for the override reason.</p>
+                <p class="small mb-0" style="line-height: 1.6; color: #55524c; font-size: 14px;">The override is tied to the quantities shipped.</p>
+            </div>
+            <div class="col-lg-7">
+                <div class="p-2 rounded-4 border shadow-sm" style="background-color: #ffffff; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                    <img src="./assets/screenshots/step_13.png" alt="Override wizard" class="img-fluid rounded-3 w-100"
+                         style="border-radius: 12px;">
+                </div>
+                <p class="small text-center mt-2 mb-0" style="color: #7a766e; font-size: 13px;">Override wizard</p>
+            </div>
+        </div>
+        <!-- Step 14 -->
+        <div class="row align-items-center g-4 mb-5 pb-5 border-bottom flex-lg-row-reverse" style="border-bottom: 1px solid #E6E0D4;">
+            <div class="col-lg-5">
+                <span class="px-3 py-1 rounded-pill small mb-2 d-inline-block"
+                      style="border-radius: 50px; background-color: #E64A19; color: #0E0E0E; font-size: 13px; font-family: 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: 0.08em; font-weight: 500;">Step 14</span>
+                <h4 class="h3 mb-3" style="font-family: 'Geist', system-ui, sans-serif; font-size: 24px; font-weight: 600; color: #0E0E0E;">
+                    Backorders Keep the Rule</h4>
+                <p class="mb-3" style="line-height: 1.6; color: #55524c;">The backorder of a Partial above minimum order keeps the rule and the $500 minimum, and waits until it is met.</p>
+                <p class="small mb-0" style="line-height: 1.6; color: #55524c; font-size: 14px;">Applies to every rule.</p>
+            </div>
+            <div class="col-lg-7">
+                <div class="p-2 rounded-4 border shadow-sm" style="background-color: #ffffff; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                    <img src="./assets/screenshots/step_14.png" alt="Backorder with the same rule" class="img-fluid rounded-3 w-100"
+                         style="border-radius: 12px;">
+                </div>
+                <p class="small text-center mt-2 mb-0" style="color: #7a766e; font-size: 13px;">Backorder with the same rule</p>
+            </div>
+        </div>
+        <!-- Step 15 -->
+        <div class="row align-items-center g-4 mb-5 pb-5 border-bottom" style="border-bottom: 1px solid #E6E0D4;">
+            <div class="col-lg-5">
+                <span class="px-3 py-1 rounded-pill small mb-2 d-inline-block"
+                      style="border-radius: 50px; background-color: #E64A19; color: #0E0E0E; font-size: 13px; font-family: 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: 0.08em; font-weight: 500;">Step 15</span>
+                <h4 class="h3 mb-3" style="font-family: 'Geist', system-ui, sans-serif; font-size: 24px; font-weight: 600; color: #0E0E0E;">
+                    Override on the Delivery</h4>
+                <p class="mb-3" style="line-height: 1.6; color: #55524c;">The Rule Overrides smart button and a chatter message record who overrode the rule, what it broke and why.</p>
+                <p class="small mb-0" style="line-height: 1.6; color: #55524c; font-size: 14px;">Visible to warehouse users on the delivery.</p>
+            </div>
+            <div class="col-lg-7">
+                <div class="p-2 rounded-4 border shadow-sm" style="background-color: #ffffff; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                    <img src="./assets/screenshots/step_15.png" alt="Overridden delivery with chatter message" class="img-fluid rounded-3 w-100"
+                         style="border-radius: 12px;">
+                </div>
+                <p class="small text-center mt-2 mb-0" style="color: #7a766e; font-size: 13px;">Overridden delivery with chatter message</p>
+            </div>
+        </div>
+        <!-- Step 16 -->
+        <div class="row align-items-center g-4 mb-5 pb-5 border-bottom flex-lg-row-reverse" style="border-bottom: 1px solid #E6E0D4;">
+            <div class="col-lg-5">
+                <span class="px-3 py-1 rounded-pill small mb-2 d-inline-block"
+                      style="border-radius: 50px; background-color: #E64A19; color: #0E0E0E; font-size: 13px; font-family: 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: 0.08em; font-weight: 500;">Step 16</span>
+                <h4 class="h3 mb-3" style="font-family: 'Geist', system-ui, sans-serif; font-size: 24px; font-weight: 600; color: #0E0E0E;">
+                    Override Report</h4>
+                <p class="mb-3" style="line-height: 1.6; color: #55524c;">Every override with customer, delivery, sales order, rule, shipped value, user and reason.</p>
+                <p class="small mb-0" style="line-height: 1.6; color: #55524c; font-size: 14px;">In Inventory &gt; Reporting and Sales &gt; Reporting.</p>
+            </div>
+            <div class="col-lg-7">
+                <div class="p-2 rounded-4 border shadow-sm" style="background-color: #ffffff; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                    <img src="./assets/screenshots/step_16.png" alt="Shipping rule overrides list" class="img-fluid rounded-3 w-100"
+                         style="border-radius: 12px;">
+                </div>
+                <p class="small text-center mt-2 mb-0" style="color: #7a766e; font-size: 13px;">Shipping rule overrides list</p>
+            </div>
+        </div>
+        <!-- Step 17 -->
+        <div class="row align-items-center g-4 mb-5 pb-5 border-bottom" style="border-bottom: 1px solid #E6E0D4;">
+            <div class="col-lg-5">
+                <span class="px-3 py-1 rounded-pill small mb-2 d-inline-block"
+                      style="border-radius: 50px; background-color: #E64A19; color: #0E0E0E; font-size: 13px; font-family: 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: 0.08em; font-weight: 500;">Step 17</span>
+                <h4 class="h3 mb-3" style="font-family: 'Geist', system-ui, sans-serif; font-size: 24px; font-weight: 600; color: #0E0E0E;">
+                    Overrides by Customer and Rule</h4>
+                <p class="mb-3" style="line-height: 1.6; color: #55524c;">Pivot of overrides by customer and shipping rule.</p>
+                <p class="small mb-0" style="line-height: 1.6; color: #55524c; font-size: 14px;">Add user, reason or month as rows or columns.</p>
+            </div>
+            <div class="col-lg-7">
+                <div class="p-2 rounded-4 border shadow-sm" style="background-color: #ffffff; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                    <img src="./assets/screenshots/step_17.png" alt="Overrides pivot" class="img-fluid rounded-3 w-100"
+                         style="border-radius: 12px;">
+                </div>
+                <p class="small text-center mt-2 mb-0" style="color: #7a766e; font-size: 13px;">Overrides pivot</p>
+            </div>
+        </div>
+        <!-- Step 18 -->
+        <div class="row align-items-center g-4 mb-5 pb-5 border-bottom flex-lg-row-reverse" style="border-bottom: 1px solid #E6E0D4;">
+            <div class="col-lg-5">
+                <span class="px-3 py-1 rounded-pill small mb-2 d-inline-block"
+                      style="border-radius: 50px; background-color: #E64A19; color: #0E0E0E; font-size: 13px; font-family: 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: 0.08em; font-weight: 500;">Step 18</span>
+                <h4 class="h3 mb-3" style="font-family: 'Geist', system-ui, sans-serif; font-size: 24px; font-weight: 600; color: #0E0E0E;">
+                    Overrides by Reason</h4>
+                <p class="mb-3" style="line-height: 1.6; color: #55524c;">Graph of overrides grouped by reason, to spot customers whose rules need review.</p>
+                <p class="small mb-0" style="line-height: 1.6; color: #55524c; font-size: 14px;">Switch to line or pie charts.</p>
+            </div>
+            <div class="col-lg-7">
+                <div class="p-2 rounded-4 border shadow-sm" style="background-color: #ffffff; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                    <img src="./assets/screenshots/step_18.png" alt="Overrides graph by reason" class="img-fluid rounded-3 w-100"
+                         style="border-radius: 12px;">
+                </div>
+                <p class="small text-center mt-2 mb-0" style="color: #7a766e; font-size: 13px;">Overrides graph by reason</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- WORKFLOW RECORDINGS -->
+    <section id="recordings" class="p-4 p-md-5 border-top"
+             style="background-color: #F5F1E9; border-top: 1px solid #E6E0D4;">
+        <div class="text-center mb-5">
+            <span class="badge px-3 py-1.5 rounded-pill mb-2" style="display: inline-block; padding: 5px 14px; font-size: 12px; font-weight: 600; line-height: 1.4; letter-spacing: 0.3px; background-color: #E64A19; color: #0E0E0E; border-radius: 100px; font-family: 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: 0.08em; font-weight: 500;">SEE IT IN ACTION</span>
+            <h3 class="h2" style="font-family: 'Geist', system-ui, sans-serif; font-size: 30px; font-weight: 600; color: #0E0E0E;">
+                Workflow <span style="font-family: 'Instrument Serif', serif; font-style: italic; font-weight: 400; color: #E64A19;">Recordings</span>
+            </h3>
+            <p style="color: #7a766e;">The main workflows, recorded in Odoo 19</p>
+        </div>
+
+        <div class="row g-4">
+            <div class="col-lg-6">
+                <div class="p-3 rounded-4 border shadow-sm h-100" style="background-color: #ffffff; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                    <h4 class="h5 mb-2" style="font-family: 'Geist', system-ui, sans-serif; font-size: 18px; font-weight: 600; color: #0E0E0E;">
+                        Customer Rule to Sales Order</h4>
+                    <p class="small mb-3" style="line-height: 1.6; color: #55524c; font-size: 14px;">The salesperson sets Partial above $750 on a customer; a new quotation takes it, and is changed to Partial allowed for this order with a reason.</p>
+                    <img src="./assets/gifs/customer_rule_to_order.gif" alt="Customer Rule to Sales Order" class="img-fluid rounded-3 w-100"
+                         style="border-radius: 12px; border: 1px solid #E6E0D4;">
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <div class="p-3 rounded-4 border shadow-sm h-100" style="background-color: #ffffff; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                    <h4 class="h5 mb-2" style="font-family: 'Geist', system-ui, sans-serif; font-size: 18px; font-weight: 600; color: #0E0E0E;">
+                        Ship Complete</h4>
+                    <p class="small mb-3" style="line-height: 1.6; color: #55524c; font-size: 14px;">A delivery missing one product waits and cannot be validated; a fully available delivery for the same customer ships in one go.</p>
+                    <img src="./assets/gifs/ship_complete.gif" alt="Ship Complete" class="img-fluid rounded-3 w-100"
+                         style="border-radius: 12px; border: 1px solid #E6E0D4;">
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <div class="p-3 rounded-4 border shadow-sm h-100" style="background-color: #ffffff; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                    <h4 class="h5 mb-2" style="font-family: 'Geist', system-ui, sans-serif; font-size: 18px; font-weight: 600; color: #0E0E0E;">
+                        Line Complete</h4>
+                    <p class="small mb-3" style="line-height: 1.6; color: #55524c; font-size: 14px;">Half a line is refused, Keep Complete Lines Only leaves it for the backorder, and the backorder keeps the rule.</p>
+                    <img src="./assets/gifs/line_complete.gif" alt="Line Complete" class="img-fluid rounded-3 w-100"
+                         style="border-radius: 12px; border: 1px solid #E6E0D4;">
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <div class="p-3 rounded-4 border shadow-sm h-100" style="background-color: #ffffff; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                    <h4 class="h5 mb-2" style="font-family: 'Geist', system-ui, sans-serif; font-size: 18px; font-weight: 600; color: #0E0E0E;">
+                        Partial above Minimum Value</h4>
+                    <p class="small mb-3" style="line-height: 1.6; color: #55524c; font-size: 14px;">$650 available against a $500 minimum ships with a backorder, which waits for the same minimum.</p>
+                    <img src="./assets/gifs/minimum_value.gif" alt="Partial above Minimum Value" class="img-fluid rounded-3 w-100"
+                         style="border-radius: 12px; border: 1px solid #E6E0D4;">
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <div class="p-3 rounded-4 border shadow-sm h-100" style="background-color: #ffffff; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                    <h4 class="h5 mb-2" style="font-family: 'Geist', system-ui, sans-serif; font-size: 18px; font-weight: 600; color: #0E0E0E;">
+                        Manager Override</h4>
+                    <p class="small mb-3" style="line-height: 1.6; color: #55524c; font-size: 14px;">The clerk is blocked at $300 below a $500 minimum; the warehouse manager overrides with a reason, and the override is logged.</p>
+                    <img src="./assets/gifs/manager_override.gif" alt="Manager Override" class="img-fluid rounded-3 w-100"
+                         style="border-radius: 12px; border: 1px solid #E6E0D4;">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ SECTION -->
+    <section id="faq" class="p-4 p-md-5 border-top" style="background-color: #F5F1E9; border-top: 1px solid #E6E0D4;">
+        <div class="text-center mb-5">
+            <h3 class="h2" style="font-family: 'Geist', system-ui, sans-serif; font-size: 30px; font-weight: 600; color: #0E0E0E;">
+                Frequently Asked <span style="font-family: 'Instrument Serif', serif; font-style: italic; font-weight: 400; color: #E64A19;">Questions</span>
+            </h3>
+            <p style="color: #7a766e;">Click any question below to expand or collapse details</p>
+        </div>
+
+        <div class="row justify-content-center">
+            <div class="col-lg-10">
+                <details open style="margin-bottom: 16px; border: 1px solid #E6E0D4; border-radius: 12px; overflow: hidden; box-shadow: 0 2px 4px rgba(0,0,0,0.02); background-color: #ffffff;">
+                    <summary style="background-color: #0E0E0E; color: #F5F1E9; border-left: 4px solid #E64A19; font-family: 'Geist', system-ui, sans-serif; font-weight: 600; padding: 14px 20px; font-size: 15px; cursor: pointer; list-style-position: inside;">
+                        1. Is the app compatible with Odoo Community and Enterprise?
+                    </summary>
+                    <div style="color: #3b3934; font-size: 14px; line-height: 1.6; padding: 16px 20px; border-top: 1px solid #E6E0D4; background-color: #ffffff;">
+                        Yes. It depends only on Sales and Inventory (sale_stock) and works on Odoo 19 Community, Enterprise and Odoo.sh.
+                    </div>
+                </details>
+                <details style="margin-bottom: 16px; border: 1px solid #E6E0D4; border-radius: 12px; overflow: hidden; box-shadow: 0 2px 4px rgba(0,0,0,0.02); background-color: #ffffff;">
+                    <summary style="background-color: #0E0E0E; color: #F5F1E9; border-left: 4px solid #E64A19; font-family: 'Geist', system-ui, sans-serif; font-weight: 600; padding: 14px 20px; font-size: 15px; cursor: pointer; list-style-position: inside;">
+                        2. What happens to customers without a rule?
+                    </summary>
+                    <div style="color: #3b3934; font-size: 14px; line-height: 1.6; padding: 16px 20px; border-top: 1px solid #E6E0D4; background-color: #ffffff;">
+                        They use Partial allowed, which is standard Odoo behaviour. The Shipping Policy of their orders stays as you choose it.
+                    </div>
+                </details>
+                <details style="margin-bottom: 16px; border: 1px solid #E6E0D4; border-radius: 12px; overflow: hidden; box-shadow: 0 2px 4px rgba(0,0,0,0.02); background-color: #ffffff;">
+                    <summary style="background-color: #0E0E0E; color: #F5F1E9; border-left: 4px solid #E64A19; font-family: 'Geist', system-ui, sans-serif; font-weight: 600; padding: 14px 20px; font-size: 15px; cursor: pointer; list-style-position: inside;">
+                        3. How is the minimum value measured?
+                    </summary>
+                    <div style="color: #3b3934; font-size: 14px; line-height: 1.6; padding: 16px 20px; border-top: 1px solid #E6E0D4; background-color: #ffffff;">
+                        At the sales order line price, untaxed and after discount, in the order currency. The customer's minimum is entered in the company currency and converted on each order.
+                    </div>
+                </details>
+                <details style="margin-bottom: 16px; border: 1px solid #E6E0D4; border-radius: 12px; overflow: hidden; box-shadow: 0 2px 4px rgba(0,0,0,0.02); background-color: #ffffff;">
+                    <summary style="background-color: #0E0E0E; color: #F5F1E9; border-left: 4px solid #E64A19; font-family: 'Geist', system-ui, sans-serif; font-weight: 600; padding: 14px 20px; font-size: 15px; cursor: pointer; list-style-position: inside;">
+                        4. Can an order that is smaller than the minimum be shipped?
+                    </summary>
+                    <div style="color: #3b3934; font-size: 14px; line-height: 1.6; padding: 16px 20px; border-top: 1px solid #E6E0D4; background-color: #ffffff;">
+                        Yes. The minimum only restricts partial shipments: a delivery that ships everything still to deliver is always allowed.
+                    </div>
+                </details>
+                <details style="margin-bottom: 16px; border: 1px solid #E6E0D4; border-radius: 12px; overflow: hidden; box-shadow: 0 2px 4px rgba(0,0,0,0.02); background-color: #ffffff;">
+                    <summary style="background-color: #0E0E0E; color: #F5F1E9; border-left: 4px solid #E64A19; font-family: 'Geist', system-ui, sans-serif; font-weight: 600; padding: 14px 20px; font-size: 15px; cursor: pointer; list-style-position: inside;">
+                        5. Does it work with 2- and 3-step delivery?
+                    </summary>
+                    <div style="color: #3b3934; font-size: 14px; line-height: 1.6; padding: 16px 20px; border-top: 1px solid #E6E0D4; background-color: #ffffff;">
+                        Yes. Pick and Pack stay standard; the rule is enforced on the step that ships to the customer and measured against what the order still has to deliver.
+                    </div>
+                </details>
+                <details style="margin-bottom: 16px; border: 1px solid #E6E0D4; border-radius: 12px; overflow: hidden; box-shadow: 0 2px 4px rgba(0,0,0,0.02); background-color: #ffffff;">
+                    <summary style="background-color: #0E0E0E; color: #F5F1E9; border-left: 4px solid #E64A19; font-family: 'Geist', system-ui, sans-serif; font-weight: 600; padding: 14px 20px; font-size: 15px; cursor: pointer; list-style-position: inside;">
+                        6. Who can override a rule?
+                    </summary>
+                    <div style="color: #3b3934; font-size: 14px; line-height: 1.6; padding: 16px 20px; border-top: 1px solid #E6E0D4; background-color: #ffffff;">
+                        Only Inventory Administrators (warehouse managers), with a reason. Other users see why the shipment is blocked.
+                    </div>
+                </details>
+                <details style="margin-bottom: 16px; border: 1px solid #E6E0D4; border-radius: 12px; overflow: hidden; box-shadow: 0 2px 4px rgba(0,0,0,0.02); background-color: #ffffff;">
+                    <summary style="background-color: #0E0E0E; color: #F5F1E9; border-left: 4px solid #E64A19; font-family: 'Geist', system-ui, sans-serif; font-weight: 600; padding: 14px 20px; font-size: 15px; cursor: pointer; list-style-position: inside;">
+                        7. Does the rule apply to deliveries not created from a sales order?
+                    </summary>
+                    <div style="color: #3b3934; font-size: 14px; line-height: 1.6; padding: 16px 20px; border-top: 1px solid #E6E0D4; background-color: #ffffff;">
+                        No. Only customer deliveries of sales orders are controlled; manual transfers behave as standard Odoo.
+                    </div>
+                </details>
+                <details style="margin-bottom: 16px; border: 1px solid #E6E0D4; border-radius: 12px; overflow: hidden; box-shadow: 0 2px 4px rgba(0,0,0,0.02); background-color: #ffffff;">
+                    <summary style="background-color: #0E0E0E; color: #F5F1E9; border-left: 4px solid #E64A19; font-family: 'Geist', system-ui, sans-serif; font-weight: 600; padding: 14px 20px; font-size: 15px; cursor: pointer; list-style-position: inside;">
+                        8. Does the app add demo data?
+                    </summary>
+                    <div style="color: #3b3934; font-size: 14px; line-height: 1.6; padding: 16px 20px; border-top: 1px solid #E6E0D4; background-color: #ffffff;">
+                        No. It only adds fields, views, the override log and its report.
+                    </div>
+                </details>
+                <details style="margin-bottom: 16px; border: 1px solid #E6E0D4; border-radius: 12px; overflow: hidden; box-shadow: 0 2px 4px rgba(0,0,0,0.02); background-color: #ffffff;">
+                    <summary style="background-color: #0E0E0E; color: #F5F1E9; border-left: 4px solid #E64A19; font-family: 'Geist', system-ui, sans-serif; font-weight: 600; padding: 14px 20px; font-size: 15px; cursor: pointer; list-style-position: inside;">
+                        9. How do I get technical support?
+                    </summary>
+                    <div style="color: #3b3934; font-size: 14px; line-height: 1.6; padding: 16px 20px; border-top: 1px solid #E6E0D4; background-color: #ffffff;">
+                        Email our engineering team at <a href="mailto:support@incipientcorp.com" style="color: #E64A19; font-weight: 600;">support@incipientcorp.com</a>. We respond within 24 hours.
+                    </div>
+                </details>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- SERVICE TRUST & CONTACT CARDS -->
+    <section id="support" class="p-4 p-md-5 border-top"
+             style="background-color: #ffffff; border-top: 1px solid #E6E0D4;">
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="p-4 rounded-4 border text-center h-100 shadow-sm"
+                     style="background-color: #F5F1E9; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                    <div class="h3 mb-2" style="font-size: 24px;">🌐</div>
+                    <h5 class="mb-1" style="font-family: 'Geist', system-ui, sans-serif; font-weight: 600; color: #0E0E0E;">Pre-Sales Enquiry</h5>
+                    <p class="small mb-2" style="color: #55524c; font-size: 14px;">Schedule a live walkthrough with our technical team.</p>
+                    <a href="mailto:support@incipientcorp.com" class="text-decoration-underline small"
+                       style="font-weight: 600; color: #E64A19; font-size: 14px;">support@incipientcorp.com</a>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="p-4 rounded-4 border text-center h-100 shadow-sm"
+                     style="background-color: #F5F1E9; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                    <div class="h3 mb-2" style="font-size: 24px;">🛠️</div>
+                    <h5 class="mb-1" style="font-family: 'Geist', system-ui, sans-serif; font-weight: 600; color: #0E0E0E;">Custom Development</h5>
+                    <p class="small mb-2" style="color: #55524c; font-size: 14px;">Request custom Odoo features or workflow tweaks.</p>
+                    <a href="mailto:support@incipientcorp.com" class="text-decoration-underline small"
+                       style="font-weight: 600; color: #E64A19; font-size: 14px;">support@incipientcorp.com</a>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="p-4 rounded-4 border text-center h-100 shadow-sm"
+                     style="background-color: #F5F1E9; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                    <div class="h3 mb-2" style="font-size: 24px;">🎧</div>
+                    <h5 class="mb-1" style="font-family: 'Geist', system-ui, sans-serif; font-weight: 600; color: #0E0E0E;">Lifetime Support</h5>
+                    <p class="small mb-2" style="color: #55524c; font-size: 14px;">Direct assistance for configuration &amp; upgrades.</p>
+                    <a href="mailto:support@incipientcorp.com" class="text-decoration-underline small"
+                       style="font-weight: 600; color: #E64A19; font-size: 14px;">support@incipientcorp.com</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER BANNER -->
+    <footer style="background-color: #0E0E0E; color: #ffffff; text-align: center; padding: 40px 20px; border-radius: 0 0 24px 24px; border-top: 1px solid #1c1c1c;">
+        <div style="text-align: center;">
+            <img src="incipient-corp.png" alt="Incipient Corp"
+                 style="height: 48px; filter: brightness(0) invert(1); margin-bottom: 16px; display: inline-block;">
+        </div>
+        <h3 style="color: #ffffff; font-family: 'Geist', system-ui, sans-serif; font-size: 22px; font-weight: 600; margin-bottom: 8px; text-align: center;">
+            Incipient Corp — Enterprise Odoo Solutions</h3>
+        <p style="color: #c9c2b5; font-size: 14px; max-width: 600px; margin: 0 auto 24px auto; line-height: 1.6; text-align: center;">
+            High-performance, business-tested Odoo apps designed for accounting, sales, and supply chain excellence.</p>
+        <div style="text-align: center; width: 100%; margin-top: 20px;">
+            <a href="mailto:support@incipientcorp.com"
+               style="background-color: #E64A19; color: #0E0E0E; font-family: 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: 0.08em; font-weight: 500; padding: 12px 28px; border-radius: 50px; text-decoration: none; display: inline-block; margin: 6px; box-shadow: 0 4px 10px rgba(0,0,0,0.3);">Pre-Sales
+                Enquiries</a>
+            <a href="mailto:support@incipientcorp.com"
+               style="background-color: #E64A19; color: #0E0E0E; font-family: 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: 0.08em; font-weight: 500; padding: 12px 28px; border-radius: 50px; text-decoration: none; display: inline-block; margin: 6px; box-shadow: 0 4px 10px rgba(0,0,0,0.3);">Technical
+                Support</a>
+        </div>
+    </footer>
+
+</div>
+<!-- Bootstrap 5 JavaScript Bundle -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>

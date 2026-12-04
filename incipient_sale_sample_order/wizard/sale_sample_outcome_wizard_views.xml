@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_sale_sample_outcome_wizard_form" model="ir.ui.view">
+        <field name="name">sale.sample.outcome.wizard.form</field>
+        <field name="model">sale.sample.outcome.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Record Sample Outcome">
+                <group>
+                    <group>
+                        <field name="order_id"/>
+                        <field name="partner_id"/>
+                    </group>
+                    <group>
+                        <field name="sample_delivery_date"/>
+                        <field name="sample_conversion_deadline"/>
+                    </group>
+                </group>
+                <group>
+                    <field name="outcome" widget="radio" options="{'horizontal': true}"/>
+                    <field name="reason_id" required="outcome == 'not_converted'" options="{'no_create': True}"/>
+                    <field name="note" placeholder="What did the customer say about the sample?"/>
+                </group>
+                <footer>
+                    <button name="action_record" type="object" string="Record Outcome" class="btn-primary" data-hotkey="q"/>
+                    <button string="Discard" class="btn-secondary" special="cancel" data-hotkey="x"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>

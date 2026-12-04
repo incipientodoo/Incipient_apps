@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_mrp_dispatch_schedule"
+              name="Dispatch Scheduler"
+              parent="mrp.mrp_planning_menu_root"
+              action="action_mrp_dispatch_schedule"
+              groups="mrp.group_mrp_user"
+              sequence="35"/>
+</odoo>

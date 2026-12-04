@@ -1,0 +1,5 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_mrp_dispatch_schedule_user,mrp.dispatch.schedule.user,model_mrp_dispatch_schedule,mrp.group_mrp_user,1,0,0,0
+access_mrp_dispatch_schedule_planner,mrp.dispatch.schedule.planner,model_mrp_dispatch_schedule,group_dispatch_planner,1,1,1,1
+access_mrp_dispatch_schedule_line_user,mrp.dispatch.schedule.line.user,model_mrp_dispatch_schedule_line,mrp.group_mrp_user,1,0,0,0
+access_mrp_dispatch_schedule_line_planner,mrp.dispatch.schedule.line.planner,model_mrp_dispatch_schedule_line,group_dispatch_planner,1,1,1,1

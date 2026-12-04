@@ -1,0 +1,31 @@
+.o_blanket_dashboard {
+    .o_blanket_card[role="button"]:hover {
+        box-shadow: 0 0 0 1px $primary inset;
+    }
+    .o_blanket_table tbody tr[role="button"] {
+        cursor: pointer;
+    }
+    .o_blanket_progress_col {
+        min-width: 9rem;
+    }
+    .o_blanket_bar {
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+        .o_bar_released, .o_bar_delivered {
+            height: 6px;
+            border-radius: 3px;
+        }
+    }
+    .o_bar_released { background-color: $primary; }
+    .o_bar_delivered { background-color: $success; }
+    .o_legend {
+        display: inline-block;
+        width: 0.75rem;
+        height: 0.75rem;
+        border-radius: 2px;
+        vertical-align: middle;
+        &.o_legend_released { background-color: $primary; }
+        &.o_legend_delivered { background-color: $success; }
+    }
+}

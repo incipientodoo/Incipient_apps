@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="incipient_powerbi_model_view_list" model="ir.ui.view">
+        <field name="name">incipient.powerbi.model.list</field>
+        <field name="model">incipient.powerbi.model</field>
+        <field name="arch" type="xml">
+            <list string="Power BI Models">
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="table_name"/>
+                <field name="model_id"/>
+                <field name="field_ids" widget="many2many_tags" optional="hide"/>
+                <field name="active" widget="boolean_toggle"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="incipient_powerbi_model_view_form" model="ir.ui.view">
+        <field name="name">incipient.powerbi.model.form</field>
+        <field name="model">incipient.powerbi.model</field>
+        <field name="arch" type="xml">
+            <form string="Power BI Model">
+                <header>
+                    <button name="action_add_all_fields" type="object" string="Add All Stored Fields" invisible="not model_id"/>
+                </header>
+                <sheet>
+                    <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active"/>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1><field name="name" placeholder="e.g. Sales Orders"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="model_id" options="{'no_create': True}"/>
+                            <field name="model_name" invisible="1"/>
+                            <field name="table_name"/>
+                            <field name="active" invisible="1"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Fields" name="fields">
+                            <field name="field_ids" readonly="not model_id">
+                                <list>
+                                    <field name="name"/>
+                                    <field name="field_description"/>
+                                    <field name="ttype"/>
+                                    <field name="store"/>
+                                </list>
+                            </field>
+                            <div class="text-muted">
+                                The record ID is always included. Many2one fields add a "_name" column and
+                                selection fields add a "_label" column.
+                            </div>
+                        </page>
+                        <page string="Record Filter" name="filter">
+                            <field name="domain" widget="domain" options="{'model': 'model_name', 'in_dialog': True}"
+                                   readonly="not model_id"/>
+                        </page>
+                        <page string="Description" name="description">
+                            <field name="description" placeholder="Shown to Power BI users in the table list."/>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="incipient_powerbi_model_view_search" model="ir.ui.view">
+        <field name="name">incipient.powerbi.model.search</field>
+        <field name="model">incipient.powerbi.model</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="table_name"/>
+                <field name="model_id"/>
+                <filter name="inactive" string="Archived" domain="[('active', '=', False)]"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="incipient_powerbi_model_action" model="ir.actions.act_window">
+        <field name="name">Power BI Models</field>
+        <field name="res_model">incipient.powerbi.model</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Choose an Odoo model to expose to Power BI</p>
+            <p>Pick the model and fields. Each one appears as a table in the Power BI navigator.</p>
+        </field>
+    </record>
+</odoo>

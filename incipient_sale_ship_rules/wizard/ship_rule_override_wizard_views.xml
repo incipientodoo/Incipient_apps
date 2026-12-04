@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_ship_rule_override_wizard_form" model="ir.ui.view">
+        <field name="name">ship.rule.override.wizard.form</field>
+        <field name="model">ship.rule.override.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Shipping Rule Override">
+                <div class="alert alert-warning" role="alert">
+                    <strong>This shipment breaks the customer's shipping rule.</strong>
+                    As a warehouse manager you can override the rule. The override is logged with your name and reason.
+                </div>
+                <group>
+                    <field name="picking_ids" widget="many2many_tags"/>
+                    <field name="all_picking_ids" invisible="1"/>
+                    <field name="violation_details" nolabel="1" colspan="2" class="text-wrap"/>
+                    <field name="reason" required="1" placeholder="e.g. Customer approved by phone"/>
+                </group>
+                <footer>
+                    <button name="action_override_validate" type="object" string="Override &amp; Validate"
+                            class="btn-primary" data-hotkey="q"/>
+                    <button string="Cancel" class="btn-secondary" special="cancel" data-hotkey="x"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>

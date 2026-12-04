@@ -1,0 +1,7 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_mrp_fai_mrp_user,mrp.fai.mrp.user,model_mrp_fai,mrp.group_mrp_user,1,0,0,0
+access_mrp_fai_quality_user,mrp.fai.quality.user,model_mrp_fai,quality.group_quality_user,1,0,0,0
+access_mrp_fai_inspector,mrp.fai.inspector,model_mrp_fai,group_fai_inspector,1,1,0,0
+access_mrp_fai_manager,mrp.fai.manager,model_mrp_fai,group_fai_manager,1,1,1,1
+access_mrp_fai_fail_wizard_inspector,mrp.fai.fail.wizard.inspector,model_mrp_fai_fail_wizard,group_fai_inspector,1,1,1,0
+access_quality_point_fai_manager,quality.point.fai.manager,quality.model_quality_point,group_fai_manager,1,1,1,1

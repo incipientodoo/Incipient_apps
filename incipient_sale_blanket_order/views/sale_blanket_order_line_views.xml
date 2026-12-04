@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="sale_blanket_order_line_view_list" model="ir.ui.view">
+        <field name="name">sale.blanket.order.line.list</field>
+        <field name="model">sale.blanket.order.line</field>
+        <field name="arch" type="xml">
+            <list string="Agreement Balances" create="0" edit="0" delete="0" sample="1"
+                  decoration-danger="remaining_qty &lt; 0">
+                <field name="agreement_id"/>
+                <field name="partner_id"/>
+                <field name="product_id"/>
+                <field name="date_end" optional="show"/>
+                <field name="committed_qty" sum="Total"/>
+                <field name="scheduled_qty" sum="Total" optional="show"/>
+                <field name="released_qty" sum="Total"/>
+                <field name="delivered_qty" sum="Total"/>
+                <field name="invoiced_qty" sum="Total" optional="show"/>
+                <field name="remaining_qty" sum="Total" decoration-bf="1"/>
+                <field name="forecast_qty" sum="Total" optional="show"/>
+                <field name="product_uom_id" groups="uom.group_uom" optional="show"/>
+                <field name="price_unit" optional="show"/>
+                <field name="amount_committed" sum="Total" optional="hide"/>
+                <field name="amount_released" sum="Total" optional="hide"/>
+                <field name="released_percent" widget="progressbar" optional="show"/>
+                <field name="currency_id" column_invisible="True"/>
+                <field name="state" widget="badge" decoration-success="state == 'confirmed'"
+                       decoration-warning="state == 'expired'" decoration-info="state == 'draft'"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="sale_blanket_order_line_view_pivot" model="ir.ui.view">
+        <field name="name">sale.blanket.order.line.pivot</field>
+        <field name="model">sale.blanket.order.line</field>
+        <field name="arch" type="xml">
+            <pivot string="Agreement Balances" sample="1">
+                <field name="partner_id" type="row"/>
+                <field name="committed_qty" type="measure"/>
+                <field name="released_qty" type="measure"/>
+                <field name="delivered_qty" type="measure"/>
+                <field name="invoiced_qty" type="measure"/>
+                <field name="remaining_qty" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+
+    <record id="sale_blanket_order_line_view_graph" model="ir.ui.view">
+        <field name="name">sale.blanket.order.line.graph</field>
+        <field name="model">sale.blanket.order.line</field>
+        <field name="arch" type="xml">
+            <graph string="Agreement Balances" type="bar" sample="1">
+                <field name="agreement_id"/>
+                <field name="remaining_qty" type="measure"/>
+            </graph>
+        </field>
+    </record>
+
+    <record id="sale_blanket_order_line_view_search" model="ir.ui.view">
+        <field name="name">sale.blanket.order.line.search</field>
+        <field name="model">sale.blanket.order.line</field>
+        <field name="arch" type="xml">
+            <search string="Agreement Balances">
+                <field name="agreement_id"/>
+                <field name="partner_id" operator="child_of"/>
+                <field name="product_id"/>
+                <field name="user_id"/>
+                <filter name="confirmed" string="Confirmed" domain="[('state', '=', 'confirmed')]"/>
+                <filter name="expired" string="Expired" domain="[('state', '=', 'expired')]"/>
+                <filter name="not_draft" string="Confirmed, Expired or Closed" domain="[('state', '!=', 'draft')]"/>
+                <separator/>
+                <filter name="open_balance" string="Open Balance" domain="[('remaining_qty', '&gt;', 0)]"/>
+                <filter name="over" string="Over-Released" domain="[('remaining_qty', '&lt;', 0)]"/>
+                <group>
+                    <filter name="group_agreement" string="Agreement" context="{'group_by': 'agreement_id'}"/>
+                    <filter name="group_partner" string="Customer" context="{'group_by': 'partner_id'}"/>
+                    <filter name="group_product" string="Product" context="{'group_by': 'product_id'}"/>
+                    <filter name="group_state" string="Status" context="{'group_by': 'state'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_sale_blanket_order_line_analysis" model="ir.actions.act_window">
+        <field name="name">Agreement Balances</field>
+        <field name="res_model">sale.blanket.order.line</field>
+        <field name="view_mode">pivot,list,graph</field>
+        <field name="search_view_id" ref="sale_blanket_order_line_view_search"/>
+        <field name="context">{'search_default_not_draft': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No agreement balance yet</p>
+            <p>Committed, released, delivered, invoiced and remaining quantities per agreement product.</p>
+        </field>
+    </record>
+</odoo>

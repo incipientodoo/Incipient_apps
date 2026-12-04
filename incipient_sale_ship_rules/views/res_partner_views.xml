@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_partner_form_ship_rule" model="ir.ui.view">
+        <field name="name">res.partner.form.ship.rule</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_form"/>
+        <field name="arch" type="xml">
+            <group name="sale" position="inside">
+                <field name="ship_min_currency_id" invisible="1"/>
+                <field name="ship_rule" readonly="parent_id" widget="selection" placeholder="Partial allowed"/>
+                <field name="ship_min_value" readonly="parent_id" invisible="ship_rule != 'partial_min'"
+                       required="ship_rule == 'partial_min'"/>
+            </group>
+        </field>
+    </record>
+
+    <record id="view_partner_tree_ship_rule" model="ir.ui.view">
+        <field name="name">res.partner.list.ship.rule</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_tree"/>
+        <field name="arch" type="xml">
+            <field name="email" position="after">
+                <field name="ship_rule" optional="hide"/>
+            </field>
+        </field>
+    </record>
+
+    <record id="view_res_partner_filter_ship_rule" model="ir.ui.view">
+        <field name="name">res.partner.search.ship.rule</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_res_partner_filter"/>
+        <field name="arch" type="xml">
+            <filter name="inactive" position="before">
+                <filter string="Ship Complete" name="ship_complete" domain="[('ship_rule', '=', 'ship_complete')]"/>
+                <filter string="Line Complete" name="line_complete" domain="[('ship_rule', '=', 'line_complete')]"/>
+                <filter string="Partial above Minimum" name="partial_min" domain="[('ship_rule', '=', 'partial_min')]"/>
+                <separator/>
+            </filter>
+            <group name="group_by" position="inside">
+                <filter string="Shipping Rule" name="group_ship_rule" context="{'group_by': 'ship_rule'}"/>
+            </group>
+        </field>
+    </record>
+
+    <record id="view_partner_ship_rule_list" model="ir.ui.view">
+        <field name="name">res.partner.list.ship.rules</field>
+        <field name="model">res.partner</field>
+        <field name="priority">99</field>
+        <field name="arch" type="xml">
+            <list string="Customer Shipping Rules" editable="bottom" create="false">
+                <field name="complete_name" string="Customer" readonly="1"/>
+                <field name="user_id" readonly="1" optional="show" widget="many2one_avatar_user"/>
+                <field name="country_id" readonly="1" optional="hide"/>
+                <field name="ship_min_currency_id" column_invisible="1"/>
+                <field name="ship_rule"/>
+                <field name="ship_min_value" invisible="ship_rule != 'partial_min'" required="ship_rule == 'partial_min'"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="action_partner_ship_rules" model="ir.actions.act_window">
+        <field name="name">Customer Shipping Rules</field>
+        <field name="path">customer-shipping-rules</field>
+        <field name="res_model">res.partner</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('parent_id', '=', False), ('user_ids', '=', False), ('ref_company_ids', '=', False)]</field>
+        <field name="context">{'res_partner_search_mode': 'customer', 'search_default_group_ship_rule': 1}</field>
+        <field name="view_id" ref="view_partner_ship_rule_list"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Set a shipping rule on your customers</p>
+            <p>Ship complete, Line complete, Partial above a minimum value or Partial allowed:
+               sales orders and deliveries follow the customer's rule automatically.</p>
+        </field>
+    </record>
+</odoo>

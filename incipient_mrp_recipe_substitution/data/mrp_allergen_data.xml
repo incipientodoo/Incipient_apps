@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Reference list of the 14 major allergens (EU Regulation 1169/2011, Annex II). Master data, not demo data. -->
+    <data noupdate="1">
+        <record id="allergen_cereals_containing_gluten" model="mrp.allergen">
+            <field name="name">Cereals containing gluten</field>
+            <field name="code">GLU</field>
+            <field name="sequence">10</field>
+            <field name="color">2</field>
+            <field name="description">Wheat, rye, barley, oats, spelt, kamut and their hybridised strains.</field>
+        </record>
+        <record id="allergen_crustaceans" model="mrp.allergen">
+            <field name="name">Crustaceans</field>
+            <field name="code">CRU</field>
+            <field name="sequence">20</field>
+            <field name="color">3</field>
+            <field name="description">Prawns, crabs, lobster, crayfish.</field>
+        </record>
+        <record id="allergen_eggs" model="mrp.allergen">
+            <field name="name">Eggs</field>
+            <field name="code">EGG</field>
+            <field name="sequence">30</field>
+            <field name="color">4</field>
+            <field name="description">Eggs and products thereof.</field>
+        </record>
+        <record id="allergen_fish" model="mrp.allergen">
+            <field name="name">Fish</field>
+            <field name="code">FSH</field>
+            <field name="sequence">40</field>
+            <field name="color">5</field>
+            <field name="description">Fish and products thereof.</field>
+        </record>
+        <record id="allergen_peanuts" model="mrp.allergen">
+            <field name="name">Peanuts</field>
+            <field name="code">PNT</field>
+            <field name="sequence">50</field>
+            <field name="color">6</field>
+            <field name="description">Peanuts and products thereof.</field>
+        </record>
+        <record id="allergen_soybeans" model="mrp.allergen">
+            <field name="name">Soybeans</field>
+            <field name="code">SOY</field>
+            <field name="sequence">60</field>
+            <field name="color">7</field>
+            <field name="description">Soybeans and products thereof.</field>
+        </record>
+        <record id="allergen_milk" model="mrp.allergen">
+            <field name="name">Milk</field>
+            <field name="code">MLK</field>
+            <field name="sequence">70</field>
+            <field name="color">8</field>
+            <field name="description">Milk and products thereof, including lactose.</field>
+        </record>
+        <record id="allergen_tree_nuts" model="mrp.allergen">
+            <field name="name">Tree nuts</field>
+            <field name="code">NUT</field>
+            <field name="sequence">80</field>
+            <field name="color">9</field>
+            <field name="description">Almonds, hazelnuts, walnuts, cashews, pecans, Brazil nuts, pistachios, macadamia nuts.</field>
+        </record>
+        <record id="allergen_celery" model="mrp.allergen">
+            <field name="name">Celery</field>
+            <field name="code">CEL</field>
+            <field name="sequence">90</field>
+            <field name="color">10</field>
+            <field name="description">Celery and products thereof.</field>
+        </record>
+        <record id="allergen_mustard" model="mrp.allergen">
+            <field name="name">Mustard</field>
+            <field name="code">MUS</field>
+            <field name="sequence">100</field>
+            <field name="color">11</field>
+            <field name="description">Mustard and products thereof.</field>
+        </record>
+        <record id="allergen_sesame_seeds" model="mrp.allergen">
+            <field name="name">Sesame seeds</field>
+            <field name="code">SES</field>
+            <field name="sequence">110</field>
+            <field name="color">1</field>
+            <field name="description">Sesame seeds and products thereof.</field>
+        </record>
+        <record id="allergen_sulphur_dioxide_and_sulphites" model="mrp.allergen">
+            <field name="name">Sulphur dioxide and sulphites</field>
+            <field name="code">SUL</field>
+            <field name="sequence">120</field>
+            <field name="color">2</field>
+            <field name="description">At concentrations of more than 10 mg/kg or 10 mg/litre.</field>
+        </record>
+        <record id="allergen_lupin" model="mrp.allergen">
+            <field name="name">Lupin</field>
+            <field name="code">LUP</field>
+            <field name="sequence">130</field>
+            <field name="color">3</field>
+            <field name="description">Lupin and products thereof.</field>
+        </record>
+        <record id="allergen_molluscs" model="mrp.allergen">
+            <field name="name">Molluscs</field>
+            <field name="code">MOL</field>
+            <field name="sequence">140</field>
+            <field name="color">4</field>
+            <field name="description">Mussels, oysters, squid, snails.</field>
+        </record>
+    </data>
+</odoo>

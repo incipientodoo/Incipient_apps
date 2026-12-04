@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_warehouse_orderpoint_tree_editable_inherit_blanket" model="ir.ui.view">
+        <field name="name">stock.warehouse.orderpoint.list.inherit.blanket</field>
+        <field name="model">stock.warehouse.orderpoint</field>
+        <field name="inherit_id" ref="stock.view_warehouse_orderpoint_tree_editable"/>
+        <field name="arch" type="xml">
+            <field name="qty_forecast" position="after">
+                <field name="blanket_forecast_qty" optional="show" width="70" decoration-info="blanket_forecast_qty &gt; 0"/>
+                <button name="action_view_blanket_forecast" type="object" icon="fa-handshake-o"
+                        title="Agreement releases in the forecast" invisible="not blanket_forecast_qty"/>
+            </field>
+        </field>
+    </record>
+</odoo>

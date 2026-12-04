@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Quality checks: show the first-article inspection and the specification it is judged against -->
+    <record id="quality_check_view_form_fai" model="ir.ui.view">
+        <field name="name">quality.check.form.fai</field>
+        <field name="model">quality.check</field>
+        <field name="inherit_id" ref="quality_control.quality_check_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button name="action_open_fai" type="object" class="oe_stat_button" icon="fa-search"
+                        invisible="not fai_id">
+                    <div class="o_field_widget o_stat_info">
+                        <span class="o_stat_value"><field name="fai_state" readonly="1"/></span>
+                        <span class="o_stat_text">First Article</span>
+                    </div>
+                </button>
+            </xpath>
+            <xpath expr="//field[@name='point_id']" position="after">
+                <field name="fai_id" invisible="not fai_id" readonly="1"/>
+            </xpath>
+            <xpath expr="//field[@name='measure']" position="after">
+                <field name="fai_norm" string="Nominal" invisible="not fai_id or test_type != 'measure'" readonly="1"/>
+                <label for="fai_tolerance_min" string="Limits" invisible="not fai_id or test_type != 'measure'"/>
+                <div class="o_row" invisible="not fai_id or test_type != 'measure'">
+                    <field name="fai_tolerance_min" readonly="1"/> - <field name="fai_tolerance_max" readonly="1"/>
+                    <field name="fai_unit" readonly="1"/>
+                </div>
+                <field name="fai_instrument" invisible="not fai_id or not fai_instrument" readonly="1"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="quality_check_view_tree_fai" model="ir.ui.view">
+        <field name="name">quality.check.list.fai</field>
+        <field name="model">quality.check</field>
+        <field name="inherit_id" ref="quality_control.quality_check_view_tree"/>
+        <field name="arch" type="xml">
+            <field name="point_id" position="after">
+                <field name="fai_id" optional="show"/>
+            </field>
+        </field>
+    </record>
+
+    <record id="quality_check_view_search_fai" model="ir.ui.view">
+        <field name="name">quality.check.search.fai</field>
+        <field name="model">quality.check</field>
+        <field name="inherit_id" ref="quality_control.quality_check_view_search"/>
+        <field name="arch" type="xml">
+            <field name="team_id" position="after">
+                <field name="fai_id"/>
+            </field>
+            <filter name="failed" position="after">
+                <separator/>
+                <filter string="First-Article Inspections" name="fai" domain="[('fai_id', '!=', False)]"/>
+            </filter>
+        </field>
+    </record>
+
+    <!-- Control points: FAI characteristics -->
+    <record id="quality_point_view_form_fai" model="ir.ui.view">
+        <field name="name">quality.point.form.fai</field>
+        <field name="model">quality.point</field>
+        <field name="inherit_id" ref="quality.quality_point_view_form"/>
+        <field name="arch" type="xml">
+            <field name="title" position="after">
+                <field name="fai_product_tmpl_id" invisible="not fai_product_tmpl_id" readonly="1"/>
+                <field name="fai_instrument" invisible="not fai_product_tmpl_id"/>
+            </field>
+        </field>
+    </record>
+
+    <record id="quality_point_view_tree_fai" model="ir.ui.view">
+        <field name="name">quality.point.list.fai</field>
+        <field name="model">quality.point</field>
+        <field name="inherit_id" ref="quality.quality_point_view_tree"/>
+        <field name="arch" type="xml">
+            <field name="test_type_id" position="before">
+                <field name="fai_product_tmpl_id" optional="show"/>
+            </field>
+        </field>
+    </record>
+
+    <record id="quality_point_view_search_fai" model="ir.ui.view">
+        <field name="name">quality.point.search.fai</field>
+        <field name="model">quality.point</field>
+        <field name="inherit_id" ref="quality_control.quality_point_view_search"/>
+        <field name="arch" type="xml">
+            <field name="test_type_id" position="after">
+                <field name="fai_product_tmpl_id"/>
+            </field>
+            <filter name="inactive" position="before">
+                <filter string="First-Article Characteristics" name="fai" domain="[('fai_product_tmpl_id', '!=', False)]"/>
+                <filter string="Operation Control Points" name="not_fai" domain="[('fai_product_tmpl_id', '=', False)]"/>
+                <separator/>
+            </filter>
+        </field>
+    </record>
+
+    <!-- Quality alerts raised by a failed first article -->
+    <record id="quality_alert_view_form_fai" model="ir.ui.view">
+        <field name="name">quality.alert.form.fai</field>
+        <field name="model">quality.alert</field>
+        <field name="inherit_id" ref="quality_control.quality_alert_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button name="action_open_fai" type="object" class="oe_stat_button" icon="fa-search"
+                        invisible="not fai_id">
+                    <div class="o_field_widget o_stat_info">
+                        <span class="o_stat_value"><field name="fai_id" readonly="1"/></span>
+                        <span class="o_stat_text">First Article</span>
+                    </div>
+                </button>
+            </xpath>
+        </field>
+    </record>
+</odoo>

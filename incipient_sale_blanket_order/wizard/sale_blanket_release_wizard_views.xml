@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="sale_blanket_release_wizard_view_form" model="ir.ui.view">
+        <field name="name">sale.blanket.release.wizard.form</field>
+        <field name="model">sale.blanket.release.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Release Exceeds Remaining Quantity">
+                <field name="is_sale_manager" invisible="1"/>
+                <field name="has_other_releases" invisible="1"/>
+                <div class="alert alert-warning" role="alert">
+                    <i class="fa fa-exclamation-triangle me-1"/>
+                    The releases below exceed the remaining committed quantity of the agreement.
+                    <span invisible="is_sale_manager">They need the approval of a sales manager before a quotation is created.</span>
+                    <span invisible="not is_sale_manager">As a sales manager you can release them anyway.</span>
+                </div>
+                <field name="over_schedule_ids" readonly="1">
+                    <list>
+                        <field name="agreement_id"/>
+                        <field name="date"/>
+                        <field name="product_id"/>
+                        <field name="quantity"/>
+                        <field name="product_uom_id" groups="uom.group_uom"/>
+                    </list>
+                </field>
+                <group>
+                    <field name="reason" placeholder="e.g. Customer increased the annual volume"/>
+                </group>
+                <field name="schedule_ids" invisible="1"/>
+                <footer>
+                    <button name="action_release_anyway" type="object" string="Release Anyway" class="btn-primary"
+                            invisible="not is_sale_manager" data-hotkey="q"/>
+                    <button name="action_request_approval" type="object" string="Request Approval" class="btn-primary"
+                            invisible="is_sale_manager" data-hotkey="q"/>
+                    <button name="action_release_within" type="object" string="Release Others Only"
+                            invisible="not has_other_releases"/>
+                    <button string="Cancel" special="cancel" class="btn-secondary" data-hotkey="x"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>

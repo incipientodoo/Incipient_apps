@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="mrp_production_form_view_substitution" model="ir.ui.view">
+        <field name="name">mrp.production.form.substitution</field>
+        <field name="model">mrp.production</field>
+        <field name="inherit_id" ref="mrp.mrp_production_form_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//header/button[@name='action_assign']" position="after">
+                <button name="action_open_substitution_wizard" type="object" string="Substitute"
+                        invisible="not substitution_can_substitute" groups="mrp.group_mrp_user"
+                        help="Replace a component with one of its approved alternates"/>
+            </xpath>
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button name="action_view_substitutions" type="object" class="oe_stat_button" icon="fa-exchange"
+                        invisible="not substitution_count">
+                    <div class="o_field_widget o_stat_info">
+                        <span class="o_stat_value"><field name="substitution_count" readonly="1"/></span>
+                        <span class="o_stat_text">Substitutions</span>
+                    </div>
+                </button>
+            </xpath>
+            <xpath expr="//sheet/div[@name='button_box']" position="after">
+                <field name="substitution_can_substitute" invisible="1"/>
+                <field name="substitution_pending_count" invisible="1"/>
+                <div class="alert alert-warning mb-2" role="alert" invisible="not substitution_alert">
+                    <i class="fa fa-exclamation-triangle me-1" title="Shortage"/>
+                    <strong>Component shortage.</strong> Approved alternates can replace the short components:
+                    <field name="substitution_alert" readonly="1" nolabel="1"/>
+                </div>
+                <div class="alert alert-info mb-2" role="status" invisible="not substitution_pending_count">
+                    <i class="fa fa-hourglass-half me-1" title="Waiting"/>
+                    <strong>Substitution waiting for approval.</strong> A Manufacturing Administrator must approve
+                    it before the components change and before the order can be produced.
+                </div>
+            </xpath>
+            <xpath expr="//field[@name='move_raw_ids']/list" position="attributes">
+                <attribute name="decoration-muted">state == 'cancel'</attribute>
+            </xpath>
+            <xpath expr="//field[@name='move_raw_ids']/list/field[@name='forecast_availability']" position="after">
+                <field name="substituted_product_id" string="Substitute For" optional="hide" readonly="1"
+                       column_invisible="parent.state == 'draft'" decoration-info="substituted_product_id"
+                       options="{'no_open': True}"/>
+                <field name="substitution_can_substitute" column_invisible="True"/>
+                <field name="substitution_shortage_qty" string="Shortage" optional="show"
+                       column_invisible="parent.state in ('draft', 'done', 'cancel')"
+                       invisible="not substitution_shortage_qty" decoration-danger="substitution_shortage_qty &gt; 0"/>
+                <field name="substitution_suggestion" string="Suggestion" optional="show"
+                       column_invisible="parent.state in ('draft', 'done', 'cancel')"
+                       decoration-warning="substitution_suggestion"/>
+            </xpath>
+            <xpath expr="//field[@name='move_raw_ids']/list/field[@name='lot_ids']" position="before">
+                <button name="action_open_substitution_wizard" type="object" icon="fa-exchange" title="Substitute"
+                        aria-label="Substitute" string="Substitute" class="btn-link"
+                        column_invisible="parent.state in ('draft', 'done', 'cancel')"
+                        invisible="not substitution_can_substitute"/>
+            </xpath>
+            <xpath expr="//notebook/page[@name='components']" position="after">
+                <page string="Substitutions" name="substitutions" invisible="not substitution_count">
+                    <field name="substitution_ids" readonly="1" nolabel="1">
+                        <list decoration-info="state == 'to_approve'" decoration-muted="state in ('rejected', 'cancel')">
+                            <field name="currency_id" column_invisible="True"/>
+                            <field name="name"/>
+                            <field name="original_product_id"/>
+                            <field name="substitute_product_id"/>
+                            <field name="conversion_ratio"/>
+                            <field name="original_qty"/>
+                            <field name="original_uom_id" string="Unit" groups="uom.group_uom"/>
+                            <field name="substitute_qty"/>
+                            <field name="substitute_uom_id" string="Unit" groups="uom.group_uom"/>
+                            <field name="is_partial" optional="hide"/>
+                            <field name="cost_difference" sum="Total" decoration-danger="cost_difference &gt; 0"
+                                   decoration-success="cost_difference &lt; 0"/>
+                            <field name="substitute_lot_ids" widget="many2many_tags" groups="stock.group_production_lot" optional="hide"/>
+                            <field name="user_id" widget="many2one_avatar_user"/>
+                            <field name="date"/>
+                            <field name="state" widget="badge" decoration-info="state == 'to_approve'"
+                                   decoration-success="state == 'done'" decoration-danger="state == 'rejected'"/>
+                        </list>
+                    </field>
+                    <group class="oe_subtotal_footer">
+                        <field name="substitution_currency_id" invisible="1"/>
+                        <field name="substitution_cost_difference"/>
+                    </group>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_mrp_production_filter_substitution" model="ir.ui.view">
+        <field name="name">mrp.production.search.substitution</field>
+        <field name="model">mrp.production</field>
+        <field name="inherit_id" ref="mrp.view_mrp_production_filter"/>
+        <field name="arch" type="xml">
+            <xpath expr="//search" position="inside">
+                <separator/>
+                <filter name="with_substitution" string="With Substitutions"
+                        domain="[('substitution_ids.state', '=', 'done')]"/>
+                <filter name="substitution_to_approve" string="Substitution to Approve"
+                        domain="[('substitution_ids.state', '=', 'to_approve')]"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

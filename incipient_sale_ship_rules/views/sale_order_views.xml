@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_order_form_ship_rule" model="ir.ui.view">
+        <field name="name">sale.order.form.ship.rule</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale_stock.view_order_form_inherit_sale_stock"/>
+        <field name="arch" type="xml">
+            <field name="picking_policy" position="before">
+                <field name="ship_rule" required="1" widget="selection"
+                       readonly="state == 'cancel' or delivery_status == 'full'"/>
+                <field name="ship_min_value" invisible="ship_rule != 'partial_min'"
+                       required="ship_rule == 'partial_min'"
+                       readonly="state == 'cancel' or delivery_status == 'full'"/>
+                <field name="ship_rule_customized" invisible="1"/>
+                <field name="ship_rule_reason" invisible="not ship_rule_customized"
+                       required="ship_rule_customized"
+                       readonly="state == 'cancel' or delivery_status == 'full'"
+                       placeholder="Why this order ships differently from the customer's rule"/>
+            </field>
+            <field name="picking_policy" position="attributes">
+                <attribute name="readonly">state not in ('draft', 'sent') or ship_rule != 'partial'</attribute>
+                <attribute name="force_save">1</attribute>
+                <attribute name="help">Set from the Shipping Rule: Ship complete ships when all products are ready; Line complete and Partial above minimum ship as soon as possible. With Partial allowed you choose it as in standard Odoo.</attribute>
+            </field>
+        </field>
+    </record>
+
+    <record id="view_quotation_tree_ship_rule" model="ir.ui.view">
+        <field name="name">sale.order.quotation.list.ship.rule</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_quotation_tree"/>
+        <field name="arch" type="xml">
+            <field name="amount_total" position="before">
+                <field name="ship_rule" optional="hide"/>
+            </field>
+        </field>
+    </record>
+
+    <record id="view_order_tree_ship_rule" model="ir.ui.view">
+        <field name="name">sale.order.list.ship.rule</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_tree"/>
+        <field name="arch" type="xml">
+            <field name="amount_total" position="before">
+                <field name="ship_rule" optional="show"/>
+            </field>
+        </field>
+    </record>
+
+    <record id="view_sales_order_filter_ship_rule" model="ir.ui.view">
+        <field name="name">sale.order.search.ship.rule</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_sales_order_filter"/>
+        <field name="arch" type="xml">
+            <filter name="my_sale_orders_filter" position="after">
+                <separator/>
+                <filter string="Shipping Rule Changed" name="ship_rule_customized"
+                        domain="[('ship_rule_customized', '=', True)]"/>
+            </filter>
+            <xpath expr="//search" position="inside">
+                <filter string="Shipping Rule" name="group_ship_rule" context="{'group_by': 'ship_rule'}"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

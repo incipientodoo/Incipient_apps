@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Quality app -->
+    <menuitem id="menu_mrp_fai"
+              name="First-Article Inspections"
+              parent="quality_control.menu_quality_control"
+              action="action_mrp_fai"
+              sequence="16"/>
+    <menuitem id="menu_mrp_fai_products"
+              name="Products Requiring FAI"
+              parent="quality_control.quality_control_menu_product"
+              action="action_mrp_fai_products"
+              sequence="8"/>
+    <!-- Manufacturing app: inspections of the first articles produced -->
+    <menuitem id="menu_mrp_fai_mrp"
+              name="First-Article Inspections"
+              parent="mrp.menu_mrp_manufacturing"
+              action="action_mrp_fai"
+              groups="mrp.group_mrp_user"
+              sequence="30"/>
+</odoo>

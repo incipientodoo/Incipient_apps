@@ -1,0 +1,6 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_mrp_consumption_reason_stock_user,mrp.consumption.reason.stock.user,model_mrp_consumption_reason,stock.group_stock_user,1,0,0,0
+access_mrp_consumption_reason_supervisor,mrp.consumption.reason.supervisor,model_mrp_consumption_reason,group_mrp_consumption_supervisor,1,1,1,1
+access_mrp_consumption_variance_stock_user,mrp.consumption.variance.stock.user,model_mrp_consumption_variance,stock.group_stock_user,1,0,0,0
+access_mrp_consumption_approval_wizard_mrp_user,mrp.consumption.approval.wizard.mrp.user,model_mrp_consumption_approval_wizard,mrp.group_mrp_user,1,1,1,1
+access_mrp_consumption_approval_line_mrp_user,mrp.consumption.approval.line.mrp.user,model_mrp_consumption_approval_line,mrp.group_mrp_user,1,1,1,1

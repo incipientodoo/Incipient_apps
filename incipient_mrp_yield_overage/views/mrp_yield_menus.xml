@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_mrp_consumption_approval"
+              name="Consumption Approvals"
+              parent="mrp.menu_mrp_manufacturing"
+              action="action_mrp_consumption_approval"
+              groups="group_mrp_consumption_supervisor"
+              sequence="15"/>
+    <menuitem id="menu_mrp_consumption_variance"
+              name="Consumption Log"
+              parent="mrp.menu_mrp_reporting"
+              action="action_mrp_consumption_variance"
+              sequence="40"/>
+    <menuitem id="menu_mrp_consumption_reason"
+              name="Consumption Reason Codes"
+              parent="mrp.menu_mrp_manufacturing"
+              action="action_mrp_consumption_reason"
+              groups="group_mrp_consumption_supervisor"
+              sequence="16"/>
+</odoo>

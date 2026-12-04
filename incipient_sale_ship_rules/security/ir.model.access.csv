@@ -1,0 +1,6 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_ship_rule_override_stock_user,ship.rule.override.stock.user,model_ship_rule_override,stock.group_stock_user,1,0,0,0
+access_ship_rule_override_stock_manager,ship.rule.override.stock.manager,model_ship_rule_override,stock.group_stock_manager,1,0,1,0
+access_ship_rule_override_sale_manager,ship.rule.override.sale.manager,model_ship_rule_override,sales_team.group_sale_manager,1,0,0,0
+access_ship_rule_override_system,ship.rule.override.system,model_ship_rule_override,base.group_system,1,1,1,1
+access_ship_rule_override_wizard_manager,ship.rule.override.wizard.manager,model_ship_rule_override_wizard,stock.group_stock_manager,1,1,1,0

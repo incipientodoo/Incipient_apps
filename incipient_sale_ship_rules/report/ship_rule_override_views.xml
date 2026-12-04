@@ -1,0 +1,118 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_ship_rule_override_list" model="ir.ui.view">
+        <field name="name">ship.rule.override.list</field>
+        <field name="model">ship.rule.override</field>
+        <field name="arch" type="xml">
+            <list string="Shipping Rule Overrides" create="false" edit="false" delete="false">
+                <field name="date"/>
+                <field name="partner_id"/>
+                <field name="picking_id"/>
+                <field name="sale_id" optional="show"/>
+                <field name="ship_rule"/>
+                <field name="violation" optional="hide"/>
+                <field name="currency_id" column_invisible="1"/>
+                <field name="shipped_value" optional="show"/>
+                <field name="ship_min_value" optional="hide"/>
+                <field name="user_id" widget="many2one_avatar_user"/>
+                <field name="reason"/>
+                <field name="company_id" groups="base.group_multi_company" optional="hide"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_ship_rule_override_form" model="ir.ui.view">
+        <field name="name">ship.rule.override.form</field>
+        <field name="model">ship.rule.override</field>
+        <field name="arch" type="xml">
+            <form string="Shipping Rule Override" create="false" edit="false" delete="false">
+                <sheet>
+                    <div class="oe_title">
+                        <h1><field name="picking_id"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="partner_id"/>
+                            <field name="sale_id"/>
+                            <field name="ship_rule"/>
+                            <field name="currency_id" invisible="1"/>
+                            <field name="ship_min_value" invisible="ship_rule != 'partial_min'"/>
+                            <field name="shipped_value"/>
+                        </group>
+                        <group>
+                            <field name="date"/>
+                            <field name="user_id" widget="many2one_avatar_user"/>
+                            <field name="reason"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                        </group>
+                    </group>
+                    <group>
+                        <field name="violation"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_ship_rule_override_pivot" model="ir.ui.view">
+        <field name="name">ship.rule.override.pivot</field>
+        <field name="model">ship.rule.override</field>
+        <field name="arch" type="xml">
+            <pivot string="Shipping Rule Overrides" sample="1">
+                <field name="partner_id" type="row"/>
+                <field name="ship_rule" type="col"/>
+                <field name="override_count" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+
+    <record id="view_ship_rule_override_graph" model="ir.ui.view">
+        <field name="name">ship.rule.override.graph</field>
+        <field name="model">ship.rule.override</field>
+        <field name="arch" type="xml">
+            <graph string="Shipping Rule Overrides" type="bar" sample="1">
+                <field name="partner_id"/>
+                <field name="override_count" type="measure"/>
+            </graph>
+        </field>
+    </record>
+
+    <record id="view_ship_rule_override_search" model="ir.ui.view">
+        <field name="name">ship.rule.override.search</field>
+        <field name="model">ship.rule.override</field>
+        <field name="arch" type="xml">
+            <search string="Shipping Rule Overrides">
+                <field name="partner_id"/>
+                <field name="picking_id"/>
+                <field name="sale_id"/>
+                <field name="user_id"/>
+                <field name="reason"/>
+                <filter string="Ship Complete" name="ship_complete" domain="[('ship_rule', '=', 'ship_complete')]"/>
+                <filter string="Line Complete" name="line_complete" domain="[('ship_rule', '=', 'line_complete')]"/>
+                <filter string="Partial above Minimum" name="partial_min" domain="[('ship_rule', '=', 'partial_min')]"/>
+                <separator/>
+                <filter string="Date" name="filter_date" date="date"/>
+                <group name="group_by">
+                    <filter string="Customer" name="group_partner" context="{'group_by': 'partner_id'}"/>
+                    <filter string="Overridden By" name="group_user" context="{'group_by': 'user_id'}"/>
+                    <filter string="Reason" name="group_reason" context="{'group_by': 'reason'}"/>
+                    <filter string="Shipping Rule" name="group_rule" context="{'group_by': 'ship_rule'}"/>
+                    <filter string="Month" name="group_month" context="{'group_by': 'date:month'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_ship_rule_override" model="ir.actions.act_window">
+        <field name="name">Shipping Rule Overrides</field>
+        <field name="path">shipping-rule-overrides</field>
+        <field name="res_model">ship.rule.override</field>
+        <field name="view_mode">list,pivot,graph,form</field>
+        <field name="context">{}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No shipping rule overrides yet</p>
+            <p>When a warehouse manager validates a delivery that breaks the customer's shipping rule,
+               the override is logged here with the customer, user and reason.</p>
+        </field>
+    </record>
+</odoo>

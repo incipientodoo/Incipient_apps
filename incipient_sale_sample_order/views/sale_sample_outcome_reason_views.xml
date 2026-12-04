@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_sale_sample_outcome_reason_list" model="ir.ui.view">
+        <field name="name">sale.sample.outcome.reason.list</field>
+        <field name="model">sale.sample.outcome.reason</field>
+        <field name="arch" type="xml">
+            <list string="Sample Outcome Reasons" editable="bottom">
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="outcome"/>
+                <field name="description" optional="show"/>
+                <field name="active" column_invisible="True"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_sale_sample_outcome_reason_search" model="ir.ui.view">
+        <field name="name">sale.sample.outcome.reason.search</field>
+        <field name="model">sale.sample.outcome.reason</field>
+        <field name="arch" type="xml">
+            <search string="Sample Outcome Reasons">
+                <field name="name"/>
+                <filter string="Not Converted" name="not_converted" domain="[('outcome', 'in', ('not_converted', 'both'))]"/>
+                <filter string="Still Testing" name="still_testing" domain="[('outcome', 'in', ('still_testing', 'both'))]"/>
+                <separator/>
+                <filter string="Archived" name="inactive" domain="[('active', '=', False)]"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_sale_sample_outcome_reason" model="ir.actions.act_window">
+        <field name="name">Sample Outcome Reasons</field>
+        <field name="res_model">sale.sample.outcome.reason</field>
+        <field name="view_mode">list</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Create a sample outcome reason</p>
+            <p>Reasons are selected by salespeople when a sample does not convert or is still being tested.</p>
+        </field>
+    </record>
+</odoo>

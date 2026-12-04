@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="mrp_production_form_view_inherit_dispatch" model="ir.ui.view">
+        <field name="name">mrp.production.form.inherit.dispatch</field>
+        <field name="model">mrp.production</field>
+        <field name="inherit_id" ref="mrp.mrp_production_form_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='user_id'][@widget='many2one_avatar']" position="after">
+                <field name="dispatch_priority" invisible="not dispatch_priority"/>
+                <field name="dispatch_due_date" invisible="not dispatch_due_date"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

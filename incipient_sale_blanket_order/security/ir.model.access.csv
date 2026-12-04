@@ -1,0 +1,10 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_sale_blanket_order_salesman,sale.blanket.order salesman,model_sale_blanket_order,sales_team.group_sale_salesman,1,1,1,1
+access_sale_blanket_order_stock,sale.blanket.order stock user,model_sale_blanket_order,stock.group_stock_user,1,0,0,0
+access_sale_blanket_order_line_salesman,sale.blanket.order.line salesman,model_sale_blanket_order_line,sales_team.group_sale_salesman,1,1,1,1
+access_sale_blanket_order_line_stock,sale.blanket.order.line stock user,model_sale_blanket_order_line,stock.group_stock_user,1,0,0,0
+access_sale_blanket_order_schedule_salesman,sale.blanket.order.schedule salesman,model_sale_blanket_order_schedule,sales_team.group_sale_salesman,1,1,1,1
+access_sale_blanket_order_schedule_stock,sale.blanket.order.schedule stock user,model_sale_blanket_order_schedule,stock.group_stock_user,1,0,0,0
+access_sale_blanket_schedule_wizard_salesman,sale.blanket.schedule.wizard salesman,model_sale_blanket_schedule_wizard,sales_team.group_sale_salesman,1,1,1,0
+access_sale_blanket_release_wizard_salesman,sale.blanket.release.wizard salesman,model_sale_blanket_release_wizard,sales_team.group_sale_salesman,1,1,1,0
+access_sale_blanket_extension_wizard_salesman,sale.blanket.extension.wizard salesman,model_sale_blanket_extension_wizard,sales_team.group_sale_salesman,1,1,1,0

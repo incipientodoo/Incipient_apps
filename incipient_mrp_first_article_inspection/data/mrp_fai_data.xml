@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <record id="seq_mrp_fai" model="ir.sequence">
+            <field name="name">First-Article Inspection</field>
+            <field name="code">mrp.fai</field>
+            <field name="prefix">FAI/%(year)s/</field>
+            <field name="padding">4</field>
+            <field name="company_id" eval="False"/>
+        </record>
+
+        <record id="mail_activity_type_fai" model="mail.activity.type">
+            <field name="name">First-Article Inspection</field>
+            <field name="summary">Inspect the first article</field>
+            <field name="icon">fa-search</field>
+            <field name="res_model">mrp.fai</field>
+            <field name="delay_count">0</field>
+        </record>
+
+        <record id="mail_activity_type_fai_revision" model="mail.activity.type">
+            <field name="name">Drawing Revision Missing</field>
+            <field name="summary">Set the product drawing revision</field>
+            <field name="icon">fa-exclamation-triangle</field>
+            <field name="res_model">mrp.production</field>
+            <field name="delay_count">0</field>
+        </record>
+    </data>
+</odoo>

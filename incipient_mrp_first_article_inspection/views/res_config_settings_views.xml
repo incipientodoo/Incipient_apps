@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="res_config_settings_view_form_inherit_fai" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.inherit.mrp.fai</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="mrp.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//app[@name='mrp']" position="inside">
+                <block title="First-Article Inspection" name="mrp_fai_setting_container">
+                    <setting id="fai_inspector" string="Default Inspector" company_dependent="1"
+                             help="Assigned to new first-article inspections (else the manufacturing order responsible)">
+                        <field name="fai_inspector_id" options="{'no_create': True}"/>
+                        <div class="mt8">
+                            <button name="%(incipient_mrp_first_article_inspection.action_mrp_fai)d"
+                                    icon="oi-arrow-right" type="action" string="Inspections" class="btn-link"/>
+                            <button name="%(incipient_mrp_first_article_inspection.action_mrp_fai_products)d"
+                                    icon="oi-arrow-right" type="action" string="Products Requiring FAI" class="btn-link"/>
+                        </div>
+                    </setting>
+                    <setting id="fai_schedule_activity" company_dependent="1"
+                             help="Schedule an activity for the inspector on new inspections and for the order responsible when a drawing revision is missing">
+                        <field name="fai_schedule_activity"/>
+                    </setting>
+                </block>
+            </xpath>
+        </field>
+    </record>
+</odoo>

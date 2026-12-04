@@ -1,0 +1,272 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Sample fields on the quotation / sales order form -->
+    <record id="view_order_form_inherit_sample" model="ir.ui.view">
+        <field name="name">sale.order.form.inherit.sample</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//header/button[@name='action_confirm'][last()]" position="after">
+                <button name="action_sample_open_decision" type="object" string="Approve Sample" class="btn-primary"
+                        groups="sales_team.group_sale_manager" context="{'sample_decision': 'approve'}"
+                        invisible="not is_sample or sample_approval_state != 'to_approve' or state not in ('draft', 'sent')"/>
+                <button name="action_sample_open_decision" type="object" string="Reject Sample"
+                        groups="sales_team.group_sale_manager" context="{'sample_decision': 'reject'}"
+                        invisible="not is_sample or sample_approval_state != 'to_approve' or state not in ('draft', 'sent')"/>
+                <button name="action_sample_open_outcome" type="object" string="Record Outcome"
+                        class="btn-primary"
+                        invisible="not is_sample or state != 'sale' or not sample_delivery_date or sample_outcome not in ('outcome_needed',)"/>
+                <button name="action_sample_open_outcome" type="object" string="Record Outcome"
+                        invisible="not is_sample or state != 'sale' or not sample_delivery_date or sample_outcome not in ('open', 'still_testing', 'not_converted')"/>
+            </xpath>
+            <!-- Samples are never invoiced -->
+            <xpath expr="//header/button[@id='create_invoice']" position="attributes">
+                <attribute name="invisible">invoice_status != 'to invoice' or is_sample</attribute>
+            </xpath>
+            <xpath expr="//header/button[@id='create_invoice_percentage']" position="attributes">
+                <attribute name="invisible">invoice_status != 'no' or state != 'sale' or is_sample</attribute>
+            </xpath>
+            <xpath expr="//sheet" position="before">
+                <div class="alert alert-warning mb-0" role="alert"
+                     invisible="not is_sample or sample_approval_state != 'to_approve' or state not in ('draft', 'sent')">
+                    <i class="fa fa-hourglass-half me-1"/>
+                    This sample costs <field name="sample_cost" class="fw-bold" widget="monetary"
+                                             options="{'currency_field': 'sample_currency_id'}"/>, above the sample
+                    cost limit of <field name="sample_cost_limit" widget="monetary"
+                                         options="{'currency_field': 'sample_currency_id'}"/>: it waits for a sales
+                    manager approval before it is confirmed.
+                </div>
+                <div class="alert alert-danger mb-0" role="alert"
+                     invisible="not is_sample or sample_approval_state != 'rejected' or state not in ('draft', 'sent')">
+                    <i class="fa fa-times-circle me-1"/>
+                    Sample rejected by <field name="sample_approver_id" class="fw-bold" readonly="1"/>:
+                    <field name="sample_approval_comment" readonly="1"/>
+                </div>
+                <div class="alert alert-info mb-0" role="alert"
+                     invisible="not is_sample or sample_outcome != 'outcome_needed' or state != 'sale'">
+                    <i class="fa fa-flag me-1"/>
+                    Outcome needed: no paid order for the sampled products during the conversion window
+                    (ended <field name="sample_conversion_deadline" readonly="1"/>). Record the outcome and its reason.
+                </div>
+            </xpath>
+            <div name="button_box" position="inside">
+                <button name="action_view_sample_converted_orders" type="object" class="oe_stat_button"
+                        icon="fa-trophy" invisible="not is_sample or sample_converted_order_count == 0">
+                    <div class="o_field_widget o_stat_info">
+                        <span class="o_stat_value">
+                            <field name="sample_converted_revenue" widget="monetary"
+                                   options="{'currency_field': 'sample_currency_id'}"/>
+                        </span>
+                        <span class="o_stat_text">Converted</span>
+                    </div>
+                </button>
+                <button name="action_view_sample_sources" type="object" class="oe_stat_button" icon="fa-flask"
+                        invisible="is_sample or sample_source_count == 0">
+                    <field name="sample_source_count" widget="statinfo" string="Samples"/>
+                </button>
+                <button name="action_view_sample_move" type="object" class="oe_stat_button" icon="fa-book"
+                        groups="account.group_account_readonly" invisible="not sample_move_id">
+                    <div class="o_field_widget o_stat_info">
+                        <span class="o_stat_text">Sample Cost</span>
+                        <span class="o_stat_text">Entry</span>
+                    </div>
+                </button>
+            </div>
+            <div name="button_box" position="after">
+                <widget name="web_ribbon" title="Sample" bg_color="text-bg-warning" invisible="not is_sample"/>
+            </div>
+            <field name="payment_term_id" position="after">
+                <field name="is_sample" readonly="state not in ('draft', 'sent')"/>
+                <field name="sample_cost" string="Sample Cost" invisible="not is_sample"
+                       widget="monetary" options="{'currency_field': 'sample_currency_id'}"/>
+                <field name="sample_stage" invisible="not is_sample" widget="badge"
+                       decoration-info="sample_stage in ('draft', 'to_deliver', 'in_window', 'still_testing')"
+                       decoration-warning="sample_stage in ('to_approve', 'outcome_needed')"
+                       decoration-success="sample_stage == 'converted'"
+                       decoration-danger="sample_stage in ('rejected', 'not_converted')"/>
+            </field>
+            <!-- Sample lines: zero price, product cost and conversion -->
+            <xpath expr="//field[@name='order_line']/list/field[@name='price_unit']" position="attributes">
+                <attribute name="readonly">qty_invoiced &gt; 0 or parent.is_sample</attribute>
+            </xpath>
+            <xpath expr="//field[@name='order_line']/list/field[@name='price_unit']" position="before">
+                <field name="sample_currency_id" column_invisible="True"/>
+                <field name="sample_unit_cost" string="Unit Cost" optional="show"
+                       column_invisible="not parent.is_sample" readonly="1"
+                       widget="monetary" options="{'currency_field': 'sample_currency_id'}"/>
+                <field name="sample_line_cost" string="Sample Cost" optional="show"
+                       column_invisible="not parent.is_sample"
+                       widget="monetary" options="{'currency_field': 'sample_currency_id'}"/>
+            </xpath>
+            <xpath expr="//field[@name='order_line']/list/field[@name='price_subtotal'][1]" position="after">
+                <field name="sample_converted" string="Converted" optional="show"
+                       column_invisible="not parent.is_sample or parent.state != 'sale'" widget="boolean_toggle" readonly="1"/>
+                <field name="sample_converted_order_id" optional="show"
+                       column_invisible="not parent.is_sample or parent.state != 'sale'"/>
+            </xpath>
+            <xpath expr="//notebook/page[@name='order_lines']" position="after">
+                <page string="Sample" name="sample" invisible="not is_sample">
+                    <group>
+                        <group string="Sample Cost" name="sample_cost">
+                            <field name="sample_currency_id" invisible="1"/>
+                            <field name="sample_product_cost" string="Product Cost"/>
+                            <field name="sample_shipping_cost" string="Shipping Cost"
+                                   readonly="state not in ('draft', 'sent')"/>
+                            <field name="sample_cost" string="Total Sample Cost" class="fw-bold"/>
+                            <field name="sample_cost_limit" string="Cost Limit"/>
+                        </group>
+                        <group string="Opportunity" name="sample_opportunity">
+                            <field name="opportunity_id" readonly="state not in ('draft', 'sent')"
+                                   groups="sales_team.group_sale_salesman"
+                                   context="{'default_partner_id': partner_id, 'default_type': 'opportunity'}"/>
+                            <field name="sample_no_opportunity_reason" invisible="opportunity_id"
+                                   readonly="state not in ('draft', 'sent')"
+                                   placeholder="Required to confirm without opportunity, e.g. trade show request"/>
+                        </group>
+                        <group string="Approval" name="sample_approval">
+                            <field name="sample_approval_state" widget="badge"
+                                   decoration-warning="sample_approval_state == 'to_approve'"
+                                   decoration-success="sample_approval_state == 'approved'"
+                                   decoration-danger="sample_approval_state == 'rejected'"/>
+                            <field name="sample_requested_by_id" invisible="not sample_requested_by_id"/>
+                            <field name="sample_request_date" invisible="not sample_request_date"/>
+                            <field name="sample_approver_id" invisible="not sample_approver_id"/>
+                            <field name="sample_approval_date" invisible="not sample_approval_date"/>
+                            <field name="sample_approved_cost" invisible="sample_approval_state != 'approved'"/>
+                            <field name="sample_approval_comment" invisible="not sample_approval_comment"/>
+                        </group>
+                        <group string="Follow-up" name="sample_followup">
+                            <field name="sample_delivery_date"/>
+                            <field name="sample_followup_date"/>
+                            <field name="sample_followup_scheduled"/>
+                            <field name="sample_conversion_deadline"/>
+                            <field name="sample_move_id" groups="account.group_account_readonly"
+                                   invisible="not sample_move_id"/>
+                        </group>
+                        <group string="Outcome" name="sample_outcome">
+                            <field name="sample_outcome" widget="badge"
+                                   decoration-info="sample_outcome in ('open', 'still_testing')"
+                                   decoration-warning="sample_outcome == 'outcome_needed'"
+                                   decoration-success="sample_outcome == 'converted'"
+                                   decoration-danger="sample_outcome == 'not_converted'"/>
+                            <field name="sample_outcome_reason_id" invisible="not sample_outcome_reason_id"/>
+                            <field name="sample_outcome_note" invisible="not sample_outcome_note"/>
+                            <field name="sample_outcome_user_id" invisible="not sample_outcome_user_id"/>
+                            <field name="sample_outcome_date" invisible="not sample_outcome_date"/>
+                            <field name="sample_converted_order_ids" widget="many2many_tags"
+                                   invisible="not sample_converted_order_ids"/>
+                            <field name="sample_conversion_date" invisible="not sample_conversion_date"/>
+                            <field name="sample_converted_revenue" invisible="not sample_conversion_date"/>
+                        </group>
+                    </group>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Samples list -->
+    <record id="view_sale_sample_order_list" model="ir.ui.view">
+        <field name="name">sale.order.sample.list</field>
+        <field name="model">sale.order</field>
+        <field name="priority">100</field>
+        <field name="arch" type="xml">
+            <list string="Samples" sample="1" decoration-muted="state == 'cancel'">
+                <field name="name" string="Number" readonly="1" decoration-bf="1"/>
+                <field name="date_order" string="Date" widget="date" optional="show"/>
+                <field name="partner_id" readonly="1"/>
+                <field name="opportunity_id" optional="show"/>
+                <field name="user_id" optional="show" widget="many2one_avatar_user"/>
+                <field name="team_id" optional="hide"/>
+                <field name="sample_currency_id" column_invisible="True"/>
+                <field name="sample_cost" sum="Total Sample Cost"/>
+                <field name="sample_delivery_date" optional="show"/>
+                <field name="sample_followup_date" optional="hide"/>
+                <field name="sample_conversion_deadline" optional="show"/>
+                <field name="sample_converted_revenue" sum="Converted Revenue" optional="show"/>
+                <field name="sample_outcome_reason_id" optional="hide"/>
+                <field name="activity_ids" widget="list_activity" optional="show"/>
+                <field name="company_id" groups="base.group_multi_company" optional="show" readonly="1"/>
+                <field name="state" column_invisible="True"/>
+                <field name="sample_stage" widget="badge"
+                       decoration-info="sample_stage in ('draft', 'to_deliver', 'in_window', 'still_testing')"
+                       decoration-warning="sample_stage in ('to_approve', 'outcome_needed')"
+                       decoration-success="sample_stage == 'converted'"
+                       decoration-danger="sample_stage in ('rejected', 'not_converted')"
+                       decoration-muted="sample_stage == 'cancelled'"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_sale_sample_order_search" model="ir.ui.view">
+        <field name="name">sale.order.sample.search</field>
+        <field name="model">sale.order</field>
+        <field name="priority">100</field>
+        <field name="arch" type="xml">
+            <search string="Samples">
+                <field name="name" string="Sample" filter_domain="['|', ('name', 'ilike', self), ('client_order_ref', 'ilike', self)]"/>
+                <field name="partner_id" operator="child_of"/>
+                <field name="opportunity_id"/>
+                <field name="user_id"/>
+                <field name="team_id"/>
+                <field name="order_line" string="Product" filter_domain="[('order_line.product_id', 'ilike', self)]"/>
+                <filter string="My Samples" name="my_samples" domain="[('user_id', '=', uid)]"/>
+                <separator/>
+                <filter string="Waiting Approval" name="to_approve" domain="[('sample_stage', '=', 'to_approve')]"/>
+                <filter string="To Deliver" name="to_deliver" domain="[('sample_stage', '=', 'to_deliver')]"/>
+                <filter string="In Conversion Window" name="in_window" domain="[('sample_stage', '=', 'in_window')]"/>
+                <filter string="Outcome Needed" name="outcome_needed" domain="[('sample_stage', '=', 'outcome_needed')]"/>
+                <filter string="Converted" name="converted" domain="[('sample_stage', '=', 'converted')]"/>
+                <filter string="Still Testing" name="still_testing" domain="[('sample_stage', '=', 'still_testing')]"/>
+                <filter string="Not Converted" name="not_converted" domain="[('sample_stage', '=', 'not_converted')]"/>
+                <separator/>
+                <filter string="Without Opportunity" name="no_opportunity" domain="[('opportunity_id', '=', False)]"/>
+                <filter string="Above Cost Limit" name="above_limit" domain="[('sample_approval_state', 'in', ('to_approve', 'approved', 'rejected'))]"/>
+                <separator/>
+                <filter string="Sample Date" name="filter_date_order" date="date_order"/>
+                <filter string="Delivery Date" name="filter_delivery_date" date="sample_delivery_date"/>
+                <separator/>
+                <filter string="My Activities" name="filter_activities_my" domain="[('activity_user_id', '=', uid)]"/>
+                <filter string="Late Activities" name="activities_overdue"
+                        domain="[('my_activity_date_deadline', '&lt;', context_today().strftime('%Y-%m-%d'))]"/>
+                <group>
+                    <filter string="Status" name="group_stage" context="{'group_by': 'sample_stage'}"/>
+                    <filter string="Salesperson" name="group_user" context="{'group_by': 'user_id'}"/>
+                    <filter string="Customer" name="group_partner" context="{'group_by': 'partner_id'}"/>
+                    <filter string="Opportunity" name="group_opportunity" context="{'group_by': 'opportunity_id'}"/>
+                    <filter string="Sample Date" name="group_date" context="{'group_by': 'date_order'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_sale_sample_orders" model="ir.actions.act_window">
+        <field name="name">Samples</field>
+        <field name="res_model">sale.order</field>
+        <field name="view_mode">list,form,kanban,activity</field>
+        <field name="domain">[('is_sample', '=', True)]</field>
+        <field name="context">{'default_is_sample': True}</field>
+        <field name="search_view_id" ref="view_sale_sample_order_search"/>
+        <field name="view_ids" eval="[Command.clear(),
+            Command.create({'view_mode': 'list', 'view_id': ref('view_sale_sample_order_list')}),
+            Command.create({'view_mode': 'form', 'view_id': ref('sale.view_order_form')})]"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Create a sample order</p>
+            <p>Samples are free for the customer. Link them to an opportunity, track their cost, follow them up
+                after delivery and see which ones turn into paid orders.</p>
+        </field>
+    </record>
+
+    <!-- "Samples" filter on the standard quotations / orders search -->
+    <record id="view_sales_order_filter_inherit_sample" model="ir.ui.view">
+        <field name="name">sale.order.search.inherit.sample</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_sales_order_filter"/>
+        <field name="arch" type="xml">
+            <filter name="my_sale_orders_filter" position="before">
+                <filter string="Samples" name="is_sample" domain="[('is_sample', '=', True)]"/>
+                <filter string="Excluding Samples" name="not_sample" domain="[('is_sample', '=', False)]"/>
+                <separator/>
+            </filter>
+        </field>
+    </record>
+</odoo>

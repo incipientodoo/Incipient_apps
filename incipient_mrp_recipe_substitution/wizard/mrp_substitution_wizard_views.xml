@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="mrp_substitution_wizard_view_form" model="ir.ui.view">
+        <field name="name">mrp.substitution.wizard.form</field>
+        <field name="model">mrp.substitution.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Substitute Component">
+                <field name="currency_id" invisible="1"/>
+                <field name="company_id" invisible="1"/>
+                <field name="bom_line_id" invisible="1"/>
+                <field name="needs_approval" invisible="1"/>
+                <field name="substitute_stock_ok" invisible="1"/>
+                <field name="new_allergen_ids" invisible="1"/>
+                <group>
+                    <group string="Component">
+                        <field name="production_id"/>
+                        <field name="move_id" options="{'no_create': True, 'no_open': True}"
+                               context="{'substitution_component_name': True}"/>
+                        <label for="required_qty"/>
+                        <div class="o_row">
+                            <field name="required_qty" class="oe_inline"/>
+                            <field name="move_uom_id" options="{'no_open': True}"/>
+                        </div>
+                        <field name="shortage_qty" decoration-danger="shortage_qty &gt; 0"/>
+                        <field name="substitutable_qty"/>
+                    </group>
+                    <group string="Substitute">
+                        <field name="alternate_id" options="{'no_create': True, 'no_open': True}" required="1"/>
+                        <field name="conversion_ratio"/>
+                        <label for="qty"/>
+                        <div class="o_row">
+                            <field name="qty" class="oe_inline"/>
+                            <span class="text-muted">max <field name="max_qty" class="oe_inline"/></span>
+                        </div>
+                        <label for="substitute_qty"/>
+                        <div class="o_row">
+                            <field name="substitute_qty" class="oe_inline" decoration-bf="1"/>
+                            <field name="substitute_uom_id" options="{'no_open': True}"/>
+                        </div>
+                        <field name="substitute_free_qty" decoration-danger="not substitute_stock_ok"
+                               decoration-success="substitute_stock_ok"/>
+                        <field name="is_partial"/>
+                    </group>
+                </group>
+                <div class="alert alert-danger" role="alert" invisible="not allergen_message">
+                    <i class="fa fa-ban me-1" title="Blocked"/>
+                    <strong>New allergen.</strong> <field name="allergen_message" readonly="1" class="d-inline"/>
+                </div>
+                <div class="alert alert-warning" role="alert"
+                     invisible="allergen_message or substitute_stock_ok or not alternate_id">
+                    <i class="fa fa-exclamation-triangle me-1" title="Stock"/>
+                    Not enough free stock of the substitute for the converted quantity.
+                </div>
+                <div class="alert alert-info" role="status" invisible="not quality_notes">
+                    <i class="fa fa-flask me-1" title="Quality"/>
+                    <strong>Quality notes:</strong> <field name="quality_notes" readonly="1" class="d-inline"/>
+                </div>
+                <div class="alert alert-info" role="status" invisible="not needs_approval">
+                    <i class="fa fa-hourglass-half me-1" title="Approval"/>
+                    This alternate requires approval: the request goes to a Manufacturing Administrator and the order
+                    changes once it is approved.
+                </div>
+                <group string="Cost Impact">
+                    <group>
+                        <field name="original_cost"/>
+                        <field name="substitute_cost"/>
+                    </group>
+                    <group>
+                        <field name="cost_difference" decoration-danger="cost_difference &gt; 0"
+                               decoration-success="cost_difference &lt; 0" decoration-bf="1"/>
+                    </group>
+                </group>
+                <separator string="Approved Alternates (by priority)"/>
+                <field name="option_ids" nolabel="1">
+                    <list create="0" delete="0" decoration-muted="new_allergens" decoration-bf="is_suggested">
+                        <field name="currency_id" column_invisible="True"/>
+                        <field name="priority"/>
+                        <field name="product_id" width="260px"/>
+                        <field name="conversion_ratio"/>
+                        <field name="needed_qty"/>
+                        <field name="free_qty" decoration-danger="not stock_ok" decoration-success="stock_ok"/>
+                        <field name="product_uom_id" groups="uom.group_uom" optional="hide"/>
+                        <field name="stock_ok" column_invisible="True"/>
+                        <field name="new_allergens" decoration-danger="new_allergens"/>
+                        <field name="requires_approval"/>
+                        <field name="cost_difference" decoration-danger="cost_difference &gt; 0"
+                               decoration-success="cost_difference &lt; 0"/>
+                        <field name="is_suggested" optional="show"/>
+                    </list>
+                </field>
+                <field name="reason" placeholder="Reason for the substitution (optional)"/>
+                <footer>
+                    <button name="action_confirm" type="object" string="Substitute" class="btn-primary"
+                            invisible="needs_approval or allergen_message" data-hotkey="q"/>
+                    <button name="action_confirm" type="object" string="Request Approval" class="btn-primary"
+                            invisible="not needs_approval or allergen_message" data-hotkey="q"/>
+                    <button name="action_confirm" type="object" string="Substitute" class="btn-secondary"
+                            invisible="not allergen_message" data-hotkey="q"/>
+                    <button string="Cancel" special="cancel" data-hotkey="x"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>

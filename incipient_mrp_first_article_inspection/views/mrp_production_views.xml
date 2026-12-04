@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="mrp_production_form_view_fai" model="ir.ui.view">
+        <field name="name">mrp.production.form.fai</field>
+        <field name="model">mrp.production</field>
+        <field name="inherit_id" ref="mrp.mrp_production_form_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//header/button[@name='action_start']" position="after">
+                <button name="action_fai_check" type="object" string="Check FAI" invisible="not fai_check_visible"
+                        help="Create or link the first-article inspection of the product's current drawing revision"/>
+            </xpath>
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button name="action_view_fai" type="object" class="oe_stat_button" icon="fa-search"
+                        invisible="not fai_id">
+                    <div class="o_field_widget o_stat_info">
+                        <span class="o_stat_value"><field name="fai_state" readonly="1"/></span>
+                        <span class="o_stat_text">FAI Rev <field name="fai_revision" readonly="1"/></span>
+                    </div>
+                </button>
+            </xpath>
+            <xpath expr="//sheet/div[@name='button_box']" position="after">
+                <field name="fai_required" invisible="1"/>
+                <field name="fai_check_visible" invisible="1"/>
+                <field name="fai_missing_revision" invisible="1"/>
+                <div class="alert alert-warning mb-2" role="alert" invisible="not fai_missing_revision">
+                    <i class="fa fa-exclamation-triangle me-1" title="Warning"/>
+                    <strong>Drawing revision missing.</strong>
+                    This product requires a first-article inspection but has no drawing revision. Set the revision on
+                    the product: the inspection is then created for this order.
+                </div>
+                <div class="alert alert-info mb-2" role="status"
+                     invisible="not fai_id or fai_state != 'open' or not fai_is_first">
+                    <i class="fa fa-search me-1" title="First article"/>
+                    <strong>First article.</strong> This order produces the first part at its current drawing
+                    revision: the first-article inspection is waiting for the inspector.
+                </div>
+                <div class="alert alert-danger mb-2" role="alert" invisible="fai_state != 'failed'">
+                    <i class="fa fa-times-circle me-1" title="Failed"/>
+                    <strong>First-article inspection failed</strong> for this drawing revision: a re-inspection is
+                    required.
+                </div>
+                <field name="fai_is_first" invisible="1"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="mrp_production_tree_view_fai" model="ir.ui.view">
+        <field name="name">mrp.production.list.fai</field>
+        <field name="model">mrp.production</field>
+        <field name="inherit_id" ref="mrp.mrp_production_tree_view"/>
+        <field name="arch" type="xml">
+            <field name="state" position="before">
+                <field name="fai_state" string="FAI" widget="badge" optional="show"
+                       decoration-info="fai_state == 'open'" decoration-success="fai_state == 'passed'"
+                       decoration-danger="fai_state == 'failed'"/>
+            </field>
+        </field>
+    </record>
+
+    <record id="view_mrp_production_filter_fai" model="ir.ui.view">
+        <field name="name">mrp.production.search.fai</field>
+        <field name="model">mrp.production</field>
+        <field name="inherit_id" ref="mrp.view_mrp_production_filter"/>
+        <field name="arch" type="xml">
+            <xpath expr="//search" position="inside">
+                <separator/>
+                <filter string="First Article (FAI open)" name="fai_open" domain="[('fai_state', '=', 'open')]"/>
+                <filter string="FAI Revision Missing" name="fai_missing_revision"
+                        domain="[('fai_missing_revision', '=', True)]"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

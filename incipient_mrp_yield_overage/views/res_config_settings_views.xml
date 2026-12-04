@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="res_config_settings_view_form_inherit_yield" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.inherit.yield.overage</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="mrp.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//block[@name='process_operations_setting_container']" position="after">
+                <block title="Yield &amp; Overage" name="yield_overage_setting_container">
+                    <setting id="yield_tolerance_control" string="Consumption Tolerance Control"
+                             help="Default for new bills of materials: over-consumption above the tolerance needs a supervisor approval with a reason code">
+                        <field name="yield_tolerance_control"/>
+                        <div class="content-group mt-2" invisible="not yield_tolerance_control">
+                            <div class="row">
+                                <label for="yield_consumption_tolerance" string="Default tolerance" class="col-lg-4 o_light_label"/>
+                                <div class="col-lg-8">
+                                    <field name="yield_consumption_tolerance" class="oe_inline"/> %
+                                </div>
+                            </div>
+                        </div>
+                    </setting>
+                    <setting id="yield_reason_codes" string="Consumption Reason Codes"
+                             help="Reason codes supervisors choose when approving consumption above tolerance">
+                        <button name="%(incipient_mrp_yield_overage.action_mrp_consumption_reason)d" type="action"
+                                string="Reason Codes" icon="oi-arrow-right" class="btn-link"/>
+                    </setting>
+                </block>
+            </xpath>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Manufacturing access becomes User / Supervisor / Administrator -->
+    <record id="group_mrp_consumption_supervisor" model="res.groups">
+        <field name="name">Supervisor</field>
+        <field name="sequence">15</field>
+        <field name="comment">Approves component consumption above the BoM tolerance with a reason code and maintains the consumption reason codes.</field>
+        <field name="privilege_id" ref="mrp.res_groups_privilege_manufacturing"/>
+        <field name="implied_ids" eval="[(4, ref('mrp.group_mrp_user'))]"/>
+    </record>
+    <record id="mrp.group_mrp_manager" model="res.groups">
+        <field name="implied_ids" eval="[(4, ref('group_mrp_consumption_supervisor'))]"/>
+    </record>
+
+    <record id="mrp_consumption_variance_company_rule" model="ir.rule">
+        <field name="name">Consumption Log: multi-company</field>
+        <field name="model_id" ref="model_mrp_consumption_variance"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="mrp_consumption_reason_company_rule" model="ir.rule">
+        <field name="name">Consumption Reason Code: multi-company</field>
+        <field name="model_id" ref="model_mrp_consumption_reason"/>
+        <field name="domain_force">['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]</field>
+    </record>
+</odoo>

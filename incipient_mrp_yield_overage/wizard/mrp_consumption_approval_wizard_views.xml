@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="mrp_consumption_approval_wizard_view_form" model="ir.ui.view">
+        <field name="name">mrp.consumption.approval.wizard.form</field>
+        <field name="model">mrp.consumption.approval.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Consumption Above Tolerance">
+                <field name="is_supervisor" invisible="1"/>
+                <field name="production_id" invisible="1"/>
+                <div class="alert alert-warning" role="alert" invisible="is_supervisor">
+                    <strong>Supervisor approval required.</strong>
+                    These components were consumed above the BoM tolerance. The manufacturing order can be
+                    completed once a Manufacturing Supervisor approves the difference with a reason code.
+                    Correct the consumed quantities if they are wrong, or request the approval.
+                </div>
+                <div class="alert alert-info" role="alert" invisible="not is_supervisor">
+                    These components were consumed above the BoM tolerance. Choose a reason code for each of them to
+                    approve the difference. The approval, approver, reason and date are recorded in the Consumption Log.
+                </div>
+                <group invisible="not is_supervisor">
+                    <group>
+                        <field name="default_reason_id" options="{'no_create': True}"/>
+                    </group>
+                    <group>
+                        <field name="note" placeholder="Optional comment for all components"/>
+                    </group>
+                </group>
+                <field name="line_ids" nolabel="1">
+                    <list editable="bottom" create="false" delete="false">
+                        <field name="variance_id" column_invisible="True" force_save="1"/>
+                        <field name="currency_id" column_invisible="True"/>
+                        <field name="product_id"/>
+                        <field name="planned_qty"/>
+                        <field name="actual_qty"/>
+                        <field name="difference_qty"/>
+                        <field name="product_uom_id" groups="uom.group_uom" string="Unit"/>
+                        <field name="difference_percent" string="Diff. %" decoration-danger="1"/>
+                        <field name="tolerance_percent" string="Tol. %"/>
+                        <field name="difference_cost" string="Cost Impact"/>
+                        <field name="reason_id" column_invisible="not parent.is_supervisor"
+                               required="parent.is_supervisor" options="{'no_create': True}"/>
+                        <field name="note" column_invisible="not parent.is_supervisor"/>
+                    </list>
+                </field>
+                <footer>
+                    <button name="action_approve_and_produce" type="object" string="Approve &amp; Produce"
+                            class="btn-primary" invisible="not is_supervisor" data-hotkey="q"/>
+                    <button name="action_approve" type="object" string="Approve Only" class="btn-secondary"
+                            invisible="not is_supervisor"/>
+                    <button name="action_request_approval" type="object" string="Request Approval"
+                            class="btn-primary" invisible="is_supervisor" data-hotkey="q"/>
+                    <button string="Close" class="btn-secondary" special="cancel" data-hotkey="x"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>

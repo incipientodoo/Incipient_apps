@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="mail_activity_sample_approval" model="mail.activity.type">
+        <field name="name">Sample Approval</field>
+        <field name="summary">Approve sample above the cost limit</field>
+        <field name="res_model">sale.order</field>
+        <field name="icon">fa-check-square-o</field>
+        <field name="delay_count">1</field>
+        <field name="sequence">60</field>
+    </record>
+    <record id="mail_activity_sample_followup" model="mail.activity.type">
+        <field name="name">Sample Follow-up</field>
+        <field name="summary">Follow up the delivered sample with the customer</field>
+        <field name="res_model">sale.order</field>
+        <field name="icon">fa-phone</field>
+        <field name="sequence">61</field>
+    </record>
+    <record id="mail_activity_sample_outcome" model="mail.activity.type">
+        <field name="name">Sample Outcome</field>
+        <field name="summary">Record the sample outcome</field>
+        <field name="res_model">sale.order</field>
+        <field name="icon">fa-flag-checkered</field>
+        <field name="sequence">62</field>
+    </record>
+
+    <record id="ir_cron_sample_followup" model="ir.cron">
+        <field name="name">Sales: Sample follow-ups and outcomes</field>
+        <field name="model_id" ref="sale.model_sale_order"/>
+        <field name="state">code</field>
+        <field name="code">model._cron_sample_followup()</field>
+        <field name="user_id" ref="base.user_root"/>
+        <field name="interval_number">1</field>
+        <field name="interval_type">days</field>
+        <field name="active">True</field>
+    </record>
+
+    <!-- Configuration data (outcome reasons), editable under Sales > Configuration. -->
+    <data noupdate="1">
+        <record id="reason_failed_testing" model="sale.sample.outcome.reason">
+            <field name="name">Failed customer testing</field>
+            <field name="sequence">10</field>
+            <field name="outcome">not_converted</field>
+        </record>
+        <record id="reason_price" model="sale.sample.outcome.reason">
+            <field name="name">Price too high</field>
+            <field name="sequence">20</field>
+            <field name="outcome">not_converted</field>
+        </record>
+        <record id="reason_competitor" model="sale.sample.outcome.reason">
+            <field name="name">Chose a competitor</field>
+            <field name="sequence">30</field>
+            <field name="outcome">not_converted</field>
+        </record>
+        <record id="reason_project_cancelled" model="sale.sample.outcome.reason">
+            <field name="name">Customer project cancelled or postponed</field>
+            <field name="sequence">40</field>
+            <field name="outcome">both</field>
+        </record>
+        <record id="reason_no_response" model="sale.sample.outcome.reason">
+            <field name="name">No response from customer</field>
+            <field name="sequence">50</field>
+            <field name="outcome">not_converted</field>
+        </record>
+        <record id="reason_trial_running" model="sale.sample.outcome.reason">
+            <field name="name">Trial or production run in progress</field>
+            <field name="sequence">60</field>
+            <field name="outcome">still_testing</field>
+        </record>
+        <record id="reason_waiting_approval" model="sale.sample.outcome.reason">
+            <field name="name">Waiting for customer quality approval</field>
+            <field name="sequence">70</field>
+            <field name="outcome">still_testing</field>
+        </record>
+    </data>
+</odoo>

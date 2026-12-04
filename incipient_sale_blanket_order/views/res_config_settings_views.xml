@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="res_config_settings_view_form_inherit_blanket" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.inherit.sale.blanket</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="sale.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <block name="quotation_order_setting_container" position="after">
+                <block title="Sales Agreements" name="sale_blanket_setting_container">
+                    <setting id="blanket_planning_horizon" company_dependent="1" string="Planning Horizon"
+                             help="Unreleased agreement releases within this horizon are deducted as forecast demand in the reordering rules">
+                        <div class="mt8">
+                            <field name="blanket_planning_horizon" class="o_input w-25"/> days
+                        </div>
+                        <div class="mt8">
+                            <button name="%(incipient_sale_blanket_order.action_server_blanket_forecast)d"
+                                    icon="oi-arrow-right" type="action" string="Agreement Forecast Demand" class="btn-link"/>
+                        </div>
+                    </setting>
+                    <setting id="blanket_auto_release" company_dependent="1" string="Automatic Release"
+                             help="Default for new agreements: create release quotations automatically before the release date">
+                        <field name="blanket_auto_release"/>
+                        <div class="mt8">
+                            <field name="blanket_release_lead_days" class="o_input w-25"/> days before the release date
+                        </div>
+                    </setting>
+                    <setting id="blanket_consume_normal_orders" company_dependent="1" string="Normal Orders Consume Agreements"
+                             help="Confirmed sales orders for an agreement product of the same customer consume the agreement balance and its forecast, at the agreed price">
+                        <field name="blanket_consume_normal_orders"/>
+                    </setting>
+                </block>
+            </block>
+        </field>
+    </record>
+</odoo>

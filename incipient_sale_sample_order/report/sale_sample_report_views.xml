@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_sale_sample_report_pivot" model="ir.ui.view">
+        <field name="name">sale.sample.report.pivot</field>
+        <field name="model">sale.sample.report</field>
+        <field name="arch" type="xml">
+            <pivot string="Sample Analysis" sample="1">
+                <field name="product_id" type="row"/>
+                <field name="date" interval="quarter" type="col"/>
+                <field name="sample_count" type="measure"/>
+                <field name="converted_count" type="measure"/>
+                <field name="conversion_rate" type="measure" widget="float"/>
+                <field name="sample_cost" type="measure"/>
+                <field name="converted_revenue" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+
+    <record id="view_sale_sample_report_graph" model="ir.ui.view">
+        <field name="name">sale.sample.report.graph</field>
+        <field name="model">sale.sample.report</field>
+        <field name="arch" type="xml">
+            <graph string="Sample Analysis" type="bar" sample="1">
+                <field name="product_id"/>
+                <field name="conversion_rate" type="measure"/>
+            </graph>
+        </field>
+    </record>
+
+    <record id="view_sale_sample_report_list" model="ir.ui.view">
+        <field name="name">sale.sample.report.list</field>
+        <field name="model">sale.sample.report</field>
+        <field name="arch" type="xml">
+            <list string="Sample Analysis" create="0" edit="0" delete="0">
+                <field name="date" widget="date"/>
+                <field name="order_id"/>
+                <field name="partner_id"/>
+                <field name="product_id"/>
+                <field name="categ_id" optional="hide"/>
+                <field name="user_id" widget="many2one_avatar_user"/>
+                <field name="opportunity_id" optional="show"/>
+                <field name="quantity" optional="hide"/>
+                <field name="currency_id" column_invisible="True"/>
+                <field name="product_cost" sum="Total" optional="hide"/>
+                <field name="shipping_cost" sum="Total" optional="hide"/>
+                <field name="sample_cost" sum="Total"/>
+                <field name="delivery_date" optional="show"/>
+                <field name="converted_order_id" optional="show"/>
+                <field name="converted_revenue" sum="Total"/>
+                <field name="outcome_reason_id" optional="hide"/>
+                <field name="stage" widget="badge"
+                       decoration-info="stage in ('draft', 'to_deliver', 'in_window', 'still_testing')"
+                       decoration-warning="stage in ('to_approve', 'outcome_needed')"
+                       decoration-success="stage == 'converted'"
+                       decoration-danger="stage in ('rejected', 'not_converted')"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_sale_sample_report_search" model="ir.ui.view">
+        <field name="name">sale.sample.report.search</field>
+        <field name="model">sale.sample.report</field>
+        <field name="arch" type="xml">
+            <search string="Sample Analysis">
+                <field name="product_id"/>
+                <field name="categ_id"/>
+                <field name="partner_id"/>
+                <field name="user_id"/>
+                <field name="team_id"/>
+                <field name="opportunity_id"/>
+                <filter string="My Samples" name="my_samples" domain="[('user_id', '=', uid)]"/>
+                <separator/>
+                <filter string="Converted" name="converted" domain="[('converted_count', '=', 1)]"/>
+                <filter string="Not Converted Yet" name="not_converted" domain="[('converted_count', '=', 0)]"/>
+                <filter string="Outcome Needed" name="outcome_needed" domain="[('outcome', '=', 'outcome_needed')]"/>
+                <separator/>
+                <filter string="Sample Date" name="filter_date" date="date"/>
+                <filter string="Delivery Date" name="filter_delivery_date" date="delivery_date"/>
+                <group>
+                    <filter string="Product" name="group_product" context="{'group_by': 'product_id'}"/>
+                    <filter string="Product Category" name="group_categ" context="{'group_by': 'categ_id'}"/>
+                    <filter string="Customer" name="group_partner" context="{'group_by': 'partner_id'}"/>
+                    <filter string="Salesperson" name="group_user" context="{'group_by': 'user_id'}"/>
+                    <filter string="Sales Team" name="group_team" context="{'group_by': 'team_id'}"/>
+                    <filter string="Status" name="group_stage" context="{'group_by': 'stage'}"/>
+                    <filter string="Outcome Reason" name="group_reason" context="{'group_by': 'outcome_reason_id'}"/>
+                    <filter string="Sample Month" name="group_month" context="{'group_by': 'date:month'}"/>
+                    <filter string="Sample Quarter" name="group_quarter" context="{'group_by': 'date:quarter'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_sale_sample_report" model="ir.actions.act_window">
+        <field name="name">Sample Analysis</field>
+        <field name="res_model">sale.sample.report</field>
+        <field name="view_mode">pivot,graph,list</field>
+        <field name="search_view_id" ref="view_sale_sample_report_search"/>
+        <field name="context">{}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_empty_folder">No samples yet</p>
+            <p>Sample count, sample cost, conversion rate and revenue from converted samples by product, customer,
+                salesperson and period. Each row is one sampled product of a confirmed sample order.</p>
+        </field>
+    </record>
+</odoo>

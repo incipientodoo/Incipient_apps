@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="crm_lead_view_form_inherit_sample" model="ir.ui.view">
+        <field name="name">crm.lead.form.inherit.sample</field>
+        <field name="model">crm.lead</field>
+        <field name="inherit_id" ref="sale_crm.crm_case_form_view_oppor"/>
+        <field name="arch" type="xml">
+            <button name="action_sale_quotations_new" position="after">
+                <button string="New Sample" name="action_new_sample" type="object"
+                        groups="sales_team.group_sale_salesman" title="Create a sample order for this opportunity"
+                        invisible="type == 'lead' or probability == 0 and not active"/>
+            </button>
+            <button name="action_view_sale_quotation" position="before">
+                <button class="oe_stat_button" type="object" name="action_view_samples" icon="fa-flask"
+                        groups="sales_team.group_sale_salesman" invisible="type == 'lead'">
+                    <div class="o_field_widget o_stat_info">
+                        <span class="o_stat_value"><field name="sample_count"/></span>
+                        <span class="o_stat_text">Samples</span>
+                    </div>
+                </button>
+            </button>
+        </field>
+    </record>
+</odoo>
