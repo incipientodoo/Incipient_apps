@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="product_template_form_view_dual_uom" model="ir.ui.view">
+        <field name="name">product.template.form.incipient.dual.uom</field>
+        <field name="model">product.template</field>
+        <field name="inherit_id" ref="stock.view_template_property_form"/>
+        <field name="arch" type="xml">
+            <!-- General Information tab, right below Quantity On Hand -->
+            <xpath expr="//div[hasclass('o_row')][.//field[@name='qty_available']][.//span[@name='uom_span']]" position="after">
+                <field name="incipient_allowed_uom_ids" invisible="1"/>
+                <field name="incipient_secondary_uom_id" options="{'no_create': True}"
+                       placeholder="e.g. Bag (50 lb)" groups="uom.group_uom"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1" name="viewport" />
+    <title>Incipient Dual UoM - Secondary Unit on Orders &amp; Reports | Incipient Corp</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com" rel="preconnect" />
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;family=Instrument+Serif:ital@0;1&amp;display=swap"
+        rel="stylesheet" />
+    <!-- Bootstrap 5 CSS -->
+    <link href="index_file.css" rel="stylesheet"/>
+</head>
+
+<body style="font-family: 'Geist', system-ui, sans-serif; background-color: #F5F1E9; color: #0E0E0E;"
+    class="py-4 py-md-5">
+<div class="container p-0 overflow-hidden shadow-lg"
+     style="border-radius: 24px; border: 1px solid #E6E0D4; font-family: 'Geist', system-ui, sans-serif; scroll-behavior: smooth; background-color: #ffffff;">
+
+    <!-- BRAND HEADER -->
+    <header id="top"
+            class="d-flex flex-column flex-md-row align-items-center justify-content-between p-4 px-md-5 border-bottom gap-3" style="background-color: #ffffff; border-color: #E6E0D4;">
+        <div class="d-flex align-items-center gap-3">
+            <img src="incipient-corp.png" alt="Incipient Corp" style="height: 50px; object-fit: contain;">
+            <div class="border-start ps-3" style="border-color: #E6E0D4;">
+                <h1 class="h5 mb-1"
+                    style="font-family: 'Geist', system-ui, sans-serif; letter-spacing: -0.3px; color: #0E0E0E; font-weight: 600;">Dual
+                    UoM &amp; Secondary Unit</h1>
+                <span class="badge px-3 py-1 rounded-pill small"
+                      style="font-size: 11px; background-color: #0E0E0E; color: #ffffff; font-weight: 600;">Incipient Supply Chain Suite</span>
+            </div>
+        </div>
+        <div class="d-flex align-items-center gap-2">
+            <span style="background-color: #E64A19; color: #0E0E0E; padding: 6px 18px; border-radius: 100px; font-weight: 500; font-size: 12px; display: inline-block; font-family: 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: 0.08em;">Odoo 19.0 Ready</span>
+            <span style="background-color: transparent; color: #0E0E0E; border: 1px solid #0E0E0E; padding: 6px 18px; border-radius: 100px; font-weight: 500; font-size: 12px; display: inline-block; font-family: 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: 0.08em;">Enterprise Certified</span>
+        </div>
+    </header>
+
+    <!-- QUICK-NAV BAR -->
+    <nav class="d-flex align-items-center justify-content-center gap-2 py-2 px-3 border-bottom flex-wrap"
+         style="background-color: #F5F1E9; border-color: #E6E0D4;">
+        <a href="#overview"
+           class="px-3 py-1.5 rounded-pill text-decoration-none small border shadow-sm"
+           style="font-weight: 600; background-color: #ffffff; color: #0E0E0E; border-color: #E6E0D4;">Overview</a>
+        <a href="#impact"
+           class="px-3 py-1.5 rounded-pill text-decoration-none small border shadow-sm"
+           style="font-weight: 600; background-color: #ffffff; color: #0E0E0E; border-color: #E6E0D4;">Business Impact</a>
+        <a href="#features"
+           class="px-3 py-1.5 rounded-pill text-decoration-none small border shadow-sm"
+           style="font-weight: 600; background-color: #ffffff; color: #0E0E0E; border-color: #E6E0D4;">Feature Suite</a>
+        <a href="#walkthrough"
+           class="px-3 py-1.5 rounded-pill text-decoration-none small border shadow-sm"
+           style="font-weight: 600; background-color: #ffffff; color: #0E0E0E; border-color: #E6E0D4;">Walkthrough</a>
+        <a href="#faq" class="px-3 py-1.5 rounded-pill text-decoration-none small border shadow-sm"
+           style="font-weight: 600; background-color: #ffffff; color: #0E0E0E; border-color: #E6E0D4;">FAQ</a>
+        <a href="#support"
+           class="px-3 py-1.5 rounded-pill text-decoration-none small border shadow-sm"
+           style="font-weight: 600; background-color: #ffffff; color: #0E0E0E; border-color: #E6E0D4;">Support</a>
+    </nav>
+
+    <!-- EXECUTIVE HERO BANNER SECTION -->
+    <!-- EXECUTIVE HERO BANNER SECTION -->
+        <!-- EXECUTIVE HERO BANNER SECTION -->
+        <!-- EXECUTIVE HERO BANNER SECTION -->
+        <section id="overview" style="background-color: #0E0E0E; color: #ffffff; padding: 40px 30px; border-radius: 0 0 20px 20px; margin: 0 0 30px 0;">
+            <div class="row align-items-center g-4">
+                <div class="col-lg-8">
+                    <h1 style="color: #ffffff; font-family: 'Geist', system-ui, sans-serif; font-size: 34px; font-weight: 600; letter-spacing: -0.5px; margin-bottom: 16px; line-height: 1.2;">
+                        Every Quantity<br><span style="font-family: 'Instrument Serif', serif; font-style: italic; font-weight: 400; color: #E64A19; font-size: 42px;">in Two Units</span>
+                    </h1>
+                    <p style="color: #c9c2b5; font-size: 16px; line-height: 1.6; max-width: 680px; margin-bottom: 24px;">
+                        Pick one secondary unit per product, such as Bag (50 lb) for a product stocked in lb, and see the converted quantity beside the main one: 2,000 lb / 40.00 Bag. It appears on sales orders, purchase orders, transfers, manufacturing orders and their printed documents, using the standard Odoo unit conversions.
+                    </p>
+                    <div style="display:flex">
+                        <span style="background-color: #1c1c1c; color: #ffffff; border: 1px solid #333333; padding: 8px 16px; border-radius: 8px; font-size: 13px; font-weight: 600; display: inline-block;">✓ Community Edition</span>
+                        <span style="background-color: #1c1c1c; color: #ffffff; border: 1px solid #333333; padding: 8px 16px; border-radius: 8px; font-size: 13px; font-weight: 600; display: inline-block;">✓ Enterprise Edition</span>
+                        <span style="background-color: #1c1c1c; color: #ffffff; border: 1px solid #333333; padding: 8px 16px; border-radius: 8px; font-size: 13px; font-weight: 600; display: inline-block;">✓ Odoo.sh Cloud</span>
+                    </div>
+                </div>
+                <div class="col-lg-4">
+                    <div style="background-color: #161616; border: 1px solid #333333; padding: 24px; border-radius: 16px; text-align: center;">
+                        <h4 style="color: #ffffff; font-family: 'Geist', system-ui, sans-serif; font-size: 18px; font-weight: 600; margin-bottom: 8px;">Need Setup Assistance?</h4>
+                        <p style="color: #c9c2b5; font-size: 13px; margin-bottom: 16px; line-height: 1.5;">Free pre-sales consultation and lifetime support for every installation.</p>
+                        <a href="mailto:support@incipientcorp.com" style="background-color: #E64A19; color: #0E0E0E; font-family: 'JetBrains Mono', monospace; font-weight: 500; padding: 12px 20px; border-radius: 8px; display: block; text-decoration: none; text-transform: uppercase; letter-spacing: 0.08em;">Contact Technical Support</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- EXECUTIVE HIGHLIGHTS & KEY CAPABILITIES CARDS -->
+        <section class="p-4 p-md-5 border-bottom" style="background-color: #F5F1E9; border-color: #E6E0D4;">
+            <div class="text-center mb-5">
+                <span class="badge px-3 py-1.5 rounded-pill mb-2" style="font-weight: 500; background-color: #E64A19; color: #0E0E0E; border-radius: 100px; font-family: 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: 0.08em;">KEY ADVANTAGES</span>
+                <h3 class="h2" style="font-family: 'Geist', system-ui, sans-serif; font-weight: 600; color: #0E0E0E;">Two Units, Zero Hand <span style="font-family: 'Instrument Serif', serif; font-style: italic; font-weight: 400; color: #E64A19;">Conversion</span></h3>
+                <p style="color: #7a766e;">See weight and handling units together, wherever you work with quantities</p>
+            </div>
+
+            <div class="row g-4 justify-content-center">
+                <div class="col-lg-4 col-md-6">
+                    <div class="p-4 rounded-4 border shadow-sm h-100 position-relative overflow-hidden" style="background-color: #ffffff; border-color: #E6E0D4;">
+                        <div class="d-flex align-items-center gap-3 mb-3">
+                            <div class="d-flex align-items-center justify-content-center rounded-3 shadow-sm" style="width: 48px; height: 48px; font-size: 20px; font-weight: 600; color: #ffffff; background: #E64A19;">
+                                🧩
+                            </div>
+                            <div>
+                                <h4 class="h5 mb-0" style="font-family: 'Geist', system-ui, sans-serif; font-weight: 600; color: #0E0E0E;">One Field Setup</h4>
+                                <span class="badge border rounded-pill" style="background-color: #E64A19; color: #0E0E0E; border-radius: 100px; font-family: 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: 0.08em; font-weight: 500;">Secondary Unit per Product</span>
+                            </div>
+                        </div>
+                        <p class="small mb-0" style="line-height: 1.6; color: #55524c;">
+                            Choose the secondary unit once on the product. Every document picks it up automatically, with no conversion table to maintain.
+                        </p>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="p-4 rounded-4 border shadow-sm h-100 position-relative overflow-hidden" style="background-color: #ffffff; border-color: #E6E0D4;">
+                        <div class="d-flex align-items-center gap-3 mb-3">
+                            <div class="d-flex align-items-center justify-content-center rounded-3 shadow-sm" style="width: 48px; height: 48px; font-size: 20px; font-weight: 600; color: #ffffff; background: #E64A19;">
+                                ⚖️
+                            </div>
+                            <div>
+                                <h4 class="h5 mb-0" style="font-family: 'Geist', system-ui, sans-serif; font-weight: 600; color: #0E0E0E;">Side-by-Side Units</h4>
+                                <span class="badge border rounded-pill" style="background-color: #E64A19; color: #0E0E0E; border-radius: 100px; font-family: 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: 0.08em; font-weight: 500;">2,000 lb / 40 Bags</span>
+                            </div>
+                        </div>
+                        <p class="small mb-0" style="line-height: 1.6; color: #55524c;">
+                            Order lines, transfers and manufacturing orders show the converted quantity next to the main unit, always in sync with it.
+                        </p>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="p-4 rounded-4 border shadow-sm h-100 position-relative overflow-hidden" style="background-color: #ffffff; border-color: #E6E0D4;">
+                        <div class="d-flex align-items-center gap-3 mb-3">
+                            <div class="d-flex align-items-center justify-content-center rounded-3 shadow-sm" style="width: 48px; height: 48px; font-size: 20px; font-weight: 600; color: #ffffff; background: #E64A19;">
+                                🖨️
+                            </div>
+                            <div>
+                                <h4 class="h5 mb-0" style="font-family: 'Geist', system-ui, sans-serif; font-weight: 600; color: #0E0E0E;">Printed Both Ways</h4>
+                                <span class="badge border rounded-pill" style="background-color: #E64A19; color: #0E0E0E; border-radius: 100px; font-family: 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: 0.08em; font-weight: 500;">Orders, Slips &amp; MOs</span>
+                            </div>
+                        </div>
+                        <p class="small mb-0" style="line-height: 1.6; color: #55524c;">
+                            Quotations, purchase orders, delivery slips, picking operations and production orders print the secondary quantity under the main one.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PROBLEM VS SOLUTION COMPARISON -->
+        <section id="impact" class="p-4 p-md-5">
+            <div class="text-center mb-5">
+                <span class="badge px-3 py-1.5 rounded-pill mb-2" style="font-weight: 500; background-color: #E64A19; color: #0E0E0E; border-radius: 100px; font-family: 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: 0.08em;">OPERATIONAL IMPACT</span>
+                <h3 class="h2" style="font-family: 'Geist', system-ui, sans-serif; font-weight: 600; color: #0E0E0E;">From Mental Math to Clear <span style="font-family: 'Instrument Serif', serif; font-style: italic; font-weight: 400; color: #E64A19;">Quantities</span></h3>
+                <p style="color: #7a766e;">How Dual UoM &amp; Secondary Unit removes conversion errors</p>
+            </div>
+
+            <div class="row g-4">
+                <div class="col-md-6">
+                    <div class="p-4 p-md-5 rounded-4 border h-100 shadow-sm" style="background-color: #F5F1E9; border-color: #7a766e;">
+                        <div class="d-flex align-items-center gap-2 mb-3">
+                            <span class="badge rounded-pill px-3 py-1" style="background-color: #E64A19; color: #0E0E0E; font-weight: 500; border-radius: 100px; font-family: 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: 0.08em;">WITHOUT APP</span>
+                            <h4 class="h5 mb-0" style="font-family: 'Geist', system-ui, sans-serif; font-weight: 600; color: #0E0E0E;">Manual Unit Conversion</h4>
+                        </div>
+                        <ul class="list-unstyled small mb-0 d-flex flex-column gap-2" style="line-height: 1.6; color: #55524c;">
+                            <li class="d-flex align-items-start gap-2">
+                                <span style="color: #0E0E0E; font-weight: 600;">✕</span>
+                                <span>Sales, buyers, planners and pickers convert between bags and lb by hand, causing picking and production errors.</span>
+                            </li>
+                            <li class="d-flex align-items-start gap-2">
+                                <span style="color: #0E0E0E; font-weight: 600;">✕</span>
+                                <span>Odoo only shows the unit a line was entered in: a 2,000 lb line never tells the warehouse it means 40 bags.</span>
+                            </li>
+                            <li class="d-flex align-items-start gap-2">
+                                <span style="color: #0E0E0E; font-weight: 600;">✕</span>
+                                <span>Printed documents only show weight, so drivers and warehouse staff recalculate bag counts on the floor.</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="p-4 p-md-5 rounded-4 border h-100 shadow-sm" style="background-color: #0E0E0E; color: #ffffff; border-color: #0E0E0E;">
+                        <div class="d-flex align-items-center gap-2 mb-3">
+                            <span class="badge rounded-pill px-3 py-1" style="font-weight: 500; background-color: #E64A19; color: #0E0E0E; border-radius: 100px; font-family: 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: 0.08em;">WITH INCIPIENT APP</span>
+                            <h4 class="h5 mb-0" style="font-family: 'Geist', system-ui, sans-serif; font-weight: 600; color: #ffffff;">Both Units Everywhere</h4>
+                        </div>
+                        <ul class="list-unstyled small mb-0 d-flex flex-column gap-2" style="line-height: 1.6; color: #c9c2b5;">
+                            <li class="d-flex align-items-start gap-2">
+                                <span style="color: #E64A19; font-weight: 600;">✓</span>
+                                <span>Every sales line, purchase line, transfer and manufacturing order shows the quantity in the secondary unit too.</span>
+                            </li>
+                            <li class="d-flex align-items-start gap-2">
+                                <span style="color: #E64A19; font-weight: 600;">✓</span>
+                                <span>Conversions come from the standard Odoo units, so they always match what Odoo uses elsewhere.</span>
+                            </li>
+                            <li class="d-flex align-items-start gap-2">
+                                <span style="color: #E64A19; font-weight: 600;">✓</span>
+                                <span>Quotations, purchase orders, delivery slips, picking lists and production orders print both units.</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FEATURE SUITE -->
+        <section id="features" class="p-4 p-md-5 border-top border-bottom" style="background-color: #F5F1E9; border-color: #E6E0D4;">
+            <div class="text-center mb-5">
+                <span class="badge px-3 py-1.5 rounded-pill mb-2" style="font-weight: 500; background-color: #E64A19; color: #0E0E0E; border-radius: 100px; font-family: 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: 0.08em;">EXTENSIVE CAPABILITIES</span>
+                <h3 class="h2" style="font-family: 'Geist', system-ui, sans-serif; font-weight: 600; color: #0E0E0E;">Comprehensive Feature <span style="font-family: 'Instrument Serif', serif; font-style: italic; font-weight: 400; color: #E64A19;">Suite</span></h3>
+                <p style="color: #7a766e;">9 Core capabilities for working in two units across sales, purchase, inventory and manufacturing</p>
+            </div>
+
+            <div class="row g-4">
+                <div class="col-lg-4 col-md-6">
+                    <div class="p-4 rounded-4 border shadow-sm h-100" style="background-color: #ffffff; border-color: #E6E0D4;">
+                        <div class="d-flex align-items-center gap-2.5 mb-3">
+                            <span class="badge rounded-circle p-2" style="width: 12px; height: 12px; background-color: #E64A19;"></span>
+                            <h5 class="mb-0" style="font-family: 'Geist', system-ui, sans-serif; font-weight: 600; color: #0E0E0E;">One Field, Smart Dropdown</h5>
+                        </div>
+                        <p class="small mb-0" style="line-height: 1.6; color: #55524c;">A single Secondary Unit field on the product General Information tab, right below Quantity On Hand. It only proposes units of the same kind as the product unit (g, kg, oz, ton for lb; Pack of 6 for Units), so every choice has a valid conversion.</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="p-4 rounded-4 border shadow-sm h-100" style="background-color: #ffffff; border-color: #E6E0D4;">
+                        <div class="d-flex align-items-center gap-2.5 mb-3">
+                            <span class="badge rounded-circle p-2" style="width: 12px; height: 12px; background-color: #E64A19;"></span>
+                            <h5 class="mb-0" style="font-family: 'Geist', system-ui, sans-serif; font-weight: 600; color: #0E0E0E;">Built on Standard Units</h5>
+                        </div>
+                        <p class="small mb-0" style="line-height: 1.6; color: #55524c;">Uses Odoo 19 units and packagings defined in Units &amp; Packagings. No extra conversion table, nothing to keep in sync.</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="p-4 rounded-4 border shadow-sm h-100" style="background-color: #ffffff; border-color: #E6E0D4;">
+                        <div class="d-flex align-items-center gap-2.5 mb-3">
+                            <span class="badge rounded-circle p-2" style="width: 12px; height: 12px; background-color: #E64A19;"></span>
+                            <h5 class="mb-0" style="font-family: 'Geist', system-ui, sans-serif; font-weight: 600; color: #0E0E0E;">Sales Order Lines</h5>
+                        </div>
+                        <p class="small mb-0" style="line-height: 1.6; color: #55524c;">A Secondary column shows the converted quantity and unit on every quotation and sales order line.</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="p-4 rounded-4 border shadow-sm h-100" style="background-color: #ffffff; border-color: #E6E0D4;">
+                        <div class="d-flex align-items-center gap-2.5 mb-3">
+                            <span class="badge rounded-circle p-2" style="width: 12px; height: 12px; background-color: #E64A19;"></span>
+                            <h5 class="mb-0" style="font-family: 'Geist', system-ui, sans-serif; font-weight: 600; color: #0E0E0E;">Purchase Order Lines</h5>
+                        </div>
+                        <p class="small mb-0" style="line-height: 1.6; color: #55524c;">RFQs and purchase orders show the converted quantity next to the ordered quantity and unit.</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="p-4 rounded-4 border shadow-sm h-100" style="background-color: #ffffff; border-color: #E6E0D4;">
+                        <div class="d-flex align-items-center gap-2.5 mb-3">
+                            <span class="badge rounded-circle p-2" style="width: 12px; height: 12px; background-color: #E64A19;"></span>
+                            <h5 class="mb-0" style="font-family: 'Geist', system-ui, sans-serif; font-weight: 600; color: #0E0E0E;">Transfers</h5>
+                        </div>
+                        <p class="small mb-0" style="line-height: 1.6; color: #55524c;">Receipts, deliveries and internal transfers show the secondary demand and the secondary quantity done.</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="p-4 rounded-4 border shadow-sm h-100" style="background-color: #ffffff; border-color: #E6E0D4;">
+                        <div class="d-flex align-items-center gap-2.5 mb-3">
+                            <span class="badge rounded-circle p-2" style="width: 12px; height: 12px; background-color: #E64A19;"></span>
+                            <h5 class="mb-0" style="font-family: 'Geist', system-ui, sans-serif; font-weight: 600; color: #0E0E0E;">Manufacturing Orders</h5>
+                        </div>
+                        <p class="small mb-0" style="line-height: 1.6; color: #55524c;">The manufacturing order form and list show the quantity to produce in the secondary unit.</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="p-4 rounded-4 border shadow-sm h-100" style="background-color: #ffffff; border-color: #E6E0D4;">
+                        <div class="d-flex align-items-center gap-2.5 mb-3">
+                            <span class="badge rounded-circle p-2" style="width: 12px; height: 12px; background-color: #E64A19;"></span>
+                            <h5 class="mb-0" style="font-family: 'Geist', system-ui, sans-serif; font-weight: 600; color: #0E0E0E;">Printed Documents</h5>
+                        </div>
+                        <p class="small mb-0" style="line-height: 1.6; color: #55524c;">Quotations, sales orders, RFQs, purchase orders, delivery slips, picking operations and production orders print both units, without repeating a packaging line Odoo already prints.</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="p-4 rounded-4 border shadow-sm h-100" style="background-color: #ffffff; border-color: #E6E0D4;">
+                        <div class="d-flex align-items-center gap-2.5 mb-3">
+                            <span class="badge rounded-circle p-2" style="width: 12px; height: 12px; background-color: #E64A19;"></span>
+                            <h5 class="mb-0" style="font-family: 'Geist', system-ui, sans-serif; font-weight: 600; color: #0E0E0E;">Stock Reports</h5>
+                        </div>
+                        <p class="small mb-0" style="line-height: 1.6; color: #55524c;">Inventory &gt; Reporting &gt; Stock and Locations show the on-hand quantity in the secondary unit, e.g. 40.00 Bag (50 lb) next to 2,000 lb.</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="p-4 rounded-4 border shadow-sm h-100" style="background-color: #ffffff; border-color: #E6E0D4;">
+                        <div class="d-flex align-items-center gap-2.5 mb-3">
+                            <span class="badge rounded-circle p-2" style="width: 12px; height: 12px; background-color: #E64A19;"></span>
+                            <h5 class="mb-0" style="font-family: 'Geist', system-ui, sans-serif; font-weight: 600; color: #0E0E0E;">Stored for Reporting</h5>
+                        </div>
+                        <p class="small mb-0" style="line-height: 1.6; color: #55524c;">Secondary quantities are stored on order lines, stock moves and manufacturing orders, so you can group, filter and export by them.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- VISUAL WALKTHROUGH -->
+        <section id="walkthrough" class="p-4 p-md-5">
+            <div class="text-center mb-5">
+                <span class="badge px-3 py-1.5 rounded-pill mb-2" style="font-weight: 500; background-color: #E64A19; color: #0E0E0E; border-radius: 100px; font-family: 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: 0.08em;">INTERFACE SHOWCASE</span>
+                <h3 class="h2" style="font-family: 'Geist', system-ui, sans-serif; font-weight: 600; color: #0E0E0E;">Step-by-Step Visual <span style="font-family: 'Instrument Serif', serif; font-style: italic; font-weight: 400; color: #E64A19;">Walkthrough</span></h3>
+                <p style="color: #7a766e;">How Dual UoM &amp; Secondary Unit operates in Odoo</p>
+            </div>
+
+            <!-- Step 1 -->
+            <div class="row align-items-center g-4 mb-5 pb-5 border-bottom" style="border-color: #E6E0D4;">
+                <div class="col-lg-5">
+                    <span class="px-3 py-1 rounded-pill small mb-2 d-inline-block" style="font-weight: 500; background-color: #E64A19; color: #0E0E0E; font-size: 13px; border-radius: 50px; font-family: 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: 0.08em;">Step 01</span>
+                    <h4 class="h3 mb-3" style="font-family: 'Geist', system-ui, sans-serif; font-weight: 600; color: #0E0E0E;">Create the Handling Units</h4>
+                    <p class="mb-3" style="line-height: 1.6; color: #3b3934;">Go to <strong>Inventory &gt; Configuration &gt; Units &amp; Packagings</strong> and create the units you handle relative to the stock unit, e.g. <strong>Bag (50 lb)</strong> with Quantity <strong>50 lb</strong>.</p>
+                    <p class="small mb-0" style="line-height: 1.6; color: #55524c;">The <em>Units of Measure &amp; Packagings</em> setting must be enabled. Existing units can be reused as they are.</p>
+                </div>
+                <div class="col-lg-7">
+                    <div class="p-2 rounded-4 border shadow-sm" style="background-color: #ffffff; border-color: #E6E0D4;">
+                        <img src="assets/screenshots/step_1.png" alt="Create the Handling Units" class="img-fluid rounded-3 w-100" onerror="this.onerror=null; this.src='incipient-corp.png';">
+                    </div>
+                </div>
+            </div>
+            <!-- Step 2 -->
+            <div class="row align-items-center g-4 mb-5 pb-5 border-bottom flex-lg-row-reverse" style="border-color: #E6E0D4;">
+                <div class="col-lg-5">
+                    <span class="px-3 py-1 rounded-pill small mb-2 d-inline-block" style="font-weight: 500; background-color: #E64A19; color: #0E0E0E; font-size: 13px; border-radius: 50px; font-family: 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: 0.08em;">Step 02</span>
+                    <h4 class="h3 mb-3" style="font-family: 'Geist', system-ui, sans-serif; font-weight: 600; color: #0E0E0E;">Set the Secondary Unit</h4>
+                    <p class="mb-3" style="line-height: 1.6; color: #3b3934;">Open <strong>Inventory &gt; Products &gt; Products</strong>, select a product and, on the <strong>General Information</strong> tab, choose the <strong>Secondary Unit</strong> right below <strong>Quantity On Hand</strong>, e.g. <strong>Bag (50 lb)</strong>.</p>
+                    <p class="small mb-0" style="line-height: 1.6; color: #55524c;">The dropdown only lists units sharing the product unit's reference: for lb, g, kg, oz, ton and any bag or pallet defined in lb; for Units, Pack of 6.</p>
+                </div>
+                <div class="col-lg-7">
+                    <div class="p-2 rounded-4 border shadow-sm" style="background-color: #ffffff; border-color: #E6E0D4;">
+                        <img src="assets/screenshots/step_2.png" alt="Set the Secondary Unit" class="img-fluid rounded-3 w-100" onerror="this.onerror=null; this.src='incipient-corp.png';">
+                    </div>
+                </div>
+            </div>
+            <!-- Step 3 -->
+            <div class="row align-items-center g-4 mb-5 pb-5 border-bottom" style="border-color: #E6E0D4;">
+                <div class="col-lg-5">
+                    <span class="px-3 py-1 rounded-pill small mb-2 d-inline-block" style="font-weight: 500; background-color: #E64A19; color: #0E0E0E; font-size: 13px; border-radius: 50px; font-family: 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: 0.08em;">Step 03</span>
+                    <h4 class="h3 mb-3" style="font-family: 'Geist', system-ui, sans-serif; font-weight: 600; color: #0E0E0E;">Sales Order in Both Units</h4>
+                    <p class="mb-3" style="line-height: 1.6; color: #3b3934;">In <strong>Sales &gt; Orders</strong>, enter a line of <strong>2,000 lb</strong>. The <strong>Secondary</strong> column shows <strong>40.00 Bag (50 lb)</strong> on the same line.</p>
+                    <p class="small mb-0" style="line-height: 1.6; color: #55524c;">The secondary quantity follows every change of quantity or unit on the line.</p>
+                </div>
+                <div class="col-lg-7">
+                    <div class="p-2 rounded-4 border shadow-sm" style="background-color: #ffffff; border-color: #E6E0D4;">
+                        <img src="assets/screenshots/step_3.png" alt="Sales Order in Both Units" class="img-fluid rounded-3 w-100" onerror="this.onerror=null; this.src='incipient-corp.png';">
+                    </div>
+                </div>
+            </div>
+            <!-- Step 4 -->
+            <div class="row align-items-center g-4 mb-5 pb-5 border-bottom flex-lg-row-reverse" style="border-color: #E6E0D4;">
+                <div class="col-lg-5">
+                    <span class="px-3 py-1 rounded-pill small mb-2 d-inline-block" style="font-weight: 500; background-color: #E64A19; color: #0E0E0E; font-size: 13px; border-radius: 50px; font-family: 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: 0.08em;">Step 04</span>
+                    <h4 class="h3 mb-3" style="font-family: 'Geist', system-ui, sans-serif; font-weight: 600; color: #0E0E0E;">Purchase Orders and Transfers</h4>
+                    <p class="mb-3" style="line-height: 1.6; color: #3b3934;">In <strong>Purchase &gt; Orders</strong>, RFQs and purchase orders show the <strong>Secondary</strong> column next to the ordered quantity: <strong>1,000 lb = 20.00 Bag (50 lb)</strong>.</p>
+                    <p class="small mb-0" style="line-height: 1.6; color: #55524c;">On receipts and deliveries, <strong>Secondary Demand</strong> and <strong>Secondary Quantity</strong> show the planned and the done quantity, so warehouse staff see how many bags to receive or pick.</p>
+                </div>
+                <div class="col-lg-7">
+                    <div class="p-2 rounded-4 border shadow-sm" style="background-color: #ffffff; border-color: #E6E0D4;">
+                        <img src="assets/screenshots/step_4.png" alt="Purchase Orders and Transfers" class="img-fluid rounded-3 w-100" onerror="this.onerror=null; this.src='incipient-corp.png';">
+                    </div>
+                </div>
+            </div>
+            <!-- Step 5 -->
+            <div class="row align-items-center g-4 mb-5 pb-5 border-bottom" style="border-color: #E6E0D4;">
+                <div class="col-lg-5">
+                    <span class="px-3 py-1 rounded-pill small mb-2 d-inline-block" style="font-weight: 500; background-color: #E64A19; color: #0E0E0E; font-size: 13px; border-radius: 50px; font-family: 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: 0.08em;">Step 05</span>
+                    <h4 class="h3 mb-3" style="font-family: 'Geist', system-ui, sans-serif; font-weight: 600; color: #0E0E0E;">Manufacturing Orders</h4>
+                    <p class="mb-3" style="line-height: 1.6; color: #3b3934;">In <strong>Manufacturing &gt; Operations &gt; Manufacturing Orders</strong>, the <strong>Secondary Qty</strong> field shows the quantity to produce in the secondary unit, e.g. <strong>4.00 Bag (50 lb)</strong> for 200 lb.</p>
+                    <p class="small mb-0" style="line-height: 1.6; color: #55524c;">The manufacturing order list has a <strong>Secondary</strong> column as well.</p>
+                </div>
+                <div class="col-lg-7">
+                    <div class="p-2 rounded-4 border shadow-sm" style="background-color: #ffffff; border-color: #E6E0D4;">
+                        <img src="assets/screenshots/step_5.png" alt="Manufacturing Orders" class="img-fluid rounded-3 w-100" onerror="this.onerror=null; this.src='incipient-corp.png';">
+                    </div>
+                </div>
+            </div>
+            <!-- Step 6 -->
+            <div class="row align-items-center g-4 mb-5 pb-5 border-bottom flex-lg-row-reverse" style="border-color: #E6E0D4;">
+                <div class="col-lg-5">
+                    <span class="px-3 py-1 rounded-pill small mb-2 d-inline-block" style="font-weight: 500; background-color: #E64A19; color: #0E0E0E; font-size: 13px; border-radius: 50px; font-family: 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: 0.08em;">Step 06</span>
+                    <h4 class="h3 mb-3" style="font-family: 'Geist', system-ui, sans-serif; font-weight: 600; color: #0E0E0E;">Stock Reports</h4>
+                    <p class="mb-3" style="line-height: 1.6; color: #3b3934;">Open <strong>Inventory &gt; Reporting &gt; Stock</strong> to see <strong>On Hand (Secondary)</strong> for every product, e.g. <strong>5,000 lb = 100.00 Bag (50 lb)</strong>, or <strong>Inventory &gt; Reporting &gt; Locations</strong> to see it per location, lot and package.</p>
+                    <p class="small mb-0" style="line-height: 1.6; color: #55524c;">An optional <strong>Free to Use (Secondary)</strong> column is available in the Stock report.</p>
+                </div>
+                <div class="col-lg-7">
+                    <div class="p-2 rounded-4 border shadow-sm" style="background-color: #ffffff; border-color: #E6E0D4;">
+                        <img src="assets/screenshots/step_6.png" alt="Stock Reports" class="img-fluid rounded-3 w-100" onerror="this.onerror=null; this.src='incipient-corp.png';">
+                    </div>
+                </div>
+            </div>
+            <!-- Step 7 -->
+            <div class="row align-items-center g-4 mb-5 pb-5 border-bottom" style="border-color: #E6E0D4;">
+                <div class="col-lg-5">
+                    <span class="px-3 py-1 rounded-pill small mb-2 d-inline-block" style="font-weight: 500; background-color: #E64A19; color: #0E0E0E; font-size: 13px; border-radius: 50px; font-family: 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: 0.08em;">Step 07</span>
+                    <h4 class="h3 mb-3" style="font-family: 'Geist', system-ui, sans-serif; font-weight: 600; color: #0E0E0E;">Printed Documents</h4>
+                    <p class="mb-3" style="line-height: 1.6; color: #3b3934;">Print a <strong>Quotation / Order</strong>, <strong>Purchase Order</strong>, <strong>Delivery Slip</strong>, <strong>Picking Operations</strong> or <strong>Production Order</strong>.</p>
+                    <p class="small mb-0" style="line-height: 1.6; color: #55524c;">Each quantity prints in the main unit with the secondary quantity underneath, e.g. <em>2000 lb</em> above <em>40.00 Bag (50 lb)</em>.</p>
+                </div>
+                <div class="col-lg-7">
+                    <div class="p-2 rounded-4 border shadow-sm" style="background-color: #ffffff; border-color: #E6E0D4;">
+                        <img src="assets/screenshots/step_7.png" alt="Printed Documents" class="img-fluid rounded-3 w-100" onerror="this.onerror=null; this.src='incipient-corp.png';">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FAQ ACCORDION ITEMS -->
+        <section id="faq" class="p-4 p-md-5 border-top" style="background-color: #F5F1E9; border-color: #E6E0D4;">
+            <div class="text-center mb-5">
+                <h3 class="h2" style="font-family: 'Geist', system-ui, sans-serif; font-weight: 600; color: #0E0E0E;">Frequently Asked <span style="font-family: 'Instrument Serif', serif; font-style: italic; font-weight: 400; color: #E64A19;">Questions</span></h3>
+                <p style="color: #7a766e;">Click any question below to expand or collapse details</p>
+            </div>
+            <div class="row justify-content-center">
+                <div class="col-lg-10">
+
+            <details open style="margin-bottom: 16px; border: 1px solid #E6E0D4; border-radius: 12px; background-color: #ffffff;">
+                <summary style="background-color: #0E0E0E; color: #F5F1E9; font-family: 'Geist', system-ui, sans-serif; font-weight: 600; padding: 14px 20px; font-size: 15px; border-left: 4px solid #E64A19;">
+                    1. Is Dual UoM &amp; Secondary Unit compatible with Odoo Enterprise, Community, and Odoo.sh?
+                </summary>
+                <div style="color: #3b3934; font-size: 14px; line-height: 1.6; padding: 16px 20px; border-top: 1px solid #E6E0D4; background-color: #ffffff;">
+                    Yes. The module only depends on the standard Sales, Purchase, Inventory and Manufacturing apps, and works on Community Edition, Enterprise Edition and Odoo.sh.
+                </div>
+            </details>
+            <details style="margin-bottom: 16px; border: 1px solid #E6E0D4; border-radius: 12px; background-color: #ffffff;">
+                <summary style="background-color: #0E0E0E; color: #F5F1E9; font-family: 'Geist', system-ui, sans-serif; font-weight: 600; padding: 14px 20px; font-size: 15px; border-left: 4px solid #E64A19;">
+                    2. Do I need to create new units of measure?
+                </summary>
+                <div style="color: #3b3934; font-size: 14px; line-height: 1.6; padding: 16px 20px; border-top: 1px solid #E6E0D4; background-color: #ffffff;">
+                    Only for the handling units you do not have yet. Create them in Inventory &gt; Configuration &gt; Units &amp; Packagings, relative to the stock unit, e.g. Bag (50 lb) = 50 lb. Then select them on each product.
+                </div>
+            </details>
+            <details style="margin-bottom: 16px; border: 1px solid #E6E0D4; border-radius: 12px; background-color: #ffffff;">
+                <summary style="background-color: #0E0E0E; color: #F5F1E9; font-family: 'Geist', system-ui, sans-serif; font-weight: 600; padding: 14px 20px; font-size: 15px; border-left: 4px solid #E64A19;">
+                    3. Which units can I choose as secondary unit?
+                </summary>
+                <div style="color: #3b3934; font-size: 14px; line-height: 1.6; padding: 16px 20px; border-top: 1px solid #E6E0D4; background-color: #ffffff;">
+                    Units sharing the product unit's reference: for a product in lb, g, kg, oz, ton and any bag or pallet defined in lb; for a product in Units, Pack of 6. Units that cannot be converted, and the product unit itself, are never proposed.
+                </div>
+            </details>
+            <details style="margin-bottom: 16px; border: 1px solid #E6E0D4; border-radius: 12px; background-color: #ffffff;">
+                <summary style="background-color: #0E0E0E; color: #F5F1E9; font-family: 'Geist', system-ui, sans-serif; font-weight: 600; padding: 14px 20px; font-size: 15px; border-left: 4px solid #E64A19;">
+                    4. Does the module change quantities or stock?
+                </summary>
+                <div style="color: #3b3934; font-size: 14px; line-height: 1.6; padding: 16px 20px; border-top: 1px solid #E6E0D4; background-color: #ffffff;">
+                    No. It only displays and prints the converted quantity. Ordered, reserved, done and invoiced quantities, prices and stock valuation stay exactly as in standard Odoo.
+                </div>
+            </details>
+            <details style="margin-bottom: 16px; border: 1px solid #E6E0D4; border-radius: 12px; background-color: #ffffff;">
+                <summary style="background-color: #0E0E0E; color: #F5F1E9; font-family: 'Geist', system-ui, sans-serif; font-weight: 600; padding: 14px 20px; font-size: 15px; border-left: 4px solid #E64A19;">
+                    5. Are secondary quantities rounded?
+                </summary>
+                <div style="color: #3b3934; font-size: 14px; line-height: 1.6; padding: 16px 20px; border-top: 1px solid #E6E0D4; background-color: #ffffff;">
+                    No. They are the exact conversion of the main quantity, e.g. 163.5 lb shows as 3.27 Bag (50 lb).
+                </div>
+            </details>
+            <details style="margin-bottom: 16px; border: 1px solid #E6E0D4; border-radius: 12px; background-color: #ffffff;">
+                <summary style="background-color: #0E0E0E; color: #F5F1E9; font-family: 'Geist', system-ui, sans-serif; font-weight: 600; padding: 14px 20px; font-size: 15px; border-left: 4px solid #E64A19;">
+                    6. What if a line is already entered in the secondary unit?
+                </summary>
+                <div style="color: #3b3934; font-size: 14px; line-height: 1.6; padding: 16px 20px; border-top: 1px solid #E6E0D4; background-color: #ffffff;">
+                    The secondary column shows the same quantity, and printed documents do not repeat it: Odoo already prints the quantity in the product unit underneath.
+                </div>
+            </details>
+            <details style="margin-bottom: 16px; border: 1px solid #E6E0D4; border-radius: 12px; background-color: #ffffff;">
+                <summary style="background-color: #0E0E0E; color: #F5F1E9; font-family: 'Geist', system-ui, sans-serif; font-weight: 600; padding: 14px 20px; font-size: 15px; border-left: 4px solid #E64A19;">
+                    7. What happens for products without a secondary unit?
+                </summary>
+                <div style="color: #3b3934; font-size: 14px; line-height: 1.6; padding: 16px 20px; border-top: 1px solid #E6E0D4; background-color: #ffffff;">
+                    Nothing changes: the secondary columns stay empty and documents print as usual.
+                </div>
+            </details>
+            <details style="margin-bottom: 16px; border: 1px solid #E6E0D4; border-radius: 12px; background-color: #ffffff;">
+                <summary style="background-color: #0E0E0E; color: #F5F1E9; font-family: 'Geist', system-ui, sans-serif; font-weight: 600; padding: 14px 20px; font-size: 15px; border-left: 4px solid #E64A19;">
+                    8. Can I report on secondary quantities?
+                </summary>
+                <div style="color: #3b3934; font-size: 14px; line-height: 1.6; padding: 16px 20px; border-top: 1px solid #E6E0D4; background-color: #ffffff;">
+                    Yes. They are stored on sales lines, purchase lines, stock moves and manufacturing orders, so you can group, filter and export by them. Changing a product's secondary unit updates its open and past documents.
+                </div>
+            </details>
+            <details style="margin-bottom: 16px; border: 1px solid #E6E0D4; border-radius: 12px; background-color: #ffffff;">
+                <summary style="background-color: #0E0E0E; color: #F5F1E9; font-family: 'Geist', system-ui, sans-serif; font-weight: 600; padding: 14px 20px; font-size: 15px; border-left: 4px solid #E64A19;">
+                    9. Where can I see my stock in the secondary unit?
+                </summary>
+                <div style="color: #3b3934; font-size: 14px; line-height: 1.6; padding: 16px 20px; border-top: 1px solid #E6E0D4; background-color: #ffffff;">
+                    In Inventory &gt; Reporting &gt; Stock (On Hand and Free to Use) and in Inventory &gt; Reporting &gt; Locations (On Hand per location, lot and package).
+                </div>
+            </details>
+            <details style="margin-bottom: 16px; border: 1px solid #E6E0D4; border-radius: 12px; background-color: #ffffff;">
+                <summary style="background-color: #0E0E0E; color: #F5F1E9; font-family: 'Geist', system-ui, sans-serif; font-weight: 600; padding: 14px 20px; font-size: 15px; border-left: 4px solid #E64A19;">
+                    10. How do I get support?
+                </summary>
+                <div style="color: #3b3934; font-size: 14px; line-height: 1.6; padding: 16px 20px; border-top: 1px solid #E6E0D4; background-color: #ffffff;">
+                    Email support@incipientcorp.com with your Odoo version and a short description of the issue. We respond within 24 hours.
+                </div>
+            </details>
+
+                </div>
+            </div>
+        </section>
+
+    <!-- SERVICE TRUST & CONTACT CARDS -->
+    <section id="support" class="p-4 p-md-5 border-top" style="background-color: #ffffff; border-color: #E6E0D4;">
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="p-4 rounded-4 border text-center h-100 shadow-sm" style="background-color: #F5F1E9; border-color: #E6E0D4;">
+                    <div class="h3 mb-2">🌐</div>
+                    <h5 class="mb-1" style="font-family: 'Geist', system-ui, sans-serif; font-weight: 600; color: #0E0E0E;">
+                        Pre-Sales Enquiry</h5>
+                    <p class="small mb-2" style="color: #55524c;">Schedule a live walkthrough with our technical team.</p>
+                    <a href="mailto:support@incipientcorp.com" class="text-decoration-underline small"
+                       style="color: #E64A19; font-weight: 600;">support@incipientcorp.com</a>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="p-4 rounded-4 border text-center h-100 shadow-sm" style="background-color: #F5F1E9; border-color: #E6E0D4;">
+                    <div class="h3 mb-2">🛠️</div>
+                    <h5 class="mb-1" style="font-family: 'Geist', system-ui, sans-serif; font-weight: 600; color: #0E0E0E;">
+                        Custom Development</h5>
+                    <p class="small mb-2" style="color: #55524c;">Request custom Odoo features or workflow tweaks.</p>
+                    <a href="mailto:support@incipientcorp.com" class="text-decoration-underline small"
+                       style="color: #E64A19; font-weight: 600;">support@incipientcorp.com</a>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="p-4 rounded-4 border text-center h-100 shadow-sm" style="background-color: #F5F1E9; border-color: #E6E0D4;">
+                    <div class="h3 mb-2">🎧</div>
+                    <h5 class="mb-1" style="font-family: 'Geist', system-ui, sans-serif; font-weight: 600; color: #0E0E0E;">
+                        Lifetime Support</h5>
+                    <p class="small mb-2" style="color: #55524c;">Direct assistance for configuration &amp; upgrades.</p>
+                    <a href="mailto:support@incipientcorp.com" class="text-decoration-underline small"
+                       style="color: #E64A19; font-weight: 600;">support@incipientcorp.com</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER BANNER -->
+    <footer style="background-color: #0E0E0E; color: #ffffff; text-align: center; padding: 40px 20px; border-radius: 0 0 24px 24px; border-top: 1px solid #1c1c1c;">
+        <div style="text-align:center">
+            <img src="incipient-corp.png" alt="Incipient Corp"
+                 style="height: 48px; filter: brightness(0) invert(1); margin-bottom: 16px; display: inline-block;">
+        </div>
+        <h3 style="color: #ffffff; font-family: 'Geist', system-ui, sans-serif; font-size: 22px; font-weight: 600; margin-bottom: 8px; text-align: center;">
+            Incipient Corp — Enterprise Odoo Solutions</h3>
+        <p style="color: #c9c2b5; font-size: 14px; max-width: 600px; margin: 0 auto 24px auto; line-height: 1.6; text-align: center;">
+            High-performance, business-tested Odoo apps designed for accounting, sales, and supply chain excellence.</p>
+        <div style="text-align:center; width:100%; margin-top:20px">
+            <a href="mailto:support@incipientcorp.com"
+               style="background-color: #E64A19; color: #0E0E0E; font-family: 'JetBrains Mono', monospace; font-weight: 500; padding: 12px 28px; border-radius: 50px; text-decoration: none; display: inline-block; margin: 6px; text-transform: uppercase; letter-spacing: 0.08em;">Pre-Sales
+                Enquiries</a>
+            <a href="mailto:support@incipientcorp.com"
+               style="background-color: #E64A19; color: #0E0E0E; font-family: 'JetBrains Mono', monospace; font-weight: 500; padding: 12px 28px; border-radius: 50px; text-decoration: none; display: inline-block; margin: 6px; text-transform: uppercase; letter-spacing: 0.08em;">Technical
+                Support</a>
+        </div>
+    </footer>
+
+</div>
+
+<!-- Bootstrap 5 JavaScript Bundle -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>

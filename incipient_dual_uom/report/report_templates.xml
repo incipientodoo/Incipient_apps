@@ -1,0 +1,142 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Secondary quantity line, e.g. "40.00 Bag (50 lb)", printed under the main quantity.
+         Expects: secondary_product, secondary_qty_value, secondary_uom.
+         Optional: secondary_skip_uom, a unit Odoo already prints in the same cell (packaging). -->
+    <template id="report_secondary_qty">
+        <t t-set="secondary_unit" t-value="secondary_product and secondary_product.incipient_secondary_uom_id"/>
+        <t t-if="secondary_unit and secondary_qty_value and secondary_unit != secondary_uom and secondary_unit != secondary_skip_uom">
+            <br/>
+            <span class="text-muted small text-nowrap o_incipient_secondary_qty">
+                <span t-out="secondary_product._incipient_secondary_qty(secondary_qty_value, secondary_uom)"
+                      t-options="{'widget': 'float', 'decimal_precision': 'Product Unit'}"/>
+                <span t-out="secondary_unit.name"/>
+            </span>
+        </t>
+    </template>
+
+    <!-- Sales: quotation / order -->
+    <template id="report_saleorder_document_dual_uom" inherit_id="sale.report_saleorder_document">
+        <xpath expr="//td[@name='td_product_quantity']" position="inside">
+            <t t-call="incipient_dual_uom.report_secondary_qty">
+                <t t-set="secondary_product" t-value="line.product_id"/>
+                <t t-set="secondary_qty_value" t-value="line.product_uom_qty"/>
+                <t t-set="secondary_uom" t-value="line.product_uom_id"/>
+            </t>
+        </xpath>
+    </template>
+
+    <!-- Purchase: order and request for quotation -->
+    <template id="report_purchaseorder_document_dual_uom" inherit_id="purchase.report_purchaseorder_document">
+        <xpath expr="//span[@t-field='line.product_qty']/.." position="inside">
+            <t t-call="incipient_dual_uom.report_secondary_qty">
+                <t t-set="secondary_product" t-value="line.product_id"/>
+                <t t-set="secondary_qty_value" t-value="line.product_qty"/>
+                <t t-set="secondary_uom" t-value="line.product_uom_id"/>
+            </t>
+        </xpath>
+    </template>
+
+    <template id="report_purchasequotation_document_dual_uom" inherit_id="purchase.report_purchasequotation_document">
+        <xpath expr="//span[@t-field='order_line.product_qty']/.." position="inside">
+            <t t-call="incipient_dual_uom.report_secondary_qty">
+                <t t-set="secondary_product" t-value="order_line.product_id"/>
+                <t t-set="secondary_qty_value" t-value="order_line.product_qty"/>
+                <t t-set="secondary_uom" t-value="order_line.product_uom_id"/>
+            </t>
+        </xpath>
+    </template>
+
+    <!-- Inventory: delivery slip -->
+    <template id="report_delivery_document_dual_uom" inherit_id="stock.report_delivery_document">
+        <xpath expr="//span[@t-out='format_number(move.product_uom_qty)']/.." position="inside">
+            <t t-call="incipient_dual_uom.report_secondary_qty">
+                <t t-set="secondary_product" t-value="move.product_id"/>
+                <t t-set="secondary_skip_uom" t-value="move.packaging_uom_id"/>
+                <t t-set="secondary_qty_value" t-value="move.product_uom_qty"/>
+                <t t-set="secondary_uom" t-value="move.product_uom"/>
+            </t>
+        </xpath>
+        <xpath expr="//span[@t-out='format_number(move.quantity)']/.." position="inside">
+            <t t-call="incipient_dual_uom.report_secondary_qty">
+                <t t-set="secondary_product" t-value="move.product_id"/>
+                <t t-set="secondary_skip_uom" t-value="move.packaging_uom_id"/>
+                <t t-set="secondary_qty_value" t-value="move.quantity"/>
+                <t t-set="secondary_uom" t-value="move.product_uom"/>
+            </t>
+        </xpath>
+        <xpath expr="//span[@t-out='format_number(bo_line.product_uom_qty)']/.." position="inside">
+            <t t-call="incipient_dual_uom.report_secondary_qty">
+                <t t-set="secondary_product" t-value="bo_line.product_id"/>
+                <t t-set="secondary_skip_uom" t-value="bo_line.packaging_uom_id"/>
+                <t t-set="secondary_qty_value" t-value="bo_line.product_uom_qty"/>
+                <t t-set="secondary_uom" t-value="bo_line.product_uom"/>
+            </t>
+        </xpath>
+    </template>
+
+    <template id="stock_report_delivery_has_serial_move_line_dual_uom"
+              inherit_id="stock.stock_report_delivery_has_serial_move_line">
+        <xpath expr="//td[@name='move_line_lot_quantity']" position="inside">
+            <t t-call="incipient_dual_uom.report_secondary_qty">
+                <t t-set="secondary_product" t-value="move_line.product_id"/>
+                <t t-set="secondary_skip_uom" t-value="move_line.move_id.packaging_uom_id"/>
+                <t t-set="secondary_qty_value" t-value="move_line.quantity"/>
+                <t t-set="secondary_uom" t-value="move_line.product_uom_id"/>
+            </t>
+        </xpath>
+    </template>
+
+    <template id="stock_report_delivery_aggregated_move_lines_dual_uom"
+              inherit_id="stock.stock_report_delivery_aggregated_move_lines">
+        <xpath expr="//td[@name='move_line_aggregated_qty_ordered']" position="inside">
+            <t t-call="incipient_dual_uom.report_secondary_qty">
+                <t t-set="secondary_product" t-value="aggregated_lines[line]['product']"/>
+                <t t-set="secondary_skip_uom" t-value="aggregated_lines[line]['packaging_uom_id']"/>
+                <t t-set="secondary_qty_value" t-value="aggregated_lines[line]['qty_ordered']"/>
+                <t t-set="secondary_uom" t-value="aggregated_lines[line]['product_uom']"/>
+            </t>
+        </xpath>
+        <xpath expr="//td[@name='move_line_aggregated_quantity']" position="inside">
+            <t t-call="incipient_dual_uom.report_secondary_qty">
+                <t t-set="secondary_product" t-value="aggregated_lines[line]['product']"/>
+                <t t-set="secondary_skip_uom" t-value="aggregated_lines[line]['packaging_uom_id']"/>
+                <t t-set="secondary_qty_value" t-value="aggregated_lines[line]['quantity']"/>
+                <t t-set="secondary_uom" t-value="aggregated_lines[line]['product_uom']"/>
+            </t>
+        </xpath>
+    </template>
+
+    <!-- Inventory: picking operations -->
+    <template id="report_picking_dual_uom" inherit_id="stock.report_picking">
+        <xpath expr="//span[@t-out='format_number(move.quantity)']/.." position="inside">
+            <t t-call="incipient_dual_uom.report_secondary_qty">
+                <t t-set="secondary_product" t-value="move.product_id"/>
+                <t t-set="secondary_skip_uom" t-value="move.packaging_uom_id"/>
+                <t t-set="secondary_qty_value" t-value="move.quantity"/>
+                <t t-set="secondary_uom" t-value="move.product_uom"/>
+            </t>
+        </xpath>
+    </template>
+
+    <!-- Manufacturing: production order -->
+    <template id="report_mrporder_dual_uom" inherit_id="mrp.report_mrporder">
+        <xpath expr="//span[@t-field='o.product_qty']/.." position="inside">
+            <t t-call="incipient_dual_uom.report_secondary_qty">
+                <t t-set="secondary_product" t-value="o.product_id"/>
+                <t t-set="secondary_qty_value" t-value="o.product_qty"/>
+                <t t-set="secondary_uom" t-value="o.product_uom_id"/>
+            </t>
+        </xpath>
+    </template>
+
+    <template id="report_mrp_production_components_dual_uom" inherit_id="mrp.report_mrp_production_components">
+        <xpath expr="//span[@t-field='raw_line.product_uom_qty']/.." position="inside">
+            <t t-call="incipient_dual_uom.report_secondary_qty">
+                <t t-set="secondary_product" t-value="raw_line.product_id"/>
+                <t t-set="secondary_qty_value" t-value="raw_line.product_uom_qty"/>
+                <t t-set="secondary_uom" t-value="raw_line.product_uom"/>
+            </t>
+        </xpath>
+    </template>
+</odoo>
