@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="customs_entry_company_rule" model="ir.rule">
+        <field name="name">Customs Entry: multi-company</field>
+        <field name="model_id" ref="model_incipient_customs_entry"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="customs_entry_line_company_rule" model="ir.rule">
+        <field name="name">Customs Entry Line: multi-company</field>
+        <field name="model_id" ref="model_incipient_customs_entry_line"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="customs_entry_duty_company_rule" model="ir.rule">
+        <field name="name">Customs Entry Duty: multi-company</field>
+        <field name="model_id" ref="model_incipient_customs_entry_duty"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="customs_entry_fee_company_rule" model="ir.rule">
+        <field name="name">Customs Entry Fee: multi-company</field>
+        <field name="model_id" ref="model_incipient_customs_entry_fee"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="customs_duty_layer_company_rule" model="ir.rule">
+        <field name="name">Customs Duty Layer: multi-company</field>
+        <field name="model_id" ref="model_incipient_customs_duty_layer"/>
+        <field name="domain_force">['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="customs_fee_type_company_rule" model="ir.rule">
+        <field name="name">Customs Fee Type: multi-company</field>
+        <field name="model_id" ref="model_incipient_customs_fee_type"/>
+        <field name="domain_force">['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]</field>
+    </record>
+</odoo>

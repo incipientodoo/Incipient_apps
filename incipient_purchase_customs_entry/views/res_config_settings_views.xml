@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="res_config_settings_view_form_customs_entry" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.inherit.customs.entry</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="purchase.res_config_settings_view_form_purchase"/>
+        <field name="arch" type="xml">
+            <block name="purchase_setting_container" position="after">
+                <block title="US Customs Entries" name="customs_entry_setting_container">
+                    <setting id="customs_auto_validate" company_dependent="1"
+                             help="Validate the landed cost as soon as a customs entry is confirmed. Otherwise it stays in draft for the inventory or accounting team to validate.">
+                        <field name="customs_auto_validate_landed_cost"/>
+                    </setting>
+                    <setting id="customs_bill_tolerance" company_dependent="1"
+                             help="Confirmation warns when the entry total differs from the broker bill by more than this amount">
+                        <field name="company_currency_id" invisible="1"/>
+                        <div class="content-group">
+                            <div class="row mt8">
+                                <label for="customs_bill_tolerance" class="col-lg-5 o_light_label"/>
+                                <field name="customs_bill_tolerance" class="oe_inline"/>
+                            </div>
+                        </div>
+                    </setting>
+                    <setting id="customs_layers" help="Duty layers, entry fee types and ports of entry">
+                        <div class="mt8 d-flex flex-column">
+                            <button name="%(incipient_purchase_customs_entry.action_customs_duty_layer)d"
+                                    icon="oi-arrow-right" type="action" string="Duty Layers" class="btn-link"/>
+                            <button name="%(incipient_purchase_customs_entry.action_customs_fee_type)d"
+                                    icon="oi-arrow-right" type="action" string="Entry Fee Types" class="btn-link"/>
+                            <button name="%(incipient_purchase_customs_entry.action_customs_port)d"
+                                    icon="oi-arrow-right" type="action" string="Ports of Entry" class="btn-link"/>
+                        </div>
+                    </setting>
+                </block>
+            </block>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Duty layers -->
+    <record id="view_customs_duty_layer_list" model="ir.ui.view">
+        <field name="name">incipient.customs.duty.layer.list</field>
+        <field name="model">incipient.customs.duty.layer</field>
+        <field name="arch" type="xml">
+            <list string="Duty Layers" editable="bottom">
+                <field name="sequence" widget="handle"/>
+                <field name="code"/>
+                <field name="name"/>
+                <field name="default_hts_reference"/>
+                <field name="product_id" context="{'default_type': 'service', 'default_landed_cost_ok': True}"/>
+                <field name="refund_eligible" widget="boolean_toggle"/>
+                <field name="note" optional="hide"/>
+                <field name="company_id" groups="base.group_multi_company" optional="show"/>
+                <field name="active" column_invisible="True"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_customs_duty_layer_search" model="ir.ui.view">
+        <field name="name">incipient.customs.duty.layer.search</field>
+        <field name="model">incipient.customs.duty.layer</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name" filter_domain="['|', ('name', 'ilike', self), ('code', 'ilike', self)]"/>
+                <filter name="refund_eligible" string="Refund Eligible" domain="[('refund_eligible', '=', True)]"/>
+                <separator/>
+                <filter name="archived" string="Archived" domain="[('active', '=', False)]"/>
+            </search>
+        </field>
+    </record>
+    <record id="action_customs_duty_layer" model="ir.actions.act_window">
+        <field name="name">Duty Layers</field>
+        <field name="res_model">incipient.customs.duty.layer</field>
+        <field name="view_mode">list</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Define the duty layers billed by your customs broker</p>
+            <p>Base duty, Section 301, Section 232, IEEPA or any future tariff. Flag a layer as refund-eligible to
+                list its duty on the refund report.</p>
+        </field>
+    </record>
+
+    <!-- Fee types -->
+    <record id="view_customs_fee_type_list" model="ir.ui.view">
+        <field name="name">incipient.customs.fee.type.list</field>
+        <field name="model">incipient.customs.fee.type</field>
+        <field name="arch" type="xml">
+            <list string="Entry Fee Types" editable="bottom">
+                <field name="sequence" widget="handle"/>
+                <field name="code"/>
+                <field name="name"/>
+                <field name="product_id" context="{'default_type': 'service', 'default_landed_cost_ok': True}"/>
+                <field name="note" optional="hide"/>
+                <field name="company_id" groups="base.group_multi_company" optional="show"/>
+                <field name="active" column_invisible="True"/>
+            </list>
+        </field>
+    </record>
+    <record id="action_customs_fee_type" model="ir.actions.act_window">
+        <field name="name">Entry Fee Types</field>
+        <field name="res_model">incipient.customs.fee.type</field>
+        <field name="view_mode">list</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Define the entry-level fees of a customs entry</p>
+            <p>Merchandise Processing Fee, Harbor Maintenance Fee... Fees are allocated to the entry lines by entered value.</p>
+        </field>
+    </record>
+
+    <!-- Ports of entry -->
+    <record id="view_customs_port_list" model="ir.ui.view">
+        <field name="name">incipient.customs.port.list</field>
+        <field name="model">incipient.customs.port</field>
+        <field name="arch" type="xml">
+            <list string="Ports of Entry" editable="bottom">
+                <field name="code"/>
+                <field name="name"/>
+                <field name="active" column_invisible="True"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_customs_port_search" model="ir.ui.view">
+        <field name="name">incipient.customs.port.search</field>
+        <field name="model">incipient.customs.port</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name" filter_domain="['|', ('name', 'ilike', self), ('code', 'ilike', self)]"/>
+                <filter name="archived" string="Archived" domain="[('active', '=', False)]"/>
+            </search>
+        </field>
+    </record>
+    <record id="action_customs_port" model="ir.actions.act_window">
+        <field name="name">Ports of Entry</field>
+        <field name="res_model">incipient.customs.port</field>
+        <field name="view_mode">list</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Add the US ports of entry you import through</p>
+            <p>Use the 4-digit CBP port code, e.g. 2704 Los Angeles, 1001 New York.</p>
+        </field>
+    </record>
+</odoo>

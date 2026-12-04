@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Purchase > Orders -->
+    <menuitem id="menu_customs_entry" name="Customs Entries" parent="purchase.menu_procurement_management"
+              action="action_customs_entry" sequence="20" groups="purchase.group_purchase_user"/>
+
+    <!-- Purchase > Reporting -->
+    <menuitem id="menu_customs_reporting" name="US Customs" parent="purchase.purchase_report_main" sequence="120"
+              groups="purchase.group_purchase_manager"/>
+    <menuitem id="menu_customs_margin_analysis" name="Duty &amp; Margin Impact" parent="menu_customs_reporting"
+              action="action_customs_margin_analysis" sequence="10"/>
+    <menuitem id="menu_customs_entry_duty" name="Duty by Layer" parent="menu_customs_reporting"
+              action="action_customs_entry_duty" sequence="20"/>
+    <menuitem id="menu_customs_entry_line" name="Duty per Product" parent="menu_customs_reporting"
+              action="action_customs_entry_line" sequence="30"/>
+    <menuitem id="menu_customs_refund_report" name="Refund Report" parent="menu_customs_reporting"
+              action="action_customs_refund_report" sequence="40"/>
+    <menuitem id="menu_customs_refund_claims" name="Refund Claims" parent="menu_customs_reporting"
+              action="action_customs_refund_claims" sequence="50"/>
+
+    <!-- Purchase > Configuration -->
+    <menuitem id="menu_customs_config" name="US Customs" parent="purchase.menu_purchase_config" sequence="45"/>
+    <menuitem id="menu_customs_duty_layer" name="Duty Layers" parent="menu_customs_config"
+              action="action_customs_duty_layer" sequence="10"/>
+    <menuitem id="menu_customs_fee_type" name="Entry Fee Types" parent="menu_customs_config"
+              action="action_customs_fee_type" sequence="20"/>
+    <menuitem id="menu_customs_port" name="Ports of Entry" parent="menu_customs_config"
+              action="action_customs_port" sequence="30"/>
+
+    <!-- Accounting / Invoicing > Reporting > Management: finance follows duty and refunds -->
+    <menuitem id="menu_account_customs_refund_report" name="Customs Refund Report"
+              parent="account.account_reports_management_menu" action="action_customs_refund_report" sequence="60"
+              groups="account.group_account_invoice"/>
+    <menuitem id="menu_account_customs_refund_claims" name="Customs Refund Claims"
+              parent="account.account_reports_management_menu" action="action_customs_refund_claims" sequence="61"
+              groups="account.group_account_invoice"/>
+    <menuitem id="menu_account_customs_duty" name="Customs Duty by Layer"
+              parent="account.account_reports_management_menu" action="action_customs_entry_duty" sequence="62"
+              groups="account.group_account_invoice"/>
+    <menuitem id="menu_account_customs_margin" name="Duty &amp; Margin Impact"
+              parent="account.account_reports_management_menu" action="action_customs_margin_analysis" sequence="63"
+              groups="account.group_account_invoice"/>
+</odoo>

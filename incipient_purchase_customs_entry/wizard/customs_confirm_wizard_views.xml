@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_customs_confirm_wizard_form" model="ir.ui.view">
+        <field name="name">incipient.customs.confirm.wizard.form</field>
+        <field name="model">incipient.customs.confirm.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Broker Bill Difference">
+                <field name="entry_id" invisible="1"/>
+                <field name="currency_id" invisible="1"/>
+                <div class="alert alert-warning" role="alert">
+                    <field name="message" nolabel="1"/>
+                </div>
+                <group>
+                    <group>
+                        <field name="amount_total"/>
+                        <field name="broker_bill_id"/>
+                        <field name="bill_amount"/>
+                        <field name="bill_difference" class="fw-bold"/>
+                    </group>
+                </group>
+                <footer>
+                    <button name="action_confirm_anyway" type="object" string="Confirm Anyway" class="btn-primary"/>
+                    <button string="Review Entry" special="cancel" class="btn-secondary"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>

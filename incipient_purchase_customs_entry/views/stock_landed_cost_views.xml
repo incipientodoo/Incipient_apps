@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_stock_landed_cost_form_customs_entry" model="ir.ui.view">
+        <field name="name">stock.landed.cost.form.customs.entry</field>
+        <field name="model">stock.landed.cost</field>
+        <field name="inherit_id" ref="stock_landed_costs.view_stock_landed_cost_form"/>
+        <field name="arch" type="xml">
+            <div class="oe_title" position="before">
+                <div class="oe_button_box" name="button_box">
+                    <button name="action_view_customs_entry" type="object" class="oe_stat_button" icon="fa-flag"
+                            invisible="not customs_entry_id">
+                        <div class="o_stat_info">
+                            <span class="o_stat_text">Customs Entry</span>
+                        </div>
+                    </button>
+                </div>
+            </div>
+            <field name="vendor_bill_id" position="after">
+                <field name="customs_entry_id" invisible="not customs_entry_id"/>
+            </field>
+            <xpath expr="//header" position="after">
+                <div class="alert alert-info mb-0 text-center" role="status" invisible="not customs_entry_id">
+                    Created by a customs entry: each receipt move gets exactly its own duties and allocated fees.
+                </div>
+            </xpath>
+        </field>
+    </record>
+    <record id="view_stock_landed_cost_search_customs_entry" model="ir.ui.view">
+        <field name="name">stock.landed.cost.search.customs.entry</field>
+        <field name="model">stock.landed.cost</field>
+        <field name="inherit_id" ref="stock_landed_costs.view_stock_landed_cost_search"/>
+        <field name="arch" type="xml">
+            <xpath expr="//search" position="inside">
+                <field name="customs_entry_id"/>
+                <filter name="customs_entry" string="From Customs Entries" domain="[('customs_entry_id', '!=', False)]"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

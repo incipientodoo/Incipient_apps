@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <!-- Landed cost products used by the default duty layers and fee types. -->
+    <record id="product_customs_duty" model="product.product">
+        <field name="name">US Customs Duty</field>
+        <field name="default_code">US-DUTY</field>
+        <field name="type">service</field>
+        <field name="landed_cost_ok" eval="True"/>
+        <field name="purchase_ok" eval="True"/>
+        <field name="sale_ok" eval="False"/>
+        <field name="list_price">0.0</field>
+        <field name="standard_price">0.0</field>
+        <field name="split_method_landed_cost">by_current_cost_price</field>
+    </record>
+    <record id="product_customs_fee" model="product.product">
+        <field name="name">US Customs Entry Fees</field>
+        <field name="default_code">US-CBP-FEE</field>
+        <field name="type">service</field>
+        <field name="landed_cost_ok" eval="True"/>
+        <field name="purchase_ok" eval="True"/>
+        <field name="sale_ok" eval="False"/>
+        <field name="list_price">0.0</field>
+        <field name="standard_price">0.0</field>
+        <field name="split_method_landed_cost">by_current_cost_price</field>
+    </record>
+
+    <!-- Default duty layers (configurable by the user, BR-05). -->
+    <record id="duty_layer_base" model="incipient.customs.duty.layer">
+        <field name="name">Base Duty</field>
+        <field name="code">BASE</field>
+        <field name="sequence">10</field>
+        <field name="product_id" ref="product_customs_duty"/>
+        <field name="note">Normal (column 1) duty of the HTS classification.</field>
+    </record>
+    <record id="duty_layer_s301" model="incipient.customs.duty.layer">
+        <field name="name">Section 301</field>
+        <field name="code">S301</field>
+        <field name="sequence">20</field>
+        <field name="product_id" ref="product_customs_duty"/>
+        <field name="note">Additional duty under Section 301 of the Trade Act of 1974 (Chapter 99 subheadings 9903.88.xx / 9903.91.xx).</field>
+    </record>
+    <record id="duty_layer_s232" model="incipient.customs.duty.layer">
+        <field name="name">Section 232</field>
+        <field name="code">S232</field>
+        <field name="sequence">30</field>
+        <field name="product_id" ref="product_customs_duty"/>
+        <field name="note">Additional duty under Section 232 of the Trade Expansion Act of 1962 (steel, aluminium and derivatives, Chapter 99 subheadings 9903.80.xx / 9903.85.xx).</field>
+    </record>
+    <record id="duty_layer_ieepa" model="incipient.customs.duty.layer">
+        <field name="name">IEEPA</field>
+        <field name="code">IEEPA</field>
+        <field name="sequence">40</field>
+        <field name="product_id" ref="product_customs_duty"/>
+        <field name="note">Emergency tariffs imposed under the International Emergency Economic Powers Act (Chapter 99 subheadings 9903.01.xx / 9903.02.xx). Flag the layer as refund-eligible when a refund becomes available.</field>
+    </record>
+    <record id="duty_layer_other" model="incipient.customs.duty.layer">
+        <field name="name">Other Duty</field>
+        <field name="code">OTHER</field>
+        <field name="sequence">90</field>
+        <field name="product_id" ref="product_customs_duty"/>
+        <field name="note">Any other additional duty (AD/CVD, Section 201, ...).</field>
+    </record>
+
+    <!-- Default entry fee types. -->
+    <record id="fee_type_mpf" model="incipient.customs.fee.type">
+        <field name="name">Merchandise Processing Fee</field>
+        <field name="code">MPF</field>
+        <field name="sequence">10</field>
+        <field name="product_id" ref="product_customs_fee"/>
+    </record>
+    <record id="fee_type_hmf" model="incipient.customs.fee.type">
+        <field name="name">Harbor Maintenance Fee</field>
+        <field name="code">HMF</field>
+        <field name="sequence">20</field>
+        <field name="product_id" ref="product_customs_fee"/>
+    </record>
+    <record id="fee_type_other" model="incipient.customs.fee.type">
+        <field name="name">Other Entry Fee</field>
+        <field name="code">OTHER</field>
+        <field name="sequence">90</field>
+        <field name="product_id" ref="product_customs_fee"/>
+    </record>
+</odoo>

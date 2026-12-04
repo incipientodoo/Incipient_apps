@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_customs_entry_duty_list" model="ir.ui.view">
+        <field name="name">incipient.customs.entry.duty.list</field>
+        <field name="model">incipient.customs.entry.duty</field>
+        <field name="arch" type="xml">
+            <list string="Duty by Layer" create="0" edit="0" delete="0">
+                <field name="entry_id"/>
+                <field name="entry_date"/>
+                <field name="line_number" string="Line"/>
+                <field name="product_id"/>
+                <field name="lot_id" optional="show"/>
+                <field name="hts_code"/>
+                <field name="country_id"/>
+                <field name="vendor_id" optional="hide"/>
+                <field name="port_id" optional="hide"/>
+                <field name="broker_id" optional="hide"/>
+                <field name="layer_id"/>
+                <field name="hts_reference"/>
+                <field name="rate" optional="show"/>
+                <field name="currency_id" column_invisible="True"/>
+                <field name="company_currency_id" column_invisible="True"/>
+                <field name="amount" sum="Total" optional="hide"/>
+                <field name="amount_company" sum="Total"/>
+                <field name="refund_eligible" string="Refundable" optional="show"/>
+                <field name="refund_status" widget="badge" decoration-warning="refund_status == 'claimed'"
+                       decoration-success="refund_status == 'received'" optional="show"/>
+                <field name="entry_state" optional="hide"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_customs_entry_duty_pivot" model="ir.ui.view">
+        <field name="name">incipient.customs.entry.duty.pivot</field>
+        <field name="model">incipient.customs.entry.duty</field>
+        <field name="arch" type="xml">
+            <pivot string="Duty by Layer" sample="1">
+                <field name="layer_id" type="row"/>
+                <field name="entry_date" interval="month" type="col"/>
+                <field name="amount_company" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+    <record id="view_customs_entry_duty_graph" model="ir.ui.view">
+        <field name="name">incipient.customs.entry.duty.graph</field>
+        <field name="model">incipient.customs.entry.duty</field>
+        <field name="arch" type="xml">
+            <graph string="Duty by Layer" type="bar" stacked="1" sample="1">
+                <field name="entry_date" interval="month"/>
+                <field name="layer_id"/>
+                <field name="amount_company" type="measure"/>
+            </graph>
+        </field>
+    </record>
+    <record id="view_customs_entry_duty_search" model="ir.ui.view">
+        <field name="name">incipient.customs.entry.duty.search</field>
+        <field name="model">incipient.customs.entry.duty</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="entry_id"/>
+                <field name="product_id"/>
+                <field name="layer_id"/>
+                <field name="hts_code"/>
+                <field name="hts_reference"/>
+                <field name="country_id"/>
+                <field name="vendor_id"/>
+                <field name="lot_id"/>
+                <filter name="confirmed" string="Confirmed Entries" domain="[('entry_state', '=', 'confirmed')]"/>
+                <separator/>
+                <filter name="refund_eligible" string="Refund Eligible" domain="[('refund_eligible', '=', True)]"/>
+                <filter name="not_claimed" string="Not Claimed" domain="[('refund_status', '=', 'not_claimed')]"/>
+                <filter name="claimed" string="Claimed" domain="[('refund_status', '=', 'claimed')]"/>
+                <filter name="received" string="Received" domain="[('refund_status', '=', 'received')]"/>
+                <separator/>
+                <filter name="entry_date" string="Entry Date" date="entry_date"/>
+                <group>
+                    <filter name="group_layer" string="Duty Layer" context="{'group_by': 'layer_id'}"/>
+                    <filter name="group_entry" string="Entry" context="{'group_by': 'entry_id'}"/>
+                    <filter name="group_product" string="Product" context="{'group_by': 'product_id'}"/>
+                    <filter name="group_hts" string="HTS Code" context="{'group_by': 'hts_code'}"/>
+                    <filter name="group_country" string="Country of Origin" context="{'group_by': 'country_id'}"/>
+                    <filter name="group_vendor" string="Vendor" context="{'group_by': 'vendor_id'}"/>
+                    <filter name="group_refund" string="Refund Status" context="{'group_by': 'refund_status'}"/>
+                    <filter name="group_month" string="Month" context="{'group_by': 'entry_date:month'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_customs_entry_duty" model="ir.actions.act_window">
+        <field name="name">Duty by Layer</field>
+        <field name="res_model">incipient.customs.entry.duty</field>
+        <field name="view_mode">pivot,graph,list</field>
+        <field name="search_view_id" ref="view_customs_entry_duty_search"/>
+        <field name="context">{'search_default_confirmed': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No duty recorded yet</p>
+            <p>Confirmed customs entries show their duty per layer, HTS code, origin, vendor and period here.</p>
+        </field>
+    </record>
+
+    <record id="action_customs_refund_duty" model="ir.actions.act_window">
+        <field name="name">Refund Report</field>
+        <field name="res_model">incipient.customs.entry.duty</field>
+        <field name="view_mode">list,pivot</field>
+        <field name="search_view_id" ref="view_customs_entry_duty_search"/>
+        <field name="context">{'search_default_group_entry': 1}</field>
+        <field name="view_ids" eval="[(5, 0, 0),
+            (0, 0, {'view_mode': 'list', 'view_id': ref('view_customs_entry_duty_list')}),
+            (0, 0, {'view_mode': 'pivot', 'view_id': ref('view_customs_entry_duty_pivot')})]"/>
+    </record>
+</odoo>

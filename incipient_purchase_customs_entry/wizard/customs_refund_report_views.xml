@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_customs_refund_report_form" model="ir.ui.view">
+        <field name="name">incipient.customs.refund.report.form</field>
+        <field name="model">incipient.customs.refund.report</field>
+        <field name="arch" type="xml">
+            <form string="Refund Report">
+                <field name="currency_id" invisible="1"/>
+                <group>
+                    <group string="Period">
+                        <field name="date_from"/>
+                        <field name="date_to"/>
+                        <field name="company_id" groups="base.group_multi_company" options="{'no_create': True}"/>
+                    </group>
+                    <group string="Duty">
+                        <field name="layer_ids" widget="many2many_tags" options="{'no_create': True}"/>
+                        <field name="refund_status"/>
+                    </group>
+                </group>
+                <div class="d-flex gap-4 border rounded p-3 bg-light">
+                    <div><div class="text-muted small">Entries</div><field name="entry_count" class="fs-4 fw-bold"/></div>
+                    <div><div class="text-muted small">Duty lines</div><field name="duty_count" class="fs-4 fw-bold"/></div>
+                    <div><div class="text-muted small">Total duty</div><field name="amount_total" class="fs-4 fw-bold"/></div>
+                </div>
+                <footer>
+                    <button name="action_view" type="object" string="View Lines" class="btn-primary"/>
+                    <button name="action_export_xlsx" type="object" string="Export XLSX" class="btn-secondary"/>
+                    <button name="action_view_entries" type="object" string="Claim Status by Entry" class="btn-secondary"/>
+                    <button string="Close" special="cancel" class="btn-secondary"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+    <record id="action_customs_refund_report" model="ir.actions.act_window">
+        <field name="name">Refund Report</field>
+        <field name="res_model">incipient.customs.refund.report</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+</odoo>

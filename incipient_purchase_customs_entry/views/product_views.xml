@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="product_template_form_view_customs" model="ir.ui.view">
+        <field name="name">product.template.form.customs.entry</field>
+        <field name="model">product.template</field>
+        <field name="inherit_id" ref="purchase.view_product_supplier_inherit"/>
+        <field name="arch" type="xml">
+            <group name="purchase" position="after">
+                <group string="US Customs" name="us_customs" invisible="type != 'consu'">
+                    <group>
+                        <field name="hts_code" placeholder="e.g. 8471.30.0100"/>
+                        <field name="customs_origin_country_id" options="{'no_create': True}"/>
+                    </group>
+                </group>
+            </group>
+        </field>
+    </record>
+    <record id="product_template_form_view_customs_button" model="ir.ui.view">
+        <field name="name">product.template.form.customs.entry.button</field>
+        <field name="model">product.template</field>
+        <field name="inherit_id" ref="product.product_template_form_view"/>
+        <field name="arch" type="xml">
+            <div name="button_box" position="inside">
+                <button name="action_view_customs_entry_lines" type="object" class="oe_stat_button" icon="fa-flag"
+                        invisible="customs_entry_line_count == 0" groups="purchase.group_purchase_user">
+                    <div class="o_stat_info">
+                        <span class="o_stat_value"><field name="customs_entry_line_count"/></span>
+                        <span class="o_stat_text">Customs Lines</span>
+                    </div>
+                </button>
+            </div>
+        </field>
+    </record>
+    <record id="product_template_search_view_customs" model="ir.ui.view">
+        <field name="name">product.template.search.customs.entry</field>
+        <field name="model">product.template</field>
+        <field name="inherit_id" ref="product.product_template_search_view"/>
+        <field name="arch" type="xml">
+            <field name="name" position="after">
+                <field name="hts_code"/>
+            </field>
+        </field>
+    </record>
+    <record id="view_production_lot_form_customs" model="ir.ui.view">
+        <field name="name">stock.lot.form.customs.entry</field>
+        <field name="model">stock.lot</field>
+        <field name="inherit_id" ref="stock.view_production_lot_form"/>
+        <field name="arch" type="xml">
+            <field name="ref" position="after">
+                <field name="customs_origin_country_id" options="{'no_create': True}"/>
+            </field>
+        </field>
+    </record>
+</odoo>
