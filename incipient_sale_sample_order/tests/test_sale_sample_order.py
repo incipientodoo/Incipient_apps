@@ -16,7 +16,9 @@ class TestSaleSampleOrder(AccountTestInvoicingCommon):
         """Company settings (BR-02), accounts, products, customer, opportunity and users shared by the tests."""
         super().setUpClass()
         # The accounting test user also runs the sales, CRM and warehouse steps.
-        cls.env.user.group_ids += cls.env.ref('sales_team.group_sale_manager') + cls.env.ref('stock.group_stock_manager')
+        cls.env.user.group_ids += (
+            cls.env.ref('sales_team.group_sale_manager') + cls.env.ref('stock.group_stock_manager')
+        )
         cls.company = cls.env.company
         cls.expense_account = cls.env['account.account'].create({
             'name': 'Sample & Marketing Expense', 'code': '619900', 'account_type': 'expense'})
@@ -191,7 +193,7 @@ class TestSaleSampleOrder(AccountTestInvoicingCommon):
             other = self._paid_order(self.product_a, 50.0, 20.0, partner=self.other_customer)
             self.assertFalse(sample.order_line.filtered('sample_converted'), 'another customer does not convert')
             paid = self._paid_order(self.product_a, 100.0, 20.0, partner=self.contact)
-        line_a = sample.order_line.filtered(lambda l: l.product_id == self.product_a)
+        line_a = sample.order_line.filtered(lambda sol: sol.product_id == self.product_a)
         line_b = sample.order_line - line_a
         self.assertTrue(line_a.sample_converted)
         self.assertEqual(line_a.sample_converted_order_id, paid)
@@ -308,13 +310,13 @@ class TestSaleSampleOrder(AccountTestInvoicingCommon):
         move = sample.sample_move_id
         self.assertEqual(move.state, 'posted')
         self.assertEqual(move.journal_id, self.company.sample_journal_id)
-        debit = move.line_ids.filtered(lambda l: l.account_id == self.expense_account)
+        debit = move.line_ids.filtered(lambda ml: ml.account_id == self.expense_account)
         self.assertAlmostEqual(sum(debit.mapped('debit')), 64.0)
-        shipping = move.line_ids.filtered(lambda l: l.account_id == self.shipping_account)
+        shipping = move.line_ids.filtered(lambda ml: ml.account_id == self.shipping_account)
         self.assertAlmostEqual(sum(shipping.mapped('credit')), 10.0)
         product_expense = self.product_a._get_product_accounts()['expense']
         self.assertAlmostEqual(
-            sum(move.line_ids.filtered(lambda l: l.account_id == product_expense).mapped('credit')), 54.0)
+            sum(move.line_ids.filtered(lambda ml: ml.account_id == product_expense).mapped('credit')), 54.0)
         self.assertEqual(sample.invoice_status, 'no')
         with self.assertRaises(UserError):
             sample._create_invoices()

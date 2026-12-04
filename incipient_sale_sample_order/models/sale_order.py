@@ -361,7 +361,8 @@ class SaleOrder(models.Model):
         for order in self.filtered(lambda o: o.state in ('draft', 'sent') and o.sample_approval_state == 'approved'):
             currency = order.company_id.currency_id
             if not order.is_sample or currency.compare_amounts(order.sample_cost, order.sample_approved_cost) > 0:
-                order.sudo().write({'sample_approval_state': 'not_required', 'sample_approved_cost': 0.0})
+                order.sudo().write({  # flow fields, see write()
+                    'sample_approval_state': 'not_required', 'sample_approved_cost': 0.0})
                 order.message_post(body=self.env._(
                     'Sample approval cleared: the sample cost changed after approval.'), subtype_xmlid='mail.mt_note')
 
@@ -508,9 +509,9 @@ class SaleOrder(models.Model):
     def _sample_mark_converted(self, sample_lines, paid_order):
         """Set the sample outcome to converted and log the conversion on both orders."""
         self.ensure_one()
-        self.sudo().write({'sample_outcome': 'converted', 'sample_outcome_reason_id': False})
+        self.sudo().write({'sample_outcome': 'converted', 'sample_outcome_reason_id': False})  # flow fields
         products = ', '.join(sample_lines.product_id.mapped('display_name'))
-        self.sudo().message_post(
+        self.sudo().message_post(  # log as any user
             body=Markup('<p><b>%s</b></p>') % self.env._(
                 'Sample converted: the customer ordered %(products)s on %(order)s.',
                 products=products, order=paid_order.name),
@@ -519,12 +520,13 @@ class SaleOrder(models.Model):
             body=self.env._('This order converted sample %(sample)s (%(products)s).',
                             sample=self.name, products=products),
             subtype_xmlid='mail.mt_note')
-        self.sudo()._sample_close_activities('mail_activity_sample_outcome')
-        self.sudo()._sample_close_activities('mail_activity_sample_followup')
+        self.sudo()._sample_close_activities('mail_activity_sample_outcome')  # close others' activities
+        self.sudo()._sample_close_activities('mail_activity_sample_followup')  # close others' activities
 
     def _sample_revert_conversions(self):
         """Undo the conversions made by these paid orders (when they are cancelled)."""
-        lines = self.env['sale.order.line'].sudo().search([('sample_converted_order_id', 'in', self.ids)])
+        lines = self.env['sale.order.line'].sudo().search([  # other users' lines
+            ('sample_converted_order_id', 'in', self.ids)])
         if not lines:
             return
         samples = lines.order_id
@@ -538,8 +540,8 @@ class SaleOrder(models.Model):
         for sample in samples.filtered(lambda s: not any(s.order_line.mapped('sample_converted'))):
             outcome = ('outcome_needed' if sample.sample_conversion_deadline
                        and sample.sample_conversion_deadline < today else 'open')
-            sample.sudo().write({'sample_outcome': outcome})
-            sample.sudo().message_post(
+            sample.sudo().write({'sample_outcome': outcome})  # flow fields
+            sample.sudo().message_post(  # log as any user
                 body=self.env._('Sample conversion cancelled: the paid order %s was cancelled.',
                                 ', '.join(self.mapped('name'))),
                 subtype_xmlid='mail.mt_note')
@@ -551,11 +553,11 @@ class SaleOrder(models.Model):
         cancelled.filtered(lambda o: not o.is_sample)._sample_revert_conversions()
         for order in cancelled.filtered('is_sample'):
             if order.sample_approval_state == 'to_approve':
-                order.sudo().sample_approval_state = 'not_required'
+                order.sudo().sample_approval_state = 'not_required'  # flow fields
             order._sample_close_activities('mail_activity_sample_approval')
             order._sample_close_activities('mail_activity_sample_followup')
             order._sample_close_activities('mail_activity_sample_outcome')
-            move = order.sudo().sample_move_id
+            move = order.sudo().sample_move_id  # move not readable by user
             if move.state == 'posted':
                 reversal = move._reverse_moves(
                     default_values_list=[{'ref': self.env._('Reversal of sample cost %s', order.name)}], cancel=True)
@@ -584,7 +586,7 @@ class SaleOrder(models.Model):
         expense_account = company.sample_expense_account_id
         line_vals = []
         missing = self.env['product.product']
-        for line in self.order_line.filtered(lambda l: l.product_id and not l.display_type and l.qty_delivered > 0):
+        for line in self.order_line.filtered(lambda ol: ol.product_id and not ol.display_type and ol.qty_delivered > 0):
             amount = currency.round(line.sample_unit_cost * line.qty_delivered)
             if currency.is_zero(amount):
                 continue
@@ -623,7 +625,7 @@ class SaleOrder(models.Model):
             'line_ids': [Command.create(vals) for vals in line_vals],
         })
         move.action_post()
-        self.sudo().sample_move_id = move
+        self.sudo().sample_move_id = move  # flow fields
         self.message_post(body=Markup('<p>%s</p>') % self.env._(
             'Sample cost %(amount)s posted to %(account)s in %(move)s.',
             amount=currency.format(sum(v['debit'] for v in line_vals)),
@@ -666,12 +668,12 @@ class SaleOrder(models.Model):
                 note=self.env._('Sample delivered on %(date)s. Ask the customer about the test results.',
                                 date=format_date(self.env, order.sample_delivery_date)),
             )
-            order.sudo().sample_followup_scheduled = True
+            order.sudo().sample_followup_scheduled = True  # flow fields
 
     def _sample_mark_outcome_needed(self):
         """Flag samples whose conversion window ended without order and ask the salesperson for the outcome."""
         for order in self:
-            order.sudo().sample_outcome = 'outcome_needed'
+            order.sudo().sample_outcome = 'outcome_needed'  # flow fields
             order.activity_schedule(
                 'incipient_sale_sample_order.mail_activity_sample_outcome',
                 date_deadline=fields.Date.context_today(order),
