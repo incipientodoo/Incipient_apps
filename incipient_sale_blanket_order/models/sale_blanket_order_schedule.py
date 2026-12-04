@@ -334,7 +334,7 @@ class SaleBlanketOrderSchedule(models.Model):
         if date_to:
             domain.append(('date', '<=', date_to))
         result = defaultdict(float)
-        for product, warehouse, qty in self.sudo()._read_group(
+        for product, warehouse, qty in self.sudo()._read_group(  # sudo: cross-user demand
                 domain, ['product_id', 'warehouse_id'], ['forecast_product_qty:sum']):
             result[(product.id, warehouse.id)] += qty
         return result
@@ -345,7 +345,8 @@ class SaleBlanketOrderSchedule(models.Model):
         products = products.filtered(lambda p: p.is_storable)
         if not products:
             return
-        orderpoints = self.env['stock.warehouse.orderpoint'].sudo().search([('product_id', 'in', products.ids)])
+        orderpoints = self.env['stock.warehouse.orderpoint'].sudo().search(  # sudo: cross-user orderpoints
+            [('product_id', 'in', products.ids)])
         if orderpoints:
             self.env.add_to_compute(orderpoints._fields['qty_to_order_computed'], orderpoints)
 

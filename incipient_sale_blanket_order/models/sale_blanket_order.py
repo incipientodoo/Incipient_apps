@@ -96,7 +96,8 @@ class SaleBlanketOrder(models.Model):
         for agreement in self:
             if not agreement.user_id:
                 continue
-            agreement.team_id = self.env['crm.team'].with_context(default_team_id=agreement.team_id.id)._get_default_team_id(
+            crm_team = self.env['crm.team'].with_context(default_team_id=agreement.team_id.id)
+            agreement.team_id = crm_team._get_default_team_id(
                 user_id=agreement.user_id.id, domain=[('company_id', 'in', [agreement.company_id.id, False])])
 
     @api.depends('partner_id', 'company_id')
@@ -207,7 +208,7 @@ class SaleBlanketOrder(models.Model):
         for agreement in self:
             if agreement.state != 'confirmed':
                 raise UserError(_("Only confirmed agreements can be reset to draft."))
-            if agreement.sale_line_ids.filtered(lambda l: l.state != 'cancel'):
+            if agreement.sale_line_ids.filtered(lambda line: line.state != 'cancel'):
                 raise UserError(_("%s already has sales orders; it cannot go back to draft.", agreement.name))
         self.schedule_ids.filtered(lambda s: s.state == 'to_approve').approval_state = 'none'
         self.write({'state': 'draft'})
@@ -218,7 +219,8 @@ class SaleBlanketOrder(models.Model):
             if agreement.state not in ('confirmed', 'expired'):
                 raise UserError(_("Only confirmed or expired agreements can be closed."))
         for agreement in self:
-            open_schedules = agreement.schedule_ids.filtered(lambda s: s.state in ('scheduled', 'to_approve', 'rejected'))
+            open_schedules = agreement.schedule_ids.filtered(
+                lambda s: s.state in ('scheduled', 'to_approve', 'rejected'))
             open_schedules.write({'cancelled': True})
             agreement.message_post(body=_(
                 "Agreement closed with %(remaining)s remaining of %(committed)s committed; "
@@ -336,7 +338,8 @@ class SaleBlanketOrder(models.Model):
 
     def _manager_users(self):
         group = self.env.ref('sales_team.group_sale_manager')
-        return group.all_user_ids.filtered(lambda u: not u.share and self.company_id in u.company_ids)
+        users = group.sudo().all_user_ids  # sudo: salespeople cannot read companies
+        return users.filtered(lambda u: not u.share and self.company_id in u.company_ids)
 
     def _schedule_manager_activity(self, summary, note):
         for agreement in self:

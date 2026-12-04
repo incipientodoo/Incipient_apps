@@ -25,7 +25,7 @@ class StockWarehouseOrderpoint(models.Model):
         self.ensure_one()
         if not self.product_id or not self.warehouse_id:
             return False
-        has_agreement = self.env['sale.blanket.order.line'].sudo().search_count([
+        has_agreement = self.env['sale.blanket.order.line'].sudo().search_count([  # sudo: any user may open orderpoints
             ('product_id', '=', self.product_id.id), ('state', '=', 'confirmed'),
             ('agreement_id.warehouse_id', '=', self.warehouse_id.id)], limit=1)
         if not has_agreement or not self._blanket_applies():
@@ -85,7 +85,7 @@ class StockWarehouseOrderpoint(models.Model):
         values_list = []
         for company in self.env.companies:
             horizon_end = Schedule._get_horizon_end(company)
-            schedules = Schedule.sudo().search([
+            schedules = Schedule.sudo().search([  # sudo: cross-user schedules
                 ('company_id', '=', company.id), ('forecast_product_qty', '>', 0),
                 ('agreement_state', '=', 'confirmed'), ('date', '<=', horizon_end),
             ])

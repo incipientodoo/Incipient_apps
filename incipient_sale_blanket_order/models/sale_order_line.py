@@ -41,7 +41,9 @@ class SaleOrderLine(models.Model):
         partner = order.partner_id.commercial_partner_id
         if not partner:
             return self.env['sale.blanket.order.line']
-        date = fields.Date.context_today(self, order.date_order) if order.date_order else fields.Date.context_today(self)
+        date = fields.Date.context_today(self)
+        if order.date_order:
+            date = fields.Date.context_today(self, order.date_order)
         candidates = self.env['sale.blanket.order.line'].search([
             ('product_id', '=', self.product_id.id),
             ('commercial_partner_id', '=', partner.id),
@@ -50,7 +52,7 @@ class SaleOrderLine(models.Model):
             ('date_start', '<=', date),
             ('date_end', '>=', date),
         ], order='date_end, id')
-        return candidates.filtered(lambda l: l.remaining_qty > 0)[:1] or candidates[:1]
+        return candidates.filtered(lambda cand: cand.remaining_qty > 0)[:1] or candidates[:1]
 
     @api.depends('blanket_line_id')
     def _compute_price_unit(self):
@@ -90,7 +92,7 @@ class SaleOrderLine(models.Model):
         """BR-01: only a sales manager may sell an agreement product at another price than agreed."""
         if self.env.su or self.env.user.has_group('sales_team.group_sale_manager'):
             return
-        for line in self.filtered(lambda l: l.blanket_line_id and not l.display_type):
+        for line in self.filtered(lambda rec: rec.blanket_line_id and not rec.display_type):
             currency = line.currency_id or line.company_id.currency_id
             if currency.compare_amounts(line.price_unit, line._blanket_expected_price()) or line.discount:
                 raise UserError(_(
