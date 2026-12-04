@@ -57,6 +57,6 @@ legal duty rates and is not customs or legal advice.
     'application': False,
     'auto_install': False,
     'images': ['static/description/banner.gif'],
-    'price': 0,
+    'price': 99,
     'currency': 'USD',
 }
