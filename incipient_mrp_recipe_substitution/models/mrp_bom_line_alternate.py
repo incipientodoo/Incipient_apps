@@ -26,21 +26,19 @@ class MrpBomLineAlternate(models.Model):
         compute='_compute_product_uom_id', store=True, readonly=False, precompute=True,
         help='Unit in which the converted alternate quantity is expressed.')
     conversion_ratio = fields.Float(
-        string='Conversion Ratio', default=1.0, required=True, digits='Product Unit',
+        default=1.0, required=True, digits='Product Unit',
         help='Quantity of the alternate (in the alternate unit) that replaces one unit of the preferred '
              'component (in the BoM line unit). Example: 1.05 means 1 kg of the preferred flour is replaced '
              'by 1.05 kg of the alternate.')
     allergen_ids = fields.Many2many(related='product_id.allergen_ids', string='Allergens')
     requires_approval = fields.Boolean(
-        string='Requires Approval',
         help='Substitutions with this alternate wait for a Manufacturing Administrator before the manufacturing '
              'order is changed.')
     max_substitution_pct = fields.Float(
         string='Max Substitution (%)', default=100.0, required=True,
         help='Maximum share of the preferred component requirement on one manufacturing order that may be '
              'replaced by this alternate.')
-    quality_notes = fields.Text(string='Quality Notes',
-                                help='Instructions shown to the operator when this alternate is selected.')
+    quality_notes = fields.Text(help='Instructions shown to the operator when this alternate is selected.')
     unit_cost = fields.Float(compute='_compute_costs', string='Alternate Unit Cost', digits='Product Price')
     cost_impact_per_unit = fields.Float(
         compute='_compute_costs', string='Cost Impact / Unit', digits='Product Price',

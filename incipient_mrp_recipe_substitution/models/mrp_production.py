@@ -8,7 +8,7 @@ class MrpProduction(models.Model):
     _inherit = 'mrp.production'
 
     substitution_ids = fields.One2many('mrp.substitution', 'production_id', string='Substitutions')
-    substitution_count = fields.Integer(compute='_compute_substitution_stats', string='Substitution Count')
+    substitution_count = fields.Integer(compute='_compute_substitution_stats')
     substitution_pending_count = fields.Integer(compute='_compute_substitution_stats',
                                                 string='Substitutions To Approve')
     substitution_cost_difference = fields.Monetary(

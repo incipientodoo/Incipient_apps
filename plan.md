@@ -6,3 +6,8 @@
 - Not changed: the module already ships tests (~20), manifest metadata, banner and index.html.
 - Install/tests not run here (no Postgres / odoo import); the verifier should run them.
 - Human decision: manifest website is 'www.incipientcorp.com' without a scheme.
+
+## Retry: pylint-odoo fixes
+- W8113: removed `string=` kwargs that merely repeat the auto-generated label (labels unchanged) in models and wizards.
+- W8121: tests `_wizard` helper now uses `with_context(**ctx)`.
+- Still left for a human: advisory `.browse()` in loop at mrp_production.py:96 (cheap, no query per call).

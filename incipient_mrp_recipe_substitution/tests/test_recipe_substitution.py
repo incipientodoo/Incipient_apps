@@ -75,7 +75,7 @@ class TestRecipeSubstitution(TransactionCase):
         ctx = {'default_production_id': mo.id}
         if move:
             ctx['default_move_id'] = move.id
-        return Form(env['mrp.substitution.wizard'].with_context(ctx))
+        return Form(env['mrp.substitution.wizard'].with_context(**ctx))
 
     # FR-01..03 -----------------------------------------------------------
     def test_alternate_constraints(self):

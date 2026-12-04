@@ -7,7 +7,7 @@ from .mrp_substitution import SUBSTITUTABLE_MO_STATES
 class StockMove(models.Model):
     _inherit = 'stock.move'
 
-    substitution_id = fields.Many2one('mrp.substitution', string='Substitution', copy=False, readonly=True,
+    substitution_id = fields.Many2one('mrp.substitution', copy=False, readonly=True,
                                       index='btree_not_null',
                                       help='Substitution that added this component to the manufacturing order.')
     substituted_product_id = fields.Many2one(related='substitution_id.original_product_id',
