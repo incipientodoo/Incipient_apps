@@ -12,3 +12,5 @@ Human decisions / notes:
 - Manifest website `www.incipientcorp.com` has no `https://`; left as is. Nothing else missing (author, license, price, images, index.html present).
 - odoo_checks still warns (non-blocking) about ORM calls in loops: sale_blanket_order.py:166, stock_warehouse_orderpoint.py:88/103/104. Not refactored (behaviour risk).
 - Not checked: orderpoint `trigger='auto'` behaviour with `purchase_stock` installed.
+
+Round 2: removed redundant `string=` attributes (pylint W8113) on fields whose label equals the auto-generated one; labels unchanged.

@@ -10,7 +10,7 @@ class SaleBlanketExtensionWizard(models.TransientModel):
     current_date_end = fields.Date(related='agreement_id.date_end', string="Current End Date")
     remaining_qty = fields.Float(related='agreement_id.remaining_qty', string="Remaining Quantity")
     date_end = fields.Date(string="New End Date", required=True)
-    reason = fields.Text(string="Reason", required=True)
+    reason = fields.Text(required=True)
     is_sale_manager = fields.Boolean(compute='_compute_is_sale_manager')
 
     def _compute_is_sale_manager(self):

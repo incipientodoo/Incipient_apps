@@ -17,7 +17,7 @@ class SaleBlanketOrderSchedule(models.Model):
     _rec_name = 'date'
     _check_company_auto = True
 
-    agreement_id = fields.Many2one('sale.blanket.order', string="Agreement", required=True, ondelete='cascade',
+    agreement_id = fields.Many2one('sale.blanket.order', required=True, ondelete='cascade',
                                    index=True)
     agreement_line_id = fields.Many2one(
         'sale.blanket.order.line', string="Agreement Product", required=True, ondelete='cascade', index=True,
@@ -32,8 +32,8 @@ class SaleBlanketOrderSchedule(models.Model):
     price_unit = fields.Float(related='agreement_line_id.price_unit', string="Agreed Price")
     currency_id = fields.Many2one(related='agreement_id.currency_id')
     date = fields.Date(string="Release Date", required=True, index=True)
-    quantity = fields.Float(string="Quantity", digits='Product Unit', required=True)
-    note = fields.Char(string="Note")
+    quantity = fields.Float(digits='Product Unit', required=True)
+    note = fields.Char()
 
     approval_state = fields.Selection([
         ('none', 'Not Required'),
