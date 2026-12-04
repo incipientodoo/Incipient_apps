@@ -23,11 +23,9 @@ class MrpSubstitutionWizard(models.TransientModel):
                                      help='Remaining requirement not consumed yet and not awaiting approval.')
     option_ids = fields.One2many('mrp.substitution.wizard.option', 'wizard_id', string='Approved Alternates',
                                  compute='_compute_option_ids', store=True, readonly=True)
-    suggested_alternate_id = fields.Many2one('mrp.bom.line.alternate', compute='_compute_move_info',
-                                             string='Suggested Alternate')
+    suggested_alternate_id = fields.Many2one('mrp.bom.line.alternate', compute='_compute_move_info')
     alternate_id = fields.Many2one(
-        'mrp.bom.line.alternate', string='Alternate',
-        compute='_compute_alternate_id', store=True, readonly=False, precompute=True,
+        'mrp.bom.line.alternate', compute='_compute_alternate_id', store=True, readonly=False, precompute=True,
         domain="[('bom_line_id', '=', bom_line_id)]",
         help='Only the approved alternates of this bill of materials line can be selected.')
     substitute_product_id = fields.Many2one(related='alternate_id.product_id', string='Substitute')
@@ -45,12 +43,12 @@ class MrpSubstitutionWizard(models.TransientModel):
     substitute_free_qty = fields.Float(compute='_compute_result', string='Substitute In Stock',
                                        digits='Product Unit')
     substitute_stock_ok = fields.Boolean(compute='_compute_result')
-    original_cost = fields.Monetary(compute='_compute_result', string='Original Cost')
-    substitute_cost = fields.Monetary(compute='_compute_result', string='Substitute Cost')
+    original_cost = fields.Monetary(compute='_compute_result')
+    substitute_cost = fields.Monetary(compute='_compute_result')
     cost_difference = fields.Monetary(compute='_compute_result', string='Cost Impact')
     new_allergen_ids = fields.Many2many('mrp.allergen', compute='_compute_result', string='New Allergens')
     allergen_message = fields.Char(compute='_compute_result')
-    reason = fields.Text(string='Reason')
+    reason = fields.Text()
 
     @api.depends('production_id')
     def _compute_move_id(self):
@@ -212,6 +210,6 @@ class MrpSubstitutionWizardOption(models.TransientModel):
     needed_qty = fields.Float(string='Needed', digits='Product Unit')
     free_qty = fields.Float(string='In Stock', digits='Product Unit')
     stock_ok = fields.Boolean(string='Enough Stock')
-    new_allergens = fields.Char(string='New Allergens')
+    new_allergens = fields.Char()
     cost_difference = fields.Monetary(string='Cost Impact')
     is_suggested = fields.Boolean(string='Suggested')

@@ -8,11 +8,12 @@ class MrpProduction(models.Model):
     _inherit = 'mrp.production'
 
     substitution_ids = fields.One2many('mrp.substitution', 'production_id', string='Substitutions')
-    substitution_count = fields.Integer(compute='_compute_substitution_stats', string='Substitution Count')
+    substitution_count = fields.Integer(compute='_compute_substitution_stats')
     substitution_pending_count = fields.Integer(compute='_compute_substitution_stats',
                                                 string='Substitutions To Approve')
     substitution_cost_difference = fields.Monetary(
-        compute='_compute_substitution_stats', string='Substitution Cost Impact', currency_field='substitution_currency_id',
+        compute='_compute_substitution_stats', string='Substitution Cost Impact',
+        currency_field='substitution_currency_id',
         help='Total cost impact of the completed substitutions of this order.')
     substitution_currency_id = fields.Many2one(related='company_id.currency_id', string='Substitution Currency')
     substitution_can_substitute = fields.Boolean(compute='_compute_substitution_alert')
@@ -46,7 +47,9 @@ class MrpProduction(models.Model):
                     move.product_id.display_name,
                     _('short by %(qty)s %(uom)s', qty=move.substitution_shortage_qty, uom=move.product_uom.name),
                     hint))
-            production.substitution_alert = Markup('<ul class="mb-0">%s</ul>') % Markup().join(items) if items else False
+            production.substitution_alert = (
+                Markup('<ul class="mb-0">%s</ul>') % Markup().join(items) if items else False
+            )
 
     def action_confirm(self):
         res = super().action_confirm()
@@ -115,8 +118,8 @@ class MrpProduction(models.Model):
         res = super().action_cancel()
         pending = self.substitution_ids.filtered(lambda s: s.state == 'to_approve')
         if pending:
-            pending.sudo().write({'state': 'cancel'})
-            pending.sudo().activity_unlink(
+            pending.sudo().write({'state': 'cancel'})  # cancel regardless of ACL
+            pending.sudo().activity_unlink(  # clear approvers' activities
                 ['incipient_mrp_recipe_substitution.mail_activity_type_substitution_approval'])
         return res
 
