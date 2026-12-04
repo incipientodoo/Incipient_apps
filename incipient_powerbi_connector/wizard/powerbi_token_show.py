@@ -6,7 +6,8 @@ class PowerbiTokenShow(models.TransientModel):
     _name = 'incipient.powerbi.token.show'
     _description = 'Show Power BI API Token Once'
 
-    token_id = fields.Many2one('incipient.powerbi.token', string='Token Record', required=True, readonly=True, ondelete='cascade')
+    token_id = fields.Many2one(
+        'incipient.powerbi.token', string='Token Record', required=True, readonly=True, ondelete='cascade')
     token = fields.Char(string='API Token', readonly=True)
     odata_url = fields.Char(string='OData URL', compute='_compute_odata_url')
 

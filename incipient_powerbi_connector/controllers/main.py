@@ -95,7 +95,7 @@ class PowerBIController(http.Controller):
         limit = self._parse_int(limit, 'limit', DEFAULT_PAGE_SIZE)
         offset = self._parse_int(offset, 'offset', 0)
         # sudo: reads a non-sensitive, system-only paging setting.
-        max_size = int(env['ir.config_parameter'].sudo().get_param(MAX_PAGE_SIZE_PARAM, 10000))
+        max_size = int(env['ir.config_parameter'].sudo().get_param(MAX_PAGE_SIZE_PARAM, 10000))  # sudo: system param
         limit = max(1, min(limit, max_size))
 
         Model = env[table.model_id.model]
@@ -142,7 +142,7 @@ class PowerBIController(http.Controller):
         """
         domain = [('table_name', '=', table_name)] if table_name else []
         # sudo: the table configuration is admin-only; access is then checked per user below.
-        tables = request.env['incipient.powerbi.model'].sudo().search(domain)
+        tables = request.env['incipient.powerbi.model'].sudo().search(domain)  # sudo: admin config
         return tables.filtered(lambda t: t._is_allowed_for(env))
 
     @staticmethod
@@ -220,7 +220,8 @@ class PowerBIController(http.Controller):
         status, record_count, error, body = 200, 0, None, None
         try:
             # sudo: the caller is anonymous until the token is checked; the lookup is by hash only.
-            token = request.env['incipient.powerbi.token'].sudo()._find_valid_token(self._request_token())
+            token = request.env['incipient.powerbi.token'].sudo()._find_valid_token(  # sudo: anonymous
+                self._request_token())
             if not token:
                 raise ApiError(401, 'Missing, invalid, inactive or expired API token.')
             env = self._user_env(token, company_ids)

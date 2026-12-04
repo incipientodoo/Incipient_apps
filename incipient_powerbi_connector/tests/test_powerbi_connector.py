@@ -48,7 +48,7 @@ class TestPowerbiConnector(HttpCase):
 
     def test_token_stored_as_hash_only(self):
         self.assertEqual(self.token.token_prefix, self.raw_token[:8])
-        self.assertNotEqual(self.token.sudo().token_hash, self.raw_token)
+        self.assertNotEqual(self.token.sudo().token_hash, self.raw_token)  # sudo: read hash
         self.assertEqual(self.env['incipient.powerbi.token']._find_valid_token(self.raw_token), self.token)
 
     def test_invalid_expired_and_revoked_tokens_are_refused(self):
@@ -170,4 +170,5 @@ class TestPowerbiConnector(HttpCase):
         self.assertTrue(settings.powerbi_odata_url.endswith('/odata'))
         settings.execute()
         self.assertEqual(
-            self.env['ir.config_parameter'].sudo().get_param('incipient_powerbi_connector.max_page_size'), '500')
+            self.env['ir.config_parameter'].sudo().get_param(  # sudo: read param
+                'incipient_powerbi_connector.max_page_size'), '500')

@@ -55,7 +55,7 @@ class PowerbiToken(models.Model):
         raw_token = secrets.token_urlsafe(32)
         # sudo: token_hash is restricted to system users so nobody can read it back,
         # but Power BI managers must be able to set it on tokens they manage.
-        self.sudo().write({
+        self.sudo().write({  # sudo: hash is system-only
             'token_hash': hash_token(raw_token),
             'token_prefix': raw_token[:8],
         })
