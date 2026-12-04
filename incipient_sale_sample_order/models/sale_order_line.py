@@ -12,7 +12,7 @@ class SaleOrderLine(models.Model):
 
     sample_currency_id = fields.Many2one(related='company_id.currency_id', string='Company Currency')
     sample_unit_cost = fields.Monetary(
-        string='Sample Unit Cost', currency_field='sample_currency_id', store=True, readonly=False,
+        currency_field='sample_currency_id', store=True, readonly=False,
         compute='_compute_sample_unit_cost',
         help='Product cost per unit of the line in company currency, taken when the sample is confirmed.')
     sample_line_cost = fields.Monetary(
@@ -77,28 +77,32 @@ class SaleOrderLine(models.Model):
     def _compute_price_unit(self):
         """Sample lines are at zero price."""
         samples = self.filtered(lambda sol: sol.order_id.is_sample and not sol.display_type and not sol.qty_invoiced)
-        super(SaleOrderLine, self - samples)._compute_price_unit()
+        res = super(SaleOrderLine, self - samples)._compute_price_unit()
         for line in samples:
             line.with_context(sale_write_from_compute=True).update({'price_unit': 0.0, 'technical_price_unit': 0.0})
+        return res
 
     @api.depends('order_id.is_sample')
     def _compute_discount(self):
         """No discount on free sample lines."""
         samples = self.filtered(lambda sol: sol.order_id.is_sample)
-        super(SaleOrderLine, self - samples)._compute_discount()
+        res = super(SaleOrderLine, self - samples)._compute_discount()
         samples.discount = 0.0
+        return res
 
     @api.depends('order_id.is_sample')
     def _compute_qty_to_invoice(self):
         """Nothing to invoice on samples."""
-        super()._compute_qty_to_invoice()
+        res = super()._compute_qty_to_invoice()
         self.filtered(lambda sol: sol.order_id.is_sample).qty_to_invoice = 0.0
+        return res
 
     @api.depends('order_id.is_sample')
     def _compute_invoice_status(self):
         """Samples are never invoiced (no 'to invoice' nor 'upselling')."""
-        super()._compute_invoice_status()
+        res = super()._compute_invoice_status()
         self.filtered(lambda sol: sol.order_id.is_sample).invoice_status = 'no'
+        return res
 
     def write(self, vals):
         """Protect the conversion fields, set only by the conversion detection."""

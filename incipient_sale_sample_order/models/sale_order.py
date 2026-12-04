@@ -57,13 +57,13 @@ class SaleOrder(models.Model):
 
     # ---------------------------------------------------------------- cost (FR-03, BR-01)
     sample_product_cost = fields.Monetary(
-        string='Sample Product Cost', currency_field='sample_currency_id', store=True,
+        currency_field='sample_currency_id', store=True,
         compute='_compute_sample_cost', help='Product cost x quantity of the sample lines, in company currency.')
     sample_shipping_cost = fields.Monetary(
-        string='Sample Shipping Cost', currency_field='sample_currency_id', tracking=True,
+        currency_field='sample_currency_id', tracking=True,
         help='Shipping cost of the sample in company currency (e.g. express courier).')
     sample_cost = fields.Monetary(
-        string='Sample Cost', currency_field='sample_currency_id', store=True, compute='_compute_sample_cost',
+        currency_field='sample_currency_id', store=True, compute='_compute_sample_cost',
         tracking=True, help='Product cost x quantity + shipping cost, in company currency.')
     sample_cost_limit = fields.Monetary(
         related='company_id.sample_cost_limit', string='Sample Cost Limit', currency_field='sample_currency_id')
@@ -92,7 +92,7 @@ class SaleOrder(models.Model):
 
     # ---------------------------------------------------------------- outcome and conversion (FR-06, FR-07)
     sample_outcome = fields.Selection(
-        SAMPLE_OUTCOME, string='Sample Outcome', default='open', copy=False, index=True, tracking=True)
+        SAMPLE_OUTCOME, default='open', copy=False, index=True, tracking=True)
     sample_outcome_reason_id = fields.Many2one(
         'sale.sample.outcome.reason', string='Outcome Reason', copy=False, readonly=True, tracking=True)
     sample_outcome_note = fields.Text(string='Outcome Note', copy=False, readonly=True)
