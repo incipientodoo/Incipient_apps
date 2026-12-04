@@ -38,7 +38,8 @@ class ShipRuleOverride(models.Model):
         for override in self:
             picking = override.picking_id
             override.sale_id = picking.sale_id
-            override.partner_id = picking.sale_id.partner_id.commercial_partner_id or picking.partner_id.commercial_partner_id
+            partner = picking.sale_id.partner_id or picking.partner_id
+            override.partner_id = partner.commercial_partner_id
             override.company_id = picking.company_id
             override.currency_id = picking.sale_id.currency_id or picking.company_id.currency_id
             override.ship_rule = picking.ship_rule

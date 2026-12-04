@@ -61,13 +61,12 @@ class StockPicking(models.Model):
         :return: list of dicts {product, required, shipped, uom, price, moves}
         """
         self.ensure_one()
-        # Warehouse users may not have access to the sales order: prices are read as superuser.
-        order = self.sudo().sale_id
+        order = self.sudo().sale_id  # warehouse users may lack sale access
         moves = self._ship_open_moves()
         units = []
         by_line = {}
         for move in moves:
-            line = move.sudo().sale_line_id
+            line = move.sudo().sale_line_id  # prices: no sale access
             qty = quantities.get(move, 0.0)
             if line:
                 unit = by_line.get(line)
@@ -78,7 +77,8 @@ class StockPicking(models.Model):
                         'shipped': 0.0, 'moves': self.env['stock.move'],
                     }
                     units.append(unit)
-                unit['shipped'] += move.product_uom._compute_quantity(qty, line.product_uom_id, rounding_method='HALF-UP')
+                unit['shipped'] += move.product_uom._compute_quantity(
+                    qty, line.product_uom_id, rounding_method='HALF-UP')
                 unit['moves'] |= move
             else:
                 company = self.company_id
@@ -119,7 +119,10 @@ class StockPicking(models.Model):
             return True, _("Complete shipment: everything still to deliver ships now."), value
         if not readiness and not full and not partial:
             return True, False, value  # nothing to ship: standard Odoo error applies
-        names = lambda us: ", ".join(dict.fromkeys(u['product'].display_name for u in us))
+
+        def names(us):
+            return ", ".join(dict.fromkeys(u['product'].display_name for u in us))
+
         currency = self.ship_currency_id or self.company_id.currency_id
         rule = self.ship_rule
         if rule == 'ship_complete':
