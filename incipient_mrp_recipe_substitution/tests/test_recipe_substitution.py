@@ -43,7 +43,7 @@ class TestRecipeSubstitution(TransactionCase):
                 Command.create({'product_id': cls.butter.id, 'product_qty': 0.1, 'product_uom_id': cls.kg.id}),
             ],
         })
-        cls.flour_line = cls.bom.bom_line_ids.filtered(lambda l: l.product_id == cls.flour)
+        cls.flour_line = cls.bom.bom_line_ids.filtered(lambda line: line.product_id == cls.flour)
         Alt = cls.env['mrp.bom.line.alternate']
         cls.alt1 = Alt.create({'bom_line_id': cls.flour_line.id, 'product_id': cls.flour_alt1.id,
                                'priority': 1, 'conversion_ratio': 1.05, 'quality_notes': 'Check moisture'})
@@ -214,7 +214,7 @@ class TestRecipeSubstitution(TransactionCase):
 
     def test_allergen_from_other_component_allowed(self):
         """An allergen already brought by another original component is not new."""
-        butter_line = self.bom.bom_line_ids.filtered(lambda l: l.product_id == self.butter)
+        butter_line = self.bom.bom_line_ids.filtered(lambda line: line.product_id == self.butter)
         milky_flour = self.env['product.product'].create({
             'name': 'Milk Flour', 'is_storable': True, 'uom_id': self.kg.id,
             'allergen_ids': [Command.set([self.gluten.id, self.milk.id])]})

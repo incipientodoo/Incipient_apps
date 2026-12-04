@@ -116,7 +116,7 @@ class MrpSubstitution(models.Model):
         domain = [('original_move_id', '=', move.id), ('state', '=', 'to_approve')]
         if alternate:
             domain.append(('alternate_id', '=', alternate.id))
-        return sum(self.sudo().search(domain).mapped('original_qty'))
+        return sum(self.sudo().search(domain).mapped('original_qty'))  # all users' requests
 
     @api.model
     def _get_substitutable_qty(self, move, exclude=False):
@@ -131,7 +131,7 @@ class MrpSubstitution(models.Model):
     @api.model
     def _get_max_alternate_qty(self, move, alternate, exclude=False):
         """Quantity of ``move`` that may still be replaced by ``alternate`` under its max substitution %."""
-        Sub = self.sudo()
+        Sub = self.sudo()  # count all users' requests
         done = Sub.search([('original_move_id', '=', move.id), ('state', '=', 'done')])
         requirement = move.product_uom_qty + sum(
             sub.original_uom_id._compute_quantity(sub.original_qty, move.product_uom, round=False) for sub in done)
@@ -246,7 +246,7 @@ class MrpSubstitution(models.Model):
     def _get_approvers(self):
         self.ensure_one()
         group = self.env.ref('mrp.group_mrp_manager')
-        return group.sudo().all_user_ids.filtered(
+        return group.sudo().all_user_ids.filtered(  # users may lack group read
             lambda u: not u.share and u.active and self.company_id in u.company_ids
             and u != self.env.ref('base.user_root'))
 
@@ -254,7 +254,7 @@ class MrpSubstitution(models.Model):
         activity_type = self.env.ref('incipient_mrp_recipe_substitution.mail_activity_type_substitution_approval')
         for sub in self:
             for approver in sub._get_approvers():
-                sub.sudo().activity_schedule(
+                sub.sudo().activity_schedule(  # requester may lack mail rights
                     activity_type_id=activity_type.id, user_id=approver.id,
                     summary=_('Approve substitution %(sub)s on %(mo)s', sub=sub.name, mo=sub.production_id.name))
             sub.production_id.message_post(body=Markup(_(
@@ -362,8 +362,9 @@ class MrpSubstitution(models.Model):
                 raise UserError(_('Only a substitution waiting for approval can be cancelled.'))
             if sub.requested_by_id != self.env.user and not self.env.user.has_group('mrp.group_mrp_manager'):
                 raise AccessError(_('Only the requester or a Manufacturing Administrator can cancel %s.', sub.name))
-        self.sudo().write({'state': 'cancel'})
-        self.sudo().activity_unlink(['incipient_mrp_recipe_substitution.mail_activity_type_substitution_approval'])
+        self.sudo().write({'state': 'cancel'})  # cancel regardless of ACL
+        self.sudo().activity_unlink(  # clear approvers' activities
+            ['incipient_mrp_recipe_substitution.mail_activity_type_substitution_approval'])
         return True
 
     def action_view_production(self):
