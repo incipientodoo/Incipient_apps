@@ -17,7 +17,7 @@ class SaleBlanketOrderSchedule(models.Model):
     _rec_name = 'date'
     _check_company_auto = True
 
-    agreement_id = fields.Many2one('sale.blanket.order', string="Agreement", required=True, ondelete='cascade',
+    agreement_id = fields.Many2one('sale.blanket.order', required=True, ondelete='cascade',
                                    index=True)
     agreement_line_id = fields.Many2one(
         'sale.blanket.order.line', string="Agreement Product", required=True, ondelete='cascade', index=True,
@@ -32,8 +32,8 @@ class SaleBlanketOrderSchedule(models.Model):
     price_unit = fields.Float(related='agreement_line_id.price_unit', string="Agreed Price")
     currency_id = fields.Many2one(related='agreement_id.currency_id')
     date = fields.Date(string="Release Date", required=True, index=True)
-    quantity = fields.Float(string="Quantity", digits='Product Unit', required=True)
-    note = fields.Char(string="Note")
+    quantity = fields.Float(digits='Product Unit', required=True)
+    note = fields.Char()
 
     approval_state = fields.Selection([
         ('none', 'Not Required'),
@@ -334,7 +334,7 @@ class SaleBlanketOrderSchedule(models.Model):
         if date_to:
             domain.append(('date', '<=', date_to))
         result = defaultdict(float)
-        for product, warehouse, qty in self.sudo()._read_group(
+        for product, warehouse, qty in self.sudo()._read_group(  # sudo: cross-user demand
                 domain, ['product_id', 'warehouse_id'], ['forecast_product_qty:sum']):
             result[(product.id, warehouse.id)] += qty
         return result
@@ -345,7 +345,8 @@ class SaleBlanketOrderSchedule(models.Model):
         products = products.filtered(lambda p: p.is_storable)
         if not products:
             return
-        orderpoints = self.env['stock.warehouse.orderpoint'].sudo().search([('product_id', 'in', products.ids)])
+        orderpoints = self.env['stock.warehouse.orderpoint'].sudo().search(  # sudo: cross-user orderpoints
+            [('product_id', 'in', products.ids)])
         if orderpoints:
             self.env.add_to_compute(orderpoints._fields['qty_to_order_computed'], orderpoints)
 

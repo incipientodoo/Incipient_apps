@@ -8,7 +8,7 @@ class SaleBlanketOrderLine(models.Model):
     _order = 'agreement_id, sequence, id'
     _check_company_auto = True
 
-    agreement_id = fields.Many2one('sale.blanket.order', string="Agreement", required=True, ondelete='cascade',
+    agreement_id = fields.Many2one('sale.blanket.order', required=True, ondelete='cascade',
                                    index=True)
     sequence = fields.Integer(default=10)
     company_id = fields.Many2one(related='agreement_id.company_id', store=True, index=True)
@@ -20,7 +20,7 @@ class SaleBlanketOrderLine(models.Model):
     date_end = fields.Date(related='agreement_id.date_end', store=True)
     currency_id = fields.Many2one(related='agreement_id.currency_id', store=True)
     product_id = fields.Many2one(
-        'product.product', string="Product", required=True, check_company=True, index=True,
+        'product.product', required=True, check_company=True, index=True,
         domain="[('sale_ok', '=', True)]")
     product_template_id = fields.Many2one(related='product_id.product_tmpl_id', store=True)
     name = fields.Text(string="Description", compute='_compute_name', store=True, readonly=False, precompute=True)

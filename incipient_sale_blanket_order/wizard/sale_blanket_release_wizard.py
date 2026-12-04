@@ -11,7 +11,7 @@ class SaleBlanketReleaseWizard(models.TransientModel):
                                          string="Releases Above Remaining")
     is_sale_manager = fields.Boolean(compute='_compute_is_sale_manager')
     has_other_releases = fields.Boolean(compute='_compute_has_other_releases')
-    reason = fields.Char(string="Reason", help="Why the customer needs more than the committed quantity.")
+    reason = fields.Char(help="Why the customer needs more than the committed quantity.")
 
     def _compute_is_sale_manager(self):
         is_manager = self.env.user.has_group('sales_team.group_sale_manager')

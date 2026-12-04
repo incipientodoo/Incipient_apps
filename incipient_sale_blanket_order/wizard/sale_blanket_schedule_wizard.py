@@ -15,10 +15,10 @@ class SaleBlanketScheduleWizard(models.TransientModel):
         domain="[('agreement_id', '=', agreement_id)]")
     frequency = fields.Selection([('weekly', 'Weekly'), ('monthly', 'Monthly')], default='monthly', required=True)
     interval = fields.Integer(string="Every", default=1, required=True)
-    date_from = fields.Date(string="First Release", required=True, compute='_compute_dates', store=True, precompute=True,
-                            readonly=False)
-    date_to = fields.Date(string="Last Release Before", required=True, compute='_compute_dates', store=True, precompute=True,
-                          readonly=False)
+    date_from = fields.Date(string="First Release", required=True, compute='_compute_dates', store=True,
+                            precompute=True, readonly=False)
+    date_to = fields.Date(string="Last Release Before", required=True, compute='_compute_dates', store=True,
+                          precompute=True, readonly=False)
     quantity_mode = fields.Selection([
         ('split', 'Split the quantity to schedule evenly'),
         ('fixed', 'Fixed quantity per release'),
@@ -134,8 +134,9 @@ class SaleBlanketScheduleWizard(models.TransientModel):
         if not values:
             raise UserError(_("Nothing to schedule: the committed quantity is already released or scheduled."))
         schedules = self.env['sale.blanket.order.schedule'].create(values)
+        frequencies = dict(self._fields['frequency']._description_selection(self.env))
         agreement.message_post(body=_(
             "%(count)s release(s) generated (%(frequency)s, %(start)s - %(end)s).",
-            count=len(schedules), frequency=dict(self._fields['frequency']._description_selection(self.env))[self.frequency],
+            count=len(schedules), frequency=frequencies[self.frequency],
             start=self.date_from, end=self.date_to))
         return {'type': 'ir.actions.act_window_close'}

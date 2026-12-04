@@ -34,7 +34,7 @@ class SaleBlanketOrder(models.Model):
     team_id = fields.Many2one('crm.team', string="Sales Team", check_company=True,
                               compute='_compute_team_id', store=True, readonly=False, precompute=True)
     pricelist_id = fields.Many2one(
-        'product.pricelist', string="Pricelist", check_company=True,
+        'product.pricelist', check_company=True,
         compute='_compute_pricelist_id', store=True, readonly=False, precompute=True,
         help="Gives the agreement currency and is set on every release order.")
     currency_id = fields.Many2one('res.currency', compute='_compute_currency_id', store=True, precompute=True)
@@ -42,7 +42,7 @@ class SaleBlanketOrder(models.Model):
         'account.payment.term', string="Payment Terms", check_company=True,
         compute='_compute_payment_term_id', store=True, readonly=False, precompute=True)
     warehouse_id = fields.Many2one(
-        'stock.warehouse', string="Warehouse", required=True, check_company=True,
+        'stock.warehouse', required=True, check_company=True,
         default=lambda self: self._default_warehouse_id(),
         help="Warehouse delivering the releases; forecast demand is planned in this warehouse.")
     date_start = fields.Date(string="Start Date", required=True, default=fields.Date.context_today, tracking=True)
@@ -52,7 +52,7 @@ class SaleBlanketOrder(models.Model):
         string="Automatic Release", default=lambda self: self.env.company.blanket_auto_release, tracking=True,
         help="A scheduled job creates the release quotation a number of days before each release date.")
     release_lead_days = fields.Integer(
-        string="Release Lead Days", default=lambda self: self.env.company.blanket_release_lead_days,
+        default=lambda self: self.env.company.blanket_release_lead_days,
         help="Automatic release creates the quotation this many days before the release date.")
     note = fields.Html(string="Terms and Conditions")
 
@@ -80,7 +80,7 @@ class SaleBlanketOrder(models.Model):
     next_release_date = fields.Date(compute='_compute_release_stats', string="Next Release")
 
     extension_date_end = fields.Date(string="Requested End Date", copy=False, tracking=True)
-    extension_reason = fields.Text(string="Extension Reason", copy=False)
+    extension_reason = fields.Text(copy=False)
     extension_user_id = fields.Many2one('res.users', string="Extension Requested By", copy=False)
     is_sale_manager = fields.Boolean(compute='_compute_is_sale_manager')
 
@@ -96,7 +96,8 @@ class SaleBlanketOrder(models.Model):
         for agreement in self:
             if not agreement.user_id:
                 continue
-            agreement.team_id = self.env['crm.team'].with_context(default_team_id=agreement.team_id.id)._get_default_team_id(
+            crm_team = self.env['crm.team'].with_context(default_team_id=agreement.team_id.id)
+            agreement.team_id = crm_team._get_default_team_id(
                 user_id=agreement.user_id.id, domain=[('company_id', 'in', [agreement.company_id.id, False])])
 
     @api.depends('partner_id', 'company_id')
@@ -207,7 +208,7 @@ class SaleBlanketOrder(models.Model):
         for agreement in self:
             if agreement.state != 'confirmed':
                 raise UserError(_("Only confirmed agreements can be reset to draft."))
-            if agreement.sale_line_ids.filtered(lambda l: l.state != 'cancel'):
+            if agreement.sale_line_ids.filtered(lambda line: line.state != 'cancel'):
                 raise UserError(_("%s already has sales orders; it cannot go back to draft.", agreement.name))
         self.schedule_ids.filtered(lambda s: s.state == 'to_approve').approval_state = 'none'
         self.write({'state': 'draft'})
@@ -218,7 +219,8 @@ class SaleBlanketOrder(models.Model):
             if agreement.state not in ('confirmed', 'expired'):
                 raise UserError(_("Only confirmed or expired agreements can be closed."))
         for agreement in self:
-            open_schedules = agreement.schedule_ids.filtered(lambda s: s.state in ('scheduled', 'to_approve', 'rejected'))
+            open_schedules = agreement.schedule_ids.filtered(
+                lambda s: s.state in ('scheduled', 'to_approve', 'rejected'))
             open_schedules.write({'cancelled': True})
             agreement.message_post(body=_(
                 "Agreement closed with %(remaining)s remaining of %(committed)s committed; "
@@ -336,7 +338,8 @@ class SaleBlanketOrder(models.Model):
 
     def _manager_users(self):
         group = self.env.ref('sales_team.group_sale_manager')
-        return group.all_user_ids.filtered(lambda u: not u.share and self.company_id in u.company_ids)
+        users = group.sudo().all_user_ids  # sudo: salespeople cannot read companies
+        return users.filtered(lambda u: not u.share and self.company_id in u.company_ids)
 
     def _schedule_manager_activity(self, summary, note):
         for agreement in self:

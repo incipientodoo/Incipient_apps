@@ -135,6 +135,8 @@ class TestSaleBlanketOrder(BlanketOrderCommon):
         orderpoint = self.env['stock.warehouse.orderpoint'].create({
             'product_id': self.product_a.id, 'location_id': self.stock_location.id,
             'warehouse_id': self.warehouse.id, 'product_min_qty': 0.0, 'product_max_qty': 0.0,
+            # manual: an auto orderpoint would create a receipt on SO confirmation and offset the demand
+            'trigger': 'manual',
         })
         self.assertEqual(orderpoint.blanket_forecast_qty, 3000.0)
         self.assertEqual(orderpoint.qty_forecast, -3000.0)
@@ -393,7 +395,7 @@ class TestSaleBlanketOrder(BlanketOrderCommon):
         self.assertEqual(len(orders), 2, "1 Jan (overdue) and 1 Feb")
         february = orders.filtered(lambda o: o.commitment_date.date() == date(2027, 2, 1))
         self.assertEqual(set(february.order_line.mapped('product_id').ids), {self.product_a.id, self.product_b.id})
-        self.assertEqual(february.order_line.filtered(lambda l: l.product_id == self.product_b).price_unit, 18.0)
+        self.assertEqual(february.order_line.filtered(lambda line: line.product_id == self.product_b).price_unit, 18.0)
 
     def test_constraints(self):
         agreement = self._agreement()
