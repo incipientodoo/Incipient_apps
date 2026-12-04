@@ -8,3 +8,5 @@
 - For a human to decide: website has no https:// scheme, deprecated `description` key, OPL-1 with a price
   (App Store `support`/category policy), no README.
 - Not verified here: install and tests (no Postgres reachable from the implementer step); verifier runs them.
+- pylint-odoo follow-up: dropped redundant `string='Currency'` on `currency_id` (mrp_consumption_variance.py) and
+  changed `with_context(res['context'])` to `with_context(**res['context'])` in the tests (4 places). No behaviour change.
