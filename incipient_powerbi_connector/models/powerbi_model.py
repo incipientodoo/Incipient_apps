@@ -41,7 +41,7 @@ class PowerbiModel(models.Model):
     active = fields.Boolean(default=True)
     description = fields.Text()
     model_id = fields.Many2one(
-        'ir.model', string='Model', required=True, ondelete='cascade',
+        'ir.model', required=True, ondelete='cascade',
         domain=[('transient', '=', False)])
     model_name = fields.Char(related='model_id.model', string='Model Technical Name')
     field_ids = fields.Many2many(
@@ -92,12 +92,17 @@ class PowerbiModel(models.Model):
     def _check_domain(self):
         """Refuse a record filter that Odoo cannot evaluate, so API calls never fail on it later."""
         for record in self:
-            try:
-                domain = record._get_domain()
-                # sudo: only validates the domain syntax against the model; no data is returned.
-                self.env[record.model_id.model].sudo().search_count(domain, limit=1)  # sudo: syntax check
-            except Exception as e:
-                raise ValidationError(_('Invalid record filter for %(table)s: %(error)s', table=record.name, error=e))
+            record._validate_domain()
+
+    def _validate_domain(self):
+        """Raise a ValidationError when the record filter cannot be evaluated on the model."""
+        self.ensure_one()
+        try:
+            domain = self._get_domain()
+            # sudo: only validates the domain syntax against the model; no data is returned.
+            self.env[self.model_id.model].sudo().search_count(domain, limit=1)  # sudo: syntax check
+        except Exception as e:
+            raise ValidationError(_('Invalid record filter for %(table)s: %(error)s', table=self.name, error=e))
 
     @api.model_create_multi
     def create(self, vals_list):

@@ -18,7 +18,7 @@ class PowerbiApiLog(models.Model):
     table_name = fields.Char(readonly=True, index=True)
     token_id = fields.Many2one(
         'incipient.powerbi.token', string='API Token', ondelete='set null', index=True, readonly=True)
-    user_id = fields.Many2one('res.users', string='User', ondelete='set null', readonly=True)
+    user_id = fields.Many2one('res.users', ondelete='set null', readonly=True)
     status = fields.Selection([('success', 'Success'), ('failure', 'Failure')], required=True, readonly=True)
     http_status = fields.Integer(string='HTTP Status', readonly=True, aggregator=None)
     record_count = fields.Integer(string='Records Returned', readonly=True)
