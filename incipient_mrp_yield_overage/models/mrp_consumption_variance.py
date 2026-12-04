@@ -32,7 +32,7 @@ class MrpConsumptionVariance(models.Model):
                                            'consumed without any planned quantity counts as 100%.')
     tolerance_percent = fields.Float(string='Tolerance (%)', digits=(16, 2), readonly=True)
     currency_id = fields.Many2one(related='company_id.currency_id')
-    unit_cost = fields.Monetary(string='Unit Cost', readonly=True, currency_field='currency_id')
+    unit_cost = fields.Monetary(readonly=True, currency_field='currency_id')
     difference_cost = fields.Monetary(string='Cost Impact', readonly=True, currency_field='currency_id',
                                       help='Difference x component cost at the time of the check.')
     state = fields.Selection([

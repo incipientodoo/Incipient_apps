@@ -10,3 +10,4 @@
 - Not verified here: install and tests (no Postgres reachable from the implementer step); verifier runs them.
 - pylint-odoo follow-up: dropped redundant `string='Currency'` on `currency_id` (mrp_consumption_variance.py) and
   changed `with_context(res['context'])` to `with_context(**res['context'])` in the tests (4 places). No behaviour change.
+- pylint-odoo W8113: dropped redundant string= on unit_cost (variance), company_id (reason), yield_currency_id (bom); labels unchanged.
