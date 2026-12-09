@@ -1,0 +1,850 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1" name="viewport"/>
+    <title>Purchase Vendor Price List Selection | Incipient Corp</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com" rel="preconnect"/>
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+    <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap"
+          rel="stylesheet"/>
+    <!-- Bootstrap 5 CSS -->
+    <link href="index_file.css" rel="stylesheet"/>
+</head>
+
+<body style="font-family: 'Geist', system-ui, sans-serif; background-color: #F5F1E9; color: #0E0E0E;"
+      class="py-4 py-md-5">
+<div class="container p-0 overflow-hidden shadow-lg"
+     style="border-radius: 24px; border: 1px solid #E6E0D4; font-family: 'Geist', system-ui, sans-serif; scroll-behavior: smooth; background-color: #ffffff;">
+
+    <!-- BRAND HEADER -->
+    <header id="top"
+            class="d-flex flex-column flex-md-row align-items-center justify-content-between p-4 px-md-5 border-bottom gap-3"
+            style="background-color: #ffffff; border-bottom: 1px solid #E6E0D4;">
+        <div class="d-flex align-items-center gap-3">
+            <img src="incipient-corp.png" alt="Incipient Corp" style="height: 50px; object-fit: contain;">
+            <div class="border-start ps-3">
+                <h1 class="h5 mb-1"
+                    style="font-family: 'Geist', system-ui, sans-serif; letter-spacing: -0.3px; color: #0E0E0E; font-size: 18px; font-weight: 600;">
+                    Purchase Vendor Price List Selection</h1>
+                <span class="badge px-3 py-1 rounded-pill small"
+                      style="font-size: 11px; background-color: #0E0E0E; color: #ffffff; display: inline-block; padding: 5px 14px; font-weight: 600; line-height: 1.4; letter-spacing: 0.3px; border-radius: 50px;">Incipient Enterprise Suite</span>
+            </div>
+        </div>
+        <div class="d-flex align-items-center gap-2">
+            <span style="background-color: #E64A19; color: #0E0E0E; padding: 6px 18px; border-radius: 100px; font-family: 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: 0.08em; font-weight: 500; font-size: 12px; display: inline-block;">Odoo 19.0 Ready</span>
+            <span style="background-color: transparent; color: #0E0E0E; border: 1px solid #0E0E0E; padding: 6px 18px; border-radius: 100px; font-family: 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: 0.08em; font-weight: 500; font-size: 12px; display: inline-block;">Enterprise Certified</span>
+        </div>
+    </header>
+
+    <!-- QUICK-NAV BAR -->
+    <nav class="d-flex align-items-center justify-content-center gap-2 py-2 px-3 border-bottom flex-wrap"
+         style="background-color: #F5F1E9; border-bottom: 1px solid #E6E0D4;">
+        <a href="#overview" class="px-3 py-1.5 rounded-pill text-decoration-none small border shadow-sm" style="border-radius: 50px; color: #0E0E0E; font-weight: 600; font-size: 14px; background-color: #ffffff; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">Overview</a>
+        <a href="#impact" class="px-3 py-1.5 rounded-pill text-decoration-none small border shadow-sm" style="border-radius: 50px; color: #0E0E0E; font-weight: 600; font-size: 14px; background-color: #ffffff; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">Business Impact</a>
+        <a href="#features" class="px-3 py-1.5 rounded-pill text-decoration-none small border shadow-sm" style="border-radius: 50px; color: #0E0E0E; font-weight: 600; font-size: 14px; background-color: #ffffff; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">Feature Suite</a>
+        <a href="#setup" class="px-3 py-1.5 rounded-pill text-decoration-none small border shadow-sm" style="border-radius: 50px; color: #0E0E0E; font-weight: 600; font-size: 14px; background-color: #ffffff; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">Setup</a>
+        <a href="#walkthrough" class="px-3 py-1.5 rounded-pill text-decoration-none small border shadow-sm" style="border-radius: 50px; color: #0E0E0E; font-weight: 600; font-size: 14px; background-color: #ffffff; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">Walkthrough</a>
+        <a href="#recordings" class="px-3 py-1.5 rounded-pill text-decoration-none small border shadow-sm" style="border-radius: 50px; color: #0E0E0E; font-weight: 600; font-size: 14px; background-color: #ffffff; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">Recordings</a>
+        <a href="#faq" class="px-3 py-1.5 rounded-pill text-decoration-none small border shadow-sm" style="border-radius: 50px; color: #0E0E0E; font-weight: 600; font-size: 14px; background-color: #ffffff; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">FAQ</a>
+        <a href="#support" class="px-3 py-1.5 rounded-pill text-decoration-none small border shadow-sm" style="border-radius: 50px; color: #0E0E0E; font-weight: 600; font-size: 14px; background-color: #ffffff; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">Support</a>
+    </nav>
+
+    <!-- EXECUTIVE HERO BANNER SECTION -->
+    <section id="overview"
+             style="background-color: #0E0E0E; color: #ffffff; padding: 40px 30px; border-radius: 0 0 20px 20px; margin: 0 0 30px 0; box-shadow: 0 10px 30px rgba(0,0,0,0.15);">
+        <div class="row align-items-center g-4">
+            <div class="col-lg-8">
+                <h1 style="color: #ffffff; font-family: 'Geist', system-ui, sans-serif; font-size: 34px; font-weight: 600; letter-spacing: -0.5px; margin-bottom: 16px; line-height: 1.2;">
+                    Next Year's Price,<br><span
+                        style="font-family: 'Instrument Serif', serif; font-style: italic; font-weight: 400; color: #E64A19; font-size: 42px;">On Today's Order.</span>
+                </h1>
+                <p style="color: #c9c2b5; font-size: 16px; line-height: 1.6; max-width: 680px; margin-bottom: 24px;">
+                    Choose which vendor price list line prices each purchase order line. Order in December at the price agreed for next year, see the price, currency, minimum quantity and validity of every option, and keep a record of the agreement each line uses. Odoo's own price selection stays the default.
+                </p>
+                <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+                    <span style="background-color: #1c1c1c; color: #ffffff; border: 1px solid #333333; padding: 8px 16px; border-radius: 8px; font-size: 13px; font-weight: 600; display: inline-block;">✓ Community &amp; Enterprise</span>
+                    <span style="background-color: #1c1c1c; color: #ffffff; border: 1px solid #333333; padding: 8px 16px; border-radius: 8px; font-size: 13px; font-weight: 600; display: inline-block;">✓ Purchase + Inventory</span>
+                    <span style="background-color: #1c1c1c; color: #ffffff; border: 1px solid #333333; padding: 8px 16px; border-radius: 8px; font-size: 13px; font-weight: 600; display: inline-block;">✓ Odoo.sh Cloud</span>
+                </div>
+            </div>
+            <div class="col-lg-4">
+                <div style="background-color: #161616; border: 1px solid #2a2a2a; padding: 24px; border-radius: 16px; text-align: center; box-shadow: 0 10px 25px rgba(0,0,0,0.5);">
+                    <h4 style="color: #ffffff; font-family: 'Geist', system-ui, sans-serif; font-size: 18px; font-weight: 600; margin-bottom: 8px;">
+                        Need Setup Assistance?</h4>
+                    <p style="color: #c9c2b5; font-size: 13px; margin-bottom: 16px; line-height: 1.5;">Free pre-sales
+                        consultation and lifetime support for every installation.</p>
+                    <a href="mailto:support@incipientcorp.com"
+                       style="background-color: #E64A19; color: #0E0E0E; font-family: 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: 0.08em; font-weight: 500; padding: 12px 20px; border-radius: 8px; display: block; text-decoration: none; box-shadow: 0 4px 6px rgba(0,0,0,0.1);">Contact
+                        Technical Support</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- EXECUTIVE HIGHLIGHTS & KEY CAPABILITIES CARDS -->
+    <section class="p-4 p-md-5 border-bottom" style="background-color: #F5F1E9; border-bottom: 1px solid #E6E0D4;">
+        <div class="text-center mb-5">
+            <span class="badge px-3 py-1.5 rounded-pill mb-2" style="display: inline-block; padding: 5px 14px; font-size: 12px; font-weight: 600; line-height: 1.4; letter-spacing: 0.3px; background-color: #E64A19; color: #0E0E0E; border-radius: 100px; font-family: 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: 0.08em; font-weight: 500;">KEY ADVANTAGES</span>
+            <h3 class="h2" style="font-family: 'Geist', system-ui, sans-serif; font-size: 30px; font-weight: 600; color: #0E0E0E;">
+                Built for Buyers and <span style="font-family: 'Instrument Serif', serif; font-style: italic; font-weight: 400; color: #E64A19;">Purchasing Managers</span>
+            </h3>
+            <p style="color: #7a766e;">Apply agreed future prices in one click instead of looking them up and typing them in</p>
+        </div>
+
+        <div class="row g-4 justify-content-center">
+            <div class="col-lg-4 col-md-6">
+                <div class="p-4 rounded-4 border shadow-sm h-100 position-relative overflow-hidden" style="background-color: #ffffff; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                    <div class="d-flex align-items-center gap-3 mb-3">
+                        <div class="d-flex align-items-center justify-content-center rounded-3 shadow-sm"
+                             style="width: 48px; height: 48px; background: #E64A19; font-size: 20px; border-radius: 12px; color: #ffffff; font-weight: 600; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                            ▾
+                        </div>
+                        <div>
+                            <h4 class="h5 mb-0" style="font-family: 'Geist', system-ui, sans-serif; font-size: 18px; font-weight: 600; color: #0E0E0E;">
+                                Pick the Agreed Price</h4>
+                            <span class="badge border rounded-pill" style="display: inline-block; padding: 5px 14px; font-size: 12px; font-weight: 600; line-height: 1.4; letter-spacing: 0.3px; background-color: #E64A19; color: #0E0E0E; border-radius: 100px; font-family: 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: 0.08em; font-weight: 500; border: 1px solid #0E0E0E;">Current, Future, Undated</span>
+                        </div>
+                    </div>
+                    <p class="small mb-0" style="line-height: 1.6; color: #55524c; font-size: 14px;">A Vendor Price List dropdown on every PO line lists the vendor's price lines for the product, including next year's, and hides lines that already ended.</p>
+                </div>
+            </div>
+            <div class="col-lg-4 col-md-6">
+                <div class="p-4 rounded-4 border shadow-sm h-100 position-relative overflow-hidden" style="background-color: #ffffff; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                    <div class="d-flex align-items-center gap-3 mb-3">
+                        <div class="d-flex align-items-center justify-content-center rounded-3 shadow-sm"
+                             style="width: 48px; height: 48px; background: #E64A19; font-size: 20px; border-radius: 12px; color: #ffffff; font-weight: 600; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                            ⇄
+                        </div>
+                        <div>
+                            <h4 class="h5 mb-0" style="font-family: 'Geist', system-ui, sans-serif; font-size: 18px; font-weight: 600; color: #0E0E0E;">
+                                Converted for You</h4>
+                            <span class="badge border rounded-pill" style="display: inline-block; padding: 5px 14px; font-size: 12px; font-weight: 600; line-height: 1.4; letter-spacing: 0.3px; background-color: #E64A19; color: #0E0E0E; border-radius: 100px; font-family: 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: 0.08em; font-weight: 500; border: 1px solid #0E0E0E;">Unit + Currency</span>
+                        </div>
+                    </div>
+                    <p class="small mb-0" style="line-height: 1.6; color: #55524c; font-size: 14px;">The unit price follows the chosen line, converted to the line's unit (e.g. 25 kg bags) and the order currency. A typed price still wins.</p>
+                </div>
+            </div>
+            <div class="col-lg-4 col-md-6">
+                <div class="p-4 rounded-4 border shadow-sm h-100 position-relative overflow-hidden" style="background-color: #ffffff; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                    <div class="d-flex align-items-center gap-3 mb-3">
+                        <div class="d-flex align-items-center justify-content-center rounded-3 shadow-sm"
+                             style="width: 48px; height: 48px; background: #E64A19; font-size: 20px; border-radius: 12px; color: #ffffff; font-weight: 600; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                            ✓
+                        </div>
+                        <div>
+                            <h4 class="h5 mb-0" style="font-family: 'Geist', system-ui, sans-serif; font-size: 18px; font-weight: 600; color: #0E0E0E;">
+                                On Record</h4>
+                            <span class="badge border rounded-pill" style="display: inline-block; padding: 5px 14px; font-size: 12px; font-weight: 600; line-height: 1.4; letter-spacing: 0.3px; background-color: #E64A19; color: #0E0E0E; border-radius: 100px; font-family: 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: 0.08em; font-weight: 500; border: 1px solid #0E0E0E;">Saved, Logged, Locked</span>
+                        </div>
+                    </div>
+                    <p class="small mb-0" style="line-height: 1.6; color: #55524c; font-size: 14px;">The chosen line stays on the PO line, is logged in the chatter and is read-only once the order is confirmed.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PROBLEM VS SOLUTION COMPARISON -->
+    <section id="impact" class="p-4 p-md-5">
+        <div class="text-center mb-5">
+            <span class="badge px-3 py-1.5 rounded-pill mb-2" style="display: inline-block; padding: 5px 14px; font-size: 12px; font-weight: 600; line-height: 1.4; letter-spacing: 0.3px; background-color: #E64A19; color: #0E0E0E; border-radius: 100px; font-family: 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: 0.08em; font-weight: 500;">OPERATIONAL IMPACT</span>
+            <h3 class="h2" style="font-family: 'Geist', system-ui, sans-serif; font-size: 30px; font-weight: 600; color: #0E0E0E;">
+                The Business <span style="font-family: 'Instrument Serif', serif; font-style: italic; font-weight: 400; color: #E64A19;">Transformation</span>
+            </h3>
+            <p style="color: #7a766e;">From manual price lookups to one choice on the order line</p>
+        </div>
+
+        <div class="row g-4">
+            <div class="col-md-6">
+                <div class="p-4 p-md-5 rounded-4 border h-100 shadow-sm"
+                     style="border-radius: 16px; border: 1px solid #7a766e; background-color: #F5F1E9; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                    <div class="d-flex align-items-center gap-2 mb-3">
+                        <span class="badge rounded-pill px-3 py-1" style="display: inline-block; padding: 5px 14px; font-size: 12px; font-weight: 600; line-height: 1.4; letter-spacing: 0.3px; background-color: #E64A19; color: #0E0E0E; border-radius: 100px; font-family: 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: 0.08em; font-weight: 500; background-color: #E6E0D4;">WITHOUT APP</span>
+                        <h4 class="h5 mb-0" style="font-family: 'Geist', system-ui, sans-serif; font-size: 18px; font-weight: 600; color: #0E0E0E;">
+                            Default Odoo Limitation</h4>
+                    </div>
+                    <ul class="list-unstyled small mb-0 d-flex flex-column gap-2" style="line-height: 1.6; color: #55524c; font-size: 14px;">
+                        <li class="d-flex align-items-start gap-2">
+                            <span style="color: #0E0E0E; font-weight: 600;">✕</span>
+                            <span>Odoo prices a PO line with the vendor price valid on the order date, so an order placed in December for January delivery gets December's price.</span>
+                        </li>
+                        <li class="d-flex align-items-start gap-2">
+                            <span style="color: #0E0E0E; font-weight: 600;">✕</span>
+                            <span>Buyers open the vendor price list, find next year's line and type the price into the order by hand, one line at a time.</span>
+                        </li>
+                        <li class="d-flex align-items-start gap-2">
+                            <span style="color: #0E0E0E; font-weight: 600;">✕</span>
+                            <span>Nobody can tell later which agreed price a PO line was based on, or whether the typed price was right.</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="p-4 p-md-5 rounded-4 border h-100 shadow-sm"
+                     style="border-radius: 16px; border: 1px solid #0E0E0E; background-color: #0E0E0E; color: #ffffff; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                    <div class="d-flex align-items-center gap-2 mb-3">
+                        <span class="badge rounded-pill px-3 py-1" style="display: inline-block; padding: 5px 14px; font-size: 12px; font-weight: 600; line-height: 1.4; letter-spacing: 0.3px; background-color: #E64A19; color: #0E0E0E; border-radius: 100px; font-family: 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: 0.08em; font-weight: 500;">WITH INCIPIENT APP</span>
+                        <h4 class="h5 mb-0" style="font-family: 'Geist', system-ui, sans-serif; font-size: 18px; font-weight: 600; color: #ffffff;">
+                            Vendor Price List Selection</h4>
+                    </div>
+                    <ul class="list-unstyled small mb-0 d-flex flex-column gap-2" style="line-height: 1.6; color: #d6d0c4; font-size: 14px;">
+                        <li class="d-flex align-items-start gap-2">
+                            <span style="color: #E64A19; font-weight: 600;">✓</span>
+                            <span>Each PO line shows the price line Odoo picked; the buyer opens the dropdown and picks next year's line instead.</span>
+                        </li>
+                        <li class="d-flex align-items-start gap-2">
+                            <span style="color: #E64A19; font-weight: 600;">✓</span>
+                            <span>The unit price updates at once, converted to the line's unit and the order currency; a quantity below the line's minimum only warns.</span>
+                        </li>
+                        <li class="d-flex align-items-start gap-2">
+                            <span style="color: #E64A19; font-weight: 600;">✓</span>
+                            <span>The chosen line is saved, logged in the chatter, shown on confirmed orders and in the purchase history, and kept on revisions.</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ENHANCED FEATURE SUITE -->
+    <section id="features" class="p-4 p-md-5 border-top border-bottom"
+             style="background-color: #F5F1E9; border-top: 1px solid #E6E0D4; border-bottom: 1px solid #E6E0D4;">
+        <div class="text-center mb-5">
+            <span class="badge px-3 py-1.5 rounded-pill mb-2" style="display: inline-block; padding: 5px 14px; font-size: 12px; font-weight: 600; line-height: 1.4; letter-spacing: 0.3px; background-color: #E64A19; color: #0E0E0E; border-radius: 100px; font-family: 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: 0.08em; font-weight: 500;">EXTENSIVE CAPABILITIES</span>
+            <h3 class="h2" style="font-family: 'Geist', system-ui, sans-serif; font-size: 30px; font-weight: 600; color: #0E0E0E;">
+                Comprehensive Feature <span style="font-family: 'Instrument Serif', serif; font-style: italic; font-weight: 400; color: #E64A19;">Suite</span>
+            </h3>
+            <p style="color: #7a766e;">12 capabilities to apply agreed vendor prices on purchase orders</p>
+        </div>
+
+        <div class="row g-4">
+            <div class="col-lg-4 col-md-6">
+                <div class="p-4 rounded-4 border shadow-sm h-100" style="background-color: #ffffff; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                    <div class="d-flex align-items-center gap-2.5 mb-3">
+                        <span class="rounded-circle" style="display: inline-block; width: 12px; height: 12px; min-width: 12px; padding: 0; margin-right: 10px; border-radius: 50%; background-color: #E64A19;"></span>
+                        <h5 class="mb-0" style="font-family: 'Geist', system-ui, sans-serif; font-weight: 600; color: #0E0E0E;">
+                            Vendor Price List Field</h5>
+                    </div>
+                    <p class="small mb-0" style="line-height: 1.6; color: #55524c; font-size: 14px;">A new column on purchase order lines (and in the line form) with the vendor price list line used to price the line.</p>
+                </div>
+            </div>
+            <div class="col-lg-4 col-md-6">
+                <div class="p-4 rounded-4 border shadow-sm h-100" style="background-color: #ffffff; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                    <div class="d-flex align-items-center gap-2.5 mb-3">
+                        <span class="rounded-circle" style="display: inline-block; width: 12px; height: 12px; min-width: 12px; padding: 0; margin-right: 10px; border-radius: 50%; background-color: #E64A19;"></span>
+                        <h5 class="mb-0" style="font-family: 'Geist', system-ui, sans-serif; font-weight: 600; color: #0E0E0E;">
+                            Only Relevant Lines</h5>
+                    </div>
+                    <p class="small mb-0" style="line-height: 1.6; color: #55524c; font-size: 14px;">The dropdown lists the PO vendor's lines (including its parent company) for the line's product and variant in the order's company. Other vendors' lines never appear.</p>
+                </div>
+            </div>
+            <div class="col-lg-4 col-md-6">
+                <div class="p-4 rounded-4 border shadow-sm h-100" style="background-color: #ffffff; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                    <div class="d-flex align-items-center gap-2.5 mb-3">
+                        <span class="rounded-circle" style="display: inline-block; width: 12px; height: 12px; min-width: 12px; padding: 0; margin-right: 10px; border-radius: 50%; background-color: #E64A19;"></span>
+                        <h5 class="mb-0" style="font-family: 'Geist', system-ui, sans-serif; font-weight: 600; color: #0E0E0E;">
+                            Future and Undated Lines</h5>
+                    </div>
+                    <p class="small mb-0" style="line-height: 1.6; color: #55524c; font-size: 14px;">Current, future-dated and undated lines are offered; lines whose end date has already passed are never shown.</p>
+                </div>
+            </div>
+            <div class="col-lg-4 col-md-6">
+                <div class="p-4 rounded-4 border shadow-sm h-100" style="background-color: #ffffff; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                    <div class="d-flex align-items-center gap-2.5 mb-3">
+                        <span class="rounded-circle" style="display: inline-block; width: 12px; height: 12px; min-width: 12px; padding: 0; margin-right: 10px; border-radius: 50%; background-color: #E64A19;"></span>
+                        <h5 class="mb-0" style="font-family: 'Geist', system-ui, sans-serif; font-weight: 600; color: #0E0E0E;">
+                            Clear Options</h5>
+                    </div>
+                    <p class="small mb-0" style="line-height: 1.6; color: #55524c; font-size: 14px;">Each option shows price, currency, unit, minimum quantity and validity dates, e.g. "$ 0.95 USD / kg · Min 500 kg · 01/01/2027 – 12/31/2027".</p>
+                </div>
+            </div>
+            <div class="col-lg-4 col-md-6">
+                <div class="p-4 rounded-4 border shadow-sm h-100" style="background-color: #ffffff; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                    <div class="d-flex align-items-center gap-2.5 mb-3">
+                        <span class="rounded-circle" style="display: inline-block; width: 12px; height: 12px; min-width: 12px; padding: 0; margin-right: 10px; border-radius: 50%; background-color: #E64A19;"></span>
+                        <h5 class="mb-0" style="font-family: 'Geist', system-ui, sans-serif; font-weight: 600; color: #0E0E0E;">
+                            Standard Default</h5>
+                    </div>
+                    <p class="small mb-0" style="line-height: 1.6; color: #55524c; font-size: 14px;">By default the field shows the line Odoo selects itself for the order date and quantity. Overlapping lines are all listed.</p>
+                </div>
+            </div>
+            <div class="col-lg-4 col-md-6">
+                <div class="p-4 rounded-4 border shadow-sm h-100" style="background-color: #ffffff; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                    <div class="d-flex align-items-center gap-2.5 mb-3">
+                        <span class="rounded-circle" style="display: inline-block; width: 12px; height: 12px; min-width: 12px; padding: 0; margin-right: 10px; border-radius: 50%; background-color: #E64A19;"></span>
+                        <h5 class="mb-0" style="font-family: 'Geist', system-ui, sans-serif; font-weight: 600; color: #0E0E0E;">
+                            Price Update with Conversion</h5>
+                    </div>
+                    <p class="small mb-0" style="line-height: 1.6; color: #55524c; font-size: 14px;">Choosing a line sets the unit price and discount from it, converted to the PO line's unit of measure and the PO currency.</p>
+                </div>
+            </div>
+            <div class="col-lg-4 col-md-6">
+                <div class="p-4 rounded-4 border shadow-sm h-100" style="background-color: #ffffff; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                    <div class="d-flex align-items-center gap-2.5 mb-3">
+                        <span class="rounded-circle" style="display: inline-block; width: 12px; height: 12px; min-width: 12px; padding: 0; margin-right: 10px; border-radius: 50%; background-color: #E64A19;"></span>
+                        <h5 class="mb-0" style="font-family: 'Geist', system-ui, sans-serif; font-weight: 600; color: #0E0E0E;">
+                            Manual Override</h5>
+                    </div>
+                    <p class="small mb-0" style="line-height: 1.6; color: #55524c; font-size: 14px;">The buyer can still type another unit price after choosing a line; the typed price is kept.</p>
+                </div>
+            </div>
+            <div class="col-lg-4 col-md-6">
+                <div class="p-4 rounded-4 border shadow-sm h-100" style="background-color: #ffffff; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                    <div class="d-flex align-items-center gap-2.5 mb-3">
+                        <span class="rounded-circle" style="display: inline-block; width: 12px; height: 12px; min-width: 12px; padding: 0; margin-right: 10px; border-radius: 50%; background-color: #E64A19;"></span>
+                        <h5 class="mb-0" style="font-family: 'Geist', system-ui, sans-serif; font-weight: 600; color: #0E0E0E;">
+                            Minimum Quantity Warning</h5>
+                    </div>
+                    <p class="small mb-0" style="line-height: 1.6; color: #55524c; font-size: 14px;">If the quantity is below the chosen line's minimum, the buyer gets a warning; the choice is not blocked.</p>
+                </div>
+            </div>
+            <div class="col-lg-4 col-md-6">
+                <div class="p-4 rounded-4 border shadow-sm h-100" style="background-color: #ffffff; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                    <div class="d-flex align-items-center gap-2.5 mb-3">
+                        <span class="rounded-circle" style="display: inline-block; width: 12px; height: 12px; min-width: 12px; padding: 0; margin-right: 10px; border-radius: 50%; background-color: #E64A19;"></span>
+                        <h5 class="mb-0" style="font-family: 'Geist', system-ui, sans-serif; font-weight: 600; color: #0E0E0E;">
+                            Locked After Confirmation</h5>
+                    </div>
+                    <p class="small mb-0" style="line-height: 1.6; color: #55524c; font-size: 14px;">The field is read-only on orders waiting for approval, confirmed or cancelled. To change it, cancel the order, set it back to RFQ and choose again.</p>
+                </div>
+            </div>
+            <div class="col-lg-4 col-md-6">
+                <div class="p-4 rounded-4 border shadow-sm h-100" style="background-color: #ffffff; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                    <div class="d-flex align-items-center gap-2.5 mb-3">
+                        <span class="rounded-circle" style="display: inline-block; width: 12px; height: 12px; min-width: 12px; padding: 0; margin-right: 10px; border-radius: 50%; background-color: #E64A19;"></span>
+                        <h5 class="mb-0" style="font-family: 'Geist', system-ui, sans-serif; font-weight: 600; color: #0E0E0E;">
+                            Chatter Log</h5>
+                    </div>
+                    <p class="small mb-0" style="line-height: 1.6; color: #55524c; font-size: 14px;">Every chosen line (and every change back to the default) is posted on the order, so it is clear which agreement each line uses.</p>
+                </div>
+            </div>
+            <div class="col-lg-4 col-md-6">
+                <div class="p-4 rounded-4 border shadow-sm h-100" style="background-color: #ffffff; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                    <div class="d-flex align-items-center gap-2.5 mb-3">
+                        <span class="rounded-circle" style="display: inline-block; width: 12px; height: 12px; min-width: 12px; padding: 0; margin-right: 10px; border-radius: 50%; background-color: #E64A19;"></span>
+                        <h5 class="mb-0" style="font-family: 'Geist', system-ui, sans-serif; font-weight: 600; color: #0E0E0E;">
+                            Replenishment and Drop Ship</h5>
+                    </div>
+                    <p class="small mb-0" style="line-height: 1.6; color: #55524c; font-size: 14px;">RFQs from reordering rules and drop ship sales orders get the default line; when Replenishment adds quantity to an RFQ line, the buyer's chosen line and price are kept.</p>
+                </div>
+            </div>
+            <div class="col-lg-4 col-md-6">
+                <div class="p-4 rounded-4 border shadow-sm h-100" style="background-color: #ffffff; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                    <div class="d-flex align-items-center gap-2.5 mb-3">
+                        <span class="rounded-circle" style="display: inline-block; width: 12px; height: 12px; min-width: 12px; padding: 0; margin-right: 10px; border-radius: 50%; background-color: #E64A19;"></span>
+                        <h5 class="mb-0" style="font-family: 'Geist', system-ui, sans-serif; font-weight: 600; color: #0E0E0E;">
+                            Purchase History</h5>
+                    </div>
+                    <p class="small mb-0" style="line-height: 1.6; color: #55524c; font-size: 14px;">The product's purchase history shows the price line of every PO line, with filters and a group-by on the vendor price list.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SETUP STEPS -->
+    <section id="setup" class="p-4 p-md-5 border-bottom"
+             style="background-color: #ffffff; border-bottom: 1px solid #E6E0D4;">
+        <div class="text-center mb-5">
+            <span class="badge px-3 py-1.5 rounded-pill mb-2" style="display: inline-block; padding: 5px 14px; font-size: 12px; font-weight: 600; line-height: 1.4; letter-spacing: 0.3px; background-color: #E64A19; color: #0E0E0E; border-radius: 100px; font-family: 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: 0.08em; font-weight: 500;">GET STARTED</span>
+            <h3 class="h2" style="font-family: 'Geist', system-ui, sans-serif; font-size: 30px; font-weight: 600; color: #0E0E0E;">
+                Setup in Three <span style="font-family: 'Instrument Serif', serif; font-style: italic; font-weight: 400; color: #E64A19;">Steps</span>
+            </h3>
+            <p style="color: #7a766e;">From installation to the first order at next year's price</p>
+        </div>
+
+        <div class="row justify-content-center">
+            <div class="col-lg-10">
+                <ol class="d-flex flex-column gap-3 mb-0" style="line-height: 1.6; color: #55524c; padding-left: 22px;">
+                    <li><strong style="color: #0E0E0E;">Install:</strong> Install <strong>Purchase Vendor Price List Selection</strong> from <strong>Apps</strong>. It depends on Purchase and Inventory (purchase_stock); no sample data is added.</li>
+                    <li><strong style="color: #0E0E0E;">Prices:</strong> Keep your vendor prices as usual in <strong>Purchase › Configuration › Vendor Pricelists</strong> or on the product's <strong>Purchase</strong> tab, with start and end dates (e.g. 1 Jan – 31 Dec of next year).</li>
+                    <li><strong style="color: #0E0E0E;">Order:</strong> On a request for quotation, open the <strong>Vendor Price List</strong> column of a line and choose the price line for the delivery period.</li>
+                </ol>
+            </div>
+        </div>
+    </section>
+
+    <!-- VISUAL WALKTHROUGH -->
+    <section id="walkthrough" class="p-4 p-md-5">
+        <div class="text-center mb-5">
+            <span class="badge px-3 py-1.5 rounded-pill mb-2" style="display: inline-block; padding: 5px 14px; font-size: 12px; font-weight: 600; line-height: 1.4; letter-spacing: 0.3px; background-color: #E64A19; color: #0E0E0E; border-radius: 100px; font-family: 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: 0.08em; font-weight: 500;">INTERFACE SHOWCASE</span>
+            <h3 class="h2" style="font-family: 'Geist', system-ui, sans-serif; font-size: 30px; font-weight: 600; color: #0E0E0E;">
+                Step-by-Step Visual <span style="font-family: 'Instrument Serif', serif; font-style: italic; font-weight: 400; color: #E64A19;">Walkthrough</span>
+            </h3>
+            <p style="color: #7a766e;">From an RFQ at this month's price to a confirmed order at next year's</p>
+        </div>
+
+        <!-- Step 1 -->
+        <div class="row align-items-center g-4 mb-5 pb-5 border-bottom" style="border-bottom: 1px solid #E6E0D4;">
+            <div class="col-lg-5">
+                <span class="px-3 py-1 rounded-pill small mb-2 d-inline-block"
+                      style="border-radius: 50px; background-color: #E64A19; color: #0E0E0E; font-size: 13px; font-family: 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: 0.08em; font-weight: 500;">Step 01</span>
+                <h4 class="h3 mb-3" style="font-family: 'Geist', system-ui, sans-serif; font-size: 24px; font-weight: 600; color: #0E0E0E;">
+                    Default Price Line</h4>
+                <p class="mb-3" style="line-height: 1.6; color: #55524c;">A new RFQ for 1,000 kg of bread flour shows the line Odoo selected: $0.78 for December.</p>
+                <p class="small mb-0" style="line-height: 1.6; color: #55524c; font-size: 14px;">The Vendor Price List column sits next to the unit price.</p>
+            </div>
+            <div class="col-lg-7">
+                <div class="p-2 rounded-4 border shadow-sm" style="background-color: #ffffff; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                    <img src="./assets/screenshots/step_1.png" alt="RFQ with the default vendor price line" class="img-fluid rounded-3 w-100"
+                         style="border-radius: 12px;">
+                </div>
+                <p class="small text-center mt-2 mb-0" style="color: #7a766e; font-size: 13px;">RFQ with the default vendor price line</p>
+            </div>
+        </div>
+        <!-- Step 2 -->
+        <div class="row align-items-center g-4 mb-5 pb-5 border-bottom flex-lg-row-reverse" style="border-bottom: 1px solid #E6E0D4;">
+            <div class="col-lg-5">
+                <span class="px-3 py-1 rounded-pill small mb-2 d-inline-block"
+                      style="border-radius: 50px; background-color: #E64A19; color: #0E0E0E; font-size: 13px; font-family: 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: 0.08em; font-weight: 500;">Step 02</span>
+                <h4 class="h3 mb-3" style="font-family: 'Geist', system-ui, sans-serif; font-size: 24px; font-weight: 600; color: #0E0E0E;">
+                    Vendor's Price Lines</h4>
+                <p class="mb-3" style="line-height: 1.6; color: #55524c;">The dropdown lists Prairie Mills' current, overlapping and next year's lines, with price, currency, minimum quantity and dates.</p>
+                <p class="small mb-0" style="line-height: 1.6; color: #55524c; font-size: 14px;">November's ended line and the other vendor's line are not offered.</p>
+            </div>
+            <div class="col-lg-7">
+                <div class="p-2 rounded-4 border shadow-sm" style="background-color: #ffffff; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                    <img src="./assets/screenshots/step_2.png" alt="Vendor Price List dropdown" class="img-fluid rounded-3 w-100"
+                         style="border-radius: 12px;">
+                </div>
+                <p class="small text-center mt-2 mb-0" style="color: #7a766e; font-size: 13px;">Vendor Price List dropdown</p>
+            </div>
+        </div>
+        <!-- Step 3 -->
+        <div class="row align-items-center g-4 mb-5 pb-5 border-bottom" style="border-bottom: 1px solid #E6E0D4;">
+            <div class="col-lg-5">
+                <span class="px-3 py-1 rounded-pill small mb-2 d-inline-block"
+                      style="border-radius: 50px; background-color: #E64A19; color: #0E0E0E; font-size: 13px; font-family: 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: 0.08em; font-weight: 500;">Step 03</span>
+                <h4 class="h3 mb-3" style="font-family: 'Geist', system-ui, sans-serif; font-size: 24px; font-weight: 600; color: #0E0E0E;">
+                    Next Year's Price</h4>
+                <p class="mb-3" style="line-height: 1.6; color: #55524c;">Choosing 1 Jan – 31 Dec 2027 sets the unit price to $0.95.</p>
+                <p class="small mb-0" style="line-height: 1.6; color: #55524c; font-size: 14px;">The order date does not change.</p>
+            </div>
+            <div class="col-lg-7">
+                <div class="p-2 rounded-4 border shadow-sm" style="background-color: #ffffff; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                    <img src="./assets/screenshots/step_3.png" alt="Unit price updated from the chosen line" class="img-fluid rounded-3 w-100"
+                         style="border-radius: 12px;">
+                </div>
+                <p class="small text-center mt-2 mb-0" style="color: #7a766e; font-size: 13px;">Unit price updated from the chosen line</p>
+            </div>
+        </div>
+        <!-- Step 4 -->
+        <div class="row align-items-center g-4 mb-5 pb-5 border-bottom flex-lg-row-reverse" style="border-bottom: 1px solid #E6E0D4;">
+            <div class="col-lg-5">
+                <span class="px-3 py-1 rounded-pill small mb-2 d-inline-block"
+                      style="border-radius: 50px; background-color: #E64A19; color: #0E0E0E; font-size: 13px; font-family: 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: 0.08em; font-weight: 500;">Step 04</span>
+                <h4 class="h3 mb-3" style="font-family: 'Geist', system-ui, sans-serif; font-size: 24px; font-weight: 600; color: #0E0E0E;">
+                    Logged in the Chatter</h4>
+                <p class="mb-3" style="line-height: 1.6; color: #55524c;">Saving posts the change from the December line to next year's line.</p>
+                <p class="small mb-0" style="line-height: 1.6; color: #55524c; font-size: 14px;">The vendor product code of the chosen line goes into the description.</p>
+            </div>
+            <div class="col-lg-7">
+                <div class="p-2 rounded-4 border shadow-sm" style="background-color: #ffffff; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                    <img src="./assets/screenshots/step_4.png" alt="Chatter message for the chosen price line" class="img-fluid rounded-3 w-100"
+                         style="border-radius: 12px;">
+                </div>
+                <p class="small text-center mt-2 mb-0" style="color: #7a766e; font-size: 13px;">Chatter message for the chosen price line</p>
+            </div>
+        </div>
+        <!-- Step 5 -->
+        <div class="row align-items-center g-4 mb-5 pb-5 border-bottom" style="border-bottom: 1px solid #E6E0D4;">
+            <div class="col-lg-5">
+                <span class="px-3 py-1 rounded-pill small mb-2 d-inline-block"
+                      style="border-radius: 50px; background-color: #E64A19; color: #0E0E0E; font-size: 13px; font-family: 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: 0.08em; font-weight: 500;">Step 05</span>
+                <h4 class="h3 mb-3" style="font-family: 'Geist', system-ui, sans-serif; font-size: 24px; font-weight: 600; color: #0E0E0E;">
+                    Unit Conversion</h4>
+                <p class="mb-3" style="line-height: 1.6; color: #55524c;">In 25 kg bags the per-kg price becomes $23.75 per bag.</p>
+                <p class="small mb-0" style="line-height: 1.6; color: #55524c; font-size: 14px;">Currency conversion works the same way.</p>
+            </div>
+            <div class="col-lg-7">
+                <div class="p-2 rounded-4 border shadow-sm" style="background-color: #ffffff; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                    <img src="./assets/screenshots/step_5.png" alt="Price converted to 25 kg bags" class="img-fluid rounded-3 w-100"
+                         style="border-radius: 12px;">
+                </div>
+                <p class="small text-center mt-2 mb-0" style="color: #7a766e; font-size: 13px;">Price converted to 25 kg bags</p>
+            </div>
+        </div>
+        <!-- Step 6 -->
+        <div class="row align-items-center g-4 mb-5 pb-5 border-bottom flex-lg-row-reverse" style="border-bottom: 1px solid #E6E0D4;">
+            <div class="col-lg-5">
+                <span class="px-3 py-1 rounded-pill small mb-2 d-inline-block"
+                      style="border-radius: 50px; background-color: #E64A19; color: #0E0E0E; font-size: 13px; font-family: 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: 0.08em; font-weight: 500;">Step 06</span>
+                <h4 class="h3 mb-3" style="font-family: 'Geist', system-ui, sans-serif; font-size: 24px; font-weight: 600; color: #0E0E0E;">
+                    Below the Minimum</h4>
+                <p class="mb-3" style="line-height: 1.6; color: #55524c;">Next year's line needs 500 kg; ordering 150 kg only gives a warning.</p>
+                <p class="small mb-0" style="line-height: 1.6; color: #55524c; font-size: 14px;">The buyer decides whether to keep the line.</p>
+            </div>
+            <div class="col-lg-7">
+                <div class="p-2 rounded-4 border shadow-sm" style="background-color: #ffffff; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                    <img src="./assets/screenshots/step_6.png" alt="Minimum quantity warning" class="img-fluid rounded-3 w-100"
+                         style="border-radius: 12px;">
+                </div>
+                <p class="small text-center mt-2 mb-0" style="color: #7a766e; font-size: 13px;">Minimum quantity warning</p>
+            </div>
+        </div>
+        <!-- Step 7 -->
+        <div class="row align-items-center g-4 mb-5 pb-5 border-bottom" style="border-bottom: 1px solid #E6E0D4;">
+            <div class="col-lg-5">
+                <span class="px-3 py-1 rounded-pill small mb-2 d-inline-block"
+                      style="border-radius: 50px; background-color: #E64A19; color: #0E0E0E; font-size: 13px; font-family: 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: 0.08em; font-weight: 500;">Step 07</span>
+                <h4 class="h3 mb-3" style="font-family: 'Geist', system-ui, sans-serif; font-size: 24px; font-weight: 600; color: #0E0E0E;">
+                    Confirmed: Read-only</h4>
+                <p class="mb-3" style="line-height: 1.6; color: #55524c;">On a confirmed purchase order the chosen line can no longer be changed.</p>
+                <p class="small mb-0" style="line-height: 1.6; color: #55524c; font-size: 14px;">Cancel and set back to RFQ to revise it.</p>
+            </div>
+            <div class="col-lg-7">
+                <div class="p-2 rounded-4 border shadow-sm" style="background-color: #ffffff; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                    <img src="./assets/screenshots/step_7.png" alt="Read-only vendor price line on a confirmed PO" class="img-fluid rounded-3 w-100"
+                         style="border-radius: 12px;">
+                </div>
+                <p class="small text-center mt-2 mb-0" style="color: #7a766e; font-size: 13px;">Read-only vendor price line on a confirmed PO</p>
+            </div>
+        </div>
+        <!-- Step 8 -->
+        <div class="row align-items-center g-4 mb-5 pb-5 border-bottom flex-lg-row-reverse" style="border-bottom: 1px solid #E6E0D4;">
+            <div class="col-lg-5">
+                <span class="px-3 py-1 rounded-pill small mb-2 d-inline-block"
+                      style="border-radius: 50px; background-color: #E64A19; color: #0E0E0E; font-size: 13px; font-family: 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: 0.08em; font-weight: 500;">Step 08</span>
+                <h4 class="h3 mb-3" style="font-family: 'Geist', system-ui, sans-serif; font-size: 24px; font-weight: 600; color: #0E0E0E;">
+                    Revision</h4>
+                <p class="mb-3" style="line-height: 1.6; color: #55524c;">The vendor raised next year's price: the order was cancelled, set back to RFQ, the new $0.97 line chosen and confirmed again.</p>
+                <p class="small mb-0" style="line-height: 1.6; color: #55524c; font-size: 14px;">The chatter keeps both choices.</p>
+            </div>
+            <div class="col-lg-7">
+                <div class="p-2 rounded-4 border shadow-sm" style="background-color: #ffffff; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                    <img src="./assets/screenshots/step_8.png" alt="Revised purchase order" class="img-fluid rounded-3 w-100"
+                         style="border-radius: 12px;">
+                </div>
+                <p class="small text-center mt-2 mb-0" style="color: #7a766e; font-size: 13px;">Revised purchase order</p>
+            </div>
+        </div>
+        <!-- Step 9 -->
+        <div class="row align-items-center g-4 mb-5 pb-5 border-bottom" style="border-bottom: 1px solid #E6E0D4;">
+            <div class="col-lg-5">
+                <span class="px-3 py-1 rounded-pill small mb-2 d-inline-block"
+                      style="border-radius: 50px; background-color: #E64A19; color: #0E0E0E; font-size: 13px; font-family: 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: 0.08em; font-weight: 500;">Step 09</span>
+                <h4 class="h3 mb-3" style="font-family: 'Geist', system-ui, sans-serif; font-size: 24px; font-weight: 600; color: #0E0E0E;">
+                    Price in Another Currency</h4>
+                <p class="mb-3" style="line-height: 1.6; color: #55524c;">A €4.35 line on a USD order gives $4.73 per kg at the current rate.</p>
+                <p class="small mb-0" style="line-height: 1.6; color: #55524c; font-size: 14px;">The label always shows the line's own currency.</p>
+            </div>
+            <div class="col-lg-7">
+                <div class="p-2 rounded-4 border shadow-sm" style="background-color: #ffffff; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                    <img src="./assets/screenshots/step_9.png" alt="EUR price line on a USD order" class="img-fluid rounded-3 w-100"
+                         style="border-radius: 12px;">
+                </div>
+                <p class="small text-center mt-2 mb-0" style="color: #7a766e; font-size: 13px;">EUR price line on a USD order</p>
+            </div>
+        </div>
+        <!-- Step 10 -->
+        <div class="row align-items-center g-4 mb-5 pb-5 border-bottom flex-lg-row-reverse" style="border-bottom: 1px solid #E6E0D4;">
+            <div class="col-lg-5">
+                <span class="px-3 py-1 rounded-pill small mb-2 d-inline-block"
+                      style="border-radius: 50px; background-color: #E64A19; color: #0E0E0E; font-size: 13px; font-family: 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: 0.08em; font-weight: 500;">Step 10</span>
+                <h4 class="h3 mb-3" style="font-family: 'Geist', system-ui, sans-serif; font-size: 24px; font-weight: 600; color: #0E0E0E;">
+                    Replenishment</h4>
+                <p class="mb-3" style="line-height: 1.6; color: #55524c;">The reordering rule's RFQ was switched to next year's price; a later top-up added 500 kg to the same line and kept $0.95.</p>
+                <p class="small mb-0" style="line-height: 1.6; color: #55524c; font-size: 14px;">Without the app the top-up would reset the price to the order-date line.</p>
+            </div>
+            <div class="col-lg-7">
+                <div class="p-2 rounded-4 border shadow-sm" style="background-color: #ffffff; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                    <img src="./assets/screenshots/step_10.png" alt="Replenishment RFQ keeping the chosen line" class="img-fluid rounded-3 w-100"
+                         style="border-radius: 12px;">
+                </div>
+                <p class="small text-center mt-2 mb-0" style="color: #7a766e; font-size: 13px;">Replenishment RFQ keeping the chosen line</p>
+            </div>
+        </div>
+        <!-- Step 11 -->
+        <div class="row align-items-center g-4 mb-5 pb-5 border-bottom" style="border-bottom: 1px solid #E6E0D4;">
+            <div class="col-lg-5">
+                <span class="px-3 py-1 rounded-pill small mb-2 d-inline-block"
+                      style="border-radius: 50px; background-color: #E64A19; color: #0E0E0E; font-size: 13px; font-family: 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: 0.08em; font-weight: 500;">Step 11</span>
+                <h4 class="h3 mb-3" style="font-family: 'Geist', system-ui, sans-serif; font-size: 24px; font-weight: 600; color: #0E0E0E;">
+                    Drop Ship</h4>
+                <p class="mb-3" style="line-height: 1.6; color: #55524c;">A drop ship sales order created this RFQ with the default spelt price line.</p>
+                <p class="small mb-0" style="line-height: 1.6; color: #55524c; font-size: 14px;">The buyer can switch it before confirming.</p>
+            </div>
+            <div class="col-lg-7">
+                <div class="p-2 rounded-4 border shadow-sm" style="background-color: #ffffff; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                    <img src="./assets/screenshots/step_11.png" alt="Drop ship RFQ with the default line" class="img-fluid rounded-3 w-100"
+                         style="border-radius: 12px;">
+                </div>
+                <p class="small text-center mt-2 mb-0" style="color: #7a766e; font-size: 13px;">Drop ship RFQ with the default line</p>
+            </div>
+        </div>
+        <!-- Step 12 -->
+        <div class="row align-items-center g-4 mb-5 pb-5 border-bottom flex-lg-row-reverse" style="border-bottom: 1px solid #E6E0D4;">
+            <div class="col-lg-5">
+                <span class="px-3 py-1 rounded-pill small mb-2 d-inline-block"
+                      style="border-radius: 50px; background-color: #E64A19; color: #0E0E0E; font-size: 13px; font-family: 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: 0.08em; font-weight: 500;">Step 12</span>
+                <h4 class="h3 mb-3" style="font-family: 'Geist', system-ui, sans-serif; font-size: 24px; font-weight: 600; color: #0E0E0E;">
+                    No Price Lines</h4>
+                <p class="mb-3" style="line-height: 1.6; color: #55524c;">Kraft bags have no vendor price line: the dropdown is empty and the buyer types the price.</p>
+                <p class="small mb-0" style="line-height: 1.6; color: #55524c; font-size: 14px;">Standard Odoo pricing applies.</p>
+            </div>
+            <div class="col-lg-7">
+                <div class="p-2 rounded-4 border shadow-sm" style="background-color: #ffffff; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                    <img src="./assets/screenshots/step_12.png" alt="Empty dropdown for a product without price lines" class="img-fluid rounded-3 w-100"
+                         style="border-radius: 12px;">
+                </div>
+                <p class="small text-center mt-2 mb-0" style="color: #7a766e; font-size: 13px;">Empty dropdown for a product without price lines</p>
+            </div>
+        </div>
+        <!-- Step 13 -->
+        <div class="row align-items-center g-4 mb-5 pb-5 border-bottom" style="border-bottom: 1px solid #E6E0D4;">
+            <div class="col-lg-5">
+                <span class="px-3 py-1 rounded-pill small mb-2 d-inline-block"
+                      style="border-radius: 50px; background-color: #E64A19; color: #0E0E0E; font-size: 13px; font-family: 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: 0.08em; font-weight: 500;">Step 13</span>
+                <h4 class="h3 mb-3" style="font-family: 'Geist', system-ui, sans-serif; font-size: 24px; font-weight: 600; color: #0E0E0E;">
+                    Variants</h4>
+                <p class="mb-3" style="line-height: 1.6; color: #55524c;">For Durum Semolina (Fine) only the template-wide and the Fine lines are offered.</p>
+                <p class="small mb-0" style="line-height: 1.6; color: #55524c; font-size: 14px;">The Coarse variant's line is not shown.</p>
+            </div>
+            <div class="col-lg-7">
+                <div class="p-2 rounded-4 border shadow-sm" style="background-color: #ffffff; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                    <img src="./assets/screenshots/step_13.png" alt="Variant-specific price lines" class="img-fluid rounded-3 w-100"
+                         style="border-radius: 12px;">
+                </div>
+                <p class="small text-center mt-2 mb-0" style="color: #7a766e; font-size: 13px;">Variant-specific price lines</p>
+            </div>
+        </div>
+        <!-- Step 14 -->
+        <div class="row align-items-center g-4 mb-5 pb-5 border-bottom flex-lg-row-reverse" style="border-bottom: 1px solid #E6E0D4;">
+            <div class="col-lg-5">
+                <span class="px-3 py-1 rounded-pill small mb-2 d-inline-block"
+                      style="border-radius: 50px; background-color: #E64A19; color: #0E0E0E; font-size: 13px; font-family: 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: 0.08em; font-weight: 500;">Step 14</span>
+                <h4 class="h3 mb-3" style="font-family: 'Geist', system-ui, sans-serif; font-size: 24px; font-weight: 600; color: #0E0E0E;">
+                    Purchase History</h4>
+                <p class="mb-3" style="line-height: 1.6; color: #55524c;">Order lines grouped by vendor price line show which agreement each order used.</p>
+                <p class="small mb-0" style="line-height: 1.6; color: #55524c; font-size: 14px;">Filters: Price Line Chosen by Buyer, No Vendor Price Line.</p>
+            </div>
+            <div class="col-lg-7">
+                <div class="p-2 rounded-4 border shadow-sm" style="background-color: #ffffff; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                    <img src="./assets/screenshots/step_14.png" alt="Purchase history grouped by vendor price line" class="img-fluid rounded-3 w-100"
+                         style="border-radius: 12px;">
+                </div>
+                <p class="small text-center mt-2 mb-0" style="color: #7a766e; font-size: 13px;">Purchase history grouped by vendor price line</p>
+            </div>
+        </div>
+        <!-- Step 15 -->
+        <div class="row align-items-center g-4 mb-5 pb-5 border-bottom" style="border-bottom: 1px solid #E6E0D4;">
+            <div class="col-lg-5">
+                <span class="px-3 py-1 rounded-pill small mb-2 d-inline-block"
+                      style="border-radius: 50px; background-color: #E64A19; color: #0E0E0E; font-size: 13px; font-family: 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: 0.08em; font-weight: 500;">Step 15</span>
+                <h4 class="h3 mb-3" style="font-family: 'Geist', system-ui, sans-serif; font-size: 24px; font-weight: 600; color: #0E0E0E;">
+                    Printed Order</h4>
+                <p class="mb-3" style="line-height: 1.6; color: #55524c;">The purchase order sent to the vendor shows next year's agreed price.</p>
+                <p class="small mb-0" style="line-height: 1.6; color: #55524c; font-size: 14px;">Standard report, no layout change.</p>
+            </div>
+            <div class="col-lg-7">
+                <div class="p-2 rounded-4 border shadow-sm" style="background-color: #ffffff; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                    <img src="./assets/screenshots/step_15.png" alt="Printed purchase order" class="img-fluid rounded-3 w-100"
+                         style="border-radius: 12px;">
+                </div>
+                <p class="small text-center mt-2 mb-0" style="color: #7a766e; font-size: 13px;">Printed purchase order</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- WORKFLOW RECORDINGS -->
+    <section id="recordings" class="p-4 p-md-5 border-top"
+             style="background-color: #F5F1E9; border-top: 1px solid #E6E0D4;">
+        <div class="text-center mb-5">
+            <span class="badge px-3 py-1.5 rounded-pill mb-2" style="display: inline-block; padding: 5px 14px; font-size: 12px; font-weight: 600; line-height: 1.4; letter-spacing: 0.3px; background-color: #E64A19; color: #0E0E0E; border-radius: 100px; font-family: 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: 0.08em; font-weight: 500;">SEE IT IN ACTION</span>
+            <h3 class="h2" style="font-family: 'Geist', system-ui, sans-serif; font-size: 30px; font-weight: 600; color: #0E0E0E;">
+                Workflow <span style="font-family: 'Instrument Serif', serif; font-style: italic; font-weight: 400; color: #E64A19;">Recordings</span>
+            </h3>
+            <p style="color: #7a766e;">The main workflows, recorded in Odoo 19</p>
+        </div>
+
+        <div class="row g-4">
+            <div class="col-lg-6">
+                <div class="p-3 rounded-4 border shadow-sm h-100" style="background-color: #ffffff; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                    <h4 class="h5 mb-2" style="font-family: 'Geist', system-ui, sans-serif; font-size: 18px; font-weight: 600; color: #0E0E0E;">
+                        Choose Next Year's Price</h4>
+                    <p class="small mb-3" style="line-height: 1.6; color: #55524c; font-size: 14px;">Open the dropdown on an RFQ line, pick next year's line, the price updates and the choice is logged.</p>
+                    <img src="./assets/gifs/choose_future_price.gif" alt="Choose Next Year's Price" class="img-fluid rounded-3 w-100"
+                         style="border-radius: 12px; border: 1px solid #E6E0D4;">
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <div class="p-3 rounded-4 border shadow-sm h-100" style="background-color: #ffffff; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                    <h4 class="h5 mb-2" style="font-family: 'Geist', system-ui, sans-serif; font-size: 18px; font-weight: 600; color: #0E0E0E;">
+                        Units, Typed Price and Minimum</h4>
+                    <p class="small mb-3" style="line-height: 1.6; color: #55524c; font-size: 14px;">Switch to 25 kg bags, type a negotiated price, and get a warning below the line's minimum quantity.</p>
+                    <img src="./assets/gifs/conversion_override_warning.gif" alt="Units, Typed Price and Minimum" class="img-fluid rounded-3 w-100"
+                         style="border-radius: 12px; border: 1px solid #E6E0D4;">
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <div class="p-3 rounded-4 border shadow-sm h-100" style="background-color: #ffffff; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                    <h4 class="h5 mb-2" style="font-family: 'Geist', system-ui, sans-serif; font-size: 18px; font-weight: 600; color: #0E0E0E;">
+                        Revise a Confirmed Order</h4>
+                    <p class="small mb-3" style="line-height: 1.6; color: #55524c; font-size: 14px;">The field is read-only on the confirmed PO; cancel, set back to RFQ, pick the new line and confirm again.</p>
+                    <img src="./assets/gifs/revision.gif" alt="Revise a Confirmed Order" class="img-fluid rounded-3 w-100"
+                         style="border-radius: 12px; border: 1px solid #E6E0D4;">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ SECTION -->
+    <section id="faq" class="p-4 p-md-5 border-top" style="background-color: #F5F1E9; border-top: 1px solid #E6E0D4;">
+        <div class="text-center mb-5">
+            <h3 class="h2" style="font-family: 'Geist', system-ui, sans-serif; font-size: 30px; font-weight: 600; color: #0E0E0E;">
+                Frequently Asked <span style="font-family: 'Instrument Serif', serif; font-style: italic; font-weight: 400; color: #E64A19;">Questions</span>
+            </h3>
+            <p style="color: #7a766e;">Click any question below to expand or collapse details</p>
+        </div>
+
+        <div class="row justify-content-center">
+            <div class="col-lg-10">
+                <details open style="margin-bottom: 16px; border: 1px solid #E6E0D4; border-radius: 12px; overflow: hidden; box-shadow: 0 2px 4px rgba(0,0,0,0.02); background-color: #ffffff;">
+                    <summary style="background-color: #0E0E0E; color: #F5F1E9; border-left: 4px solid #E64A19; font-family: 'Geist', system-ui, sans-serif; font-weight: 600; padding: 14px 20px; font-size: 15px; cursor: pointer; list-style-position: inside;">
+                        1. Is the app compatible with Odoo Community and Enterprise?
+                    </summary>
+                    <div style="color: #3b3934; font-size: 14px; line-height: 1.6; padding: 16px 20px; border-top: 1px solid #E6E0D4; background-color: #ffffff;">
+                        Yes. It depends on Purchase and Inventory (purchase_stock), part of Odoo 19 Community, and also runs on Enterprise and Odoo.sh.
+                    </div>
+                </details>
+                <details style="margin-bottom: 16px; border: 1px solid #E6E0D4; border-radius: 12px; overflow: hidden; box-shadow: 0 2px 4px rgba(0,0,0,0.02); background-color: #ffffff;">
+                    <summary style="background-color: #0E0E0E; color: #F5F1E9; border-left: 4px solid #E64A19; font-family: 'Geist', system-ui, sans-serif; font-weight: 600; padding: 14px 20px; font-size: 15px; cursor: pointer; list-style-position: inside;">
+                        2. Does it change how Odoo picks the vendor price?
+                    </summary>
+                    <div style="color: #3b3934; font-size: 14px; line-height: 1.6; padding: 16px 20px; border-top: 1px solid #E6E0D4; background-color: #ffffff;">
+                        No. Odoo's own selection stays the default; the dropdown only overrides it when the buyer chooses another line.
+                    </div>
+                </details>
+                <details style="margin-bottom: 16px; border: 1px solid #E6E0D4; border-radius: 12px; overflow: hidden; box-shadow: 0 2px 4px rgba(0,0,0,0.02); background-color: #ffffff;">
+                    <summary style="background-color: #0E0E0E; color: #F5F1E9; border-left: 4px solid #E64A19; font-family: 'Geist', system-ui, sans-serif; font-weight: 600; padding: 14px 20px; font-size: 15px; cursor: pointer; list-style-position: inside;">
+                        3. Which price lines are offered?
+                    </summary>
+                    <div style="color: #3b3934; font-size: 14px; line-height: 1.6; padding: 16px 20px; border-top: 1px solid #E6E0D4; background-color: #ffffff;">
+                        The PO vendor's (or its parent company's) lines for the line's product and variant in the order's company, current, future-dated and undated. Lines whose end date has already passed are never shown, even on an RFQ dated earlier.
+                    </div>
+                </details>
+                <details style="margin-bottom: 16px; border: 1px solid #E6E0D4; border-radius: 12px; overflow: hidden; box-shadow: 0 2px 4px rgba(0,0,0,0.02); background-color: #ffffff;">
+                    <summary style="background-color: #0E0E0E; color: #F5F1E9; border-left: 4px solid #E64A19; font-family: 'Geist', system-ui, sans-serif; font-weight: 600; padding: 14px 20px; font-size: 15px; cursor: pointer; list-style-position: inside;">
+                        4. What happens if the quantity is below the line's minimum?
+                    </summary>
+                    <div style="color: #3b3934; font-size: 14px; line-height: 1.6; padding: 16px 20px; border-top: 1px solid #E6E0D4; background-color: #ffffff;">
+                        The buyer gets a warning; the line can still be used.
+                    </div>
+                </details>
+                <details style="margin-bottom: 16px; border: 1px solid #E6E0D4; border-radius: 12px; overflow: hidden; box-shadow: 0 2px 4px rgba(0,0,0,0.02); background-color: #ffffff;">
+                    <summary style="background-color: #0E0E0E; color: #F5F1E9; border-left: 4px solid #E64A19; font-family: 'Geist', system-ui, sans-serif; font-weight: 600; padding: 14px 20px; font-size: 15px; cursor: pointer; list-style-position: inside;">
+                        5. Can I still type my own price?
+                    </summary>
+                    <div style="color: #3b3934; font-size: 14px; line-height: 1.6; padding: 16px 20px; border-top: 1px solid #E6E0D4; background-color: #ffffff;">
+                        Yes. A price typed after choosing a line is kept. Choosing a line again replaces it with that line's price.
+                    </div>
+                </details>
+                <details style="margin-bottom: 16px; border: 1px solid #E6E0D4; border-radius: 12px; overflow: hidden; box-shadow: 0 2px 4px rgba(0,0,0,0.02); background-color: #ffffff;">
+                    <summary style="background-color: #0E0E0E; color: #F5F1E9; border-left: 4px solid #E64A19; font-family: 'Geist', system-ui, sans-serif; font-weight: 600; padding: 14px 20px; font-size: 15px; cursor: pointer; list-style-position: inside;">
+                        6. Can I change the price line on a confirmed order?
+                    </summary>
+                    <div style="color: #3b3934; font-size: 14px; line-height: 1.6; padding: 16px 20px; border-top: 1px solid #E6E0D4; background-color: #ffffff;">
+                        No, it is read-only once the order is confirmed or waiting for approval. Cancel the order, set it back to RFQ, choose the new line and confirm again.
+                    </div>
+                </details>
+                <details style="margin-bottom: 16px; border: 1px solid #E6E0D4; border-radius: 12px; overflow: hidden; box-shadow: 0 2px 4px rgba(0,0,0,0.02); background-color: #ffffff;">
+                    <summary style="background-color: #0E0E0E; color: #F5F1E9; border-left: 4px solid #E64A19; font-family: 'Geist', system-ui, sans-serif; font-weight: 600; padding: 14px 20px; font-size: 15px; cursor: pointer; list-style-position: inside;">
+                        7. Does the order date change when I choose a future line?
+                    </summary>
+                    <div style="color: #3b3934; font-size: 14px; line-height: 1.6; padding: 16px 20px; border-top: 1px solid #E6E0D4; background-color: #ffffff;">
+                        No. Only the unit price (and the line's discount and description) follow the chosen line.
+                    </div>
+                </details>
+                <details style="margin-bottom: 16px; border: 1px solid #E6E0D4; border-radius: 12px; overflow: hidden; box-shadow: 0 2px 4px rgba(0,0,0,0.02); background-color: #ffffff;">
+                    <summary style="background-color: #0E0E0E; color: #F5F1E9; border-left: 4px solid #E64A19; font-family: 'Geist', system-ui, sans-serif; font-weight: 600; padding: 14px 20px; font-size: 15px; cursor: pointer; list-style-position: inside;">
+                        8. Does it work with Replenishment and drop ship?
+                    </summary>
+                    <div style="color: #3b3934; font-size: 14px; line-height: 1.6; padding: 16px 20px; border-top: 1px solid #E6E0D4; background-color: #ffffff;">
+                        Yes. Those RFQs get the default line; when Replenishment adds quantity to a line where the buyer chose a price line, that line and its price are kept.
+                    </div>
+                </details>
+                <details style="margin-bottom: 16px; border: 1px solid #E6E0D4; border-radius: 12px; overflow: hidden; box-shadow: 0 2px 4px rgba(0,0,0,0.02); background-color: #ffffff;">
+                    <summary style="background-color: #0E0E0E; color: #F5F1E9; border-left: 4px solid #E64A19; font-family: 'Geist', system-ui, sans-serif; font-weight: 600; padding: 14px 20px; font-size: 15px; cursor: pointer; list-style-position: inside;">
+                        9. Does the app add demo data?
+                    </summary>
+                    <div style="color: #3b3934; font-size: 14px; line-height: 1.6; padding: 16px 20px; border-top: 1px solid #E6E0D4; background-color: #ffffff;">
+                        No. It adds fields and views only.
+                    </div>
+                </details>
+                <details style="margin-bottom: 16px; border: 1px solid #E6E0D4; border-radius: 12px; overflow: hidden; box-shadow: 0 2px 4px rgba(0,0,0,0.02); background-color: #ffffff;">
+                    <summary style="background-color: #0E0E0E; color: #F5F1E9; border-left: 4px solid #E64A19; font-family: 'Geist', system-ui, sans-serif; font-weight: 600; padding: 14px 20px; font-size: 15px; cursor: pointer; list-style-position: inside;">
+                        10. How do I get technical support?
+                    </summary>
+                    <div style="color: #3b3934; font-size: 14px; line-height: 1.6; padding: 16px 20px; border-top: 1px solid #E6E0D4; background-color: #ffffff;">
+                        Email our engineering team at <a href="mailto:support@incipientcorp.com" style="color: #E64A19; font-weight: 600;">support@incipientcorp.com</a>. We respond within 24 hours.
+                    </div>
+                </details>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- SERVICE TRUST & CONTACT CARDS -->
+    <section id="support" class="p-4 p-md-5 border-top"
+             style="background-color: #ffffff; border-top: 1px solid #E6E0D4;">
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="p-4 rounded-4 border text-center h-100 shadow-sm"
+                     style="background-color: #F5F1E9; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                    <div class="h3 mb-2" style="font-size: 24px;">🌐</div>
+                    <h5 class="mb-1" style="font-family: 'Geist', system-ui, sans-serif; font-weight: 600; color: #0E0E0E;">Pre-Sales Enquiry</h5>
+                    <p class="small mb-2" style="color: #55524c; font-size: 14px;">Schedule a live walkthrough with our technical team.</p>
+                    <a href="mailto:support@incipientcorp.com" class="text-decoration-underline small"
+                       style="font-weight: 600; color: #E64A19; font-size: 14px;">support@incipientcorp.com</a>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="p-4 rounded-4 border text-center h-100 shadow-sm"
+                     style="background-color: #F5F1E9; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                    <div class="h3 mb-2" style="font-size: 24px;">🛠️</div>
+                    <h5 class="mb-1" style="font-family: 'Geist', system-ui, sans-serif; font-weight: 600; color: #0E0E0E;">Custom Development</h5>
+                    <p class="small mb-2" style="color: #55524c; font-size: 14px;">Request custom Odoo features or workflow tweaks.</p>
+                    <a href="mailto:support@incipientcorp.com" class="text-decoration-underline small"
+                       style="font-weight: 600; color: #E64A19; font-size: 14px;">support@incipientcorp.com</a>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="p-4 rounded-4 border text-center h-100 shadow-sm"
+                     style="background-color: #F5F1E9; border-radius: 16px; border: 1px solid #E6E0D4; box-shadow: 0 1px 3px rgba(0,0,0,0.08);">
+                    <div class="h3 mb-2" style="font-size: 24px;">🎧</div>
+                    <h5 class="mb-1" style="font-family: 'Geist', system-ui, sans-serif; font-weight: 600; color: #0E0E0E;">Lifetime Support</h5>
+                    <p class="small mb-2" style="color: #55524c; font-size: 14px;">Direct assistance for configuration &amp; upgrades.</p>
+                    <a href="mailto:support@incipientcorp.com" class="text-decoration-underline small"
+                       style="font-weight: 600; color: #E64A19; font-size: 14px;">support@incipientcorp.com</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER BANNER -->
+    <footer style="background-color: #0E0E0E; color: #ffffff; text-align: center; padding: 40px 20px; border-radius: 0 0 24px 24px; border-top: 1px solid #1c1c1c;">
+        <div style="text-align: center;">
+            <img src="incipient-corp.png" alt="Incipient Corp"
+                 style="height: 48px; filter: brightness(0) invert(1); margin-bottom: 16px; display: inline-block;">
+        </div>
+        <h3 style="color: #ffffff; font-family: 'Geist', system-ui, sans-serif; font-size: 22px; font-weight: 600; margin-bottom: 8px; text-align: center;">
+            Incipient Corp — Enterprise Odoo Solutions</h3>
+        <p style="color: #c9c2b5; font-size: 14px; max-width: 600px; margin: 0 auto 24px auto; line-height: 1.6; text-align: center;">
+            High-performance, business-tested Odoo apps designed for accounting, sales, and supply chain excellence.</p>
+        <div style="text-align: center; width: 100%; margin-top: 20px;">
+            <a href="mailto:support@incipientcorp.com"
+               style="background-color: #E64A19; color: #0E0E0E; font-family: 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: 0.08em; font-weight: 500; padding: 12px 28px; border-radius: 50px; text-decoration: none; display: inline-block; margin: 6px; box-shadow: 0 4px 10px rgba(0,0,0,0.3);">Pre-Sales
+                Enquiries</a>
+            <a href="mailto:support@incipientcorp.com"
+               style="background-color: #E64A19; color: #0E0E0E; font-family: 'JetBrains Mono', monospace; text-transform: uppercase; letter-spacing: 0.08em; font-weight: 500; padding: 12px 28px; border-radius: 50px; text-decoration: none; display: inline-block; margin: 6px; box-shadow: 0 4px 10px rgba(0,0,0,0.3);">Technical
+                Support</a>
+        </div>
+    </footer>
+
+</div>
+<!-- Bootstrap 5 JavaScript Bundle -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>

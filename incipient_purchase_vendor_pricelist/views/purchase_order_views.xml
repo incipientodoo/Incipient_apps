@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Vendor Price List on purchase order lines (list and line form) -->
+    <record id="purchase_order_form_vendor_pricelist" model="ir.ui.view">
+        <field name="name">purchase.order.form.vendor.pricelist</field>
+        <field name="model">purchase.order</field>
+        <field name="inherit_id" ref="purchase.purchase_order_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='order_line']/list/field[@name='price_unit']" position="before">
+                <field name="allowed_vendor_pricelist_ids" column_invisible="True"/>
+                <field name="vendor_pricelist_manual" column_invisible="True"/>
+                <field name="vendor_pricelist_id"
+                       optional="show"
+                       context="{'incipient_vendor_pricelist_label': True}"
+                       options="{'no_create': True, 'no_open': True}"
+                       placeholder="No price line"
+                       readonly="state in ('to approve', 'purchase', 'cancel') or qty_invoiced != 0 or display_type"/>
+            </xpath>
+            <xpath expr="//field[@name='order_line']/form//field[@name='price_unit']" position="before">
+                <field name="allowed_vendor_pricelist_ids" invisible="1"/>
+                <field name="vendor_pricelist_manual" invisible="1"/>
+                <field name="vendor_pricelist_id"
+                       context="{'incipient_vendor_pricelist_label': True}"
+                       options="{'no_create': True, 'no_open': True}"
+                       placeholder="No price line"
+                       readonly="state in ('to approve', 'purchase', 'cancel') or qty_invoiced != 0"/>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Purchase order lines analysis: which price agreement each line uses -->
+    <record id="purchase_order_line_tree_vendor_pricelist" model="ir.ui.view">
+        <field name="name">purchase.order.line.list.vendor.pricelist</field>
+        <field name="model">purchase.order.line</field>
+        <field name="inherit_id" ref="purchase.purchase_order_line_tree"/>
+        <field name="arch" type="xml">
+            <field name="price_unit" position="before">
+                <field name="vendor_pricelist_id" optional="show"
+                       context="{'incipient_vendor_pricelist_label': True}"/>
+            </field>
+        </field>
+    </record>
+
+    <!-- Product > Purchased smart button (purchase history) -->
+    <record id="purchase_history_tree_vendor_pricelist" model="ir.ui.view">
+        <field name="name">purchase.history.list.vendor.pricelist</field>
+        <field name="model">purchase.order.line</field>
+        <field name="inherit_id" ref="purchase.purchase_history_tree"/>
+        <field name="arch" type="xml">
+            <field name="price_unit_product_uom" position="before">
+                <field name="vendor_pricelist_id" optional="show"
+                       context="{'incipient_vendor_pricelist_label': True}"/>
+            </field>
+        </field>
+    </record>
+
+    <record id="purchase_order_line_search_vendor_pricelist" model="ir.ui.view">
+        <field name="name">purchase.order.line.search.vendor.pricelist</field>
+        <field name="model">purchase.order.line</field>
+        <field name="inherit_id" ref="purchase.purchase_order_line_search"/>
+        <field name="arch" type="xml">
+            <filter name="hide_cancelled" position="after">
+                <filter name="vendor_pricelist_chosen" string="Price Line Chosen by Buyer"
+                        domain="[('vendor_pricelist_manual', '=', True)]"/>
+                <filter name="no_vendor_pricelist" string="No Vendor Price Line"
+                        domain="[('vendor_pricelist_id', '=', False), ('display_type', '=', False)]"/>
+            </filter>
+            <filter name="groupby_product" position="after">
+                <filter name="groupby_vendor_pricelist" string="Vendor Price List"
+                        context="{'group_by': 'vendor_pricelist_id'}"/>
+            </filter>
+        </field>
+    </record>
+</odoo>
