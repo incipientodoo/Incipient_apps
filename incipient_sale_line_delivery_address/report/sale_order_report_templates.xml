@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="report_saleorder_document_line_delivery_address" inherit_id="sale.report_saleorder_document">
+        <!-- Regroup the lines per delivery address (multi-address orders only) -->
+        <xpath expr="//t[@t-set='lines_to_report']" position="after">
+            <t t-set="address_grouping" t-value="doc._get_report_lines_by_delivery_address(lines_to_report)"/>
+            <t t-set="lines_to_report" t-value="address_grouping[0]"/>
+            <t t-set="line_address_map" t-value="address_grouping[1]"/>
+            <t t-set="previous_line_address" t-value="None"/>
+        </xpath>
+        <!-- "Deliver to" heading row whenever the address changes -->
+        <xpath expr="//t[@t-foreach='lines_to_report']/t[@t-if='not line.collapse_composition']" position="before">
+            <t t-if="line_address_map">
+                <t t-set="line_address" t-value="line_address_map.get(line.id)"/>
+                <tr t-if="line_address and line_address != previous_line_address" name="tr_delivery_address"
+                    class="o_line_delivery_address" style="background-color: #f2f2f2;">
+                    <td colspan="99" class="pt-2 pb-1">
+                        <strong>Deliver to: <span t-out="line_address.name or line_address.commercial_partner_id.name"/></strong>
+                        <span class="text-muted small ms-1" t-out="', '.join(p.strip() for p in line_address._display_address(without_company=True).split('\n') if p.strip())"/>
+                    </td>
+                </tr>
+                <t t-set="previous_line_address" t-value="line_address"/>
+            </t>
+        </xpath>
+        <!-- Delivery address summary under the totals -->
+        <xpath expr="//div[@name='so_total_summary']" position="after">
+            <t t-set="address_groups" t-value="doc._get_delivery_address_groups()"/>
+            <div t-if="len(address_groups) &gt; 1" name="delivery_address_summary" class="mt-4" style="page-break-inside: avoid;">
+                <h6><strong>Delivery Addresses</strong></h6>
+                <table class="table table-sm o_main_table table-borderless">
+                    <thead>
+                        <tr>
+                            <th class="text-start">Deliver to</th>
+                            <th class="text-end">Lines</th>
+                            <th class="text-end">Amount</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr t-foreach="address_groups.items()" t-as="group">
+                            <td>
+                                <div t-out="group[0]" t-options="{'widget': 'contact', 'fields': ['name', 'address'], 'no_marker': True}"/>
+                            </td>
+                            <td class="text-end"><span t-out="len(group[1])"/></td>
+                            <td class="text-end">
+                                <span t-out="sum(group[1].mapped('price_subtotal'))"
+                                      t-options="{'widget': 'monetary', 'display_currency': doc.currency_id}"/>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </xpath>
+    </template>
+</odoo>

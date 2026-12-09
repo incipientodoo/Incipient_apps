@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="incipient_product_cost_history.CostHistoryChart">
+        <div class="o_cost_history_chart mb-3 w-100">
+            <div t-if="isEmpty" class="alert alert-light border text-muted mb-0">
+                No cost change recorded for this product yet. The history starts on the day the app is installed
+                and adds a line every time the cost changes.
+            </div>
+            <div t-else="" class="o_cost_history_chart_canvas border rounded p-2">
+                <canvas t-ref="canvas"/>
+            </div>
+        </div>
+    </t>
+</templates>

@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Delivery address summary rows (Delivery Addresses tab and drill-down list) -->
+    <record id="sale_order_delivery_address_view_list" model="ir.ui.view">
+        <field name="name">sale.order.delivery.address.list</field>
+        <field name="model">sale.order.delivery.address</field>
+        <field name="arch" type="xml">
+            <list string="Delivery Addresses" create="0" edit="0" delete="0">
+                <field name="order_id" optional="hide"/>
+                <field name="partner_id" width="240px"/>
+                <field name="address_text" optional="hide"/>
+                <field name="line_count"/>
+                <field name="product_uom_qty" optional="hide"/>
+                <field name="qty_delivered" optional="hide"/>
+                <field name="currency_id" column_invisible="1"/>
+                <field name="amount_untaxed" sum="Total"/>
+                <field name="shipping_amount" sum="Total Shipping" optional="show"/>
+                <field name="picking_ids" widget="many2many_tags" width="200px"/>
+                <field name="delivery_status" widget="badge" width="150px"
+                       decoration-success="delivery_status == 'done'"
+                       decoration-info="delivery_status == 'ready'"
+                       decoration-warning="delivery_status in ('partial', 'waiting')"
+                       decoration-muted="delivery_status in ('quotation', 'none', 'cancel')"/>
+                <button name="action_open_deliveries" type="object" string="Deliveries" icon="fa-truck"
+                        invisible="not picking_ids"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="sale_order_delivery_address_view_search" model="ir.ui.view">
+        <field name="name">sale.order.delivery.address.search</field>
+        <field name="model">sale.order.delivery.address</field>
+        <field name="arch" type="xml">
+            <search string="Delivery Addresses">
+                <field name="order_id"/>
+                <field name="partner_id"/>
+                <field name="customer_id"/>
+                <group>
+                    <filter name="group_order" string="Order" context="{'group_by': 'order_id'}"/>
+                    <filter name="group_customer" string="Customer" context="{'group_by': 'customer_id'}"/>
+                    <filter name="group_address" string="Delivery Address" context="{'group_by': 'partner_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="view_order_form_inherit_line_delivery_address" model="ir.ui.view">
+        <field name="name">sale.order.form.line.delivery.address</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button name="action_view_delivery_addresses" type="object" class="oe_stat_button"
+                        icon="fa-map-marker" invisible="delivery_address_count &lt; 2">
+                    <field name="delivery_address_count" widget="statinfo" string="Addresses"/>
+                </button>
+            </xpath>
+            <xpath expr="//field[@name='partner_shipping_id']" position="after">
+                <field name="allowed_line_delivery_address_ids" invisible="1"/>
+                <field name="has_multiple_delivery_addresses" invisible="1"/>
+            </xpath>
+            <!-- Order lines: list -->
+            <xpath expr="//field[@name='order_line']/list/field[@name='customer_lead']" position="before">
+                <field name="delivery_address_locked" column_invisible="1"/>
+                <field name="delivery_address_id"
+                       string="Deliver To"
+                       optional="show"
+                       width="230px"
+                       domain="[('id', 'in', parent.allowed_line_delivery_address_ids)]"
+                       options="{'no_create': True, 'no_quick_create': True}"
+                       context="{'show_address': 0}"
+                       invisible="display_type or is_downpayment"
+                       readonly="delivery_address_locked or is_delivery or combo_item_id or parent.state == 'cancel'"
+                       required="not display_type and not is_downpayment"/>
+            </xpath>
+            <!-- Order lines: form (mobile / line dialog) -->
+            <xpath expr="//field[@name='order_line']/form//field[@name='customer_lead']/../.." position="inside">
+                <field name="delivery_address_locked" invisible="1"/>
+                <field name="combo_item_id" invisible="1"/>
+                <field name="delivery_address_id"
+                       string="Deliver To"
+                       domain="[('id', 'in', parent.allowed_line_delivery_address_ids)]"
+                       options="{'no_create': True, 'no_quick_create': True}"
+                       invisible="display_type or is_downpayment"
+                       readonly="delivery_address_locked or is_delivery or combo_item_id or parent.state == 'cancel'"/>
+            </xpath>
+            <!-- Summary tab -->
+            <xpath expr="//page[@name='order_lines']" position="after">
+                <page string="Delivery Addresses" name="delivery_addresses" invisible="not order_line">
+                    <div class="text-muted mb-2">
+                        One delivery is created per delivery address when the order is confirmed.
+                        Set the address on each line in the "Deliver To" column.
+                    </div>
+                    <field name="delivery_address_summary_ids" readonly="1"
+                           context="{'list_view_ref': 'incipient_sale_line_delivery_address.sale_order_delivery_address_view_list'}"/>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_quotation_tree_inherit_line_delivery_address" model="ir.ui.view">
+        <field name="name">sale.order.list.line.delivery.address</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_quotation_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='partner_id']" position="after">
+                <field name="delivery_address_count" string="Addresses" optional="hide"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_order_tree_inherit_line_delivery_address" model="ir.ui.view">
+        <field name="name">sale.order.list.order.line.delivery.address</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='partner_id']" position="after">
+                <field name="delivery_address_count" string="Addresses" optional="hide"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_sales_order_filter_inherit_line_delivery_address" model="ir.ui.view">
+        <field name="name">sale.order.search.line.delivery.address</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_sales_order_filter"/>
+        <field name="arch" type="xml">
+            <filter name="my_sale_orders_filter" position="after">
+                <filter name="multi_delivery_address" string="Multiple Delivery Addresses"
+                        domain="[('has_multiple_delivery_addresses', '=', True)]"/>
+            </filter>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="product_cost_at_date_view_form" model="ir.ui.view">
+        <field name="name">product.cost.at.date.form</field>
+        <field name="model">product.cost.at.date</field>
+        <field name="arch" type="xml">
+            <form string="Cost at Date">
+                <field name="currency_id" invisible="1"/>
+                <group>
+                    <group>
+                        <field name="product_tmpl_id" options="{'no_create': True}"/>
+                        <field name="product_id" options="{'no_create': True}" groups="product.group_product_variant"/>
+                        <field name="product_id" options="{'no_create': True}" invisible="1"
+                               groups="!product.group_product_variant"/>
+                        <field name="date"/>
+                        <field name="company_id" groups="base.group_multi_company" options="{'no_create': True}"/>
+                    </group>
+                    <group>
+                        <div class="o_row" colspan="2">
+                            <span class="fs-5 text-muted">Cost on this date</span>
+                        </div>
+                        <div class="o_row" colspan="2">
+                            <field name="cost" class="fs-2 fw-bold" widget="monetary"
+                                   options="{'currency_field': 'currency_id', 'field_digits': True}"/>
+                            <span groups="uom.group_uom">per <field name="uom_id" class="oe_inline" readonly="1"/></span>
+                        </div>
+                        <field name="explanation" nolabel="1" colspan="2" class="text-muted"/>
+                        <field name="history_id" readonly="1" invisible="not history_id"/>
+                        <field name="current_cost" widget="monetary"
+                               options="{'currency_field': 'currency_id', 'field_digits': True}"/>
+                    </group>
+                </group>
+                <field name="history_ids" readonly="1" invisible="not history_ids">
+                    <list string="Changes up to the date" limit="10">
+                        <field name="currency_id" column_invisible="1"/>
+                        <field name="date"/>
+                        <field name="old_cost" widget="monetary" options="{'currency_field': 'currency_id', 'field_digits': True}"/>
+                        <field name="new_cost" widget="monetary" options="{'currency_field': 'currency_id', 'field_digits': True}"/>
+                        <field name="change_percent" string="Change %"/>
+                        <field name="cause" widget="badge"/>
+                        <field name="source_name"/>
+                        <field name="user_id" widget="many2one_avatar_user"/>
+                    </list>
+                </field>
+                <footer>
+                    <button name="action_open_history" type="object" string="Open Full History" class="btn-primary"
+                            invisible="not product_id"/>
+                    <button string="Close" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_product_cost_at_date" model="ir.actions.act_window">
+        <field name="name">Cost at Date</field>
+        <field name="res_model">product.cost.at.date</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+</odoo>

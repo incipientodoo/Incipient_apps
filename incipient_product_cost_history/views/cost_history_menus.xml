@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Inventory > Products: every inventory user -->
+    <menuitem id="menu_product_cost_history_stock" name="Cost History" action="action_product_cost_history"
+              parent="stock.menu_stock_inventory_control" sequence="50"/>
+    <menuitem id="menu_product_cost_at_date_stock" name="Cost at Date" action="action_product_cost_at_date"
+              parent="stock.menu_stock_inventory_control" sequence="51"/>
+    <!-- Purchase > Products: buyers -->
+    <menuitem id="menu_product_cost_history_purchase" name="Cost History" action="action_product_cost_history"
+              parent="purchase.menu_purchase_products" sequence="50"/>
+    <!-- Accounting / Invoicing > Reporting > Management: finance -->
+    <menuitem id="menu_product_cost_history_account" name="Product Cost History" action="action_product_cost_history"
+              parent="account.account_reports_management_menu" sequence="60"
+              groups="account.group_account_readonly,account.group_account_invoice"/>
+</odoo>

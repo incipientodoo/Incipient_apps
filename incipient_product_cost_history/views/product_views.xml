@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="product_template_form_view_cost_history" model="ir.ui.view">
+        <field name="name">product.template.form.cost.history</field>
+        <field name="model">product.template</field>
+        <field name="inherit_id" ref="product.product_template_form_view"/>
+        <field name="arch" type="xml">
+            <field name="standard_price" position="attributes">
+                <attribute name="readonly">not can_edit_cost</attribute>
+            </field>
+            <xpath expr="//div[@name='standard_price_uom']" position="after">
+                <field name="can_edit_cost" invisible="1"/>
+                <field name="cost_history_reason_required" invisible="1"/>
+                <field name="cost_change_reason"
+                       placeholder="Required when you change the cost"
+                       invisible="not cost_history_reason_required or not can_edit_cost or type == 'combo'
+                                  or (not is_product_variant and product_variant_count &gt; 1)"/>
+            </xpath>
+            <notebook position="inside">
+                <page string="Cost History" name="cost_history" invisible="type == 'combo'">
+                    <div class="d-flex flex-wrap gap-2 mb-3">
+                        <button name="action_open_cost_at_date" type="object" string="Cost at Date"
+                                class="btn btn-secondary" icon="fa-calendar"/>
+                        <button name="action_open_cost_history" type="object" string="Open Report"
+                                class="btn btn-secondary" icon="fa-bar-chart"/>
+                    </div>
+                    <field name="cost_history_count" invisible="1"/>
+                    <widget name="cost_history_chart"/>
+                    <field name="cost_history_ids" readonly="1" nolabel="1">
+                        <list string="Cost Timeline" decoration-danger="is_flagged" limit="20" no_open="0">
+                            <field name="currency_id" column_invisible="1"/>
+                            <field name="source_accessible" column_invisible="1"/>
+                            <field name="date"/>
+                            <field name="product_id" width="220px" column_invisible="parent.is_product_variant or parent.product_variant_count &lt;= 1"/>
+                            <field name="old_cost" widget="monetary" options="{'currency_field': 'currency_id', 'field_digits': True}"/>
+                            <field name="new_cost" widget="monetary" options="{'currency_field': 'currency_id', 'field_digits': True}"/>
+                            <field name="change_amount" optional="hide" widget="monetary"
+                                   options="{'currency_field': 'currency_id', 'field_digits': True}"/>
+                            <field name="change_percent" string="Change %"
+                                   decoration-success="change_percent &lt; 0" decoration-warning="change_percent &gt; 0"/>
+                            <field name="cause" widget="badge" width="150px"
+                                   decoration-info="cause in ('receipt', 'landed_cost')"
+                                   decoration-warning="cause == 'manual'"
+                                   decoration-primary="cause in ('revaluation', 'bom')"
+                                   decoration-muted="cause in ('import', 'other')"/>
+                            <field name="source_name"/>
+                            <button name="action_open_source" type="object" icon="fa-external-link"
+                                    title="Open source document" invisible="not source_accessible"/>
+                            <field name="reason"/>
+                            <field name="user_id" widget="many2one_avatar_user"/>
+                            <field name="note" optional="hide"/>
+                            <field name="is_flagged" optional="hide"/>
+                        </list>
+                    </field>
+                    <div class="text-muted small mt-2">
+                        Cost changes of the current company, newest first. Lines are recorded automatically and
+                        cannot be edited or deleted.
+                    </div>
+                </page>
+            </notebook>
+        </field>
+    </record>
+
+    <record id="product_variant_easy_edit_view_cost_history" model="ir.ui.view">
+        <field name="name">product.product.easy.edit.cost.history</field>
+        <field name="model">product.product</field>
+        <field name="inherit_id" ref="product.product_variant_easy_edit_view"/>
+        <field name="arch" type="xml">
+            <field name="standard_price" position="attributes">
+                <attribute name="readonly">not can_edit_cost</attribute>
+            </field>
+            <xpath expr="//field[@name='standard_price']/.." position="after">
+                <field name="can_edit_cost" invisible="1"/>
+                <field name="cost_history_reason_required" invisible="1"/>
+                <field name="cost_change_reason" placeholder="Required when you change the cost"
+                       invisible="not cost_history_reason_required or not can_edit_cost"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>
